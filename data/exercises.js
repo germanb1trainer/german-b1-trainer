@@ -18,6 +18,8 @@
      vocabulary: vocab-work, vocab-housing, vocab-health, vocab-travel,
                  vocab-environment-media, vocab-everyday
      listening:  home, free-time, health, shopping, travel, mobility, work
+     reading:    the listening ids above + studies, culture, environment,
+                 neighbours, family, technology, sport
    A new topic needs a "topic.<id>" line in each I18N language; until then
    the id itself is shown. Old free-text names (e.g. "Relative clauses")
    are still mapped to their id automatically.
@@ -73,6 +75,28 @@
      "checklist": [{ "text": { "en": "…", … }, "auto": "greeting|closing|wordRange|connectors|subordinate:2" }],
      "model": "German model answer (\n for new lines)"
    }
+
+   READING item schema (tab "Reading"; ids rd-001, rd-002 …)
+   {
+     "id": "rd-001", "title": { "en": "…", "es": "…", … }, "topic": topic id,
+     "difficulty": "easy" | "medium" | "hard",
+     "textType": "blog" | "news" | "ads" | "rules" | "email" | "brochure" | "forum" | "instructions"
+                 | "programme" | "review" | "article" | "letter" | "notice" | "diary" | "info"
+                 (label via I18N "rtype.<textType>"),
+     "texts": [{ "label": "A" (optional; needed for match), "heading": "German", "body": "German text" }],
+                 body: blank line = new paragraph, **bold** allowed. Several labelled texts = ads/opinions grid.
+     "matchNone": true                optional: adds the answer "0" (no text fits) to match questions
+     "questions": [
+       { "type": "tf",    "statement": "German", "correct": true,  "explanation": { "en": "…", … } },   richtig/falsch
+       { "type": "yn",    "statement": "German", "correct": false, "explanation": … },                 ja/nein
+       { "type": "mc",    "question": "German", "options": ["a", "b", "c"], "correct": 1, "explanation": … },
+       { "type": "match", "statement": "German (person/situation)", "correct": "C" | "0", "explanation": … },
+       { "type": "short", "question": "German", "answers": ["accepted", "variants"], "explanation": … }
+     ],
+     "glossary": [{ "de": "die Wohngemeinschaft", "en": "shared flat", "es": "…", "it": "…", "fr": "…", "pt": "…" }]
+   }
+   Short answers use the same tolerant check as grammar gaps (case / umlaut slips accepted with a note).
+   The task line above the text is generated from the question types (I18N "rd.task.<type>").
 
    RESOURCES item schema
    {
@@ -16152,6 +16176,4305 @@ window.EXERCISE_DB = {
             "fr": "Les commerçants craignent de perdre des clients, *in anderen Städten war es aber **umgekehrt**: Dort kaufen heute **mehr Menschen** in der Innenstadt ein…* (*umgekehrt* = l'inverse)",
             "pt": "Os comerciantes temem perder clientes, *in anderen Städten war es aber **umgekehrt**: Dort kaufen heute **mehr Menschen** in der Innenstadt ein…* (*umgekehrt* = ao contrário)"
           }
+        }
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "id": "rd-001",
+      "title": {
+        "en": "Blog: my new life in a shared flat",
+        "es": "Blog: mi nueva vida en un piso compartido",
+        "it": "Blog: la mia nuova vita in un appartamento condiviso",
+        "fr": "Blog : ma nouvelle vie en colocation",
+        "pt": "Blogue: a minha nova vida num apartamento partilhado"
+      },
+      "topic": "home",
+      "difficulty": "easy",
+      "textType": "blog",
+      "texts": [
+        {
+          "heading": "Neles Blog: Mein neues Leben in der WG",
+          "body": "Seit drei Wochen wohne ich nicht mehr allein, sondern in einer Wohngemeinschaft in der Altstadt von Lindenau. Wir sind zu viert: Mira studiert Medizin, Tarek arbeitet als Koch in einem Hotel und Jule macht eine Ausbildung zur Tischlerin. Ich selbst arbeite seit einem Jahr in einem kleinen Büro für Grafikdesign.\n\nAm Anfang hatte ich ein bisschen Angst. Vorher hatte ich fünf Jahre lang eine eigene kleine Wohnung und konnte immer alles so machen, wie ich wollte. Aber die Miete dort wurde immer höher, und ehrlich gesagt war ich abends oft ziemlich einsam.\n\nJetzt teilen wir uns Küche, Bad und ein großes Wohnzimmer mit Balkon. Für das Putzen hängt ein Plan an der Kühlschranktür: Jede Woche ist eine andere Person für das Bad zuständig. Lebensmittel kauft jeder für sich, nur Kaffee, Öl und Toilettenpapier bezahlen wir gemeinsam aus einer kleinen Kasse.\n\nDas Schönste ist der Sonntagabend. Dann kocht immer jemand für alle, und wir erzählen uns von unserer Woche. Weil Tarek Koch ist, freuen sich alle besonders auf seine Sonntage – ich dagegen mache meistens Nudeln mit Tomatensoße. Ein Problem gibt es allerdings: Das Bad ist morgens ständig besetzt. Deshalb stehe ich jetzt eine halbe Stunde früher auf als in meiner alten Wohnung."
+        }
+      ],
+      "questions": [
+        {
+          "type": "tf",
+          "statement": "Nele wohnt schon seit einigen Monaten in der WG.",
+          "correct": false,
+          "explanation": {
+            "en": "She writes *Seit drei Wochen* – only three weeks, not several months.",
+            "es": "Escribe *Seit drei Wochen*: solo tres semanas, no varios meses.",
+            "it": "Scrive *Seit drei Wochen*: solo tre settimane, non diversi mesi.",
+            "fr": "Elle écrit *Seit drei Wochen* : seulement trois semaines, pas plusieurs mois.",
+            "pt": "Ela escreve *Seit drei Wochen*: só três semanas, não vários meses."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Alle Mitbewohner studieren an der Universität.",
+          "correct": false,
+          "explanation": {
+            "en": "Only Mira studies. Tarek works as a cook and Jule is doing an apprenticeship (*Ausbildung*).",
+            "es": "Solo Mira estudia. Tarek trabaja de cocinero y Jule hace una formación profesional (*Ausbildung*).",
+            "it": "Studia solo Mira. Tarek lavora come cuoco e Jule fa un apprendistato (*Ausbildung*).",
+            "fr": "Seule Mira est étudiante. Tarek est cuisinier et Jule fait un apprentissage (*Ausbildung*).",
+            "pt": "Só a Mira estuda. O Tarek é cozinheiro e a Jule está a fazer uma formação profissional (*Ausbildung*)."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Ein Grund für den Umzug war, dass ihre alte Wohnung zu teuer wurde.",
+          "correct": true,
+          "explanation": {
+            "en": "*die Miete dort wurde immer höher* = the rent kept going up. Loneliness was the second reason.",
+            "es": "*die Miete dort wurde immer höher* = el alquiler subía cada vez más. La soledad era el segundo motivo.",
+            "it": "*die Miete dort wurde immer höher* = l'affitto aumentava sempre di più. La solitudine era il secondo motivo.",
+            "fr": "*die Miete dort wurde immer höher* = le loyer augmentait sans cesse. La solitude était la deuxième raison.",
+            "pt": "*die Miete dort wurde immer höher* = a renda estava sempre a subir. A solidão era o segundo motivo."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Die WG kauft alle Lebensmittel zusammen ein.",
+          "correct": false,
+          "explanation": {
+            "en": "*Lebensmittel kauft jeder für sich* – everyone buys their own food. Only coffee, oil and toilet paper are shared.",
+            "es": "*Lebensmittel kauft jeder für sich*: cada uno compra su comida. Solo comparten café, aceite y papel higiénico.",
+            "it": "*Lebensmittel kauft jeder für sich*: ognuno compra il proprio cibo. Condividono solo caffè, olio e carta igienica.",
+            "fr": "*Lebensmittel kauft jeder für sich* : chacun achète sa nourriture. Seuls le café, l'huile et le papier toilette sont communs.",
+            "pt": "*Lebensmittel kauft jeder für sich*: cada um compra a sua comida. Só o café, o óleo e o papel higiénico são partilhados."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Am Sonntagabend essen die Mitbewohner zusammen.",
+          "correct": true,
+          "explanation": {
+            "en": "*Dann kocht immer jemand für alle* – on Sunday evening one person cooks for everybody.",
+            "es": "*Dann kocht immer jemand für alle*: el domingo por la noche alguien cocina para todos.",
+            "it": "*Dann kocht immer jemand für alle*: la domenica sera qualcuno cucina per tutti.",
+            "fr": "*Dann kocht immer jemand für alle* : le dimanche soir, quelqu'un cuisine pour tout le monde.",
+            "pt": "*Dann kocht immer jemand für alle*: ao domingo à noite alguém cozinha para todos."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Nele steht jetzt früher auf, weil das Bad morgens oft besetzt ist.",
+          "correct": true,
+          "explanation": {
+            "en": "*Das Bad ist morgens ständig besetzt. Deshalb stehe ich … früher auf.* – *deshalb* links the cause and the consequence.",
+            "es": "*Das Bad ist morgens ständig besetzt. Deshalb stehe ich … früher auf.*: *deshalb* une la causa y la consecuencia.",
+            "it": "*Das Bad ist morgens ständig besetzt. Deshalb stehe ich … früher auf.*: *deshalb* collega causa e conseguenza.",
+            "fr": "*Das Bad ist morgens ständig besetzt. Deshalb stehe ich … früher auf.* : *deshalb* relie la cause et la conséquence.",
+            "pt": "*Das Bad ist morgens ständig besetzt. Deshalb stehe ich … früher auf.*: *deshalb* liga a causa e a consequência."
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "die Wohngemeinschaft (WG)",
+          "en": "shared flat",
+          "es": "piso compartido",
+          "it": "appartamento condiviso",
+          "fr": "colocation",
+          "pt": "apartamento partilhado"
+        },
+        {
+          "de": "zuständig sein für",
+          "en": "to be responsible for",
+          "es": "encargarse de",
+          "it": "essere responsabile di",
+          "fr": "être responsable de",
+          "pt": "ser responsável por"
+        },
+        {
+          "de": "einsam",
+          "en": "lonely",
+          "es": "solo, solitario",
+          "it": "solo, solitario",
+          "fr": "seul, isolé",
+          "pt": "sozinho, solitário"
+        },
+        {
+          "de": "besetzt",
+          "en": "occupied, engaged",
+          "es": "ocupado",
+          "it": "occupato",
+          "fr": "occupé",
+          "pt": "ocupado"
+        },
+        {
+          "de": "die Kasse",
+          "en": "(here) shared money box",
+          "es": "(aquí) bote común",
+          "it": "(qui) cassa comune",
+          "fr": "(ici) caisse commune",
+          "pt": "(aqui) caixa comum"
+        }
+      ]
+    },
+    {
+      "id": "rd-002",
+      "title": {
+        "en": "Local news: a new bicycle street",
+        "es": "Noticia local: una nueva calle para bicis",
+        "it": "Notizia locale: una nuova strada ciclabile",
+        "fr": "Info locale : une nouvelle rue cyclable",
+        "pt": "Notícia local: uma nova rua para bicicletas"
+      },
+      "topic": "mobility",
+      "difficulty": "medium",
+      "textType": "news",
+      "texts": [
+        {
+          "heading": "Weststadt: Die Lindenallee wird Fahrradstraße",
+          "body": "Ab dem nächsten Monat gelten in der Lindenallee neue Regeln. Der Abschnitt zwischen dem Bahnhofsplatz und dem Stadtpark wird zur Fahrradstraße. Das bedeutet: Radfahrerinnen und Radfahrer haben dort Vorrang und dürfen auch nebeneinander fahren. Autos dürfen höchstens 30 Kilometer pro Stunde fahren. Mit dem Auto hineinfahren dürfen außerdem nur noch Anwohner, Lieferwagen und Taxis – für den Durchgangsverkehr ist die Straße gesperrt.\n\nDie Stadt hat die Entscheidung nach einer Bürgerbefragung im Frühling getroffen. Besonders viele Eltern hatten sich beschwert, weil sie den Schulweg ihrer Kinder zur Gesamtschule am Park für zu gefährlich hielten.\n\nNicht alle sind zufrieden. Einige Geschäftsleute befürchten, dass weniger Kundschaft kommt, wenn man nicht mehr direkt vor dem Laden parken kann. Die Stadt plant deshalb einen neuen Parkplatz hinter der Markthalle. Er soll allerdings erst im Herbst fertig werden.\n\nFür den Umbau sind etwa zwei Wochen geplant. In dieser Zeit fahren die Busse der Linie 4 eine Umleitung über die Bergstraße, und die Haltestelle „Lindenallee“ fällt aus."
+        }
+      ],
+      "questions": [
+        {
+          "type": "mc",
+          "question": "Was ändert sich in der Lindenallee?",
+          "options": [
+            "Autos dürfen dort gar nicht mehr fahren.",
+            "Die Straße wird eine Fußgängerzone.",
+            "Radfahrer haben Vorrang, Autos dürfen nur eingeschränkt fahren."
+          ],
+          "correct": 2,
+          "explanation": {
+            "en": "Cyclists get priority (*Vorrang*) and cars may still drive, but only up to 30 km/h and only some groups. A full ban for cars or a pedestrian zone is never mentioned.",
+            "es": "Los ciclistas tienen preferencia (*Vorrang*) y los coches pueden seguir circulando, pero solo a 30 km/h y solo algunos grupos. No se habla de prohibir todos los coches ni de una zona peatonal.",
+            "it": "I ciclisti hanno la precedenza (*Vorrang*) e le auto possono ancora circolare, ma solo a 30 km/h e solo alcune categorie. Non si parla di vietare tutte le auto né di una zona pedonale.",
+            "fr": "Les cyclistes ont la priorité (*Vorrang*) et les voitures peuvent encore circuler, mais à 30 km/h maximum et seulement certaines. Il n'est question ni d'interdire toutes les voitures ni d'une zone piétonne.",
+            "pt": "Os ciclistas têm prioridade (*Vorrang*) e os carros ainda podem circular, mas só a 30 km/h e só alguns. Não se fala de proibir todos os carros nem de uma zona pedonal."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Wer darf weiterhin mit dem Auto in die Straße fahren?",
+          "options": [
+            "alle Autofahrer, wenn sie langsam fahren",
+            "Anwohner, Lieferwagen und Taxis",
+            "nur die Busse der Linie 4"
+          ],
+          "correct": 1,
+          "explanation": {
+            "en": "*Mit dem Auto hineinfahren dürfen … nur noch Anwohner, Lieferwagen und Taxis.* Through traffic (*Durchgangsverkehr*) is not allowed.",
+            "es": "*Mit dem Auto hineinfahren dürfen … nur noch Anwohner, Lieferwagen und Taxis.* El tráfico de paso (*Durchgangsverkehr*) está prohibido.",
+            "it": "*Mit dem Auto hineinfahren dürfen … nur noch Anwohner, Lieferwagen und Taxis.* Il traffico di attraversamento (*Durchgangsverkehr*) è vietato.",
+            "fr": "*Mit dem Auto hineinfahren dürfen … nur noch Anwohner, Lieferwagen und Taxis.* La circulation de transit (*Durchgangsverkehr*) est interdite.",
+            "pt": "*Mit dem Auto hineinfahren dürfen … nur noch Anwohner, Lieferwagen und Taxis.* O trânsito de passagem (*Durchgangsverkehr*) é proibido."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Warum hat die Stadt die neue Regel beschlossen?",
+          "options": [
+            "Viele Eltern fanden den Schulweg zu gefährlich.",
+            "Die Straße musste sowieso repariert werden.",
+            "Die Geschäftsleute wollten mehr Kunden."
+          ],
+          "correct": 0,
+          "explanation": {
+            "en": "*Besonders viele Eltern hatten sich beschwert, weil sie den Schulweg … für zu gefährlich hielten.* The shop owners are actually worried, not in favour.",
+            "es": "*Besonders viele Eltern hatten sich beschwert, weil sie den Schulweg … für zu gefährlich hielten.* Los comerciantes en realidad están preocupados.",
+            "it": "*Besonders viele Eltern hatten sich beschwert, weil sie den Schulweg … für zu gefährlich hielten.* I commercianti in realtà sono preoccupati.",
+            "fr": "*Besonders viele Eltern hatten sich beschwert, weil sie den Schulweg … für zu gefährlich hielten.* Les commerçants, eux, sont inquiets.",
+            "pt": "*Besonders viele Eltern hatten sich beschwert, weil sie den Schulweg … für zu gefährlich hielten.* Os comerciantes, na verdade, estão preocupados."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was befürchten einige Geschäftsleute?",
+          "options": [
+            "höhere Mieten für ihre Läden",
+            "mehr Lärm durch die Fahrräder",
+            "dass weniger Kunden kommen"
+          ],
+          "correct": 2,
+          "explanation": {
+            "en": "*befürchten, dass weniger Kundschaft kommt* – *die Kundschaft* = the customers.",
+            "es": "*befürchten, dass weniger Kundschaft kommt*: *die Kundschaft* = la clientela.",
+            "it": "*befürchten, dass weniger Kundschaft kommt*: *die Kundschaft* = la clientela.",
+            "fr": "*befürchten, dass weniger Kundschaft kommt* : *die Kundschaft* = la clientèle.",
+            "pt": "*befürchten, dass weniger Kundschaft kommt*: *die Kundschaft* = a clientela."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was passiert während des Umbaus?",
+          "options": [
+            "Es fahren gar keine Busse.",
+            "Die Busse der Linie 4 halten nicht in der Lindenallee.",
+            "Die Bergstraße ist gesperrt."
+          ],
+          "correct": 1,
+          "explanation": {
+            "en": "The buses take a detour (*Umleitung*) and the stop *Lindenallee* is cancelled (*fällt aus*). The buses still run, via the Bergstraße.",
+            "es": "Los autobuses toman un desvío (*Umleitung*) y la parada *Lindenallee* se suprime (*fällt aus*). Los autobuses siguen circulando por la Bergstraße.",
+            "it": "Gli autobus fanno una deviazione (*Umleitung*) e la fermata *Lindenallee* è soppressa (*fällt aus*). Gli autobus continuano a passare per la Bergstraße.",
+            "fr": "Les bus font une déviation (*Umleitung*) et l'arrêt *Lindenallee* est supprimé (*fällt aus*). Les bus circulent toujours, par la Bergstraße.",
+            "pt": "Os autocarros fazem um desvio (*Umleitung*) e a paragem *Lindenallee* é suprimida (*fällt aus*). Os autocarros continuam a circular pela Bergstraße."
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "der Vorrang",
+          "en": "priority, right of way",
+          "es": "preferencia",
+          "it": "precedenza",
+          "fr": "priorité",
+          "pt": "prioridade"
+        },
+        {
+          "de": "der Anwohner / die Anwohnerin",
+          "en": "resident",
+          "es": "vecino/a de la calle",
+          "it": "residente",
+          "fr": "riverain(e)",
+          "pt": "morador(a)"
+        },
+        {
+          "de": "der Durchgangsverkehr",
+          "en": "through traffic",
+          "es": "tráfico de paso",
+          "it": "traffico di attraversamento",
+          "fr": "circulation de transit",
+          "pt": "trânsito de passagem"
+        },
+        {
+          "de": "die Umleitung",
+          "en": "detour, diversion",
+          "es": "desvío",
+          "it": "deviazione",
+          "fr": "déviation",
+          "pt": "desvio"
+        },
+        {
+          "de": "befürchten",
+          "en": "to fear",
+          "es": "temer",
+          "it": "temere",
+          "fr": "craindre",
+          "pt": "recear, temer"
+        },
+        {
+          "de": "ausfallen",
+          "en": "to be cancelled",
+          "es": "suprimirse, no haber",
+          "it": "essere soppresso",
+          "fr": "être supprimé",
+          "pt": "ser cancelado"
+        }
+      ]
+    },
+    {
+      "id": "rd-003",
+      "title": {
+        "en": "Ads: part-time jobs for students",
+        "es": "Anuncios: trabajos a tiempo parcial para estudiantes",
+        "it": "Annunci: lavoretti per studenti",
+        "fr": "Annonces : petits boulots pour étudiants",
+        "pt": "Anúncios: part-times para estudantes"
+      },
+      "topic": "work",
+      "difficulty": "medium",
+      "textType": "ads",
+      "texts": [
+        {
+          "label": "A",
+          "heading": "Café Bohne",
+          "body": "Wir suchen eine Aushilfe für Samstag und Sonntag, jeweils von 8 bis 14 Uhr. Erfahrung im Service ist schön, aber keine Bedingung. Nettes Team, das Trinkgeld wird geteilt."
+        },
+        {
+          "label": "B",
+          "heading": "Nachhilfe gesucht",
+          "body": "Unser Sohn (8. Klasse) braucht Unterstützung in Mathematik. Zweimal pro Woche am Nachmittag, bei uns zu Hause in Neudorf. Gute Bezahlung."
+        },
+        {
+          "label": "C",
+          "heading": "Fahrradkurier (m/w/d)",
+          "body": "Lieferungen in der Innenstadt. Du entscheidest selbst, wann und wie lange du fährst. Ein eigenes Fahrrad ist notwendig, das Diensthandy bekommst du von uns."
+        },
+        {
+          "label": "D",
+          "heading": "Messe-Team",
+          "body": "Für drei Tage im Frühling suchen wir Studierende, die Gäste am Eingang begrüßen und Prospekte verteilen. Sehr gute Englischkenntnisse sind Pflicht."
+        },
+        {
+          "label": "E",
+          "heading": "Hochschulbibliothek",
+          "body": "Studentische Hilfskraft für zehn Stunden pro Woche: Bücher einsortieren und bei der Ausleihe helfen. Nur für Studierende, die an unserer Hochschule eingeschrieben sind."
+        },
+        {
+          "label": "F",
+          "heading": "Babysitter gesucht",
+          "body": "Familie mit zwei Kindern (2 und 5 Jahre) sucht eine zuverlässige Person für zwei Abende pro Woche. Ein Erste-Hilfe-Kurs ist von Vorteil."
+        },
+        {
+          "label": "G",
+          "heading": "Gärtnerei Grünfeld",
+          "body": "Hilfe beim Pflanzen und Gießen, von April bis September, immer vormittags. Körperliche Arbeit im Freien – nichts für Leute mit Rückenproblemen."
+        },
+        {
+          "label": "H",
+          "heading": "Spielwaren-Onlineshop",
+          "body": "Unterstützung im Kundenservice: E-Mails von Kunden beantworten, komplett von zu Hause. Sehr gute Deutschkenntnisse, ca. 12 Stunden pro Woche."
+        }
+      ],
+      "questions": [
+        {
+          "type": "match",
+          "statement": "Lukas studiert Mathematik und möchte Schülern beim Lernen helfen.",
+          "correct": "B",
+          "explanation": {
+            "en": "Ad B looks for maths tutoring (*Nachhilfe in Mathematik*) for a school pupil.",
+            "es": "El anuncio B busca clases particulares de matemáticas (*Nachhilfe*) para un alumno.",
+            "it": "L'annuncio B cerca ripetizioni di matematica (*Nachhilfe*) per uno studente di scuola.",
+            "fr": "L'annonce B cherche du soutien scolaire en maths (*Nachhilfe*) pour un élève.",
+            "pt": "O anúncio B procura explicações de matemática (*Nachhilfe*) para um aluno."
+          }
+        },
+        {
+          "type": "match",
+          "statement": "Ana hat unter der Woche keine Zeit, aber am Wochenende vormittags.",
+          "correct": "A",
+          "explanation": {
+            "en": "Café Bohne needs help on Saturday and Sunday from 8 to 14 h – weekend mornings.",
+            "es": "El Café Bohne necesita ayuda sábado y domingo de 8 a 14 h: mañanas de fin de semana.",
+            "it": "Il Café Bohne cerca aiuto sabato e domenica dalle 8 alle 14: mattine del fine settimana.",
+            "fr": "Le Café Bohne cherche de l'aide samedi et dimanche de 8 h à 14 h : les matins du week-end.",
+            "pt": "O Café Bohne precisa de ajuda ao sábado e domingo das 8 às 14 h: manhãs de fim de semana."
+          }
+        },
+        {
+          "type": "match",
+          "statement": "Sven fährt gern Rad und möchte seine Arbeitszeiten selbst planen.",
+          "correct": "C",
+          "explanation": {
+            "en": "The bike courier job: *Du entscheidest selbst, wann und wie lange du fährst.*",
+            "es": "El trabajo de mensajero en bici: *Du entscheidest selbst, wann und wie lange du fährst.*",
+            "it": "Il lavoro di corriere in bici: *Du entscheidest selbst, wann und wie lange du fährst.*",
+            "fr": "Le travail de coursier à vélo : *Du entscheidest selbst, wann und wie lange du fährst.*",
+            "pt": "O trabalho de estafeta de bicicleta: *Du entscheidest selbst, wann und wie lange du fährst.*"
+          }
+        },
+        {
+          "type": "match",
+          "statement": "Mei spricht fließend Englisch und sucht einen Job nur für ein paar Tage.",
+          "correct": "D",
+          "explanation": {
+            "en": "The trade fair job lasts three days and requires very good English.",
+            "es": "El trabajo en la feria dura tres días y exige muy buen inglés.",
+            "it": "Il lavoro alla fiera dura tre giorni e richiede un ottimo inglese.",
+            "fr": "Le travail au salon dure trois jours et exige un très bon anglais.",
+            "pt": "O trabalho na feira dura três dias e exige muito bom inglês."
+          }
+        },
+        {
+          "type": "match",
+          "statement": "Oskar hat Probleme mit dem Rücken und möchte am liebsten von zu Hause aus arbeiten.",
+          "correct": "H",
+          "explanation": {
+            "en": "H is *komplett von zu Hause*. G (garden work) is explicitly *nichts für Leute mit Rückenproblemen*.",
+            "es": "H es *komplett von zu Hause*. G (jardinería) dice expresamente *nichts für Leute mit Rückenproblemen*.",
+            "it": "H è *komplett von zu Hause*. G (giardinaggio) dice esplicitamente *nichts für Leute mit Rückenproblemen*.",
+            "fr": "H se fait *komplett von zu Hause*. G (jardinerie) dit clairement *nichts für Leute mit Rückenproblemen*.",
+            "pt": "H é *komplett von zu Hause*. G (jardinagem) diz claramente *nichts für Leute mit Rückenproblemen*."
+          }
+        },
+        {
+          "type": "match",
+          "statement": "Clara möchte in ihrem Nebenjob mit Tieren arbeiten.",
+          "correct": "0",
+          "explanation": {
+            "en": "No ad mentions animals, so the answer is 0. The garden (G) and the children (F) are distractors.",
+            "es": "Ningún anuncio habla de animales, así que la respuesta es 0. El jardín (G) y los niños (F) son distractores.",
+            "it": "Nessun annuncio parla di animali, quindi la risposta è 0. Il giardino (G) e i bambini (F) sono distrattori.",
+            "fr": "Aucune annonce ne parle d'animaux : la réponse est 0. Le jardin (G) et les enfants (F) sont des pièges.",
+            "pt": "Nenhum anúncio fala de animais, por isso a resposta é 0. O jardim (G) e as crianças (F) são distratores."
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "die Aushilfe",
+          "en": "temporary helper",
+          "es": "ayudante temporal",
+          "it": "aiutante temporaneo",
+          "fr": "extra, aide temporaire",
+          "pt": "ajudante temporário"
+        },
+        {
+          "de": "die Nachhilfe",
+          "en": "private tutoring",
+          "es": "clases particulares",
+          "it": "ripetizioni",
+          "fr": "cours particuliers",
+          "pt": "explicações"
+        },
+        {
+          "de": "Pflicht sein",
+          "en": "to be required",
+          "es": "ser obligatorio",
+          "it": "essere obbligatorio",
+          "fr": "être obligatoire",
+          "pt": "ser obrigatório"
+        },
+        {
+          "de": "zuverlässig",
+          "en": "reliable",
+          "es": "fiable, responsable",
+          "it": "affidabile",
+          "fr": "fiable",
+          "pt": "de confiança"
+        },
+        {
+          "de": "eingeschrieben sein",
+          "en": "to be enrolled",
+          "es": "estar matriculado",
+          "it": "essere iscritto",
+          "fr": "être inscrit",
+          "pt": "estar inscrito"
+        },
+        {
+          "de": "im Freien",
+          "en": "outdoors",
+          "es": "al aire libre",
+          "it": "all'aperto",
+          "fr": "en plein air",
+          "pt": "ao ar livre"
+        }
+      ],
+      "matchNone": true
+    },
+    {
+      "id": "rd-004",
+      "title": {
+        "en": "Library rules",
+        "es": "Normas de la biblioteca",
+        "it": "Regolamento della biblioteca",
+        "fr": "Règlement de la bibliothèque",
+        "pt": "Regras da biblioteca"
+      },
+      "topic": "culture",
+      "difficulty": "easy",
+      "textType": "rules",
+      "texts": [
+        {
+          "heading": "Stadtbibliothek Birkenfeld – So nutzen Sie unser Haus",
+          "body": "Herzlich willkommen! Damit sich alle bei uns wohlfühlen, bitten wir Sie, die folgenden Regeln zu beachten.\n\n**Ausleihe:** Mit einem gültigen Bibliotheksausweis können Sie bis zu 20 Medien gleichzeitig ausleihen. Bücher dürfen Sie vier Wochen behalten, DVDs und Spiele zwei Wochen. Die Leihfrist können Sie bis zu zweimal online oder an der Theke verlängern, wenn das Medium nicht von jemand anderem vorbestellt wurde.\n\n**Rückgabe:** Außerhalb der Öffnungszeiten können Sie Bücher in den Rückgabekasten neben dem Haupteingang werfen. DVDs und Spiele geben Sie bitte nur an der Theke zurück, weil sie im Kasten leicht kaputtgehen.\n\n**Lernräume:** Im zweiten Stock gibt es drei Gruppenräume. Diese müssen Sie vorher an der Information reservieren; jede Gruppe kann einen Raum höchstens drei Stunden pro Tag nutzen. Im Lesesaal bitten wir um absolute Ruhe. Telefonieren ist nur im Eingangsbereich erlaubt.\n\n**Essen und Trinken:** Wasser in verschlossenen Flaschen ist überall erlaubt. Snacks und warme Getränke genießen Sie bitte in unserer Leseecke im Erdgeschoss.\n\nKinder unter acht Jahren dürfen die Bibliothek nur in Begleitung eines Erwachsenen besuchen.\n\nVielen Dank für Ihr Verständnis!\nIhr Bibliotheksteam"
+        }
+      ],
+      "questions": [
+        {
+          "type": "tf",
+          "statement": "Eine DVD darf man vier Wochen behalten.",
+          "correct": false,
+          "explanation": {
+            "en": "Four weeks is for books. *DVDs und Spiele zwei Wochen.*",
+            "es": "Cuatro semanas es para libros. *DVDs und Spiele zwei Wochen.*",
+            "it": "Quattro settimane valgono per i libri. *DVDs und Spiele zwei Wochen.*",
+            "fr": "Quatre semaines, c'est pour les livres. *DVDs und Spiele zwei Wochen.*",
+            "pt": "Quatro semanas é para os livros. *DVDs und Spiele zwei Wochen.*"
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Ein Buch kann man nicht verlängern, wenn eine andere Person es reserviert hat.",
+          "correct": true,
+          "explanation": {
+            "en": "You can extend *wenn das Medium nicht von jemand anderem vorbestellt wurde* – so a reservation by someone else blocks the extension.",
+            "es": "Se puede renovar *wenn das Medium nicht von jemand anderem vorbestellt wurde*: si otra persona lo ha reservado, no se puede.",
+            "it": "Si può prorogare *wenn das Medium nicht von jemand anderem vorbestellt wurde*: se un altro l'ha prenotato, non si può.",
+            "fr": "On peut prolonger *wenn das Medium nicht von jemand anderem vorbestellt wurde* : si quelqu'un l'a réservé, c'est impossible.",
+            "pt": "Pode-se renovar *wenn das Medium nicht von jemand anderem vorbestellt wurde*: se outra pessoa o reservou, não se pode."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "DVDs kann man nachts in den Rückgabekasten werfen.",
+          "correct": false,
+          "explanation": {
+            "en": "Only books go into the box. DVDs and games *nur an der Theke*, because they break easily.",
+            "es": "En el buzón solo van libros. DVD y juegos *nur an der Theke*, porque se rompen con facilidad.",
+            "it": "Nella cassetta vanno solo i libri. DVD e giochi *nur an der Theke*, perché si rompono facilmente.",
+            "fr": "Seuls les livres vont dans la boîte. DVD et jeux *nur an der Theke*, car ils se cassent facilement.",
+            "pt": "Na caixa só se põem livros. DVD e jogos *nur an der Theke*, porque se estragam facilmente."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Für einen Gruppenraum muss man sich vorher anmelden.",
+          "correct": true,
+          "explanation": {
+            "en": "*Diese müssen Sie vorher an der Information reservieren.*",
+            "es": "*Diese müssen Sie vorher an der Information reservieren.* Hay que reservarlos antes.",
+            "it": "*Diese müssen Sie vorher an der Information reservieren.* Bisogna prenotarle prima.",
+            "fr": "*Diese müssen Sie vorher an der Information reservieren.* Il faut les réserver avant.",
+            "pt": "*Diese müssen Sie vorher an der Information reservieren.* É preciso reservá-las antes."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Im Lesesaal darf man leise telefonieren.",
+          "correct": false,
+          "explanation": {
+            "en": "The reading room needs *absolute Ruhe*; phone calls are only allowed in the entrance area.",
+            "es": "En la sala de lectura se pide *absolute Ruhe*; solo se puede llamar en la entrada.",
+            "it": "Nella sala di lettura si chiede *absolute Ruhe*; telefonare è permesso solo all'ingresso.",
+            "fr": "La salle de lecture exige *absolute Ruhe* ; on ne téléphone que dans l'entrée.",
+            "pt": "Na sala de leitura pede-se *absolute Ruhe*; só se pode telefonar na entrada."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Einen Kaffee darf man im Erdgeschoss trinken.",
+          "correct": true,
+          "explanation": {
+            "en": "Warm drinks are allowed *in unserer Leseecke im Erdgeschoss* (ground floor).",
+            "es": "Las bebidas calientes se permiten *in unserer Leseecke im Erdgeschoss* (planta baja).",
+            "it": "Le bevande calde sono permesse *in unserer Leseecke im Erdgeschoss* (pianterreno).",
+            "fr": "Les boissons chaudes sont permises *in unserer Leseecke im Erdgeschoss* (rez-de-chaussée).",
+            "pt": "As bebidas quentes são permitidas *in unserer Leseecke im Erdgeschoss* (rés-do-chão)."
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "die Leihfrist",
+          "en": "loan period",
+          "es": "plazo de préstamo",
+          "it": "durata del prestito",
+          "fr": "durée de prêt",
+          "pt": "prazo de empréstimo"
+        },
+        {
+          "de": "verlängern",
+          "en": "to extend, renew",
+          "es": "renovar, prorrogar",
+          "it": "prorogare, rinnovare",
+          "fr": "prolonger",
+          "pt": "renovar, prolongar"
+        },
+        {
+          "de": "vorbestellen",
+          "en": "to reserve in advance",
+          "es": "reservar",
+          "it": "prenotare",
+          "fr": "réserver",
+          "pt": "reservar"
+        },
+        {
+          "de": "die Theke",
+          "en": "counter, desk",
+          "es": "mostrador",
+          "it": "bancone",
+          "fr": "comptoir",
+          "pt": "balcão"
+        },
+        {
+          "de": "in Begleitung",
+          "en": "accompanied",
+          "es": "acompañado",
+          "it": "accompagnato",
+          "fr": "accompagné",
+          "pt": "acompanhado"
+        }
+      ]
+    },
+    {
+      "id": "rd-005",
+      "title": {
+        "en": "Email: a surprise party for grandma",
+        "es": "Email: una fiesta sorpresa para la abuela",
+        "it": "E-mail: una festa a sorpresa per la nonna",
+        "fr": "E-mail : une fête surprise pour mamie",
+        "pt": "E-mail: uma festa surpresa para a avó"
+      },
+      "topic": "family",
+      "difficulty": "easy",
+      "textType": "email",
+      "texts": [
+        {
+          "heading": "Betreff: Großes Familienfest im Juni!",
+          "body": "Liebe Paula,\n\nwie geht es dir? Ich hoffe, du hast dich in deiner neuen Stadt schon gut eingelebt.\n\nIch schreibe dir, weil Oma Hilde im Juni 80 wird. Mama und ich möchten zu diesem Anlass ein Fest organisieren, und zwar als Überraschung! Oma darf also auf keinen Fall etwas davon erfahren. Wir feiern am zweiten Samstag im Juni ab 15 Uhr im Garten von Onkel Bernd. Falls es regnet, gehen wir in den Gemeindesaal direkt neben seinem Haus.\n\nWir planen ein großes Kuchenbuffet. Könntest du vielleicht deinen berühmten Apfelkuchen mitbringen? Außerdem sammeln wir alte Fotos für ein Album, das wir Oma schenken wollen. Wenn du schöne Bilder von euren gemeinsamen Urlauben hast, schick sie mir bitte bis Ende Mai.\n\nFür Gäste, die von weiter weg kommen, haben wir im Gasthof „Zur Linde“ ein paar Zimmer reserviert. Sag mir einfach bis zum 20. Mai Bescheid, ob du eins brauchst.\n\nIch freue mich schon sehr, dich endlich wiederzusehen!\n\nLiebe Grüße\ndeine Cousine Anja"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mc",
+          "question": "Warum schreibt Anja diese E-Mail?",
+          "options": [
+            "Sie lädt Paula zu Omas Geburtstagsfeier ein.",
+            "Sie möchte Paula in ihrer neuen Stadt besuchen.",
+            "Oma Hilde bittet sie, Paula einzuladen."
+          ],
+          "correct": 0,
+          "explanation": {
+            "en": "The main purpose: *Oma Hilde wird im Juni 80 … ein Fest organisieren*. Grandma doesn't know about it, so she can't have asked Anja to invite anyone.",
+            "es": "El objetivo principal: *Oma Hilde wird im Juni 80 … ein Fest organisieren*. La abuela no sabe nada, así que no puede haber pedido a Anja que invite a nadie.",
+            "it": "Lo scopo principale: *Oma Hilde wird im Juni 80 … ein Fest organisieren*. La nonna non ne sa niente, quindi non può aver chiesto ad Anja di invitare qualcuno.",
+            "fr": "Le but principal : *Oma Hilde wird im Juni 80 … ein Fest organisieren*. Mamie n'est pas au courant, elle n'a donc pas pu demander à Anja d'inviter quelqu'un.",
+            "pt": "O objetivo principal: *Oma Hilde wird im Juni 80 … ein Fest organisieren*. A avó não sabe de nada, por isso não pode ter pedido à Anja para convidar alguém."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was ist bei diesem Fest besonders wichtig?",
+          "options": [
+            "Alle Gäste sollen ein Geschenk mitbringen.",
+            "Alle Gäste sollen im Gasthof übernachten.",
+            "Oma soll vorher nichts davon wissen."
+          ],
+          "correct": 2,
+          "explanation": {
+            "en": "It is a surprise: *Oma darf also auf keinen Fall etwas davon erfahren.*",
+            "es": "Es una sorpresa: *Oma darf also auf keinen Fall etwas davon erfahren.*",
+            "it": "È una sorpresa: *Oma darf also auf keinen Fall etwas davon erfahren.*",
+            "fr": "C'est une surprise : *Oma darf also auf keinen Fall etwas davon erfahren.*",
+            "pt": "É uma surpresa: *Oma darf also auf keinen Fall etwas davon erfahren.*"
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Wo feiert die Familie, wenn das Wetter schlecht ist?",
+          "options": [
+            "bei Oma Hilde zu Hause",
+            "in einem Saal neben Bernds Haus",
+            "im Gasthof „Zur Linde“"
+          ],
+          "correct": 1,
+          "explanation": {
+            "en": "*Falls es regnet, gehen wir in den Gemeindesaal direkt neben seinem Haus* – *seinem* refers to Onkel Bernd.",
+            "es": "*Falls es regnet, gehen wir in den Gemeindesaal direkt neben seinem Haus*: *seinem* se refiere al tío Bernd.",
+            "it": "*Falls es regnet, gehen wir in den Gemeindesaal direkt neben seinem Haus*: *seinem* si riferisce allo zio Bernd.",
+            "fr": "*Falls es regnet, gehen wir in den Gemeindesaal direkt neben seinem Haus* : *seinem* renvoie à l'oncle Bernd.",
+            "pt": "*Falls es regnet, gehen wir in den Gemeindesaal direkt neben seinem Haus*: *seinem* refere-se ao tio Bernd."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was soll Paula bis Ende Mai machen?",
+          "options": [
+            "Fotos schicken",
+            "einen Kuchen backen",
+            "ein Album kaufen"
+          ],
+          "correct": 0,
+          "explanation": {
+            "en": "*Wenn du schöne Bilder … hast, schick sie mir bitte bis Ende Mai.* The cake is for the party day itself.",
+            "es": "*Wenn du schöne Bilder … hast, schick sie mir bitte bis Ende Mai.* El pastel es para el día de la fiesta.",
+            "it": "*Wenn du schöne Bilder … hast, schick sie mir bitte bis Ende Mai.* La torta è per il giorno della festa.",
+            "fr": "*Wenn du schöne Bilder … hast, schick sie mir bitte bis Ende Mai.* Le gâteau, c'est pour le jour de la fête.",
+            "pt": "*Wenn du schöne Bilder … hast, schick sie mir bitte bis Ende Mai.* O bolo é para o dia da festa."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Worüber soll Paula bis zum 20. Mai Bescheid sagen?",
+          "options": [
+            "welchen Kuchen sie mitbringt",
+            "wann sie ankommt",
+            "ob sie ein Zimmer braucht"
+          ],
+          "correct": 2,
+          "explanation": {
+            "en": "*Sag mir einfach bis zum 20. Mai Bescheid, ob du eins brauchst* – *eins* = ein Zimmer.",
+            "es": "*Sag mir einfach bis zum 20. Mai Bescheid, ob du eins brauchst*: *eins* = una habitación.",
+            "it": "*Sag mir einfach bis zum 20. Mai Bescheid, ob du eins brauchst*: *eins* = una camera.",
+            "fr": "*Sag mir einfach bis zum 20. Mai Bescheid, ob du eins brauchst* : *eins* = une chambre.",
+            "pt": "*Sag mir einfach bis zum 20. Mai Bescheid, ob du eins brauchst*: *eins* = um quarto."
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "sich einleben",
+          "en": "to settle in",
+          "es": "adaptarse, instalarse",
+          "it": "ambientarsi",
+          "fr": "s'acclimater",
+          "pt": "adaptar-se"
+        },
+        {
+          "de": "der Anlass",
+          "en": "occasion",
+          "es": "ocasión, motivo",
+          "it": "occasione",
+          "fr": "occasion",
+          "pt": "ocasião"
+        },
+        {
+          "de": "erfahren",
+          "en": "to find out",
+          "es": "enterarse",
+          "it": "venire a sapere",
+          "fr": "apprendre (une nouvelle)",
+          "pt": "ficar a saber"
+        },
+        {
+          "de": "Bescheid sagen",
+          "en": "to let someone know",
+          "es": "avisar",
+          "it": "far sapere",
+          "fr": "prévenir",
+          "pt": "avisar"
+        },
+        {
+          "de": "der Gasthof",
+          "en": "inn",
+          "es": "posada, mesón",
+          "it": "locanda",
+          "fr": "auberge",
+          "pt": "estalagem"
+        }
+      ]
+    },
+    {
+      "id": "rd-006",
+      "title": {
+        "en": "Brochure: a hiking week without luggage",
+        "es": "Folleto: una semana de senderismo sin equipaje",
+        "it": "Opuscolo: una settimana di trekking senza bagagli",
+        "fr": "Dépliant : une semaine de randonnée sans bagages",
+        "pt": "Folheto: uma semana de caminhadas sem bagagem"
+      },
+      "topic": "travel",
+      "difficulty": "medium",
+      "textType": "brochure",
+      "texts": [
+        {
+          "heading": "Wanderwoche im Felsental – Natur erleben, ohne Gepäck zu schleppen",
+          "body": "Sie wandern gern, möchten aber nicht jeden Tag einen schweren Rucksack tragen? Dann ist unsere Wanderwoche im Felsental genau das Richtige für Sie.\n\nAn sechs Tagen wandern Sie von Dorf zu Dorf: durch Wälder, über Wiesen und an kleinen Seen vorbei. Die Etappen sind zwischen 12 und 18 Kilometer lang und für alle geeignet, die regelmäßig zu Fuß unterwegs sind. Klettererfahrung brauchen Sie nicht. Ihr Gepäck bringen wir jeden Morgen mit unserem Kleinbus zur nächsten Unterkunft.\n\nSie übernachten in familiengeführten Pensionen mit Frühstück. Das Abendessen ist nicht im Preis enthalten, aber Ihre Gastgeber empfehlen Ihnen gern ein Restaurant im Ort. Ein Lunchpaket für den nächsten Tag können Sie jeden Abend gegen Bezahlung bestellen.\n\nSie wandern ohne Reiseleitung, also ganz in Ihrem eigenen Tempo. Am ersten Abend erhalten Sie bei einem kurzen Treffen eine Mappe mit Karten und genauen Wegbeschreibungen. Außerdem bekommen Sie eine Notfallnummer, unter der Sie uns rund um die Uhr erreichen.\n\nDie Wanderwoche bieten wir von Mai bis Anfang Oktober an. Hunde sind in den meisten Pensionen willkommen; bitte geben Sie bei der Buchung an, wenn Sie mit Hund reisen. Wer möchte, kann gegen einen Aufpreis für einen Ruhetag ein Leihfahrrad dazubuchen.\n\nWanderreisen Felsental – Ihr Urlaub zu Fuß"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mc",
+          "question": "Was ist das Besondere an diesem Angebot?",
+          "options": [
+            "Man übernachtet jeden Abend im Zelt.",
+            "Man wandert jeden Tag in einer großen Gruppe.",
+            "Man muss sein Gepäck nicht selbst tragen."
+          ],
+          "correct": 2,
+          "explanation": {
+            "en": "The headline and text: *ohne Gepäck zu schleppen* … *Ihr Gepäck bringen wir … zur nächsten Unterkunft.*",
+            "es": "El título y el texto: *ohne Gepäck zu schleppen* … *Ihr Gepäck bringen wir … zur nächsten Unterkunft.*",
+            "it": "Il titolo e il testo: *ohne Gepäck zu schleppen* … *Ihr Gepäck bringen wir … zur nächsten Unterkunft.*",
+            "fr": "Le titre et le texte : *ohne Gepäck zu schleppen* … *Ihr Gepäck bringen wir … zur nächsten Unterkunft.*",
+            "pt": "O título e o texto: *ohne Gepäck zu schleppen* … *Ihr Gepäck bringen wir … zur nächsten Unterkunft.*"
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Für wen ist die Wanderwoche geeignet?",
+          "options": [
+            "nur für erfahrene Bergsteiger",
+            "für Menschen, die oft zu Fuß gehen",
+            "nur für Leute mit eigenem Hund"
+          ],
+          "correct": 1,
+          "explanation": {
+            "en": "*für alle geeignet, die regelmäßig zu Fuß unterwegs sind. Klettererfahrung brauchen Sie nicht.*",
+            "es": "*für alle geeignet, die regelmäßig zu Fuß unterwegs sind. Klettererfahrung brauchen Sie nicht.*",
+            "it": "*für alle geeignet, die regelmäßig zu Fuß unterwegs sind. Klettererfahrung brauchen Sie nicht.*",
+            "fr": "*für alle geeignet, die regelmäßig zu Fuß unterwegs sind. Klettererfahrung brauchen Sie nicht.*",
+            "pt": "*für alle geeignet, die regelmäßig zu Fuß unterwegs sind. Klettererfahrung brauchen Sie nicht.*"
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was ist im Preis enthalten?",
+          "options": [
+            "das Frühstück",
+            "das Abendessen",
+            "das Lunchpaket"
+          ],
+          "correct": 0,
+          "explanation": {
+            "en": "*Pensionen mit Frühstück*. Dinner is *nicht im Preis enthalten* and the packed lunch costs extra (*gegen Bezahlung*).",
+            "es": "*Pensionen mit Frühstück*. La cena *nicht im Preis enthalten* y el pícnic se paga aparte (*gegen Bezahlung*).",
+            "it": "*Pensionen mit Frühstück*. La cena *nicht im Preis enthalten* e il pranzo al sacco si paga a parte (*gegen Bezahlung*).",
+            "fr": "*Pensionen mit Frühstück*. Le dîner *nicht im Preis enthalten* et le panier-repas est payant (*gegen Bezahlung*).",
+            "pt": "*Pensionen mit Frühstück*. O jantar *nicht im Preis enthalten* e o almoço embalado paga-se à parte (*gegen Bezahlung*)."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Wer begleitet die Gäste beim Wandern?",
+          "options": [
+            "eine Reiseleiterin",
+            "der Fahrer des Kleinbusses",
+            "niemand – man hat Karten und Wegbeschreibungen"
+          ],
+          "correct": 2,
+          "explanation": {
+            "en": "*Sie wandern ohne Reiseleitung* and get *eine Mappe mit Karten und genauen Wegbeschreibungen*.",
+            "es": "*Sie wandern ohne Reiseleitung* y reciben *eine Mappe mit Karten und genauen Wegbeschreibungen*.",
+            "it": "*Sie wandern ohne Reiseleitung* e ricevono *eine Mappe mit Karten und genauen Wegbeschreibungen*.",
+            "fr": "*Sie wandern ohne Reiseleitung* et reçoivent *eine Mappe mit Karten und genauen Wegbeschreibungen*.",
+            "pt": "*Sie wandern ohne Reiseleitung* e recebem *eine Mappe mit Karten und genauen Wegbeschreibungen*."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was muss man tun, wenn man mit Hund reisen möchte?",
+          "options": [
+            "Man muss eine Extra-Gebühr bezahlen.",
+            "Man muss es bei der Buchung angeben.",
+            "Man muss eine eigene Unterkunft suchen."
+          ],
+          "correct": 1,
+          "explanation": {
+            "en": "*bitte geben Sie bei der Buchung an, wenn Sie mit Hund reisen.* No extra fee is mentioned for dogs.",
+            "es": "*bitte geben Sie bei der Buchung an, wenn Sie mit Hund reisen.* No se menciona ningún suplemento por perro.",
+            "it": "*bitte geben Sie bei der Buchung an, wenn Sie mit Hund reisen.* Non si parla di supplementi per i cani.",
+            "fr": "*bitte geben Sie bei der Buchung an, wenn Sie mit Hund reisen.* Aucun supplément n'est mentionné pour les chiens.",
+            "pt": "*bitte geben Sie bei der Buchung an, wenn Sie mit Hund reisen.* Não se fala de nenhum suplemento para cães."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was kann man zusätzlich buchen?",
+          "options": [
+            "ein Fahrrad für einen Tag",
+            "eine Bootsfahrt auf dem See",
+            "einen Kletterkurs"
+          ],
+          "correct": 0,
+          "explanation": {
+            "en": "*gegen einen Aufpreis für einen Ruhetag ein Leihfahrrad dazubuchen* – *der Aufpreis* = extra charge.",
+            "es": "*gegen einen Aufpreis für einen Ruhetag ein Leihfahrrad dazubuchen*: *der Aufpreis* = suplemento.",
+            "it": "*gegen einen Aufpreis für einen Ruhetag ein Leihfahrrad dazubuchen*: *der Aufpreis* = supplemento.",
+            "fr": "*gegen einen Aufpreis für einen Ruhetag ein Leihfahrrad dazubuchen* : *der Aufpreis* = supplément.",
+            "pt": "*gegen einen Aufpreis für einen Ruhetag ein Leihfahrrad dazubuchen*: *der Aufpreis* = suplemento."
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "schleppen",
+          "en": "to lug, drag",
+          "es": "cargar (con esfuerzo)",
+          "it": "trascinare, portarsi dietro",
+          "fr": "traîner, porter",
+          "pt": "carregar (com esforço)"
+        },
+        {
+          "de": "die Etappe",
+          "en": "stage (of a route)",
+          "es": "etapa",
+          "it": "tappa",
+          "fr": "étape",
+          "pt": "etapa"
+        },
+        {
+          "de": "die Unterkunft",
+          "en": "accommodation",
+          "es": "alojamiento",
+          "it": "alloggio",
+          "fr": "hébergement",
+          "pt": "alojamento"
+        },
+        {
+          "de": "im Preis enthalten",
+          "en": "included in the price",
+          "es": "incluido en el precio",
+          "it": "incluso nel prezzo",
+          "fr": "compris dans le prix",
+          "pt": "incluído no preço"
+        },
+        {
+          "de": "der Aufpreis",
+          "en": "extra charge",
+          "es": "suplemento",
+          "it": "supplemento",
+          "fr": "supplément",
+          "pt": "suplemento"
+        }
+      ]
+    },
+    {
+      "id": "rd-007",
+      "title": {
+        "en": "Forum: working from home",
+        "es": "Foro: teletrabajo",
+        "it": "Forum: lavorare da casa",
+        "fr": "Forum : le télétravail",
+        "pt": "Fórum: teletrabalho"
+      },
+      "topic": "work",
+      "difficulty": "medium",
+      "textType": "forum",
+      "texts": [
+        {
+          "heading": "Jonas, 41",
+          "body": "Seit zwei Jahren arbeite ich drei Tage pro Woche zu Hause. Früher saß ich jeden Tag fast zwei Stunden im Zug. Diese Zeit verbringe ich jetzt mit meinen Kindern. Natürlich fehlen mir manchmal die Gespräche in der Kaffeeküche, aber wieder jeden Tag ins Büro? Nur, wenn es unbedingt sein muss."
+        },
+        {
+          "heading": "Selin, 27",
+          "body": "Ich bin in meiner ersten Stelle und arbeite fast nur von zu Hause. Meine Kollegen kenne ich bis jetzt nur vom Bildschirm. Für Berufsanfänger finde ich das schwierig: Man lernt viel mehr, wenn man einfach kurz am Nachbartisch fragen kann, statt für jede Kleinigkeit eine Nachricht zu schreiben."
+        },
+        {
+          "heading": "Herr Brandt, 58",
+          "body": "In unserer Firma darf jeder selbst entscheiden. Ich gehe trotzdem jeden Tag ins Büro, weil ich zu Hause keinen ruhigen Platz habe – meine Frau hat dort ihre Werkstatt. Aber ich verstehe gut, dass Kollegen mit kleinen Kindern diese Möglichkeit sehr schätzen."
+        },
+        {
+          "heading": "Lea, 34",
+          "body": "Zu Hause arbeite ich konzentrierter, weil mich niemand ständig unterbricht. Mein Problem ist eher, dass ich nicht aufhören kann: Abends sitze ich oft noch am Laptop. Mein Tipp: feste Arbeitszeiten und nach Feierabend den Computer wirklich ausschalten."
+        }
+      ],
+      "questions": [
+        {
+          "type": "yn",
+          "statement": "Jonas hat durch das Homeoffice mehr Zeit für seine Familie.",
+          "correct": true,
+          "explanation": {
+            "en": "He used to spend almost two hours on the train; *Diese Zeit verbringe ich jetzt mit meinen Kindern.*",
+            "es": "Antes pasaba casi dos horas en el tren; *Diese Zeit verbringe ich jetzt mit meinen Kindern.*",
+            "it": "Prima passava quasi due ore in treno; *Diese Zeit verbringe ich jetzt mit meinen Kindern.*",
+            "fr": "Avant, il passait presque deux heures dans le train ; *Diese Zeit verbringe ich jetzt mit meinen Kindern.*",
+            "pt": "Antes passava quase duas horas no comboio; *Diese Zeit verbringe ich jetzt mit meinen Kindern.*"
+          }
+        },
+        {
+          "type": "yn",
+          "statement": "Jonas möchte gern wieder jeden Tag ins Büro gehen.",
+          "correct": false,
+          "explanation": {
+            "en": "*wieder jeden Tag ins Büro? Nur, wenn es unbedingt sein muss* – only if there is no other option.",
+            "es": "*wieder jeden Tag ins Büro? Nur, wenn es unbedingt sein muss*: solo si no queda más remedio.",
+            "it": "*wieder jeden Tag ins Büro? Nur, wenn es unbedingt sein muss*: solo se proprio necessario.",
+            "fr": "*wieder jeden Tag ins Büro? Nur, wenn es unbedingt sein muss* : seulement s'il n'a pas le choix.",
+            "pt": "*wieder jeden Tag ins Büro? Nur, wenn es unbedingt sein muss*: só se não houver outra hipótese."
+          }
+        },
+        {
+          "type": "yn",
+          "statement": "Selin meint, dass neue Mitarbeiter im Büro leichter lernen.",
+          "correct": true,
+          "explanation": {
+            "en": "*Man lernt viel mehr, wenn man einfach kurz am Nachbartisch fragen kann* – that is only possible in the office.",
+            "es": "*Man lernt viel mehr, wenn man einfach kurz am Nachbartisch fragen kann*: eso solo es posible en la oficina.",
+            "it": "*Man lernt viel mehr, wenn man einfach kurz am Nachbartisch fragen kann*: questo è possibile solo in ufficio.",
+            "fr": "*Man lernt viel mehr, wenn man einfach kurz am Nachbartisch fragen kann* : ce n'est possible qu'au bureau.",
+            "pt": "*Man lernt viel mehr, wenn man einfach kurz am Nachbartisch fragen kann*: isso só é possível no escritório."
+          }
+        },
+        {
+          "type": "yn",
+          "statement": "Herr Brandt arbeitet lieber im Büro als zu Hause.",
+          "correct": true,
+          "explanation": {
+            "en": "He could choose but goes to the office every day, because he has no quiet place at home.",
+            "es": "Podría elegir, pero va a la oficina todos los días porque en casa no tiene un sitio tranquilo.",
+            "it": "Potrebbe scegliere, ma va in ufficio ogni giorno perché a casa non ha un posto tranquillo.",
+            "fr": "Il pourrait choisir, mais il va au bureau tous les jours, faute d'endroit calme chez lui.",
+            "pt": "Podia escolher, mas vai ao escritório todos os dias porque em casa não tem um sítio sossegado."
+          }
+        },
+        {
+          "type": "yn",
+          "statement": "Herr Brandt kritisiert Kollegen, die zu Hause arbeiten.",
+          "correct": false,
+          "explanation": {
+            "en": "The opposite: *ich verstehe gut, dass Kollegen mit kleinen Kindern diese Möglichkeit sehr schätzen.*",
+            "es": "Al contrario: *ich verstehe gut, dass Kollegen mit kleinen Kindern diese Möglichkeit sehr schätzen.*",
+            "it": "Al contrario: *ich verstehe gut, dass Kollegen mit kleinen Kindern diese Möglichkeit sehr schätzen.*",
+            "fr": "Au contraire : *ich verstehe gut, dass Kollegen mit kleinen Kindern diese Möglichkeit sehr schätzen.*",
+            "pt": "Pelo contrário: *ich verstehe gut, dass Kollegen mit kleinen Kindern diese Möglichkeit sehr schätzen.*"
+          }
+        },
+        {
+          "type": "yn",
+          "statement": "Lea arbeitet zu Hause weniger als im Büro.",
+          "correct": false,
+          "explanation": {
+            "en": "She works more: *dass ich nicht aufhören kann: Abends sitze ich oft noch am Laptop.*",
+            "es": "Trabaja más: *dass ich nicht aufhören kann: Abends sitze ich oft noch am Laptop.*",
+            "it": "Lavora di più: *dass ich nicht aufhören kann: Abends sitze ich oft noch am Laptop.*",
+            "fr": "Elle travaille davantage : *dass ich nicht aufhören kann: Abends sitze ich oft noch am Laptop.*",
+            "pt": "Trabalha mais: *dass ich nicht aufhören kann: Abends sitze ich oft noch am Laptop.*"
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "unbedingt",
+          "en": "absolutely, necessarily",
+          "es": "sin falta, a toda costa",
+          "it": "assolutamente",
+          "fr": "absolument",
+          "pt": "sem falta, absolutamente"
+        },
+        {
+          "de": "der Berufsanfänger",
+          "en": "person starting their career",
+          "es": "persona que empieza a trabajar",
+          "it": "neoassunto",
+          "fr": "débutant (dans la vie active)",
+          "pt": "principiante na profissão"
+        },
+        {
+          "de": "schätzen",
+          "en": "to value, appreciate",
+          "es": "valorar, apreciar",
+          "it": "apprezzare",
+          "fr": "apprécier",
+          "pt": "valorizar, apreciar"
+        },
+        {
+          "de": "unterbrechen",
+          "en": "to interrupt",
+          "es": "interrumpir",
+          "it": "interrompere",
+          "fr": "interrompre",
+          "pt": "interromper"
+        },
+        {
+          "de": "der Feierabend",
+          "en": "end of the working day",
+          "es": "fin de la jornada",
+          "it": "fine della giornata lavorativa",
+          "fr": "fin de la journée de travail",
+          "pt": "fim do dia de trabalho"
+        }
+      ]
+    },
+    {
+      "id": "rd-008",
+      "title": {
+        "en": "Instructions: a robot vacuum cleaner",
+        "es": "Instrucciones: un robot aspirador",
+        "it": "Istruzioni: un robot aspirapolvere",
+        "fr": "Mode d'emploi : un robot aspirateur",
+        "pt": "Instruções: um robô aspirador"
+      },
+      "topic": "technology",
+      "difficulty": "medium",
+      "textType": "instructions",
+      "texts": [
+        {
+          "heading": "Kurzanleitung: Saugroboter „Flinki 3“",
+          "body": "**Vor dem ersten Gebrauch**\nLaden Sie den Akku vollständig auf, bevor Sie den Roboter zum ersten Mal benutzen. Stellen Sie dazu die Ladestation an eine Wand mit Steckdose. Links und rechts von der Station sollte mindestens ein halber Meter frei bleiben. Das erste Aufladen dauert etwa vier Stunden, danach reichen meistens zwei.\n\n**Den Raum vorbereiten**\nRäumen Sie Kabel, Socken und kleine Spielsachen vom Boden weg, denn der Roboter kann sich darin verfangen. Teppiche mit langen Fransen sind leider nicht geeignet.\n\n**Reinigung starten**\nDrücken Sie kurz auf die runde Taste oben am Gerät. Der Roboter fährt los und kehrt automatisch zur Ladestation zurück, wenn der Akku fast leer ist. Wenn Sie die Taste drei Sekunden lang gedrückt halten, reinigt er nur die Stelle, an der er gerade steht.\n\n**Pflege**\nLeeren Sie den Staubbehälter nach jeder Reinigung. Den Filter sollten Sie einmal pro Woche ausklopfen und alle drei Monate durch einen neuen ersetzen. Waschen Sie den Filter nicht mit Wasser!\n\n**Probleme?**\nBlinkt die Lampe rot, ist der Roboter irgendwo stecken geblieben. Tragen Sie ihn in diesem Fall an eine freie Stelle und starten Sie ihn neu."
+        }
+      ],
+      "questions": [
+        {
+          "type": "tf",
+          "statement": "Die Ladestation soll direkt zwischen zwei Schränken stehen.",
+          "correct": false,
+          "explanation": {
+            "en": "*Links und rechts von der Station sollte mindestens ein halber Meter frei bleiben.*",
+            "es": "*Links und rechts von der Station sollte mindestens ein halber Meter frei bleiben.* Debe quedar espacio libre a los lados.",
+            "it": "*Links und rechts von der Station sollte mindestens ein halber Meter frei bleiben.* Ai lati deve restare spazio libero.",
+            "fr": "*Links und rechts von der Station sollte mindestens ein halber Meter frei bleiben.* Il faut laisser de l'espace sur les côtés.",
+            "pt": "*Links und rechts von der Station sollte mindestens ein halber Meter frei bleiben.* Tem de ficar espaço livre dos lados."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Das erste Aufladen dauert länger als die späteren.",
+          "correct": true,
+          "explanation": {
+            "en": "First charge about four hours, *danach reichen meistens zwei* (hours).",
+            "es": "La primera carga dura unas cuatro horas, *danach reichen meistens zwei* (horas).",
+            "it": "La prima ricarica dura circa quattro ore, *danach reichen meistens zwei* (ore).",
+            "fr": "La première charge dure environ quatre heures, *danach reichen meistens zwei* (heures).",
+            "pt": "O primeiro carregamento dura cerca de quatro horas, *danach reichen meistens zwei* (horas)."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Vor der Reinigung sollte man kleine Dinge vom Boden aufheben.",
+          "correct": true,
+          "explanation": {
+            "en": "*Räumen Sie Kabel, Socken und kleine Spielsachen vom Boden weg* – the robot can get caught in them.",
+            "es": "*Räumen Sie Kabel, Socken und kleine Spielsachen vom Boden weg*: el robot puede engancharse.",
+            "it": "*Räumen Sie Kabel, Socken und kleine Spielsachen vom Boden weg*: il robot può restarci impigliato.",
+            "fr": "*Räumen Sie Kabel, Socken und kleine Spielsachen vom Boden weg* : le robot peut s'y emmêler.",
+            "pt": "*Räumen Sie Kabel, Socken und kleine Spielsachen vom Boden weg*: o robô pode ficar preso."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Wenn man die Taste lange drückt, reinigt der Roboter die ganze Wohnung.",
+          "correct": false,
+          "explanation": {
+            "en": "Holding it for three seconds cleans *nur die Stelle, an der er gerade steht* – only one spot.",
+            "es": "Mantenerla tres segundos limpia *nur die Stelle, an der er gerade steht*: solo un punto.",
+            "it": "Tenerlo premuto tre secondi pulisce *nur die Stelle, an der er gerade steht*: solo un punto.",
+            "fr": "Appuyer trois secondes nettoie *nur die Stelle, an der er gerade steht* : un seul endroit.",
+            "pt": "Mantê-la premida três segundos limpa *nur die Stelle, an der er gerade steht*: só um ponto."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Den Filter kann man mit Wasser sauber machen.",
+          "correct": false,
+          "explanation": {
+            "en": "*Waschen Sie den Filter nicht mit Wasser!* You tap it out (*ausklopfen*) instead.",
+            "es": "*Waschen Sie den Filter nicht mit Wasser!* Hay que sacudirlo (*ausklopfen*).",
+            "it": "*Waschen Sie den Filter nicht mit Wasser!* Va sbattuto (*ausklopfen*).",
+            "fr": "*Waschen Sie den Filter nicht mit Wasser!* On le tapote (*ausklopfen*).",
+            "pt": "*Waschen Sie den Filter nicht mit Wasser!* Deve sacudir-se (*ausklopfen*)."
+          }
+        },
+        {
+          "type": "short",
+          "question": "Nach wie vielen Monaten braucht man einen neuen Filter? (eine Zahl)",
+          "answers": [
+            "3",
+            "drei",
+            "nach drei Monaten",
+            "nach 3 Monaten",
+            "alle drei Monate",
+            "alle 3 Monate"
+          ],
+          "explanation": {
+            "en": "*alle drei Monate durch einen neuen ersetzen* – every three months.",
+            "es": "*alle drei Monate durch einen neuen ersetzen*: cada tres meses.",
+            "it": "*alle drei Monate durch einen neuen ersetzen*: ogni tre mesi.",
+            "fr": "*alle drei Monate durch einen neuen ersetzen* : tous les trois mois.",
+            "pt": "*alle drei Monate durch einen neuen ersetzen*: de três em três meses."
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "der Akku",
+          "en": "rechargeable battery",
+          "es": "batería",
+          "it": "batteria",
+          "fr": "batterie",
+          "pt": "bateria"
+        },
+        {
+          "de": "sich verfangen",
+          "en": "to get caught, tangled",
+          "es": "engancharse, enredarse",
+          "it": "impigliarsi",
+          "fr": "s'emmêler",
+          "pt": "ficar preso, enredar-se"
+        },
+        {
+          "de": "der Staubbehälter",
+          "en": "dust container",
+          "es": "depósito de polvo",
+          "it": "contenitore della polvere",
+          "fr": "bac à poussière",
+          "pt": "depósito do pó"
+        },
+        {
+          "de": "ersetzen",
+          "en": "to replace",
+          "es": "sustituir",
+          "it": "sostituire",
+          "fr": "remplacer",
+          "pt": "substituir"
+        },
+        {
+          "de": "stecken bleiben",
+          "en": "to get stuck",
+          "es": "quedarse atascado",
+          "it": "rimanere bloccato",
+          "fr": "rester coincé",
+          "pt": "ficar preso"
+        }
+      ]
+    },
+    {
+      "id": "rd-009",
+      "title": {
+        "en": "Programme: evening classes for adults",
+        "es": "Programa: cursos para adultos",
+        "it": "Programma: corsi serali per adulti",
+        "fr": "Programme : cours du soir pour adultes",
+        "pt": "Programa: cursos para adultos"
+      },
+      "topic": "studies",
+      "difficulty": "medium",
+      "textType": "programme",
+      "texts": [
+        {
+          "heading": "Volkshochschule Ahrbach – Herbstprogramm (Auswahl)",
+          "body": "**Spanisch für die Reise (A1)**\n8 Abende, dienstags 18:30–20:00 Uhr, Raum 12. Für Teilnehmende ohne Vorkenntnisse. Das Kursbuch kaufen Sie bitte selbst. Gebühr: 96 €\n\n**Fotografieren mit dem Smartphone**\nEin Samstag, 9:00–16:00 Uhr. Treffpunkt: Eingang Rathaus. Wir fotografieren in der Altstadt, bitte denken Sie an bequeme Schuhe. Gebühr: 45 €\n\n**Gesund kochen mit wenig Geld**\n4 Termine, donnerstags 17:00–20:00 Uhr, Schulküche der Realschule. Die Kosten für die Lebensmittel (etwa 8 € pro Abend) bezahlen Sie direkt bei der Kursleiterin. Gebühr: 52 €\n\n**Bewerbungstraining**\n2 Termine, mittwochs 18:00–21:00 Uhr, Raum 4. Bringen Sie bitte Ihren Lebenslauf auf einem USB-Stick mit. Für Arbeitssuchende kostenlos, sonst 30 €\n\n**Yoga für den Rücken**\n10 Termine, montags 19:15–20:30 Uhr, Turnhalle Nord. Bitte eine eigene Matte mitbringen. Gebühr: 70 €\n\n**Anmeldung:** online, telefonisch oder im Servicebüro. Ein Rücktritt ist bis eine Woche vor Kursbeginn kostenlos, danach zahlen Sie die volle Gebühr. Fällt ein Termin aus, bieten wir Ihnen einen Ersatztermin an."
+        }
+      ],
+      "questions": [
+        {
+          "type": "short",
+          "question": "An welchem Wochentag findet der Spanischkurs statt?",
+          "answers": [
+            "Dienstag",
+            "dienstags",
+            "am Dienstag"
+          ],
+          "explanation": {
+            "en": "*8 Abende, dienstags 18:30–20:00 Uhr.* *dienstags* = on Tuesdays.",
+            "es": "*8 Abende, dienstags 18:30–20:00 Uhr.* *dienstags* = los martes.",
+            "it": "*8 Abende, dienstags 18:30–20:00 Uhr.* *dienstags* = il martedì.",
+            "fr": "*8 Abende, dienstags 18:30–20:00 Uhr.* *dienstags* = le mardi.",
+            "pt": "*8 Abende, dienstags 18:30–20:00 Uhr.* *dienstags* = às terças-feiras."
+          }
+        },
+        {
+          "type": "short",
+          "question": "Wo trifft man sich zum Fotokurs?",
+          "answers": [
+            "am Rathaus",
+            "Rathaus",
+            "vor dem Rathaus",
+            "beim Rathaus",
+            "Eingang Rathaus",
+            "am Eingang des Rathauses",
+            "am Eingang vom Rathaus",
+            "im Rathaus"
+          ],
+          "explanation": {
+            "en": "*Treffpunkt: Eingang Rathaus* – the meeting point is the town hall entrance.",
+            "es": "*Treffpunkt: Eingang Rathaus*: el punto de encuentro es la entrada del ayuntamiento.",
+            "it": "*Treffpunkt: Eingang Rathaus*: il punto d'incontro è l'ingresso del municipio.",
+            "fr": "*Treffpunkt: Eingang Rathaus* : le rendez-vous est à l'entrée de la mairie.",
+            "pt": "*Treffpunkt: Eingang Rathaus*: o ponto de encontro é a entrada da câmara municipal."
+          }
+        },
+        {
+          "type": "short",
+          "question": "Wie viele Termine hat der Kochkurs? (eine Zahl)",
+          "answers": [
+            "4",
+            "vier",
+            "4 Termine",
+            "vier Termine"
+          ],
+          "explanation": {
+            "en": "*Gesund kochen mit wenig Geld – 4 Termine.*",
+            "es": "*Gesund kochen mit wenig Geld – 4 Termine.* Cuatro sesiones.",
+            "it": "*Gesund kochen mit wenig Geld – 4 Termine.* Quattro incontri.",
+            "fr": "*Gesund kochen mit wenig Geld – 4 Termine.* Quatre séances.",
+            "pt": "*Gesund kochen mit wenig Geld – 4 Termine.* Quatro sessões."
+          }
+        },
+        {
+          "type": "short",
+          "question": "Wer muss für das Bewerbungstraining nichts bezahlen?",
+          "answers": [
+            "Arbeitssuchende",
+            "Arbeitsuchende",
+            "die Arbeitssuchenden",
+            "Arbeitslose",
+            "Leute ohne Arbeit",
+            "Menschen ohne Arbeit"
+          ],
+          "explanation": {
+            "en": "*Für Arbeitssuchende kostenlos* – free for people looking for work.",
+            "es": "*Für Arbeitssuchende kostenlos*: gratis para quienes buscan trabajo.",
+            "it": "*Für Arbeitssuchende kostenlos*: gratis per chi cerca lavoro.",
+            "fr": "*Für Arbeitssuchende kostenlos* : gratuit pour les demandeurs d'emploi.",
+            "pt": "*Für Arbeitssuchende kostenlos*: grátis para quem procura emprego."
+          }
+        },
+        {
+          "type": "short",
+          "question": "Was soll man zum Yogakurs mitbringen?",
+          "answers": [
+            "eine Matte",
+            "Matte",
+            "eine eigene Matte",
+            "eigene Matte",
+            "eine Yogamatte",
+            "Yogamatte",
+            "seine Matte",
+            "die Matte"
+          ],
+          "explanation": {
+            "en": "*Bitte eine eigene Matte mitbringen.*",
+            "es": "*Bitte eine eigene Matte mitbringen.* Hay que llevar esterilla propia.",
+            "it": "*Bitte eine eigene Matte mitbringen.* Bisogna portare il proprio tappetino.",
+            "fr": "*Bitte eine eigene Matte mitbringen.* Il faut apporter son tapis.",
+            "pt": "*Bitte eine eigene Matte mitbringen.* É preciso levar um tapete próprio."
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "die Vorkenntnisse (Pl.)",
+          "en": "previous knowledge",
+          "es": "conocimientos previos",
+          "it": "conoscenze di base",
+          "fr": "connaissances préalables",
+          "pt": "conhecimentos prévios"
+        },
+        {
+          "de": "die Gebühr",
+          "en": "fee",
+          "es": "tasa, precio",
+          "it": "quota, tassa",
+          "fr": "frais",
+          "pt": "taxa, propina"
+        },
+        {
+          "de": "der Rücktritt",
+          "en": "cancellation (withdrawal)",
+          "es": "anulación, baja",
+          "it": "recesso, disdetta",
+          "fr": "annulation, désistement",
+          "pt": "desistência"
+        },
+        {
+          "de": "der Ersatztermin",
+          "en": "replacement session",
+          "es": "sesión de recuperación",
+          "it": "incontro di recupero",
+          "fr": "séance de remplacement",
+          "pt": "sessão de substituição"
+        },
+        {
+          "de": "der Lebenslauf",
+          "en": "CV, résumé",
+          "es": "currículum",
+          "it": "curriculum",
+          "fr": "CV",
+          "pt": "currículo"
+        }
+      ]
+    },
+    {
+      "id": "rd-010",
+      "title": {
+        "en": "Review: a new café-restaurant",
+        "es": "Reseña: un nuevo café-restaurante",
+        "it": "Recensione: un nuovo caffè-ristorante",
+        "fr": "Avis : un nouveau café-restaurant",
+        "pt": "Crítica: um novo café-restaurante"
+      },
+      "topic": "free-time",
+      "difficulty": "easy",
+      "textType": "review",
+      "texts": [
+        {
+          "heading": "Neu am Hafen: „Das kleine Glück“ – Bewertung von Ronja M. (4 von 5 Sternen)",
+          "body": "Letzten Freitag war ich mit zwei Freundinnen im „Kleinen Glück“, dem neuen Café-Restaurant am Hafen. Das Lokal ist klein, aber sehr gemütlich: alte Holztische, viele Pflanzen und große Fenster mit Blick auf die Boote.\n\nMittags gibt es eine kleine Karte mit drei Gerichten, die jeden Tag wechseln. Abends kann man aus etwa zehn Gerichten wählen, die Hälfte davon vegetarisch. Ich hatte eine Kürbissuppe und danach eine Gemüselasagne – beides sehr lecker. Meine Freundin war mit ihrem Fisch dagegen nicht so zufrieden, er war ihr zu salzig.\n\nDer Service war freundlich, aber ziemlich langsam: Auf unsere Getränke haben wir fast zwanzig Minuten gewartet. Vielleicht lag das daran, dass an diesem Abend alle Tische besetzt waren. Ich würde deshalb auf jeden Fall empfehlen, vorher zu reservieren.\n\nDie Preise sind für die Lage am Hafen in Ordnung. Ein großes Plus: Alle Desserts sind selbst gemacht. Den Schokoladenkuchen muss man einfach probieren!\n\nMein Fazit: Ich komme gern wieder – aber das nächste Mal mit mehr Zeit."
+        }
+      ],
+      "questions": [
+        {
+          "type": "mc",
+          "question": "Wie beschreibt Ronja das Lokal?",
+          "options": [
+            "groß und modern",
+            "laut und eng",
+            "klein und gemütlich"
+          ],
+          "correct": 2,
+          "explanation": {
+            "en": "*Das Lokal ist klein, aber sehr gemütlich.*",
+            "es": "*Das Lokal ist klein, aber sehr gemütlich.* Pequeño y acogedor.",
+            "it": "*Das Lokal ist klein, aber sehr gemütlich.* Piccolo e accogliente.",
+            "fr": "*Das Lokal ist klein, aber sehr gemütlich.* Petit et chaleureux.",
+            "pt": "*Das Lokal ist klein, aber sehr gemütlich.* Pequeno e acolhedor."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was erfährt man über die Speisekarte?",
+          "options": [
+            "Es gibt nur vegetarische Gerichte.",
+            "Mittags gibt es weniger Gerichte als abends.",
+            "Die Abendkarte wechselt jeden Tag."
+          ],
+          "correct": 1,
+          "explanation": {
+            "en": "Lunch: three dishes; dinner: about ten. Only half are vegetarian, and it is the lunch menu that changes daily.",
+            "es": "Al mediodía hay tres platos; por la noche, unos diez. Solo la mitad son vegetarianos, y lo que cambia cada día es la carta del mediodía.",
+            "it": "A pranzo ci sono tre piatti, a cena circa dieci. Solo metà sono vegetariani, ed è il menù del pranzo che cambia ogni giorno.",
+            "fr": "Le midi, trois plats ; le soir, une dizaine. Seule la moitié est végétarienne, et c'est la carte du midi qui change chaque jour.",
+            "pt": "Ao almoço há três pratos; ao jantar, cerca de dez. Só metade são vegetarianos, e é a ementa do almoço que muda todos os dias."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was hat Ronjas Freundin nicht gefallen?",
+          "options": [
+            "der Fisch",
+            "die Suppe",
+            "der Kuchen"
+          ],
+          "correct": 0,
+          "explanation": {
+            "en": "*Meine Freundin war mit ihrem Fisch … nicht so zufrieden, er war ihr zu salzig.*",
+            "es": "*Meine Freundin war mit ihrem Fisch … nicht so zufrieden, er war ihr zu salzig.*",
+            "it": "*Meine Freundin war mit ihrem Fisch … nicht so zufrieden, er war ihr zu salzig.*",
+            "fr": "*Meine Freundin war mit ihrem Fisch … nicht so zufrieden, er war ihr zu salzig.*",
+            "pt": "*Meine Freundin war mit ihrem Fisch … nicht so zufrieden, er war ihr zu salzig.*"
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was kritisiert Ronja am Service?",
+          "options": [
+            "Er war unfreundlich.",
+            "Die Rechnung war falsch.",
+            "Man musste lange warten."
+          ],
+          "correct": 2,
+          "explanation": {
+            "en": "*freundlich, aber ziemlich langsam* – twenty minutes for the drinks.",
+            "es": "*freundlich, aber ziemlich langsam*: veinte minutos para las bebidas.",
+            "it": "*freundlich, aber ziemlich langsam*: venti minuti per le bevande.",
+            "fr": "*freundlich, aber ziemlich langsam* : vingt minutes pour les boissons.",
+            "pt": "*freundlich, aber ziemlich langsam*: vinte minutos pelas bebidas."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was empfiehlt Ronja?",
+          "options": [
+            "nur mittags hinzugehen",
+            "vorher einen Tisch zu reservieren",
+            "den Fisch zu bestellen"
+          ],
+          "correct": 1,
+          "explanation": {
+            "en": "*Ich würde deshalb auf jeden Fall empfehlen, vorher zu reservieren.*",
+            "es": "*Ich würde deshalb auf jeden Fall empfehlen, vorher zu reservieren.*",
+            "it": "*Ich würde deshalb auf jeden Fall empfehlen, vorher zu reservieren.*",
+            "fr": "*Ich würde deshalb auf jeden Fall empfehlen, vorher zu reservieren.*",
+            "pt": "*Ich würde deshalb auf jeden Fall empfehlen, vorher zu reservieren.*"
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "gemütlich",
+          "en": "cosy",
+          "es": "acogedor",
+          "it": "accogliente",
+          "fr": "chaleureux, confortable",
+          "pt": "acolhedor"
+        },
+        {
+          "de": "das Gericht",
+          "en": "dish",
+          "es": "plato",
+          "it": "piatto",
+          "fr": "plat",
+          "pt": "prato"
+        },
+        {
+          "de": "wechseln",
+          "en": "to change",
+          "es": "cambiar",
+          "it": "cambiare",
+          "fr": "changer",
+          "pt": "mudar"
+        },
+        {
+          "de": "salzig",
+          "en": "salty",
+          "es": "salado",
+          "it": "salato",
+          "fr": "salé",
+          "pt": "salgado"
+        },
+        {
+          "de": "das Fazit",
+          "en": "conclusion",
+          "es": "conclusión",
+          "it": "conclusione",
+          "fr": "conclusion, bilan",
+          "pt": "conclusão"
+        }
+      ]
+    },
+    {
+      "id": "rd-011",
+      "title": {
+        "en": "Article: why do we sleep badly?",
+        "es": "Artículo: ¿por qué dormimos mal?",
+        "it": "Articolo: perché dormiamo male?",
+        "fr": "Article : pourquoi dormons-nous mal ?",
+        "pt": "Artigo: porque dormimos mal?"
+      },
+      "topic": "health",
+      "difficulty": "hard",
+      "textType": "article",
+      "texts": [
+        {
+          "heading": "Warum schlafen wir so schlecht?",
+          "body": "Fast jeder kennt das: Man liegt im Bett, ist müde und kann trotzdem nicht einschlafen. Oder man wacht mitten in der Nacht auf und denkt über die Arbeit nach. Schlafforscher betonen, dass gelegentliche schlechte Nächte völlig normal sind. Zum Problem wird es erst, wenn man über mehrere Wochen schlecht schläft und sich tagsüber dauernd erschöpft fühlt.\n\nEin wichtiger Grund ist unser Lebensstil. Wer abends lange auf das Handy oder den Laptop schaut, macht es seinem Körper schwer, zur Ruhe zu kommen: Das helle Licht der Bildschirme signalisiert dem Gehirn, dass es noch Tag ist. Auch Kaffee am Nachmittag wirkt bei vielen Menschen noch stundenlang.\n\nFür viele überraschend: Ein Glas Wein am Abend hilft zwar beim Einschlafen, macht den Schlaf aber in der zweiten Hälfte der Nacht unruhiger. Auch ein zu warmes Schlafzimmer stört. Fachleute empfehlen eher kühle Temperaturen.\n\nWas kann man tun? Hilfreich ist ein fester Rhythmus: möglichst jeden Tag zur gleichen Zeit ins Bett gehen und aufstehen – auch am Wochenende. Wer nach zwanzig Minuten noch wach liegt, sollte lieber wieder aufstehen und etwas Ruhiges tun, zum Beispiel lesen, statt sich im Bett hin und her zu wälzen. Bewegung am Tag ist ebenfalls gut, anstrengender Sport kurz vor dem Schlafengehen dagegen eher nicht.\n\nWenn die Probleme trotz allem bleiben, sollte man mit der Hausärztin oder dem Hausarzt sprechen. Manchmal stecken hinter dem schlechten Schlaf nämlich körperliche Ursachen."
+        }
+      ],
+      "questions": [
+        {
+          "type": "tf",
+          "statement": "Laut Text ist es ein Problem, wenn man ab und zu schlecht schläft.",
+          "correct": false,
+          "explanation": {
+            "en": "*gelegentliche schlechte Nächte* (occasional bad nights) are *völlig normal*. It only becomes a problem after several weeks.",
+            "es": "*gelegentliche schlechte Nächte* (malas noches ocasionales) son *völlig normal*. Solo es un problema tras varias semanas.",
+            "it": "*gelegentliche schlechte Nächte* (notti difficili occasionali) sono *völlig normal*. Diventa un problema solo dopo varie settimane.",
+            "fr": "*gelegentliche schlechte Nächte* (des mauvaises nuits de temps en temps) sont *völlig normal*. Ça ne devient un problème qu'après plusieurs semaines.",
+            "pt": "*gelegentliche schlechte Nächte* (más noites ocasionais) são *völlig normal*. Só é um problema ao fim de várias semanas."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Das Licht von Bildschirmen kann das Einschlafen schwerer machen.",
+          "correct": true,
+          "explanation": {
+            "en": "*Das helle Licht der Bildschirme signalisiert dem Gehirn, dass es noch Tag ist.*",
+            "es": "*Das helle Licht der Bildschirme signalisiert dem Gehirn, dass es noch Tag ist.*",
+            "it": "*Das helle Licht der Bildschirme signalisiert dem Gehirn, dass es noch Tag ist.*",
+            "fr": "*Das helle Licht der Bildschirme signalisiert dem Gehirn, dass es noch Tag ist.*",
+            "pt": "*Das helle Licht der Bildschirme signalisiert dem Gehirn, dass es noch Tag ist.*"
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Ein Glas Wein am Abend sorgt für einen besonders ruhigen Schlaf.",
+          "correct": false,
+          "explanation": {
+            "en": "Wine helps you fall asleep (*hilft zwar beim Einschlafen*) but makes the second half of the night *unruhiger* (more restless). Watch for *zwar … aber*.",
+            "es": "El vino ayuda a dormirse (*hilft zwar beim Einschlafen*), pero la segunda mitad de la noche es *unruhiger* (más inquieta). Fíjate en *zwar … aber*.",
+            "it": "Il vino aiuta ad addormentarsi (*hilft zwar beim Einschlafen*), ma la seconda metà della notte è *unruhiger* (più agitata). Attenzione a *zwar … aber*.",
+            "fr": "Le vin aide à s'endormir (*hilft zwar beim Einschlafen*), mais la seconde moitié de la nuit est *unruhiger* (plus agitée). Repère *zwar … aber*.",
+            "pt": "O vinho ajuda a adormecer (*hilft zwar beim Einschlafen*), mas a segunda metade da noite fica *unruhiger* (mais agitada). Atenção a *zwar … aber*."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Am Wochenende sollte man länger schlafen, um Schlaf nachzuholen.",
+          "correct": false,
+          "explanation": {
+            "en": "The text recommends the same times every day: *auch am Wochenende*.",
+            "es": "El texto recomienda los mismos horarios todos los días: *auch am Wochenende*.",
+            "it": "Il testo consiglia gli stessi orari ogni giorno: *auch am Wochenende*.",
+            "fr": "Le texte conseille les mêmes horaires chaque jour : *auch am Wochenende*.",
+            "pt": "O texto recomenda os mesmos horários todos os dias: *auch am Wochenende*."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Wer nicht einschlafen kann, sollte nach einiger Zeit wieder aufstehen.",
+          "correct": true,
+          "explanation": {
+            "en": "*Wer nach zwanzig Minuten noch wach liegt, sollte lieber wieder aufstehen.*",
+            "es": "*Wer nach zwanzig Minuten noch wach liegt, sollte lieber wieder aufstehen.*",
+            "it": "*Wer nach zwanzig Minuten noch wach liegt, sollte lieber wieder aufstehen.*",
+            "fr": "*Wer nach zwanzig Minuten noch wach liegt, sollte lieber wieder aufstehen.*",
+            "pt": "*Wer nach zwanzig Minuten noch wach liegt, sollte lieber wieder aufstehen.*"
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Der Text empfiehlt Sport direkt vor dem Schlafengehen.",
+          "correct": false,
+          "explanation": {
+            "en": "Exercise during the day is good, but *anstrengender Sport kurz vor dem Schlafengehen dagegen eher nicht*.",
+            "es": "El ejercicio durante el día es bueno, pero *anstrengender Sport kurz vor dem Schlafengehen dagegen eher nicht*.",
+            "it": "Il movimento di giorno va bene, ma *anstrengender Sport kurz vor dem Schlafengehen dagegen eher nicht*.",
+            "fr": "Bouger dans la journée est bien, mais *anstrengender Sport kurz vor dem Schlafengehen dagegen eher nicht*.",
+            "pt": "O exercício durante o dia é bom, mas *anstrengender Sport kurz vor dem Schlafengehen dagegen eher nicht*."
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "gelegentlich",
+          "en": "occasional(ly)",
+          "es": "ocasional",
+          "it": "occasionale",
+          "fr": "occasionnel",
+          "pt": "ocasional"
+        },
+        {
+          "de": "erschöpft",
+          "en": "exhausted",
+          "es": "agotado",
+          "it": "esausto",
+          "fr": "épuisé",
+          "pt": "exausto"
+        },
+        {
+          "de": "zur Ruhe kommen",
+          "en": "to calm down, wind down",
+          "es": "tranquilizarse, relajarse",
+          "it": "calmarsi",
+          "fr": "se calmer, se détendre",
+          "pt": "acalmar-se"
+        },
+        {
+          "de": "sich hin und her wälzen",
+          "en": "to toss and turn",
+          "es": "dar vueltas (en la cama)",
+          "it": "rigirarsi (nel letto)",
+          "fr": "se tourner et se retourner",
+          "pt": "dar voltas (na cama)"
+        },
+        {
+          "de": "die Ursache",
+          "en": "cause",
+          "es": "causa",
+          "it": "causa",
+          "fr": "cause",
+          "pt": "causa"
+        }
+      ]
+    },
+    {
+      "id": "rd-012",
+      "title": {
+        "en": "Letter to the editor: the village supermarket closes",
+        "es": "Carta al director: cierra el súper del pueblo",
+        "it": "Lettera al giornale: chiude il supermercato del paese",
+        "fr": "Courrier des lecteurs : le supermarché du village ferme",
+        "pt": "Carta ao diretor: o supermercado da aldeia fecha"
+      },
+      "topic": "shopping",
+      "difficulty": "hard",
+      "textType": "letter",
+      "texts": [
+        {
+          "heading": "Leserbrief zum Artikel „Supermarkt in Waldhausen schließt“",
+          "body": "Mit großer Enttäuschung habe ich gelesen, dass unser einziger Supermarkt am Ende des Jahres schließen wird. Für viele Menschen in Waldhausen ist das eine Katastrophe.\n\nIch bin 74 Jahre alt und habe kein Auto mehr. Bis jetzt konnte ich meine Einkäufe zu Fuß erledigen. Der nächste Supermarkt liegt aber in Kirchberg, zwölf Kilometer entfernt, und der Bus fährt nur dreimal am Tag, am Wochenende überhaupt nicht. So wie mir geht es vielen älteren Nachbarn, aber auch jungen Familien ohne Zweitwagen.\n\nDer Supermarkt war außerdem mehr als ein Geschäft. Man hat dort Bekannte getroffen, an der Kasse ein paar Worte gewechselt und Neuigkeiten aus dem Dorf erfahren. Ohne ihn verliert Waldhausen einen wichtigen Treffpunkt.\n\nIm Artikel stand, dass der Besitzer zu wenig verdient, weil viele Leute lieber im großen Einkaufszentrum einkaufen. Das kann ich verstehen. Trotzdem sollten wir nicht einfach aufgeben. In anderen Dörfern gibt es Läden, die von den Einwohnern gemeinsam betrieben werden. Ich schlage vor, dass sich alle Interessierten bei einem Treffen im Rathaus informieren und überlegen, ob so ein Modell auch bei uns funktionieren könnte. Ich selbst wäre sofort bereit, zwei Vormittage pro Woche mitzuhelfen.\n\nGertrud Ohlsen, Waldhausen"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mc",
+          "question": "Warum schreibt Frau Ohlsen diesen Brief?",
+          "options": [
+            "Sie ärgert sich über die Preise im Supermarkt.",
+            "Sie möchte den Supermarkt kaufen.",
+            "Sie reagiert auf die Nachricht, dass der Supermarkt schließt."
+          ],
+          "correct": 2,
+          "explanation": {
+            "en": "It is a reader's letter about the article *Supermarkt in Waldhausen schließt*: *Mit großer Enttäuschung habe ich gelesen, dass …*",
+            "es": "Es una carta sobre el artículo *Supermarkt in Waldhausen schließt*: *Mit großer Enttäuschung habe ich gelesen, dass …*",
+            "it": "È una lettera sull'articolo *Supermarkt in Waldhausen schließt*: *Mit großer Enttäuschung habe ich gelesen, dass …*",
+            "fr": "C'est une lettre sur l'article *Supermarkt in Waldhausen schließt* : *Mit großer Enttäuschung habe ich gelesen, dass …*",
+            "pt": "É uma carta sobre o artigo *Supermarkt in Waldhausen schließt*: *Mit großer Enttäuschung habe ich gelesen, dass …*"
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Warum ist die Schließung für Frau Ohlsen persönlich ein Problem?",
+          "options": [
+            "Sie hat dort viele Jahre gearbeitet.",
+            "Ohne Auto kann sie nur schwer einkaufen.",
+            "Sie wohnt weit weg in Kirchberg."
+          ],
+          "correct": 1,
+          "explanation": {
+            "en": "*Ich … habe kein Auto mehr. Bis jetzt konnte ich meine Einkäufe zu Fuß erledigen.* Kirchberg is where the next supermarket is, not where she lives.",
+            "es": "*Ich … habe kein Auto mehr. Bis jetzt konnte ich meine Einkäufe zu Fuß erledigen.* Kirchberg es donde está el próximo súper, no donde vive ella.",
+            "it": "*Ich … habe kein Auto mehr. Bis jetzt konnte ich meine Einkäufe zu Fuß erledigen.* Kirchberg è dove si trova il supermercato più vicino, non dove abita.",
+            "fr": "*Ich … habe kein Auto mehr. Bis jetzt konnte ich meine Einkäufe zu Fuß erledigen.* Kirchberg est là où se trouve le prochain supermarché, pas là où elle habite.",
+            "pt": "*Ich … habe kein Auto mehr. Bis jetzt konnte ich meine Einkäufe zu Fuß erledigen.* Kirchberg é onde fica o supermercado mais próximo, não onde ela mora."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was sagt sie über den Bus?",
+          "options": [
+            "Er fährt nur selten.",
+            "Er ist zu teuer.",
+            "Er fährt jede Stunde."
+          ],
+          "correct": 0,
+          "explanation": {
+            "en": "*nur dreimal am Tag, am Wochenende überhaupt nicht* – rarely.",
+            "es": "*nur dreimal am Tag, am Wochenende überhaupt nicht*: con poca frecuencia.",
+            "it": "*nur dreimal am Tag, am Wochenende überhaupt nicht*: raramente.",
+            "fr": "*nur dreimal am Tag, am Wochenende überhaupt nicht* : rarement.",
+            "pt": "*nur dreimal am Tag, am Wochenende überhaupt nicht*: raramente."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was war der Supermarkt für das Dorf außerdem?",
+          "options": [
+            "ein Arbeitsplatz für viele junge Leute",
+            "eine Attraktion für Touristen",
+            "ein Ort, an dem man Leute trifft"
+          ],
+          "correct": 2,
+          "explanation": {
+            "en": "*Man hat dort Bekannte getroffen … Ohne ihn verliert Waldhausen einen wichtigen Treffpunkt.*",
+            "es": "*Man hat dort Bekannte getroffen … Ohne ihn verliert Waldhausen einen wichtigen Treffpunkt.*",
+            "it": "*Man hat dort Bekannte getroffen … Ohne ihn verliert Waldhausen einen wichtigen Treffpunkt.*",
+            "fr": "*Man hat dort Bekannte getroffen … Ohne ihn verliert Waldhausen einen wichtigen Treffpunkt.*",
+            "pt": "*Man hat dort Bekannte getroffen … Ohne ihn verliert Waldhausen einen wichtigen Treffpunkt.*"
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was schlägt Frau Ohlsen vor?",
+          "options": [
+            "einen Bus zum Einkaufszentrum",
+            "einen Laden, den die Einwohner selbst führen",
+            "mehr Werbung für den Supermarkt"
+          ],
+          "correct": 1,
+          "explanation": {
+            "en": "*Läden, die von den Einwohnern gemeinsam betrieben werden* – a shop run by the villagers themselves.",
+            "es": "*Läden, die von den Einwohnern gemeinsam betrieben werden*: una tienda gestionada por los propios vecinos.",
+            "it": "*Läden, die von den Einwohnern gemeinsam betrieben werden*: un negozio gestito dagli abitanti stessi.",
+            "fr": "*Läden, die von den Einwohnern gemeinsam betrieben werden* : un magasin géré par les habitants eux-mêmes.",
+            "pt": "*Läden, die von den Einwohnern gemeinsam betrieben werden*: uma loja gerida pelos próprios habitantes."
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "die Enttäuschung",
+          "en": "disappointment",
+          "es": "decepción",
+          "it": "delusione",
+          "fr": "déception",
+          "pt": "desilusão"
+        },
+        {
+          "de": "erledigen",
+          "en": "to get done",
+          "es": "hacer, resolver",
+          "it": "sbrigare",
+          "fr": "faire, régler",
+          "pt": "tratar de, fazer"
+        },
+        {
+          "de": "der Treffpunkt",
+          "en": "meeting place",
+          "es": "punto de encuentro",
+          "it": "punto d'incontro",
+          "fr": "lieu de rencontre",
+          "pt": "ponto de encontro"
+        },
+        {
+          "de": "betreiben",
+          "en": "to run (a business)",
+          "es": "gestionar",
+          "it": "gestire",
+          "fr": "exploiter, gérer",
+          "pt": "gerir"
+        },
+        {
+          "de": "bereit sein",
+          "en": "to be willing",
+          "es": "estar dispuesto",
+          "it": "essere disposto",
+          "fr": "être prêt",
+          "pt": "estar disposto"
+        }
+      ]
+    },
+    {
+      "id": "rd-013",
+      "title": {
+        "en": "Notice: rubbish bins and bicycles",
+        "es": "Aviso: basura y bicicletas",
+        "it": "Avviso: rifiuti e biciclette",
+        "fr": "Avis : poubelles et vélos",
+        "pt": "Aviso: lixo e bicicletas"
+      },
+      "topic": "neighbours",
+      "difficulty": "easy",
+      "textType": "notice",
+      "texts": [
+        {
+          "heading": "Hausverwaltung Kramer – Information für alle Mieterinnen und Mieter der Ahornstraße 5–9",
+          "body": "Liebe Bewohnerinnen und Bewohner,\n\nin den letzten Wochen gab es leider mehrere Beschwerden über die Mülltonnen im Hof. Deshalb möchten wir Sie an einige Regeln erinnern.\n\nBitte werfen Sie Kartons nur zusammengefaltet in die blaue Tonne. Sehr große Kartons, zum Beispiel von Möbeln, gehören nicht in die Tonne, sondern müssen zum Wertstoffhof gebracht werden. Glasflaschen bringen Sie bitte zu den Containern an der Ecke Ahornstraße/Mühlweg, und zwar nur werktags zwischen 8 und 20 Uhr.\n\nAb dem nächsten Monat wird die Biotonne nicht mehr einmal, sondern zweimal pro Woche geleert, nämlich dienstags und freitags. Wir hoffen, dass es damit im Sommer weniger unangenehme Gerüche gibt.\n\nAußerdem bitten wir Sie, keine Fahrräder mehr vor den Kellertüren abzustellen. Dort blockieren sie den Fluchtweg. Im neuen Fahrradraum neben Haus 7 ist genug Platz für alle. Den Schlüssel dafür bekommen Sie beim Hausmeister, Herrn Yilmaz.\n\nVielen Dank für Ihre Mithilfe!\nIhre Hausverwaltung"
+        }
+      ],
+      "questions": [
+        {
+          "type": "tf",
+          "statement": "Die Hausverwaltung schreibt, weil es Ärger wegen des Mülls gab.",
+          "correct": true,
+          "explanation": {
+            "en": "*mehrere Beschwerden über die Mülltonnen im Hof* – complaints about the bins.",
+            "es": "*mehrere Beschwerden über die Mülltonnen im Hof*: quejas por los contenedores.",
+            "it": "*mehrere Beschwerden über die Mülltonnen im Hof*: lamentele per i bidoni.",
+            "fr": "*mehrere Beschwerden über die Mülltonnen im Hof* : des plaintes à propos des poubelles.",
+            "pt": "*mehrere Beschwerden über die Mülltonnen im Hof*: queixas sobre os caixotes do lixo."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Kartons von Möbeln darf man in die blaue Tonne werfen.",
+          "correct": false,
+          "explanation": {
+            "en": "*Sehr große Kartons, zum Beispiel von Möbeln, gehören nicht in die Tonne* – they go to the recycling centre.",
+            "es": "*Sehr große Kartons, zum Beispiel von Möbeln, gehören nicht in die Tonne*: van al punto limpio.",
+            "it": "*Sehr große Kartons, zum Beispiel von Möbeln, gehören nicht in die Tonne*: vanno all'isola ecologica.",
+            "fr": "*Sehr große Kartons, zum Beispiel von Möbeln, gehören nicht in die Tonne* : ils vont à la déchèterie.",
+            "pt": "*Sehr große Kartons, zum Beispiel von Möbeln, gehören nicht in die Tonne*: vão para o ecocentro."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Glasflaschen kann man auch am Sonntag zu den Containern bringen.",
+          "correct": false,
+          "explanation": {
+            "en": "*nur werktags* = only on working days (Monday to Saturday), so not on Sunday.",
+            "es": "*nur werktags* = solo en días laborables (de lunes a sábado), así que no el domingo.",
+            "it": "*nur werktags* = solo nei giorni feriali (dal lunedì al sabato), quindi non la domenica.",
+            "fr": "*nur werktags* = seulement les jours ouvrables (du lundi au samedi), donc pas le dimanche.",
+            "pt": "*nur werktags* = só em dias úteis (de segunda a sábado), portanto não ao domingo."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "In Zukunft wird die Biotonne öfter geleert als bisher.",
+          "correct": true,
+          "explanation": {
+            "en": "*nicht mehr einmal, sondern zweimal pro Woche* – twice instead of once.",
+            "es": "*nicht mehr einmal, sondern zweimal pro Woche*: dos veces en lugar de una.",
+            "it": "*nicht mehr einmal, sondern zweimal pro Woche*: due volte invece di una.",
+            "fr": "*nicht mehr einmal, sondern zweimal pro Woche* : deux fois au lieu d'une.",
+            "pt": "*nicht mehr einmal, sondern zweimal pro Woche*: duas vezes em vez de uma."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Man darf sein Fahrrad weiterhin vor den Kellertüren abstellen.",
+          "correct": false,
+          "explanation": {
+            "en": "*keine Fahrräder mehr vor den Kellertüren abzustellen* – they block the escape route (*Fluchtweg*).",
+            "es": "*keine Fahrräder mehr vor den Kellertüren abzustellen*: bloquean la salida de emergencia (*Fluchtweg*).",
+            "it": "*keine Fahrräder mehr vor den Kellertüren abzustellen*: bloccano la via di fuga (*Fluchtweg*).",
+            "fr": "*keine Fahrräder mehr vor den Kellertüren abzustellen* : ils bloquent l'issue de secours (*Fluchtweg*).",
+            "pt": "*keine Fahrräder mehr vor den Kellertüren abzustellen*: bloqueiam a saída de emergência (*Fluchtweg*)."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Den Schlüssel für den Fahrradraum bekommt man im Büro der Hausverwaltung.",
+          "correct": false,
+          "explanation": {
+            "en": "*Den Schlüssel dafür bekommen Sie beim Hausmeister* – from the caretaker, Herr Yilmaz.",
+            "es": "*Den Schlüssel dafür bekommen Sie beim Hausmeister*: se lo da el conserje, el señor Yilmaz.",
+            "it": "*Den Schlüssel dafür bekommen Sie beim Hausmeister*: lo dà il custode, il signor Yilmaz.",
+            "fr": "*Den Schlüssel dafür bekommen Sie beim Hausmeister* : c'est le gardien, M. Yilmaz, qui la donne.",
+            "pt": "*Den Schlüssel dafür bekommen Sie beim Hausmeister*: é o porteiro, o senhor Yilmaz, quem a dá."
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "die Hausverwaltung",
+          "en": "property management",
+          "es": "administración de fincas",
+          "it": "amministrazione condominiale",
+          "fr": "gérance (de l'immeuble)",
+          "pt": "administração do condomínio"
+        },
+        {
+          "de": "die Tonne",
+          "en": "bin",
+          "es": "contenedor",
+          "it": "bidone",
+          "fr": "poubelle, conteneur",
+          "pt": "caixote, contentor"
+        },
+        {
+          "de": "der Wertstoffhof",
+          "en": "recycling centre",
+          "es": "punto limpio",
+          "it": "isola ecologica",
+          "fr": "déchèterie",
+          "pt": "ecocentro"
+        },
+        {
+          "de": "werktags",
+          "en": "on working days",
+          "es": "en días laborables",
+          "it": "nei giorni feriali",
+          "fr": "les jours ouvrables",
+          "pt": "em dias úteis"
+        },
+        {
+          "de": "der Fluchtweg",
+          "en": "escape route",
+          "es": "vía de evacuación",
+          "it": "via di fuga",
+          "fr": "issue de secours",
+          "pt": "saída de emergência"
+        },
+        {
+          "de": "der Hausmeister",
+          "en": "caretaker",
+          "es": "conserje",
+          "it": "custode",
+          "fr": "gardien, concierge",
+          "pt": "porteiro, zelador"
+        }
+      ]
+    },
+    {
+      "id": "rd-014",
+      "title": {
+        "en": "Ads: flats to rent",
+        "es": "Anuncios: pisos en alquiler",
+        "it": "Annunci: appartamenti in affitto",
+        "fr": "Annonces : logements à louer",
+        "pt": "Anúncios: casas para arrendar"
+      },
+      "topic": "home",
+      "difficulty": "medium",
+      "textType": "ads",
+      "texts": [
+        {
+          "label": "A",
+          "heading": "2-Zimmer-Wohnung, Zentrum",
+          "body": "55 m², 3. Stock ohne Aufzug, frisch renoviert, Balkon nach Süden. Straßenbahn direkt vor der Tür. Keine Haustiere. Ab sofort frei."
+        },
+        {
+          "label": "B",
+          "heading": "Möbliertes WG-Zimmer",
+          "body": "16 m² in netter Dreier-WG. Nur für Studierende oder Azubis, für ein Jahr (die Mieterin macht ein Auslandsjahr). Ab Oktober."
+        },
+        {
+          "label": "C",
+          "heading": "Familienwohnung mit Garten",
+          "body": "Helle 4-Zimmer-Wohnung im Erdgeschoss mit eigenem Garten. Ruhige Lage am Stadtrand, Kindergarten, Grundschule und Bushaltestelle in der Nähe. Haustiere nach Absprache."
+        },
+        {
+          "label": "D",
+          "heading": "1-Zimmer-Apartment, Bahnhofsnähe",
+          "body": "28 m², Neubau mit Aufzug und Einbauküche. Ideal für Berufstätige, fünf Minuten zu Fuß zum Hauptbahnhof. Unbefristeter Mietvertrag."
+        },
+        {
+          "label": "E",
+          "heading": "Haus auf dem Land",
+          "body": "Gemütliches Haus mit drei Zimmern und großem Garten in ruhiger Lage. Nächste Bushaltestelle 2 km entfernt, ein Auto ist notwendig."
+        },
+        {
+          "label": "F",
+          "heading": "Ferienwohnung am See",
+          "body": "Für 2 bis 4 Personen, nur wochenweise zu mieten, von April bis Oktober."
+        },
+        {
+          "label": "G",
+          "heading": "Barrierefreie Wohnung",
+          "body": "2 Zimmer im Erdgeschoss, breite Türen, Dusche ohne Stufe. Arztpraxis und Supermarkt im selben Gebäude."
+        },
+        {
+          "label": "H",
+          "heading": "Wohnungstausch Altstadt",
+          "body": "Ich tausche meine große 3-Zimmer-Wohnung in der Altstadt gegen eine kleinere Wohnung im gleichen Viertel. Nur Tausch, keine Vermietung."
+        }
+      ],
+      "questions": [
+        {
+          "type": "match",
+          "statement": "Familie Okafor hat zwei kleine Kinder und einen Hund, aber kein Auto. Sie sucht eine Wohnung mit Garten.",
+          "correct": "C",
+          "explanation": {
+            "en": "C has a garden, a kindergarten and a bus stop nearby, and pets *nach Absprache*. E also has a garden, but you need a car there.",
+            "es": "C tiene jardín, guardería y parada de autobús cerca, y mascotas *nach Absprache*. E también tiene jardín, pero allí hace falta coche.",
+            "it": "C ha il giardino, un asilo e la fermata dell'autobus vicini, e animali *nach Absprache*. Anche E ha il giardino, ma lì serve l'auto.",
+            "fr": "C a un jardin, une école maternelle et un arrêt de bus à côté, et les animaux sont acceptés *nach Absprache*. E a aussi un jardin, mais il faut une voiture.",
+            "pt": "C tem jardim, jardim de infância e paragem de autocarro perto, e animais *nach Absprache*. E também tem jardim, mas lá é preciso carro."
+          }
+        },
+        {
+          "type": "match",
+          "statement": "Herr Lindqvist sitzt im Rollstuhl und möchte kurze Wege zum Einkaufen.",
+          "correct": "G",
+          "explanation": {
+            "en": "*Barrierefrei*, wide doors, shower without a step, and a supermarket in the same building.",
+            "es": "*Barrierefrei*, puertas anchas, ducha sin escalón y supermercado en el mismo edificio.",
+            "it": "*Barrierefrei*, porte larghe, doccia senza gradino e supermercato nello stesso edificio.",
+            "fr": "*Barrierefrei*, portes larges, douche sans marche et supermarché dans le même immeuble.",
+            "pt": "*Barrierefrei*, portas largas, duche sem degrau e supermercado no mesmo prédio."
+          }
+        },
+        {
+          "type": "match",
+          "statement": "Ewa beginnt im Herbst eine Ausbildung und braucht nur für ein Jahr ein möbliertes Zimmer.",
+          "correct": "B",
+          "explanation": {
+            "en": "B: furnished, only for students or trainees (*Azubis*), for one year, from October.",
+            "es": "B: amueblado, solo para estudiantes o aprendices (*Azubis*), por un año, desde octubre.",
+            "it": "B: arredata, solo per studenti o apprendisti (*Azubis*), per un anno, da ottobre.",
+            "fr": "B : meublée, seulement pour étudiants ou apprentis (*Azubis*), pour un an, à partir d'octobre.",
+            "pt": "B: mobilado, só para estudantes ou aprendizes (*Azubis*), por um ano, a partir de outubro."
+          }
+        },
+        {
+          "type": "match",
+          "statement": "Kai fährt jeden Tag mit dem Zug zur Arbeit und sucht eine kleine Wohnung für längere Zeit.",
+          "correct": "D",
+          "explanation": {
+            "en": "D is five minutes from the main station and has an open-ended contract (*unbefristet*).",
+            "es": "D está a cinco minutos de la estación central y tiene contrato indefinido (*unbefristet*).",
+            "it": "D è a cinque minuti dalla stazione centrale e ha un contratto a tempo indeterminato (*unbefristet*).",
+            "fr": "D est à cinq minutes de la gare centrale et le bail est à durée indéterminée (*unbefristet*).",
+            "pt": "D fica a cinco minutos da estação central e tem contrato sem termo (*unbefristet*)."
+          }
+        },
+        {
+          "type": "match",
+          "statement": "Familie Neumann ist ihre kleine Wohnung in der Altstadt zu eng geworden, aber sie möchte im Viertel bleiben.",
+          "correct": "H",
+          "explanation": {
+            "en": "H offers a big flat in the old town in exchange for a smaller one in the same area – a perfect swap.",
+            "es": "H ofrece un piso grande en el casco antiguo a cambio de uno más pequeño en el mismo barrio: un intercambio perfecto.",
+            "it": "H offre un appartamento grande nel centro storico in cambio di uno più piccolo nello stesso quartiere: uno scambio perfetto.",
+            "fr": "H propose un grand appartement dans la vieille ville contre un plus petit dans le même quartier : un échange parfait.",
+            "pt": "H oferece uma casa grande na zona antiga em troca de uma mais pequena no mesmo bairro: uma troca perfeita."
+          }
+        },
+        {
+          "type": "match",
+          "statement": "Paul sucht eine günstige Garage für sein Motorrad.",
+          "correct": "0",
+          "explanation": {
+            "en": "No ad offers a garage, so the answer is 0.",
+            "es": "Ningún anuncio ofrece un garaje, así que la respuesta es 0.",
+            "it": "Nessun annuncio offre un garage, quindi la risposta è 0.",
+            "fr": "Aucune annonce ne propose de garage : la réponse est 0.",
+            "pt": "Nenhum anúncio oferece uma garagem, por isso a resposta é 0."
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "der Aufzug",
+          "en": "lift, elevator",
+          "es": "ascensor",
+          "it": "ascensore",
+          "fr": "ascenseur",
+          "pt": "elevador"
+        },
+        {
+          "de": "möbliert",
+          "en": "furnished",
+          "es": "amueblado",
+          "it": "arredato",
+          "fr": "meublé",
+          "pt": "mobilado"
+        },
+        {
+          "de": "unbefristet",
+          "en": "open-ended, permanent",
+          "es": "indefinido",
+          "it": "a tempo indeterminato",
+          "fr": "à durée indéterminée",
+          "pt": "sem termo"
+        },
+        {
+          "de": "nach Absprache",
+          "en": "by arrangement",
+          "es": "previo acuerdo",
+          "it": "previo accordo",
+          "fr": "après accord",
+          "pt": "mediante acordo"
+        },
+        {
+          "de": "barrierefrei",
+          "en": "step-free, accessible",
+          "es": "accesible, sin barreras",
+          "it": "senza barriere",
+          "fr": "accessible (PMR)",
+          "pt": "acessível, sem barreiras"
+        },
+        {
+          "de": "tauschen",
+          "en": "to swap, exchange",
+          "es": "intercambiar",
+          "it": "scambiare",
+          "fr": "échanger",
+          "pt": "trocar"
+        }
+      ],
+      "matchNone": true
+    },
+    {
+      "id": "rd-015",
+      "title": {
+        "en": "Information: a new gym opens",
+        "es": "Información: abre un gimnasio nuevo",
+        "it": "Informazioni: apre una nuova palestra",
+        "fr": "Infos : ouverture d'une salle de sport",
+        "pt": "Informação: abre um novo ginásio"
+      },
+      "topic": "sport",
+      "difficulty": "medium",
+      "textType": "info",
+      "texts": [
+        {
+          "heading": "Fitnessstudio „Kraftwerk“ – jetzt auch in Ostfeld!",
+          "body": "Endlich ist es so weit: Am ersten Montag im März öffnet das Fitnessstudio „Kraftwerk“ in der alten Schuhfabrik am Kanal. Auf zwei Etagen finden Sie moderne Trainingsgeräte, einen Kursraum und eine kleine Sauna.\n\n**Öffnungszeiten:** Montag bis Freitag 6–23 Uhr, Samstag und Sonntag 8–20 Uhr. An Feiertagen bleibt das Studio geschlossen.\n\n**Mitgliedschaft:** Sie können zwischen zwei Tarifen wählen. Der Basistarif kostet 25 € im Monat und gilt nur für die Geräte. Im Komforttarif für 35 € sind zusätzlich alle Kurse und die Sauna enthalten. Schüler, Studierende und Auszubildende bekommen 20 % Rabatt. Die Mindestlaufzeit beträgt sechs Monate, danach können Sie jeden Monat kündigen.\n\n**Probetraining:** Sie sind sich noch nicht sicher? Dann kommen Sie zu einem kostenlosen Probetraining. Eine Trainerin oder ein Trainer zeigt Ihnen die Geräte und erstellt mit Ihnen einen persönlichen Trainingsplan. Bitte vereinbaren Sie dafür vorher einen Termin an der Rezeption.\n\n**Wichtig:** Bringen Sie zu jedem Training ein großes Handtuch mit und tragen Sie im Studio saubere Hallenschuhe. Getränke in Glasflaschen sind auf der Trainingsfläche nicht erlaubt.\n\n**Eröffnungsangebot:** Wer sich im ersten Monat anmeldet, zahlt keine Anmeldegebühr."
+        }
+      ],
+      "questions": [
+        {
+          "type": "short",
+          "question": "Bis wie viel Uhr kann man am Sonntag trainieren?",
+          "answers": [
+            "20 Uhr",
+            "bis 20 Uhr",
+            "20",
+            "20:00",
+            "20.00",
+            "20:00 Uhr",
+            "20.00 Uhr",
+            "um 20 Uhr"
+          ],
+          "explanation": {
+            "en": "*Samstag und Sonntag 8–20 Uhr* – until 8 p.m.",
+            "es": "*Samstag und Sonntag 8–20 Uhr*: hasta las 20 h.",
+            "it": "*Samstag und Sonntag 8–20 Uhr*: fino alle 20.",
+            "fr": "*Samstag und Sonntag 8–20 Uhr* : jusqu'à 20 h.",
+            "pt": "*Samstag und Sonntag 8–20 Uhr*: até às 20 h."
+          }
+        },
+        {
+          "type": "short",
+          "question": "In welchem Tarif ist die Sauna enthalten?",
+          "answers": [
+            "Komforttarif",
+            "im Komforttarif",
+            "der Komforttarif",
+            "Komfort",
+            "Komfort-Tarif",
+            "im Komfort-Tarif"
+          ],
+          "explanation": {
+            "en": "*Im Komforttarif für 35 € sind zusätzlich alle Kurse und die Sauna enthalten.* The basic rate is only for the machines.",
+            "es": "*Im Komforttarif für 35 € sind zusätzlich alle Kurse und die Sauna enthalten.* La tarifa básica solo incluye las máquinas.",
+            "it": "*Im Komforttarif für 35 € sind zusätzlich alle Kurse und die Sauna enthalten.* La tariffa base vale solo per gli attrezzi.",
+            "fr": "*Im Komforttarif für 35 € sind zusätzlich alle Kurse und die Sauna enthalten.* Le tarif de base ne donne accès qu'aux appareils.",
+            "pt": "*Im Komforttarif für 35 € sind zusätzlich alle Kurse und die Sauna enthalten.* A tarifa básica é só para as máquinas."
+          }
+        },
+        {
+          "type": "short",
+          "question": "Wie viele Monate muss man mindestens Mitglied bleiben? (eine Zahl)",
+          "answers": [
+            "6",
+            "sechs",
+            "6 Monate",
+            "sechs Monate"
+          ],
+          "explanation": {
+            "en": "*Die Mindestlaufzeit beträgt sechs Monate* – minimum contract term.",
+            "es": "*Die Mindestlaufzeit beträgt sechs Monate*: permanencia mínima.",
+            "it": "*Die Mindestlaufzeit beträgt sechs Monate*: durata minima del contratto.",
+            "fr": "*Die Mindestlaufzeit beträgt sechs Monate* : durée minimale d'engagement.",
+            "pt": "*Die Mindestlaufzeit beträgt sechs Monate*: período mínimo de contrato."
+          }
+        },
+        {
+          "type": "short",
+          "question": "Wo vereinbart man einen Termin für das Probetraining?",
+          "answers": [
+            "an der Rezeption",
+            "Rezeption",
+            "bei der Rezeption",
+            "in der Rezeption",
+            "am Empfang",
+            "Empfang"
+          ],
+          "explanation": {
+            "en": "*Bitte vereinbaren Sie dafür vorher einen Termin an der Rezeption.*",
+            "es": "*Bitte vereinbaren Sie dafür vorher einen Termin an der Rezeption.* En recepción.",
+            "it": "*Bitte vereinbaren Sie dafür vorher einen Termin an der Rezeption.* Alla reception.",
+            "fr": "*Bitte vereinbaren Sie dafür vorher einen Termin an der Rezeption.* À l'accueil.",
+            "pt": "*Bitte vereinbaren Sie dafür vorher einen Termin an der Rezeption.* Na receção."
+          }
+        },
+        {
+          "type": "short",
+          "question": "Was muss man nicht bezahlen, wenn man sich im ersten Monat anmeldet?",
+          "answers": [
+            "die Anmeldegebühr",
+            "Anmeldegebühr",
+            "keine Anmeldegebühr",
+            "die Gebühr für die Anmeldung"
+          ],
+          "explanation": {
+            "en": "*Wer sich im ersten Monat anmeldet, zahlt keine Anmeldegebühr.*",
+            "es": "*Wer sich im ersten Monat anmeldet, zahlt keine Anmeldegebühr.* No se paga la cuota de inscripción.",
+            "it": "*Wer sich im ersten Monat anmeldet, zahlt keine Anmeldegebühr.* Non si paga la quota d'iscrizione.",
+            "fr": "*Wer sich im ersten Monat anmeldet, zahlt keine Anmeldegebühr.* Pas de frais d'inscription.",
+            "pt": "*Wer sich im ersten Monat anmeldet, zahlt keine Anmeldegebühr.* Não se paga a taxa de inscrição."
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "die Mitgliedschaft",
+          "en": "membership",
+          "es": "afiliación, abono",
+          "it": "iscrizione, abbonamento",
+          "fr": "abonnement, adhésion",
+          "pt": "inscrição, assinatura"
+        },
+        {
+          "de": "die Mindestlaufzeit",
+          "en": "minimum contract term",
+          "es": "permanencia mínima",
+          "it": "durata minima",
+          "fr": "durée minimale d'engagement",
+          "pt": "período mínimo"
+        },
+        {
+          "de": "kündigen",
+          "en": "to cancel (a contract)",
+          "es": "darse de baja, rescindir",
+          "it": "disdire",
+          "fr": "résilier",
+          "pt": "cancelar, rescindir"
+        },
+        {
+          "de": "das Probetraining",
+          "en": "trial session",
+          "es": "sesión de prueba",
+          "it": "allenamento di prova",
+          "fr": "séance d'essai",
+          "pt": "treino experimental"
+        },
+        {
+          "de": "die Anmeldegebühr",
+          "en": "registration fee",
+          "es": "cuota de inscripción",
+          "it": "quota d'iscrizione",
+          "fr": "frais d'inscription",
+          "pt": "taxa de inscrição"
+        }
+      ]
+    },
+    {
+      "id": "rd-016",
+      "title": {
+        "en": "Formal email: a training course at work",
+        "es": "Email formal: un curso de formación del trabajo",
+        "it": "E-mail formale: un corso di formazione aziendale",
+        "fr": "E-mail formel : une formation professionnelle",
+        "pt": "E-mail formal: uma formação da empresa"
+      },
+      "topic": "work",
+      "difficulty": "medium",
+      "textType": "email",
+      "texts": [
+        {
+          "heading": "Betreff: Ihre Fortbildung „Kundengespräche sicher führen“",
+          "body": "Sehr geehrte Frau Demir,\n\nwie im Mitarbeitergespräch besprochen, haben wir Sie für die Fortbildung „Kundengespräche sicher führen“ angemeldet. Sie findet an zwei Tagen in unserem Schulungszentrum in Bergheim statt, jeweils von 9 bis 16:30 Uhr. Die genauen Termine finden Sie im Anhang.\n\nDie Kosten für die Fortbildung übernimmt die Firma. Auch Ihre Fahrtkosten werden erstattet. Bitte heben Sie dafür Ihre Fahrkarten auf und reichen Sie sie zusammen mit dem Formular „Reisekosten“ spätestens zwei Wochen nach der Fortbildung bei der Personalabteilung ein. Eine Übernachtung ist nicht vorgesehen, da die Fahrt nur etwa eine Stunde dauert.\n\nDie beiden Tage gelten als normale Arbeitszeit. Bitte sprechen Sie rechtzeitig mit Ihrem Teamleiter, Herrn Wolff, damit Ihre Kundentermine an diesen Tagen verschoben oder von Kollegen übernommen werden können.\n\nAm Ende erhalten Sie ein Teilnahmezertifikat. Wir würden uns freuen, wenn Sie Ihre Erfahrungen danach in einer Teambesprechung kurz vorstellen.\n\nFalls Sie an den genannten Tagen verhindert sind, geben Sie uns bitte bis Ende dieser Woche Bescheid.\n\nMit freundlichen Grüßen\nMartina Hesse\nPersonalabteilung"
+        }
+      ],
+      "questions": [
+        {
+          "type": "mc",
+          "question": "Wer hat Frau Demir für die Fortbildung angemeldet?",
+          "options": [
+            "Sie hat sich selbst angemeldet.",
+            "Die Firma hat sie angemeldet.",
+            "Herr Wolff hat sie angemeldet."
+          ],
+          "correct": 1,
+          "explanation": {
+            "en": "*haben wir Sie … angemeldet* – *wir* is the company's HR department (*Personalabteilung*).",
+            "es": "*haben wir Sie … angemeldet*: *wir* es el departamento de personal de la empresa.",
+            "it": "*haben wir Sie … angemeldet*: *wir* è l'ufficio del personale dell'azienda.",
+            "fr": "*haben wir Sie … angemeldet* : *wir*, c'est le service du personnel de l'entreprise.",
+            "pt": "*haben wir Sie … angemeldet*: *wir* é o departamento de recursos humanos da empresa."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Wer bezahlt die Fahrtkosten?",
+          "options": [
+            "die Firma, wenn Frau Demir die Fahrkarten einreicht",
+            "Frau Demir selbst",
+            "das Schulungszentrum in Bergheim"
+          ],
+          "correct": 0,
+          "explanation": {
+            "en": "*Auch Ihre Fahrtkosten werden erstattet* – but she must hand in the tickets with the form.",
+            "es": "*Auch Ihre Fahrtkosten werden erstattet*, pero tiene que entregar los billetes con el formulario.",
+            "it": "*Auch Ihre Fahrtkosten werden erstattet*, ma deve consegnare i biglietti con il modulo.",
+            "fr": "*Auch Ihre Fahrtkosten werden erstattet*, mais elle doit remettre les billets avec le formulaire.",
+            "pt": "*Auch Ihre Fahrtkosten werden erstattet*, mas tem de entregar os bilhetes com o formulário."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Wo übernachtet Frau Demir während der Fortbildung?",
+          "options": [
+            "in einem Hotel in Bergheim",
+            "im Schulungszentrum",
+            "zu Hause – eine Übernachtung ist nicht geplant"
+          ],
+          "correct": 2,
+          "explanation": {
+            "en": "*Eine Übernachtung ist nicht vorgesehen, da die Fahrt nur etwa eine Stunde dauert.*",
+            "es": "*Eine Übernachtung ist nicht vorgesehen, da die Fahrt nur etwa eine Stunde dauert.*",
+            "it": "*Eine Übernachtung ist nicht vorgesehen, da die Fahrt nur etwa eine Stunde dauert.*",
+            "fr": "*Eine Übernachtung ist nicht vorgesehen, da die Fahrt nur etwa eine Stunde dauert.*",
+            "pt": "*Eine Übernachtung ist nicht vorgesehen, da die Fahrt nur etwa eine Stunde dauert.*"
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Worüber soll Frau Demir mit Herrn Wolff sprechen?",
+          "options": [
+            "über die Kosten der Fortbildung",
+            "über ihre Kundentermine an diesen Tagen",
+            "über ihr Teilnahmezertifikat"
+          ],
+          "correct": 1,
+          "explanation": {
+            "en": "*damit Ihre Kundentermine an diesen Tagen verschoben oder von Kollegen übernommen werden können.*",
+            "es": "*damit Ihre Kundentermine an diesen Tagen verschoben oder von Kollegen übernommen werden können.*",
+            "it": "*damit Ihre Kundentermine an diesen Tagen verschoben oder von Kollegen übernommen werden können.*",
+            "fr": "*damit Ihre Kundentermine an diesen Tagen verschoben oder von Kollegen übernommen werden können.*",
+            "pt": "*damit Ihre Kundentermine an diesen Tagen verschoben oder von Kollegen übernommen werden können.*"
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was soll Frau Demir tun, wenn sie an den Tagen nicht kann?",
+          "options": [
+            "bis Ende der Woche Bescheid geben",
+            "eine Kollegin schicken",
+            "einen neuen Termin mit dem Schulungszentrum vereinbaren"
+          ],
+          "correct": 0,
+          "explanation": {
+            "en": "*Falls Sie … verhindert sind, geben Sie uns bitte bis Ende dieser Woche Bescheid.* *verhindert sein* = to be unable to attend.",
+            "es": "*Falls Sie … verhindert sind, geben Sie uns bitte bis Ende dieser Woche Bescheid.* *verhindert sein* = no poder asistir.",
+            "it": "*Falls Sie … verhindert sind, geben Sie uns bitte bis Ende dieser Woche Bescheid.* *verhindert sein* = non poter partecipare.",
+            "fr": "*Falls Sie … verhindert sind, geben Sie uns bitte bis Ende dieser Woche Bescheid.* *verhindert sein* = être empêché.",
+            "pt": "*Falls Sie … verhindert sind, geben Sie uns bitte bis Ende dieser Woche Bescheid.* *verhindert sein* = estar impedido."
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "die Fortbildung",
+          "en": "(further) training course",
+          "es": "curso de formación",
+          "it": "corso di aggiornamento",
+          "fr": "formation continue",
+          "pt": "formação contínua"
+        },
+        {
+          "de": "erstatten",
+          "en": "to reimburse",
+          "es": "reembolsar",
+          "it": "rimborsare",
+          "fr": "rembourser",
+          "pt": "reembolsar"
+        },
+        {
+          "de": "einreichen",
+          "en": "to hand in, submit",
+          "es": "presentar, entregar",
+          "it": "consegnare, presentare",
+          "fr": "remettre, déposer",
+          "pt": "entregar, apresentar"
+        },
+        {
+          "de": "verhindert sein",
+          "en": "to be unable to attend",
+          "es": "no poder asistir",
+          "it": "essere impossibilitato",
+          "fr": "être empêché",
+          "pt": "estar impedido"
+        },
+        {
+          "de": "die Personalabteilung",
+          "en": "HR department",
+          "es": "departamento de personal",
+          "it": "ufficio del personale",
+          "fr": "service du personnel",
+          "pt": "recursos humanos"
+        }
+      ]
+    },
+    {
+      "id": "rd-017",
+      "title": {
+        "en": "Diary: a night on the sleeper train",
+        "es": "Diario: una noche en el tren nocturno",
+        "it": "Diario: una notte sul treno notturno",
+        "fr": "Journal : une nuit en train de nuit",
+        "pt": "Diário: uma noite no comboio noturno"
+      },
+      "topic": "travel",
+      "difficulty": "medium",
+      "textType": "diary",
+      "texts": [
+        {
+          "heading": "Mittwoch, 23:40 Uhr – im Nachtzug",
+          "body": "Liebes Tagebuch,\n\nich liege in meinem Abteil und kann noch nicht schlafen. Es ist meine erste Fahrt mit einem Nachtzug, und ich bin ziemlich aufgeregt. Eigentlich wollte ich fliegen, aber so kurzfristig waren die Flüge sehr teuer, und meine Schwester hat mir den Zug empfohlen. Sie meint, man spart eine Hotelnacht und kommt ausgeschlafen an. Mal sehen!\n\nMein Abteil teile ich mit zwei anderen Frauen: Inés, einer Studentin, die zu einem Praktikum fährt, und einer älteren Dame, die ihre Enkel besucht. Wir haben uns sofort gut verstanden und zusammen die Brote gegessen, die die Dame mitgebracht hatte. Einen Speisewagen gibt es in diesem Zug leider nicht, nur einen Automaten mit Snacks.\n\nDie Betten sind schmaler, als ich gedacht hatte, aber es gibt frische Bettwäsche und sogar ein kleines Waschbecken. Der Schaffner hat uns gefragt, was wir morgen zum Frühstück möchten: Kaffee oder Tee, dazu zwei Brötchen."
+        },
+        {
+          "heading": "Donnerstag, 8:15 Uhr",
+          "body": "Ich habe besser geschlafen als erwartet, obwohl der Zug in der Nacht oft gehalten hat. Leider haben wir jetzt eine Stunde Verspätung wegen einer Baustelle. Zum Glück ist mein Termin erst am Nachmittag. Mein Fazit: Ich würde wieder mit dem Nachtzug fahren – aber nächstes Mal mit Ohrstöpseln!"
+        }
+      ],
+      "questions": [
+        {
+          "type": "tf",
+          "statement": "Die Schreiberin ist schon oft mit dem Nachtzug gefahren.",
+          "correct": false,
+          "explanation": {
+            "en": "*Es ist meine erste Fahrt mit einem Nachtzug.*",
+            "es": "*Es ist meine erste Fahrt mit einem Nachtzug.* Es su primer viaje.",
+            "it": "*Es ist meine erste Fahrt mit einem Nachtzug.* È il suo primo viaggio.",
+            "fr": "*Es ist meine erste Fahrt mit einem Nachtzug.* C'est son premier voyage.",
+            "pt": "*Es ist meine erste Fahrt mit einem Nachtzug.* É a primeira viagem dela."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Sie hat den Zug gewählt, weil die Flüge zu teuer waren.",
+          "correct": true,
+          "explanation": {
+            "en": "*Eigentlich wollte ich fliegen, aber so kurzfristig waren die Flüge sehr teuer.*",
+            "es": "*Eigentlich wollte ich fliegen, aber so kurzfristig waren die Flüge sehr teuer.*",
+            "it": "*Eigentlich wollte ich fliegen, aber so kurzfristig waren die Flüge sehr teuer.*",
+            "fr": "*Eigentlich wollte ich fliegen, aber so kurzfristig waren die Flüge sehr teuer.*",
+            "pt": "*Eigentlich wollte ich fliegen, aber so kurzfristig waren die Flüge sehr teuer.*"
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Im Zug kann man in einem Speisewagen essen.",
+          "correct": false,
+          "explanation": {
+            "en": "*Einen Speisewagen gibt es in diesem Zug leider nicht, nur einen Automaten mit Snacks.*",
+            "es": "*Einen Speisewagen gibt es in diesem Zug leider nicht, nur einen Automaten mit Snacks.*",
+            "it": "*Einen Speisewagen gibt es in diesem Zug leider nicht, nur einen Automaten mit Snacks.*",
+            "fr": "*Einen Speisewagen gibt es in diesem Zug leider nicht, nur einen Automaten mit Snacks.*",
+            "pt": "*Einen Speisewagen gibt es in diesem Zug leider nicht, nur einen Automaten mit Snacks.*"
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Am Morgen bekommen die Reisenden im Zug ein Frühstück.",
+          "correct": true,
+          "explanation": {
+            "en": "The conductor asked what they want for breakfast: coffee or tea and two rolls.",
+            "es": "El revisor les preguntó qué querían desayunar: café o té y dos panecillos.",
+            "it": "Il capotreno ha chiesto cosa vogliono a colazione: caffè o tè e due panini.",
+            "fr": "Le contrôleur leur a demandé ce qu'ils voulaient au petit-déjeuner : café ou thé et deux petits pains.",
+            "pt": "O revisor perguntou o que queriam ao pequeno-almoço: café ou chá e dois pãezinhos."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Der Zug ist in der Nacht ohne Halt durchgefahren.",
+          "correct": false,
+          "explanation": {
+            "en": "*obwohl der Zug in der Nacht oft gehalten hat* – it stopped often.",
+            "es": "*obwohl der Zug in der Nacht oft gehalten hat*: paró a menudo.",
+            "it": "*obwohl der Zug in der Nacht oft gehalten hat*: si è fermato spesso.",
+            "fr": "*obwohl der Zug in der Nacht oft gehalten hat* : il s'est souvent arrêté.",
+            "pt": "*obwohl der Zug in der Nacht oft gehalten hat*: parou muitas vezes."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Wegen der Verspätung verpasst sie ihren Termin.",
+          "correct": false,
+          "explanation": {
+            "en": "*Zum Glück ist mein Termin erst am Nachmittag* – one hour late is no problem.",
+            "es": "*Zum Glück ist mein Termin erst am Nachmittag*: una hora de retraso no es un problema.",
+            "it": "*Zum Glück ist mein Termin erst am Nachmittag*: un'ora di ritardo non è un problema.",
+            "fr": "*Zum Glück ist mein Termin erst am Nachmittag* : une heure de retard n'est pas un problème.",
+            "pt": "*Zum Glück ist mein Termin erst am Nachmittag*: uma hora de atraso não é problema."
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "das Abteil",
+          "en": "compartment",
+          "es": "compartimento",
+          "it": "scompartimento",
+          "fr": "compartiment",
+          "pt": "compartimento"
+        },
+        {
+          "de": "kurzfristig",
+          "en": "at short notice",
+          "es": "con poca antelación",
+          "it": "all'ultimo momento",
+          "fr": "à court terme, au dernier moment",
+          "pt": "em cima da hora"
+        },
+        {
+          "de": "ausgeschlafen",
+          "en": "well rested",
+          "es": "descansado",
+          "it": "riposato",
+          "fr": "reposé",
+          "pt": "descansado"
+        },
+        {
+          "de": "schmal",
+          "en": "narrow",
+          "es": "estrecho",
+          "it": "stretto",
+          "fr": "étroit",
+          "pt": "estreito"
+        },
+        {
+          "de": "der Schaffner",
+          "en": "(train) conductor",
+          "es": "revisor",
+          "it": "capotreno",
+          "fr": "contrôleur",
+          "pt": "revisor"
+        },
+        {
+          "de": "der Ohrstöpsel",
+          "en": "earplug",
+          "es": "tapón para los oídos",
+          "it": "tappo per le orecchie",
+          "fr": "bouchon d'oreille",
+          "pt": "tampão para os ouvidos"
+        }
+      ]
+    },
+    {
+      "id": "rd-018",
+      "title": {
+        "en": "Forum: mobile phones at school",
+        "es": "Foro: móviles en el colegio",
+        "it": "Forum: cellulari a scuola",
+        "fr": "Forum : les portables à l'école",
+        "pt": "Fórum: telemóveis na escola"
+      },
+      "topic": "family",
+      "difficulty": "medium",
+      "textType": "forum",
+      "texts": [
+        {
+          "heading": "Mareike, Mutter",
+          "body": "An der Schule meiner Tochter kommen die Handys morgens in einen Schrank, und die Kinder bekommen sie erst nach dem Unterricht zurück. Am Anfang gab es viel Protest, aber jetzt spielen die Kinder in der Pause wieder Fußball oder reden miteinander. Ich finde das super."
+        },
+        {
+          "heading": "Dirk, Lehrer",
+          "body": "Ein komplettes Verbot halte ich für falsch. Im Unterricht nutzen wir Handys oft sinnvoll, zum Beispiel als Wörterbuch oder für kleine Umfragen. Die Jugendlichen sollen lernen, verantwortungsvoll mit dem Gerät umzugehen – und das lernen sie nicht, wenn es im Schrank liegt."
+        },
+        {
+          "heading": "Yusuf, Vater",
+          "body": "Mein Sohn fährt jeden Tag 40 Minuten mit dem Bus zur Schule. Ich möchte, dass er mich im Notfall erreichen kann. Wenn das Handy während des Unterrichts ausgeschaltet in der Tasche bleibt, habe ich kein Problem damit."
+        },
+        {
+          "heading": "Frau Peters, Großmutter",
+          "body": "Als ich jung war, gab es keine Handys, und wir sind trotzdem gut zurechtgekommen. Aber die Zeiten haben sich geändert, und ehrlich gesagt verstehe ich zu wenig von der Technik, um da mitzureden. Das sollen die Eltern und Lehrer entscheiden."
+        }
+      ],
+      "questions": [
+        {
+          "type": "yn",
+          "statement": "Mareike findet die Regel an der Schule ihrer Tochter gut.",
+          "correct": true,
+          "explanation": {
+            "en": "*Ich finde das super.* The children play and talk again during breaks.",
+            "es": "*Ich finde das super.* Los niños vuelven a jugar y hablar en el recreo.",
+            "it": "*Ich finde das super.* I bambini tornano a giocare e parlare durante l'intervallo.",
+            "fr": "*Ich finde das super.* Les enfants jouent et parlent de nouveau à la récré.",
+            "pt": "*Ich finde das super.* As crianças voltam a brincar e conversar no intervalo."
+          }
+        },
+        {
+          "type": "yn",
+          "statement": "Laut Mareike waren alle Kinder von Anfang an mit der Regel einverstanden.",
+          "correct": false,
+          "explanation": {
+            "en": "*Am Anfang gab es viel Protest* – at first many protested.",
+            "es": "*Am Anfang gab es viel Protest*: al principio hubo muchas protestas.",
+            "it": "*Am Anfang gab es viel Protest*: all'inizio ci sono state molte proteste.",
+            "fr": "*Am Anfang gab es viel Protest* : au début, il y a eu beaucoup de protestations.",
+            "pt": "*Am Anfang gab es viel Protest*: no início houve muitos protestos."
+          }
+        },
+        {
+          "type": "yn",
+          "statement": "Dirk ist für ein komplettes Handyverbot an Schulen.",
+          "correct": false,
+          "explanation": {
+            "en": "*Ein komplettes Verbot halte ich für falsch.* *etwas für falsch halten* = to consider something wrong.",
+            "es": "*Ein komplettes Verbot halte ich für falsch.* *etwas für falsch halten* = considerar algo equivocado.",
+            "it": "*Ein komplettes Verbot halte ich für falsch.* *etwas für falsch halten* = ritenere sbagliato qualcosa.",
+            "fr": "*Ein komplettes Verbot halte ich für falsch.* *etwas für falsch halten* = considérer quelque chose comme une erreur.",
+            "pt": "*Ein komplettes Verbot halte ich für falsch.* *etwas für falsch halten* = considerar algo errado."
+          }
+        },
+        {
+          "type": "yn",
+          "statement": "Dirk meint, dass Handys im Unterricht nützlich sein können.",
+          "correct": true,
+          "explanation": {
+            "en": "*Im Unterricht nutzen wir Handys oft sinnvoll, zum Beispiel als Wörterbuch.*",
+            "es": "*Im Unterricht nutzen wir Handys oft sinnvoll, zum Beispiel als Wörterbuch.*",
+            "it": "*Im Unterricht nutzen wir Handys oft sinnvoll, zum Beispiel als Wörterbuch.*",
+            "fr": "*Im Unterricht nutzen wir Handys oft sinnvoll, zum Beispiel als Wörterbuch.*",
+            "pt": "*Im Unterricht nutzen wir Handys oft sinnvoll, zum Beispiel als Wörterbuch.*"
+          }
+        },
+        {
+          "type": "yn",
+          "statement": "Yusuf möchte, dass sein Sohn ein Handy in der Schule dabeihat.",
+          "correct": true,
+          "explanation": {
+            "en": "He wants to be reachable in an emergency (*im Notfall*); a switched-off phone in the bag is fine for him.",
+            "es": "Quiere poder localizarlo en caso de emergencia (*im Notfall*); un móvil apagado en la mochila le parece bien.",
+            "it": "Vuole poterlo raggiungere in caso di emergenza (*im Notfall*); un cellulare spento nello zaino gli va bene.",
+            "fr": "Il veut pouvoir être joint en cas d'urgence (*im Notfall*) ; un portable éteint dans le sac lui convient.",
+            "pt": "Quer poder ser contactado numa emergência (*im Notfall*); um telemóvel desligado na mochila está bem para ele."
+          }
+        },
+        {
+          "type": "yn",
+          "statement": "Frau Peters hat eine klare Meinung zu diesem Thema.",
+          "correct": false,
+          "explanation": {
+            "en": "*ich verstehe zu wenig von der Technik, um da mitzureden. Das sollen die Eltern und Lehrer entscheiden.* She leaves the decision to others.",
+            "es": "*ich verstehe zu wenig von der Technik, um da mitzureden. Das sollen die Eltern und Lehrer entscheiden.* Deja la decisión a otros.",
+            "it": "*ich verstehe zu wenig von der Technik, um da mitzureden. Das sollen die Eltern und Lehrer entscheiden.* Lascia la decisione agli altri.",
+            "fr": "*ich verstehe zu wenig von der Technik, um da mitzureden. Das sollen die Eltern und Lehrer entscheiden.* Elle laisse la décision aux autres.",
+            "pt": "*ich verstehe zu wenig von der Technik, um da mitzureden. Das sollen die Eltern und Lehrer entscheiden.* Deixa a decisão aos outros."
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "das Verbot",
+          "en": "ban",
+          "es": "prohibición",
+          "it": "divieto",
+          "fr": "interdiction",
+          "pt": "proibição"
+        },
+        {
+          "de": "sinnvoll",
+          "en": "sensible, useful",
+          "es": "útil, con sentido",
+          "it": "sensato, utile",
+          "fr": "judicieux, utile",
+          "pt": "útil, sensato"
+        },
+        {
+          "de": "verantwortungsvoll",
+          "en": "responsibly",
+          "es": "con responsabilidad",
+          "it": "in modo responsabile",
+          "fr": "de manière responsable",
+          "pt": "de forma responsável"
+        },
+        {
+          "de": "der Notfall",
+          "en": "emergency",
+          "es": "emergencia",
+          "it": "emergenza",
+          "fr": "urgence",
+          "pt": "emergência"
+        },
+        {
+          "de": "zurechtkommen",
+          "en": "to cope, manage",
+          "es": "arreglárselas",
+          "it": "cavarsela",
+          "fr": "se débrouiller",
+          "pt": "safar-se, arranjar-se"
+        },
+        {
+          "de": "mitreden",
+          "en": "to have a say",
+          "es": "opinar, tener voz",
+          "it": "dire la propria",
+          "fr": "avoir son mot à dire",
+          "pt": "dar opinião"
+        }
+      ]
+    },
+    {
+      "id": "rd-019",
+      "title": {
+        "en": "Article: is paper really better than plastic?",
+        "es": "Artículo: ¿de verdad es mejor el papel que el plástico?",
+        "it": "Articolo: la carta è davvero meglio della plastica?",
+        "fr": "Article : le papier est-il vraiment mieux que le plastique ?",
+        "pt": "Artigo: o papel é mesmo melhor do que o plástico?"
+      },
+      "topic": "environment",
+      "difficulty": "hard",
+      "textType": "article",
+      "texts": [
+        {
+          "heading": "Verpackung: Ist Papier wirklich besser als Plastik?",
+          "body": "Im Supermarkt sieht man es immer häufiger: Gurken in Papier, Nudeln im Karton, Obst in Netzen aus Holzfasern. Viele Kundinnen und Kunden greifen gern zu solchen Produkten, weil sie glauben, damit etwas Gutes für die Umwelt zu tun. Doch so einfach ist es nicht.\n\nPlastik hat einen schlechten Ruf, und das zu Recht: Wenn es in die Natur gelangt, bleibt es dort sehr lange und zerfällt in winzige Teilchen, die man kaum wieder entfernen kann. Papier dagegen zersetzt sich relativ schnell. Allerdings braucht man für die Herstellung von Papier viel Wasser und Energie. Außerdem müssen Papiertüten oft dicker sein als Plastiktüten, damit sie nicht reißen. Eine Papiertüte, die man nur einmal benutzt, ist deshalb nicht automatisch umweltfreundlicher.\n\nEntscheidend ist vor allem, wie oft man eine Verpackung verwendet. Ein stabiler Stoffbeutel lohnt sich zum Beispiel erst, wenn man ihn viele Male zum Einkaufen mitnimmt. Wer ihn nach zwei Wochen im Schrank vergisst und sich jedes Mal eine neue Tüte kauft, hilft der Umwelt kaum.\n\nFachleute raten deshalb: Am besten ist die Verpackung, die gar nicht erst entsteht. Wer auf dem Wochenmarkt einkauft, eigene Behälter mitbringt oder Obst und Gemüse lose kauft, spart den meisten Müll. Und wenn es doch eine Verpackung sein muss, sollte man sie richtig trennen, damit sie recycelt werden kann.\n\nKurz gesagt: Nicht das Material allein entscheidet, sondern wie wir damit umgehen."
+        }
+      ],
+      "questions": [
+        {
+          "type": "mc",
+          "question": "Warum kaufen viele Menschen Produkte in Papierverpackung?",
+          "options": [
+            "weil sie billiger sind",
+            "weil es im Supermarkt nichts anderes gibt",
+            "weil sie glauben, dass es besser für die Umwelt ist"
+          ],
+          "correct": 2,
+          "explanation": {
+            "en": "*weil sie glauben, damit etwas Gutes für die Umwelt zu tun.*",
+            "es": "*weil sie glauben, damit etwas Gutes für die Umwelt zu tun.*",
+            "it": "*weil sie glauben, damit etwas Gutes für die Umwelt zu tun.*",
+            "fr": "*weil sie glauben, damit etwas Gutes für die Umwelt zu tun.*",
+            "pt": "*weil sie glauben, damit etwas Gutes für die Umwelt zu tun.*"
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was ist laut Text ein Nachteil von Plastik?",
+          "options": [
+            "Für die Herstellung braucht man viel Wasser.",
+            "Es bleibt sehr lange in der Natur.",
+            "Plastiktüten reißen schnell."
+          ],
+          "correct": 1,
+          "explanation": {
+            "en": "*Wenn es in die Natur gelangt, bleibt es dort sehr lange.* Water and energy are mentioned for paper, not plastic.",
+            "es": "*Wenn es in die Natur gelangt, bleibt es dort sehr lange.* El agua y la energía se mencionan para el papel, no para el plástico.",
+            "it": "*Wenn es in die Natur gelangt, bleibt es dort sehr lange.* Acqua ed energia sono citate per la carta, non per la plastica.",
+            "fr": "*Wenn es in die Natur gelangt, bleibt es dort sehr lange.* L'eau et l'énergie concernent le papier, pas le plastique.",
+            "pt": "*Wenn es in die Natur gelangt, bleibt es dort sehr lange.* A água e a energia referem-se ao papel, não ao plástico."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Warum ist eine Papiertüte nicht automatisch umweltfreundlicher?",
+          "options": [
+            "Ihre Herstellung kostet viel Energie, und oft benutzt man sie nur einmal.",
+            "Papier kann man nicht recyceln.",
+            "Papier zerfällt in der Natur nicht."
+          ],
+          "correct": 0,
+          "explanation": {
+            "en": "Paper needs a lot of water and energy and bags must be thicker – so a bag *die man nur einmal benutzt* is not automatically better. Paper does decompose quickly.",
+            "es": "El papel necesita mucha agua y energía y las bolsas deben ser más gruesas; por eso una bolsa *die man nur einmal benutzt* no es automáticamente mejor. El papel sí se descompone rápido.",
+            "it": "La carta richiede molta acqua ed energia e i sacchetti devono essere più spessi; quindi un sacchetto *die man nur einmal benutzt* non è automaticamente migliore. La carta si decompone in fretta.",
+            "fr": "Le papier demande beaucoup d'eau et d'énergie et les sacs doivent être plus épais ; un sac *die man nur einmal benutzt* n'est donc pas forcément meilleur. Le papier se décompose bien vite.",
+            "pt": "O papel precisa de muita água e energia e os sacos têm de ser mais grossos; por isso um saco *die man nur einmal benutzt* não é automaticamente melhor. O papel decompõe-se depressa."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Wann ist ein Stoffbeutel sinnvoll?",
+          "options": [
+            "wenn er besonders stabil ist",
+            "wenn man ihn gut im Schrank aufbewahrt",
+            "wenn man ihn sehr oft benutzt"
+          ],
+          "correct": 2,
+          "explanation": {
+            "en": "*lohnt sich … erst, wenn man ihn viele Male zum Einkaufen mitnimmt.* *sich lohnen* = to be worth it.",
+            "es": "*lohnt sich … erst, wenn man ihn viele Male zum Einkaufen mitnimmt.* *sich lohnen* = merecer la pena.",
+            "it": "*lohnt sich … erst, wenn man ihn viele Male zum Einkaufen mitnimmt.* *sich lohnen* = valere la pena.",
+            "fr": "*lohnt sich … erst, wenn man ihn viele Male zum Einkaufen mitnimmt.* *sich lohnen* = valoir la peine.",
+            "pt": "*lohnt sich … erst, wenn man ihn viele Male zum Einkaufen mitnimmt.* *sich lohnen* = valer a pena."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was ist nach Meinung der Fachleute am besten?",
+          "options": [
+            "nur noch Produkte in Papier zu kaufen",
+            "möglichst wenig Verpackung zu verwenden",
+            "Plastik komplett zu verbieten"
+          ],
+          "correct": 1,
+          "explanation": {
+            "en": "*Am besten ist die Verpackung, die gar nicht erst entsteht* – avoid packaging altogether.",
+            "es": "*Am besten ist die Verpackung, die gar nicht erst entsteht*: lo mejor es evitar el envase.",
+            "it": "*Am besten ist die Verpackung, die gar nicht erst entsteht*: la cosa migliore è evitare l'imballaggio.",
+            "fr": "*Am besten ist die Verpackung, die gar nicht erst entsteht* : le mieux, c'est d'éviter l'emballage.",
+            "pt": "*Am besten ist die Verpackung, die gar nicht erst entsteht*: o melhor é evitar a embalagem."
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "der Ruf",
+          "en": "reputation",
+          "es": "fama, reputación",
+          "it": "reputazione",
+          "fr": "réputation",
+          "pt": "reputação"
+        },
+        {
+          "de": "sich zersetzen",
+          "en": "to decompose",
+          "es": "descomponerse",
+          "it": "decomporsi",
+          "fr": "se décomposer",
+          "pt": "decompor-se"
+        },
+        {
+          "de": "reißen",
+          "en": "to tear",
+          "es": "romperse, rasgarse",
+          "it": "strapparsi",
+          "fr": "se déchirer",
+          "pt": "rasgar-se"
+        },
+        {
+          "de": "sich lohnen",
+          "en": "to be worth it",
+          "es": "merecer la pena",
+          "it": "valere la pena",
+          "fr": "valoir la peine",
+          "pt": "valer a pena"
+        },
+        {
+          "de": "lose",
+          "en": "loose, unpackaged",
+          "es": "a granel",
+          "it": "sfuso",
+          "fr": "en vrac",
+          "pt": "a granel"
+        },
+        {
+          "de": "den Müll trennen",
+          "en": "to sort the rubbish",
+          "es": "separar la basura",
+          "it": "fare la raccolta differenziata",
+          "fr": "trier les déchets",
+          "pt": "separar o lixo"
+        }
+      ]
+    },
+    {
+      "id": "rd-020",
+      "title": {
+        "en": "Ads: leisure groups and courses",
+        "es": "Anuncios: grupos y cursos de tiempo libre",
+        "it": "Annunci: gruppi e corsi per il tempo libero",
+        "fr": "Annonces : loisirs, groupes et cours",
+        "pt": "Anúncios: grupos e cursos de tempos livres"
+      },
+      "topic": "free-time",
+      "difficulty": "medium",
+      "textType": "ads",
+      "texts": [
+        {
+          "label": "A",
+          "heading": "Laufgruppe „Früh fit“",
+          "body": "Wir joggen jeden Morgen um 6:30 Uhr eine Runde durch den Stadtpark (ca. 5 km). Jedes Tempo ist willkommen, keine Mitgliedschaft nötig."
+        },
+        {
+          "label": "B",
+          "heading": "Chor „Stimmband“",
+          "body": "Wir suchen Männerstimmen! Proben jeden Donnerstagabend im Gemeindehaus. Noten lesen müssen Sie nicht können – Freude am Singen reicht."
+        },
+        {
+          "label": "C",
+          "heading": "Töpfern für Anfänger",
+          "body": "Sechs Samstagvormittage in der Werkstatt am Marktplatz. Sie gestalten Ihr eigenes Geschirr. Material inklusive, höchstens acht Personen."
+        },
+        {
+          "label": "D",
+          "heading": "Spieleabend im Café Würfel",
+          "body": "Jeden ersten Freitag im Monat ab 19 Uhr. Über 100 Brettspiele zur Auswahl. Jugendliche ab 12 Jahren in Begleitung eines Erwachsenen willkommen."
+        },
+        {
+          "label": "E",
+          "heading": "Schwimmen lernen – für Erwachsene",
+          "body": "Für alle, die als Kind nie schwimmen gelernt haben. Kleine Gruppen, ruhige Atmosphäre. Hallenbad Süd, dienstags 20 Uhr."
+        },
+        {
+          "label": "F",
+          "heading": "Sprachcafé",
+          "body": "Deutsch sprechen in gemütlicher Runde, für Menschen aus aller Welt. Jeden Mittwoch um 18 Uhr in der Stadtbibliothek. Kostenlos."
+        },
+        {
+          "label": "G",
+          "heading": "Fotospaziergang",
+          "body": "Einmal im Monat entdecken wir mit der Kamera unbekannte Ecken der Stadt. Den Treffpunkt erfahren Sie über unsere E-Mail-Liste."
+        },
+        {
+          "label": "H",
+          "heading": "Gemeinschaftsgarten „Grüne Ecke“",
+          "body": "Wir pflegen zusammen Beete hinter der Grundschule und teilen die Ernte. Jeden Samstag ab 10 Uhr, Werkzeug ist vorhanden."
+        }
+      ],
+      "questions": [
+        {
+          "type": "match",
+          "statement": "Bernd singt sehr gern, hat aber nie Musik gelernt.",
+          "correct": "B",
+          "explanation": {
+            "en": "The choir needs men's voices and *Noten lesen müssen Sie nicht können*.",
+            "es": "El coro busca voces masculinas y *Noten lesen müssen Sie nicht können*.",
+            "it": "Il coro cerca voci maschili e *Noten lesen müssen Sie nicht können*.",
+            "fr": "La chorale cherche des voix d'hommes et *Noten lesen müssen Sie nicht können*.",
+            "pt": "O coro procura vozes masculinas e *Noten lesen müssen Sie nicht können*."
+          }
+        },
+        {
+          "type": "match",
+          "statement": "Svetlana ist neu in der Stadt und möchte mehr Deutsch sprechen.",
+          "correct": "F",
+          "explanation": {
+            "en": "The *Sprachcafé* is for people from all over the world who want to speak German.",
+            "es": "El *Sprachcafé* es para personas de todo el mundo que quieren hablar alemán.",
+            "it": "Lo *Sprachcafé* è per persone di tutto il mondo che vogliono parlare tedesco.",
+            "fr": "Le *Sprachcafé* s'adresse aux personnes du monde entier qui veulent parler allemand.",
+            "pt": "O *Sprachcafé* é para pessoas de todo o mundo que querem falar alemão."
+          }
+        },
+        {
+          "type": "match",
+          "statement": "Familie Wagner sucht etwas für einen Abend zusammen mit ihrer 13-jährigen Tochter.",
+          "correct": "D",
+          "explanation": {
+            "en": "Games evening at 19 h; teenagers from 12 are welcome with an adult.",
+            "es": "Noche de juegos a las 19 h; jóvenes desde 12 años son bienvenidos con un adulto.",
+            "it": "Serata di giochi alle 19; i ragazzi dai 12 anni sono benvenuti con un adulto.",
+            "fr": "Soirée jeux à 19 h ; les jeunes à partir de 12 ans sont les bienvenus avec un adulte.",
+            "pt": "Noite de jogos às 19 h; jovens a partir dos 12 anos são bem-vindos com um adulto."
+          }
+        },
+        {
+          "type": "match",
+          "statement": "Leo möchte etwas mit den Händen machen und am Ende eigene Tassen und Teller haben.",
+          "correct": "C",
+          "explanation": {
+            "en": "Pottery: *Sie gestalten Ihr eigenes Geschirr* (your own crockery).",
+            "es": "Cerámica: *Sie gestalten Ihr eigenes Geschirr* (tu propia vajilla).",
+            "it": "Ceramica: *Sie gestalten Ihr eigenes Geschirr* (le proprie stoviglie).",
+            "fr": "Poterie : *Sie gestalten Ihr eigenes Geschirr* (votre propre vaisselle).",
+            "pt": "Olaria: *Sie gestalten Ihr eigenes Geschirr* (a sua própria loiça)."
+          }
+        },
+        {
+          "type": "match",
+          "statement": "Frau Amari hatte als Kind keine Gelegenheit, schwimmen zu lernen.",
+          "correct": "E",
+          "explanation": {
+            "en": "E is for adults *die als Kind nie schwimmen gelernt haben*.",
+            "es": "E es para adultos *die als Kind nie schwimmen gelernt haben*.",
+            "it": "E è per adulti *die als Kind nie schwimmen gelernt haben*.",
+            "fr": "E s'adresse aux adultes *die als Kind nie schwimmen gelernt haben*.",
+            "pt": "E é para adultos *die als Kind nie schwimmen gelernt haben*."
+          }
+        },
+        {
+          "type": "match",
+          "statement": "Moritz sucht einen Tanzkurs für sich und seine Partnerin.",
+          "correct": "0",
+          "explanation": {
+            "en": "No ad offers dancing, so the answer is 0.",
+            "es": "Ningún anuncio ofrece baile, así que la respuesta es 0.",
+            "it": "Nessun annuncio offre danza, quindi la risposta è 0.",
+            "fr": "Aucune annonce ne propose de danse : la réponse est 0.",
+            "pt": "Nenhum anúncio oferece dança, por isso a resposta é 0."
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "die Probe",
+          "en": "rehearsal",
+          "es": "ensayo",
+          "it": "prova",
+          "fr": "répétition",
+          "pt": "ensaio"
+        },
+        {
+          "de": "das Brettspiel",
+          "en": "board game",
+          "es": "juego de mesa",
+          "it": "gioco da tavolo",
+          "fr": "jeu de société",
+          "pt": "jogo de tabuleiro"
+        },
+        {
+          "de": "töpfern",
+          "en": "to make pottery",
+          "es": "hacer cerámica",
+          "it": "fare ceramica",
+          "fr": "faire de la poterie",
+          "pt": "fazer olaria"
+        },
+        {
+          "de": "in gemütlicher Runde",
+          "en": "in a relaxed group",
+          "es": "en un ambiente distendido",
+          "it": "in compagnia, in un clima rilassato",
+          "fr": "en petit comité convivial",
+          "pt": "num ambiente descontraído"
+        },
+        {
+          "de": "die Ernte",
+          "en": "harvest",
+          "es": "cosecha",
+          "it": "raccolto",
+          "fr": "récolte",
+          "pt": "colheita"
+        }
+      ],
+      "matchNone": true
+    },
+    {
+      "id": "rd-021",
+      "title": {
+        "en": "Programme: the town festival weekend",
+        "es": "Programa: el fin de semana de fiestas",
+        "it": "Programma: il weekend della festa cittadina",
+        "fr": "Programme : le week-end de la fête de la ville",
+        "pt": "Programa: o fim de semana da festa da cidade"
+      },
+      "topic": "culture",
+      "difficulty": "medium",
+      "textType": "programme",
+      "texts": [
+        {
+          "heading": "Stadtfest Sonnenberg – Programm",
+          "body": "**Freitag**\n18:00 Eröffnung durch die Bürgermeisterin auf dem Marktplatz\n19:00–22:00 Live-Musik mit der Band „Die Nachtfalter“ (Marktplatz)\n21:30 Laternenumzug für Kinder, Start an der Grundschule\n\n**Samstag**\n10:00–18:00 Flohmarkt in der Bahnhofstraße (Anmeldung für Stände bis Donnerstag im Rathaus)\n11:00 Stadtführung „Sonnenberg vor 200 Jahren“, Treffpunkt am Brunnen auf dem Marktplatz, Dauer ca. 90 Minuten\n14:00–17:00 Kinderprogramm im Stadtpark: Kinderschminken, Zauberer, Hüpfburg\n20:00 Theaterstück der Theatergruppe des Gymnasiums in der Stadthalle (Eintritt 5 €, Kinder frei)\n22:30 Feuerwerk über dem See\n\n**Sonntag**\n10:00 Familien-Radtour (15 km), Start am Rathaus\n12:00–15:00 Internationales Essen: Vereine kochen Spezialitäten aus ihren Herkunftsländern (Marktplatz)\n15:00 Tombola – der Erlös geht an den Tierschutzverein\n\nAlle Veranstaltungen sind kostenlos, wenn nicht anders angegeben. Bei Regen findet das Konzert am Freitag in der Stadthalle statt. Bitte kommen Sie mit Bus und Bahn: Die Parkplätze in der Innenstadt sind am ganzen Wochenende gesperrt."
+        }
+      ],
+      "questions": [
+        {
+          "type": "short",
+          "question": "Wer eröffnet das Stadtfest?",
+          "answers": [
+            "die Bürgermeisterin",
+            "Bürgermeisterin",
+            "die Bürgermeisterin von Sonnenberg"
+          ],
+          "explanation": {
+            "en": "*18:00 Eröffnung durch die Bürgermeisterin* – the (female) mayor.",
+            "es": "*18:00 Eröffnung durch die Bürgermeisterin*: la alcaldesa.",
+            "it": "*18:00 Eröffnung durch die Bürgermeisterin*: la sindaca.",
+            "fr": "*18:00 Eröffnung durch die Bürgermeisterin* : la maire.",
+            "pt": "*18:00 Eröffnung durch die Bürgermeisterin*: a presidente da câmara."
+          }
+        },
+        {
+          "type": "short",
+          "question": "Bis zu welchem Tag muss man einen Flohmarktstand anmelden?",
+          "answers": [
+            "Donnerstag",
+            "bis Donnerstag",
+            "am Donnerstag",
+            "bis zum Donnerstag"
+          ],
+          "explanation": {
+            "en": "*Anmeldung für Stände bis Donnerstag im Rathaus.*",
+            "es": "*Anmeldung für Stände bis Donnerstag im Rathaus.* Hasta el jueves.",
+            "it": "*Anmeldung für Stände bis Donnerstag im Rathaus.* Entro giovedì.",
+            "fr": "*Anmeldung für Stände bis Donnerstag im Rathaus.* Jusqu'à jeudi.",
+            "pt": "*Anmeldung für Stände bis Donnerstag im Rathaus.* Até quinta-feira."
+          }
+        },
+        {
+          "type": "short",
+          "question": "Wo beginnt die Stadtführung?",
+          "answers": [
+            "am Brunnen",
+            "Brunnen",
+            "beim Brunnen",
+            "am Brunnen auf dem Marktplatz",
+            "Brunnen auf dem Marktplatz",
+            "auf dem Marktplatz am Brunnen"
+          ],
+          "explanation": {
+            "en": "*Treffpunkt am Brunnen auf dem Marktplatz* – at the fountain.",
+            "es": "*Treffpunkt am Brunnen auf dem Marktplatz*: en la fuente.",
+            "it": "*Treffpunkt am Brunnen auf dem Marktplatz*: alla fontana.",
+            "fr": "*Treffpunkt am Brunnen auf dem Marktplatz* : à la fontaine.",
+            "pt": "*Treffpunkt am Brunnen auf dem Marktplatz*: no chafariz."
+          }
+        },
+        {
+          "type": "short",
+          "question": "Für welche Veranstaltung müssen Erwachsene Eintritt bezahlen?",
+          "answers": [
+            "das Theaterstück",
+            "Theaterstück",
+            "Theater",
+            "das Theater",
+            "für das Theaterstück",
+            "für das Theater"
+          ],
+          "explanation": {
+            "en": "Everything is free *wenn nicht anders angegeben*; only the play says *Eintritt 5 €*.",
+            "es": "Todo es gratis *wenn nicht anders angegeben*; solo la obra de teatro indica *Eintritt 5 €*.",
+            "it": "Tutto è gratis *wenn nicht anders angegeben*; solo lo spettacolo teatrale indica *Eintritt 5 €*.",
+            "fr": "Tout est gratuit *wenn nicht anders angegeben* ; seule la pièce de théâtre indique *Eintritt 5 €*.",
+            "pt": "Tudo é grátis *wenn nicht anders angegeben*; só a peça de teatro indica *Eintritt 5 €*."
+          }
+        },
+        {
+          "type": "short",
+          "question": "An welchem Tag gibt es das Feuerwerk?",
+          "answers": [
+            "Samstag",
+            "am Samstag",
+            "samstags",
+            "Samstagabend",
+            "am Samstagabend"
+          ],
+          "explanation": {
+            "en": "*22:30 Feuerwerk über dem See* is listed under **Samstag**.",
+            "es": "*22:30 Feuerwerk über dem See* aparece bajo **Samstag**.",
+            "it": "*22:30 Feuerwerk über dem See* è elencato sotto **Samstag**.",
+            "fr": "*22:30 Feuerwerk über dem See* figure sous **Samstag**.",
+            "pt": "*22:30 Feuerwerk über dem See* aparece em **Samstag**."
+          }
+        },
+        {
+          "type": "short",
+          "question": "Wer bekommt das Geld aus der Tombola?",
+          "answers": [
+            "der Tierschutzverein",
+            "Tierschutzverein",
+            "den Tierschutzverein",
+            "an den Tierschutzverein"
+          ],
+          "explanation": {
+            "en": "*der Erlös geht an den Tierschutzverein* – *der Erlös* = the proceeds.",
+            "es": "*der Erlös geht an den Tierschutzverein*: *der Erlös* = lo recaudado.",
+            "it": "*der Erlös geht an den Tierschutzverein*: *der Erlös* = il ricavato.",
+            "fr": "*der Erlös geht an den Tierschutzverein* : *der Erlös* = les recettes.",
+            "pt": "*der Erlös geht an den Tierschutzverein*: *der Erlös* = a receita."
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "die Eröffnung",
+          "en": "opening",
+          "es": "inauguración",
+          "it": "apertura, inaugurazione",
+          "fr": "ouverture",
+          "pt": "abertura"
+        },
+        {
+          "de": "der Stand",
+          "en": "stall",
+          "es": "puesto",
+          "it": "bancarella",
+          "fr": "stand",
+          "pt": "banca"
+        },
+        {
+          "de": "der Erlös",
+          "en": "proceeds",
+          "es": "lo recaudado",
+          "it": "ricavato",
+          "fr": "recette, bénéfice",
+          "pt": "receita"
+        },
+        {
+          "de": "die Veranstaltung",
+          "en": "event",
+          "es": "evento, acto",
+          "it": "evento, manifestazione",
+          "fr": "manifestation, événement",
+          "pt": "evento"
+        },
+        {
+          "de": "gesperrt",
+          "en": "closed (off)",
+          "es": "cerrado, cortado",
+          "it": "chiuso, bloccato",
+          "fr": "fermé, barré",
+          "pt": "fechado, cortado"
+        }
+      ]
+    },
+    {
+      "id": "rd-022",
+      "title": {
+        "en": "Local news: a repair café",
+        "es": "Noticia local: un café de reparaciones",
+        "it": "Notizia locale: un repair café",
+        "fr": "Info locale : un repair café",
+        "pt": "Notícia local: um café de reparações"
+      },
+      "topic": "environment",
+      "difficulty": "easy",
+      "textType": "news",
+      "texts": [
+        {
+          "heading": "Kaputt? Nicht wegwerfen! Repair-Café im Bürgerhaus Rotenbach",
+          "body": "Ein Toaster, der nicht mehr warm wird, eine Hose mit Loch, ein Fahrrad mit plattem Reifen: Was viele Menschen sofort wegwerfen würden, bekommt im Bürgerhaus Rotenbach eine zweite Chance. Seit einem halben Jahr trifft sich dort jeden zweiten Samstag im Monat das Repair-Café.\n\nDie Idee ist einfach: Die Besucherinnen und Besucher bringen ihre kaputten Sachen mit und reparieren sie gemeinsam mit ehrenamtlichen Helfern. „Wir reparieren nicht für die Leute, sondern mit ihnen“, sagt Organisator Henrik Lau, ein Elektriker im Ruhestand. „Viele sind überrascht, wie einfach manche Reparaturen sind.“\n\nDie Hilfe ist kostenlos, über eine kleine Spende für Werkzeug freut sich das Team aber. Wer Ersatzteile braucht, muss diese allerdings selbst bezahlen.\n\nNicht alles lässt sich retten: Etwa jedes dritte Gerät kann das Team nicht reparieren. Smartphones nimmt es aus Sicherheitsgründen gar nicht an.\n\nWährend man wartet, gibt es Kaffee und selbst gebackenen Kuchen. Das Team sucht übrigens noch Verstärkung, vor allem Leute, die gut nähen können."
+        }
+      ],
+      "questions": [
+        {
+          "type": "tf",
+          "statement": "Das Repair-Café gibt es schon seit vielen Jahren.",
+          "correct": false,
+          "explanation": {
+            "en": "*Seit einem halben Jahr* – only for six months.",
+            "es": "*Seit einem halben Jahr*: solo desde hace seis meses.",
+            "it": "*Seit einem halben Jahr*: solo da sei mesi.",
+            "fr": "*Seit einem halben Jahr* : depuis six mois seulement.",
+            "pt": "*Seit einem halben Jahr*: só há seis meses."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Die Helfer reparieren die Sachen allein, während die Besitzer warten.",
+          "correct": false,
+          "explanation": {
+            "en": "*Wir reparieren nicht für die Leute, sondern mit ihnen* – visitors repair together with the helpers.",
+            "es": "*Wir reparieren nicht für die Leute, sondern mit ihnen*: los visitantes reparan junto con los voluntarios.",
+            "it": "*Wir reparieren nicht für die Leute, sondern mit ihnen*: i visitatori riparano insieme ai volontari.",
+            "fr": "*Wir reparieren nicht für die Leute, sondern mit ihnen* : les visiteurs réparent avec les bénévoles.",
+            "pt": "*Wir reparieren nicht für die Leute, sondern mit ihnen*: os visitantes reparam com os voluntários."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Für die Hilfe bei der Reparatur muss man nichts bezahlen.",
+          "correct": true,
+          "explanation": {
+            "en": "*Die Hilfe ist kostenlos.* A donation is welcome and spare parts cost money, but the help itself is free.",
+            "es": "*Die Hilfe ist kostenlos.* Se agradece un donativo y las piezas se pagan, pero la ayuda es gratis.",
+            "it": "*Die Hilfe ist kostenlos.* Una donazione è gradita e i pezzi si pagano, ma l'aiuto è gratis.",
+            "fr": "*Die Hilfe ist kostenlos.* Un don est bienvenu et les pièces sont payantes, mais l'aide est gratuite.",
+            "pt": "*Die Hilfe ist kostenlos.* Um donativo é bem-vindo e as peças pagam-se, mas a ajuda é grátis."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Im Repair-Café kann man auch sein Smartphone reparieren lassen.",
+          "correct": false,
+          "explanation": {
+            "en": "*Smartphones nimmt es aus Sicherheitsgründen gar nicht an.*",
+            "es": "*Smartphones nimmt es aus Sicherheitsgründen gar nicht an.* No los aceptan.",
+            "it": "*Smartphones nimmt es aus Sicherheitsgründen gar nicht an.* Non li accettano.",
+            "fr": "*Smartphones nimmt es aus Sicherheitsgründen gar nicht an.* Ils ne les acceptent pas.",
+            "pt": "*Smartphones nimmt es aus Sicherheitsgründen gar nicht an.* Não os aceitam."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Das Team sucht noch weitere Helferinnen und Helfer.",
+          "correct": true,
+          "explanation": {
+            "en": "*Das Team sucht übrigens noch Verstärkung* – *Verstärkung* = more people to help.",
+            "es": "*Das Team sucht übrigens noch Verstärkung*: *Verstärkung* = refuerzos, más gente.",
+            "it": "*Das Team sucht übrigens noch Verstärkung*: *Verstärkung* = rinforzi, altre persone.",
+            "fr": "*Das Team sucht übrigens noch Verstärkung* : *Verstärkung* = du renfort.",
+            "pt": "*Das Team sucht übrigens noch Verstärkung*: *Verstärkung* = reforços, mais pessoas."
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "wegwerfen",
+          "en": "to throw away",
+          "es": "tirar",
+          "it": "buttare via",
+          "fr": "jeter",
+          "pt": "deitar fora"
+        },
+        {
+          "de": "ehrenamtlich",
+          "en": "voluntary, unpaid",
+          "es": "voluntario",
+          "it": "volontario",
+          "fr": "bénévole",
+          "pt": "voluntário"
+        },
+        {
+          "de": "die Spende",
+          "en": "donation",
+          "es": "donativo",
+          "it": "donazione",
+          "fr": "don",
+          "pt": "donativo"
+        },
+        {
+          "de": "das Ersatzteil",
+          "en": "spare part",
+          "es": "pieza de recambio",
+          "it": "pezzo di ricambio",
+          "fr": "pièce de rechange",
+          "pt": "peça sobresselente"
+        },
+        {
+          "de": "die Verstärkung",
+          "en": "reinforcement, extra help",
+          "es": "refuerzo",
+          "it": "rinforzo",
+          "fr": "renfort",
+          "pt": "reforço"
+        },
+        {
+          "de": "nähen",
+          "en": "to sew",
+          "es": "coser",
+          "it": "cucire",
+          "fr": "coudre",
+          "pt": "costurar"
+        }
+      ]
+    },
+    {
+      "id": "rd-023",
+      "title": {
+        "en": "Instructions: booking a doctor's appointment online",
+        "es": "Instrucciones: pedir cita con el médico online",
+        "it": "Istruzioni: prenotare dal medico online",
+        "fr": "Mode d'emploi : prendre rendez-vous chez le médecin en ligne",
+        "pt": "Instruções: marcar consulta no médico online"
+      },
+      "topic": "health",
+      "difficulty": "medium",
+      "textType": "instructions",
+      "texts": [
+        {
+          "heading": "Praxis Dr. Albers und Dr. Kühn – So buchen Sie Ihren Termin online",
+          "body": "Ab sofort können Sie Termine in unserer Praxis auch online buchen. So geht's:\n\n1. Öffnen Sie auf unserer Website den Bereich „Terminbuchung“ und wählen Sie den Grund Ihres Besuchs aus, zum Beispiel „Vorsorgeuntersuchung“, „Impfung“ oder „akute Beschwerden“.\n2. Wählen Sie eine Ärztin oder einen Arzt. Wenn es Ihnen egal ist, klicken Sie auf „erster freier Termin“.\n3. Geben Sie Ihren Namen, Ihr Geburtsdatum und Ihre Krankenkasse ein. Neue Patientinnen und Patienten bringen bitte beim ersten Besuch ihre Versichertenkarte und, falls vorhanden, ältere Befunde mit.\n4. Sie erhalten eine Bestätigung per E-Mail. Bitte schauen Sie auch in Ihren Spam-Ordner.\n\nWenn Sie einen Termin nicht wahrnehmen können, sagen Sie ihn bitte spätestens 24 Stunden vorher ab – über den Link in der Bestätigung oder telefonisch. So können andere Patienten den Termin bekommen.\n\n**Bitte beachten Sie:** Bei Fieber oder starkem Husten buchen Sie bitte keinen normalen Termin, sondern rufen Sie uns an. Für diese Fälle gibt es eine eigene Sprechstunde am Nachmittag, damit sich andere Patienten im Wartezimmer nicht anstecken.\n\nRezepte für Medikamente, die Sie regelmäßig nehmen, können Sie ebenfalls online bestellen und am nächsten Werktag in der Praxis abholen. In Notfällen wählen Sie bitte immer den Notruf."
+        }
+      ],
+      "questions": [
+        {
+          "type": "mc",
+          "question": "Was macht man bei der Online-Buchung als Erstes?",
+          "options": [
+            "Man wählt den Grund für den Besuch.",
+            "Man schreibt der Praxis eine E-Mail.",
+            "Man schickt eine Kopie der Versichertenkarte."
+          ],
+          "correct": 0,
+          "explanation": {
+            "en": "Step 1: *wählen Sie den Grund Ihres Besuchs aus*.",
+            "es": "Paso 1: *wählen Sie den Grund Ihres Besuchs aus*.",
+            "it": "Passo 1: *wählen Sie den Grund Ihres Besuchs aus*.",
+            "fr": "Étape 1 : *wählen Sie den Grund Ihres Besuchs aus*.",
+            "pt": "Passo 1: *wählen Sie den Grund Ihres Besuchs aus*."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was sollen neue Patienten zum ersten Termin mitbringen?",
+          "options": [
+            "eine Bestätigung vom Arbeitgeber",
+            "ein Rezept",
+            "ihre Versichertenkarte"
+          ],
+          "correct": 2,
+          "explanation": {
+            "en": "*Neue Patientinnen und Patienten bringen bitte … ihre Versichertenkarte … mit.*",
+            "es": "*Neue Patientinnen und Patienten bringen bitte … ihre Versichertenkarte … mit.*",
+            "it": "*Neue Patientinnen und Patienten bringen bitte … ihre Versichertenkarte … mit.*",
+            "fr": "*Neue Patientinnen und Patienten bringen bitte … ihre Versichertenkarte … mit.*",
+            "pt": "*Neue Patientinnen und Patienten bringen bitte … ihre Versichertenkarte … mit.*"
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Wie kann man einen Termin absagen?",
+          "options": [
+            "nur telefonisch",
+            "über einen Link oder telefonisch",
+            "nur persönlich in der Praxis"
+          ],
+          "correct": 1,
+          "explanation": {
+            "en": "*über den Link in der Bestätigung oder telefonisch*, at least 24 hours before.",
+            "es": "*über den Link in der Bestätigung oder telefonisch*, al menos 24 horas antes.",
+            "it": "*über den Link in der Bestätigung oder telefonisch*, almeno 24 ore prima.",
+            "fr": "*über den Link in der Bestätigung oder telefonisch*, au moins 24 heures avant.",
+            "pt": "*über den Link in der Bestätigung oder telefonisch*, pelo menos 24 horas antes."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was soll man tun, wenn man Fieber hat?",
+          "options": [
+            "in der Praxis anrufen",
+            "online den ersten freien Termin buchen",
+            "direkt ins Wartezimmer kommen"
+          ],
+          "correct": 0,
+          "explanation": {
+            "en": "*Bei Fieber … buchen Sie bitte keinen normalen Termin, sondern rufen Sie uns an.*",
+            "es": "*Bei Fieber … buchen Sie bitte keinen normalen Termin, sondern rufen Sie uns an.*",
+            "it": "*Bei Fieber … buchen Sie bitte keinen normalen Termin, sondern rufen Sie uns an.*",
+            "fr": "*Bei Fieber … buchen Sie bitte keinen normalen Termin, sondern rufen Sie uns an.*",
+            "pt": "*Bei Fieber … buchen Sie bitte keinen normalen Termin, sondern rufen Sie uns an.*"
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Wann kann man ein online bestelltes Rezept abholen?",
+          "options": [
+            "sofort",
+            "nach einer Woche",
+            "am nächsten Werktag"
+          ],
+          "correct": 2,
+          "explanation": {
+            "en": "*am nächsten Werktag in der Praxis abholen* – the next working day.",
+            "es": "*am nächsten Werktag in der Praxis abholen*: el siguiente día laborable.",
+            "it": "*am nächsten Werktag in der Praxis abholen*: il giorno feriale successivo.",
+            "fr": "*am nächsten Werktag in der Praxis abholen* : le jour ouvrable suivant.",
+            "pt": "*am nächsten Werktag in der Praxis abholen*: no dia útil seguinte."
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "die Vorsorgeuntersuchung",
+          "en": "check-up",
+          "es": "revisión preventiva",
+          "it": "visita di controllo",
+          "fr": "examen de prévention",
+          "pt": "exame preventivo"
+        },
+        {
+          "de": "die Beschwerden (Pl.)",
+          "en": "symptoms, complaints",
+          "es": "molestias",
+          "it": "disturbi",
+          "fr": "troubles, symptômes",
+          "pt": "queixas, sintomas"
+        },
+        {
+          "de": "der Befund",
+          "en": "(medical) findings, results",
+          "es": "resultado, informe médico",
+          "it": "referto",
+          "fr": "résultats (d'examen)",
+          "pt": "relatório, resultado"
+        },
+        {
+          "de": "einen Termin wahrnehmen",
+          "en": "to attend an appointment",
+          "es": "acudir a una cita",
+          "it": "presentarsi a un appuntamento",
+          "fr": "honorer un rendez-vous",
+          "pt": "comparecer a uma consulta"
+        },
+        {
+          "de": "sich anstecken",
+          "en": "to catch (an illness)",
+          "es": "contagiarse",
+          "it": "contagiarsi",
+          "fr": "être contaminé",
+          "pt": "contagiar-se"
+        },
+        {
+          "de": "das Rezept",
+          "en": "prescription",
+          "es": "receta",
+          "it": "ricetta",
+          "fr": "ordonnance",
+          "pt": "receita"
+        }
+      ]
+    },
+    {
+      "id": "rd-024",
+      "title": {
+        "en": "Book review: a family novel",
+        "es": "Reseña: una novela familiar",
+        "it": "Recensione: un romanzo di famiglia",
+        "fr": "Critique : un roman familial",
+        "pt": "Crítica: um romance de família"
+      },
+      "topic": "culture",
+      "difficulty": "hard",
+      "textType": "review",
+      "texts": [
+        {
+          "heading": "Buchtipp: „Das Haus am Ende der Straße“ von Clara Feld",
+          "body": "**Worum geht es?** Die 34-jährige Lehrerin Mia erbt völlig überraschend das alte Haus ihrer Großtante in einem kleinen Dorf an der Küste. Eigentlich will sie es schnell verkaufen, denn ihr Leben findet in der Großstadt statt. Doch als sie das Haus ausräumt, findet sie auf dem Dachboden eine Kiste mit Briefen, die ihre Großtante vor sechzig Jahren geschrieben, aber nie abgeschickt hat. Mia beginnt zu lesen – und entdeckt ein Familiengeheimnis.\n\n**Mein Eindruck:** Der Roman wird abwechselnd aus Mias Sicht und in den Briefen der Großtante erzählt. Das klingt kompliziert, funktioniert aber erstaunlich gut, denn die beiden Zeitebenen sind klar getrennt. Besonders gelungen finde ich die Beschreibungen des Dorfes: Man glaubt fast, das Meer zu riechen.\n\nEin paar Schwächen hat das Buch trotzdem. Der Anfang ist recht langsam, auf den ersten fünfzig Seiten passiert wenig. Außerdem ahnt man ziemlich früh, wie die Geschichte endet. Wer einen spannenden Krimi erwartet, wird also eher enttäuscht sein.\n\n**Fazit:** Ein ruhiges, warmherziges Buch für lange Abende – ideal für alle, die Familiengeschichten mögen. Die Sprache ist einfach und klar, deshalb eignet sich der Roman auch für Menschen, die Deutsch lernen."
+        }
+      ],
+      "questions": [
+        {
+          "type": "tf",
+          "statement": "Mia möchte von Anfang an in dem Haus wohnen.",
+          "correct": false,
+          "explanation": {
+            "en": "*Eigentlich will sie es schnell verkaufen* – at first she wants to sell it.",
+            "es": "*Eigentlich will sie es schnell verkaufen*: al principio quiere venderla.",
+            "it": "*Eigentlich will sie es schnell verkaufen*: all'inizio vuole venderla.",
+            "fr": "*Eigentlich will sie es schnell verkaufen* : au départ, elle veut la vendre.",
+            "pt": "*Eigentlich will sie es schnell verkaufen*: no início quer vendê-la."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Die Briefe der Großtante sind nie bei ihren Empfängern angekommen.",
+          "correct": true,
+          "explanation": {
+            "en": "She wrote them *aber nie abgeschickt* – never sent, so nobody received them.",
+            "es": "Las escribió *aber nie abgeschickt*: nunca las envió, así que nadie las recibió.",
+            "it": "Le ha scritte *aber nie abgeschickt*: mai spedite, quindi nessuno le ha ricevute.",
+            "fr": "Elle les a écrites *aber nie abgeschickt* : jamais envoyées, donc personne ne les a reçues.",
+            "pt": "Escreveu-as *aber nie abgeschickt*: nunca as enviou, por isso ninguém as recebeu."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Die Geschichte wird nur aus der Sicht der Großtante erzählt.",
+          "correct": false,
+          "explanation": {
+            "en": "*abwechselnd aus Mias Sicht und in den Briefen der Großtante* – two alternating perspectives.",
+            "es": "*abwechselnd aus Mias Sicht und in den Briefen der Großtante*: dos perspectivas que se alternan.",
+            "it": "*abwechselnd aus Mias Sicht und in den Briefen der Großtante*: due prospettive alternate.",
+            "fr": "*abwechselnd aus Mias Sicht und in den Briefen der Großtante* : deux points de vue en alternance.",
+            "pt": "*abwechselnd aus Mias Sicht und in den Briefen der Großtante*: duas perspetivas alternadas."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Die Beschreibungen des Dorfes gefallen der Rezensentin besonders gut.",
+          "correct": true,
+          "explanation": {
+            "en": "*Besonders gelungen finde ich die Beschreibungen des Dorfes.* *gelungen* = successful, well done.",
+            "es": "*Besonders gelungen finde ich die Beschreibungen des Dorfes.* *gelungen* = logrado, conseguido.",
+            "it": "*Besonders gelungen finde ich die Beschreibungen des Dorfes.* *gelungen* = riuscito.",
+            "fr": "*Besonders gelungen finde ich die Beschreibungen des Dorfes.* *gelungen* = réussi.",
+            "pt": "*Besonders gelungen finde ich die Beschreibungen des Dorfes.* *gelungen* = conseguido, bem feito."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Laut Rezension ist das Buch von der ersten Seite an spannend.",
+          "correct": false,
+          "explanation": {
+            "en": "*Der Anfang ist recht langsam, auf den ersten fünfzig Seiten passiert wenig.*",
+            "es": "*Der Anfang ist recht langsam, auf den ersten fünfzig Seiten passiert wenig.*",
+            "it": "*Der Anfang ist recht langsam, auf den ersten fünfzig Seiten passiert wenig.*",
+            "fr": "*Der Anfang ist recht langsam, auf den ersten fünfzig Seiten passiert wenig.*",
+            "pt": "*Der Anfang ist recht langsam, auf den ersten fünfzig Seiten passiert wenig.*"
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Wem empfiehlt die Rezensentin das Buch?",
+          "options": [
+            "Leuten, die spannende Krimis suchen",
+            "nur Menschen mit Deutsch als Muttersprache",
+            "Leuten, die gern Familiengeschichten lesen"
+          ],
+          "correct": 2,
+          "explanation": {
+            "en": "*ideal für alle, die Familiengeschichten mögen*. Crime fans *wird … eher enttäuscht sein*, and it suits learners of German too.",
+            "es": "*ideal für alle, die Familiengeschichten mögen*. Los fans del género policíaco *wird … eher enttäuscht sein*, y sirve también para estudiantes de alemán.",
+            "it": "*ideal für alle, die Familiengeschichten mögen*. Chi ama i gialli *wird … eher enttäuscht sein*, e va bene anche per chi studia tedesco.",
+            "fr": "*ideal für alle, die Familiengeschichten mögen*. Les fans de polars *wird … eher enttäuscht sein*, et il convient aussi à ceux qui apprennent l'allemand.",
+            "pt": "*ideal für alle, die Familiengeschichten mögen*. Os fãs de policiais *wird … eher enttäuscht sein*, e serve também a quem aprende alemão."
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "erben",
+          "en": "to inherit",
+          "es": "heredar",
+          "it": "ereditare",
+          "fr": "hériter",
+          "pt": "herdar"
+        },
+        {
+          "de": "der Dachboden",
+          "en": "attic",
+          "es": "desván",
+          "it": "soffitta",
+          "fr": "grenier",
+          "pt": "sótão"
+        },
+        {
+          "de": "das Geheimnis",
+          "en": "secret",
+          "es": "secreto",
+          "it": "segreto",
+          "fr": "secret",
+          "pt": "segredo"
+        },
+        {
+          "de": "abwechselnd",
+          "en": "alternately",
+          "es": "alternativamente",
+          "it": "alternativamente",
+          "fr": "en alternance",
+          "pt": "alternadamente"
+        },
+        {
+          "de": "ahnen",
+          "en": "to suspect, guess",
+          "es": "intuir, sospechar",
+          "it": "intuire",
+          "fr": "deviner, se douter",
+          "pt": "adivinhar, suspeitar"
+        },
+        {
+          "de": "gelungen",
+          "en": "successful, well done",
+          "es": "logrado",
+          "it": "riuscito",
+          "fr": "réussi",
+          "pt": "conseguido"
+        }
+      ]
+    },
+    {
+      "id": "rd-025",
+      "title": {
+        "en": "Letters to the editor: a car-free town centre?",
+        "es": "Cartas al director: ¿un centro sin coches?",
+        "it": "Lettere al giornale: un centro senza auto?",
+        "fr": "Courrier des lecteurs : un centre-ville sans voitures ?",
+        "pt": "Cartas ao diretor: um centro sem carros?"
+      },
+      "topic": "mobility",
+      "difficulty": "hard",
+      "textType": "letter",
+      "texts": [
+        {
+          "heading": "Katharina S., Inhaberin eines Schuhgeschäfts",
+          "body": "Als Ladenbesitzerin sehe ich das kritisch. Schon jetzt kaufen viele Kunden lieber online ein. Wenn sie nicht mehr in der Nähe parken können, kommen noch weniger. Ich bin nicht grundsätzlich dagegen, aber nur, wenn es vorher genug Parkhäuser am Rand der Innenstadt und einen günstigen Bus ins Zentrum gibt."
+        },
+        {
+          "heading": "Ömer T., Student",
+          "body": "Endlich! Ich fahre jeden Tag mit dem Rad durch die Innenstadt, und das ist oft richtig gefährlich, weil Autos viel zu eng überholen. Andere Städte zeigen, dass autofreie Zentren lebendiger werden: Es gibt mehr Cafés mit Tischen draußen, und die Leute bleiben länger. Hoffentlich entscheidet der Stadtrat bald."
+        },
+        {
+          "heading": "Helga W., Rentnerin",
+          "body": "Ich kann nicht mehr gut laufen und bin auf mein Auto angewiesen. Wie soll ich dann zu meiner Ärztin in der Altstadt kommen? Es müsste unbedingt Ausnahmen für Menschen mit Behinderung geben. Wenn das garantiert ist, habe ich nichts gegen weniger Verkehr – die Luft wäre bestimmt besser."
+        },
+        {
+          "heading": "Martin K., Vater von drei Kindern",
+          "body": "Ich halte die ganze Diskussion für übertrieben. In unserer Innenstadt gibt es gar nicht so viel Verkehr, die meisten Autos fahren sowieso über die Umgehungsstraße. Statt viel Geld für Umbauten auszugeben, sollte die Stadt lieber die Schulen renovieren."
+        }
+      ],
+      "questions": [
+        {
+          "type": "yn",
+          "statement": "Katharina S. lehnt eine autofreie Innenstadt grundsätzlich ab.",
+          "correct": false,
+          "explanation": {
+            "en": "*Ich bin nicht grundsätzlich dagegen* – she agrees under conditions (car parks, cheap bus).",
+            "es": "*Ich bin nicht grundsätzlich dagegen*: está de acuerdo con condiciones (aparcamientos, autobús barato).",
+            "it": "*Ich bin nicht grundsätzlich dagegen*: è d'accordo a certe condizioni (parcheggi, autobus economico).",
+            "fr": "*Ich bin nicht grundsätzlich dagegen* : elle est d'accord sous conditions (parkings, bus bon marché).",
+            "pt": "*Ich bin nicht grundsätzlich dagegen*: concorda com condições (parques de estacionamento, autocarro barato)."
+          }
+        },
+        {
+          "type": "yn",
+          "statement": "Ömer T. glaubt, dass die Innenstadt ohne Autos attraktiver wird.",
+          "correct": true,
+          "explanation": {
+            "en": "*autofreie Zentren [werden] lebendiger* – more cafés, people stay longer.",
+            "es": "*autofreie Zentren [werden] lebendiger*: más cafés, la gente se queda más tiempo.",
+            "it": "*autofreie Zentren [werden] lebendiger*: più caffè, la gente resta più a lungo.",
+            "fr": "*autofreie Zentren [werden] lebendiger* : plus de cafés, les gens restent plus longtemps.",
+            "pt": "*autofreie Zentren [werden] lebendiger*: mais cafés, as pessoas ficam mais tempo."
+          }
+        },
+        {
+          "type": "yn",
+          "statement": "Ömer T. fühlt sich als Radfahrer in der Innenstadt sicher.",
+          "correct": false,
+          "explanation": {
+            "en": "*das ist oft richtig gefährlich, weil Autos viel zu eng überholen.*",
+            "es": "*das ist oft richtig gefährlich, weil Autos viel zu eng überholen.* Se siente en peligro.",
+            "it": "*das ist oft richtig gefährlich, weil Autos viel zu eng überholen.* Si sente in pericolo.",
+            "fr": "*das ist oft richtig gefährlich, weil Autos viel zu eng überholen.* Il se sent en danger.",
+            "pt": "*das ist oft richtig gefährlich, weil Autos viel zu eng überholen.* Sente-se em perigo."
+          }
+        },
+        {
+          "type": "yn",
+          "statement": "Helga W. braucht ihr Auto, um zu ihrer Ärztin zu kommen.",
+          "correct": true,
+          "explanation": {
+            "en": "*bin auf mein Auto angewiesen* (I depend on my car) – *Wie soll ich dann zu meiner Ärztin … kommen?*",
+            "es": "*bin auf mein Auto angewiesen* (dependo del coche): *Wie soll ich dann zu meiner Ärztin … kommen?*",
+            "it": "*bin auf mein Auto angewiesen* (dipendo dall'auto): *Wie soll ich dann zu meiner Ärztin … kommen?*",
+            "fr": "*bin auf mein Auto angewiesen* (je dépends de ma voiture) : *Wie soll ich dann zu meiner Ärztin … kommen?*",
+            "pt": "*bin auf mein Auto angewiesen* (dependo do carro): *Wie soll ich dann zu meiner Ärztin … kommen?*"
+          }
+        },
+        {
+          "type": "yn",
+          "statement": "Helga W. sieht in weniger Verkehr auch einen Vorteil.",
+          "correct": true,
+          "explanation": {
+            "en": "*die Luft wäre bestimmt besser* – she sees cleaner air as a benefit.",
+            "es": "*die Luft wäre bestimmt besser*: ve el aire más limpio como una ventaja.",
+            "it": "*die Luft wäre bestimmt besser*: vede l'aria più pulita come un vantaggio.",
+            "fr": "*die Luft wäre bestimmt besser* : elle voit l'air plus pur comme un avantage.",
+            "pt": "*die Luft wäre bestimmt besser*: vê o ar mais limpo como uma vantagem."
+          }
+        },
+        {
+          "type": "yn",
+          "statement": "Martin K. meint, dass es in der Innenstadt zu viel Verkehr gibt.",
+          "correct": false,
+          "explanation": {
+            "en": "*In unserer Innenstadt gibt es gar nicht so viel Verkehr* – he thinks the debate is exaggerated (*übertrieben*).",
+            "es": "*In unserer Innenstadt gibt es gar nicht so viel Verkehr*: cree que el debate es exagerado (*übertrieben*).",
+            "it": "*In unserer Innenstadt gibt es gar nicht so viel Verkehr*: pensa che il dibattito sia esagerato (*übertrieben*).",
+            "fr": "*In unserer Innenstadt gibt es gar nicht so viel Verkehr* : il trouve le débat exagéré (*übertrieben*).",
+            "pt": "*In unserer Innenstadt gibt es gar nicht so viel Verkehr*: acha o debate exagerado (*übertrieben*)."
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "grundsätzlich",
+          "en": "in principle, fundamentally",
+          "es": "por principio",
+          "it": "in linea di principio",
+          "fr": "par principe",
+          "pt": "por princípio"
+        },
+        {
+          "de": "überholen",
+          "en": "to overtake",
+          "es": "adelantar",
+          "it": "sorpassare",
+          "fr": "doubler, dépasser",
+          "pt": "ultrapassar"
+        },
+        {
+          "de": "angewiesen sein auf",
+          "en": "to depend on",
+          "es": "depender de",
+          "it": "dipendere da",
+          "fr": "dépendre de",
+          "pt": "depender de"
+        },
+        {
+          "de": "die Ausnahme",
+          "en": "exception",
+          "es": "excepción",
+          "it": "eccezione",
+          "fr": "exception",
+          "pt": "exceção"
+        },
+        {
+          "de": "übertrieben",
+          "en": "exaggerated",
+          "es": "exagerado",
+          "it": "esagerato",
+          "fr": "exagéré",
+          "pt": "exagerado"
+        },
+        {
+          "de": "die Umgehungsstraße",
+          "en": "bypass (road)",
+          "es": "carretera de circunvalación",
+          "it": "tangenziale",
+          "fr": "rocade, déviation",
+          "pt": "circular, variante"
+        }
+      ]
+    },
+    {
+      "id": "rd-026",
+      "title": {
+        "en": "Blog: a year without new clothes",
+        "es": "Blog: un año sin ropa nueva",
+        "it": "Blog: un anno senza vestiti nuovi",
+        "fr": "Blog : un an sans vêtements neufs",
+        "pt": "Blogue: um ano sem roupa nova"
+      },
+      "topic": "shopping",
+      "difficulty": "medium",
+      "textType": "blog",
+      "texts": [
+        {
+          "heading": "Ein Jahr ohne neue Kleidung – mein Experiment",
+          "body": "Letzten Januar habe ich meinen Kleiderschrank aufgemacht und festgestellt: Er ist voll, aber ich trage immer nur dieselben zehn Teile. Viele Sachen hatte ich spontan im Sonderangebot gekauft und danach kaum angezogen. Da habe ich beschlossen: Ein Jahr lang kaufe ich keine neue Kleidung mehr – nur gebrauchte.\n\nDie ersten Wochen waren ehrlich gesagt schwierig. In der Mittagspause bin ich oft ganz automatisch in die Geschäfte gegangen, nur um zu schauen. Mit der Zeit habe ich dann neue Gewohnheiten entwickelt. Mein Lieblingsort ist jetzt ein kleiner Secondhandladen in der Nähe meiner Arbeit, in dem die Kleidung nach Farben sortiert ist. Außerdem organisiere ich mit Freundinnen alle drei Monate eine Kleidertauschparty: Jede bringt Sachen mit, die sie nicht mehr trägt, und nimmt dafür etwas anderes mit nach Hause.\n\nWas ich gelernt habe? Erstens brauche ich viel weniger, als ich dachte. Zweitens habe ich eine Menge Geld gespart, obwohl das gar nicht mein Ziel war. Und drittens bin ich kreativer geworden: Eine alte Jeans habe ich zum Beispiel selbst zu einer kurzen Hose umgenäht.\n\nGanz perfekt war ich aber nicht. Unterwäsche und Sportschuhe habe ich neu gekauft – das war von Anfang an so geplant.\n\nMache ich so weiter? Ich denke schon, aber nicht mehr ganz so streng."
+        }
+      ],
+      "questions": [
+        {
+          "type": "mc",
+          "question": "Warum hat die Bloggerin das Experiment angefangen?",
+          "options": [
+            "Sie hat gemerkt, dass sie viele Sachen kaum trägt.",
+            "Sie hatte zu wenig Geld für neue Kleidung.",
+            "Ihr Kleiderschrank war zu klein."
+          ],
+          "correct": 0,
+          "explanation": {
+            "en": "*Er ist voll, aber ich trage immer nur dieselben zehn Teile.* Saving money was not her goal.",
+            "es": "*Er ist voll, aber ich trage immer nur dieselben zehn Teile.* Ahorrar no era su objetivo.",
+            "it": "*Er ist voll, aber ich trage immer nur dieselben zehn Teile.* Risparmiare non era il suo obiettivo.",
+            "fr": "*Er ist voll, aber ich trage immer nur dieselben zehn Teile.* Économiser n'était pas son but.",
+            "pt": "*Er ist voll, aber ich trage immer nur dieselben zehn Teile.* Poupar não era o objetivo dela."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was war am Anfang schwierig?",
+          "options": [
+            "gute Secondhandläden zu finden",
+            "ihre Freundinnen zu überzeugen",
+            "nicht aus Gewohnheit in Geschäfte zu gehen"
+          ],
+          "correct": 2,
+          "explanation": {
+            "en": "*In der Mittagspause bin ich oft ganz automatisch in die Geschäfte gegangen.*",
+            "es": "*In der Mittagspause bin ich oft ganz automatisch in die Geschäfte gegangen.* Por costumbre.",
+            "it": "*In der Mittagspause bin ich oft ganz automatisch in die Geschäfte gegangen.* Per abitudine.",
+            "fr": "*In der Mittagspause bin ich oft ganz automatisch in die Geschäfte gegangen.* Par habitude.",
+            "pt": "*In der Mittagspause bin ich oft ganz automatisch in die Geschäfte gegangen.* Por hábito."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was passiert bei einer Kleidertauschparty?",
+          "options": [
+            "Man verkauft alte Kleidung.",
+            "Man tauscht Kleidung, die man nicht mehr trägt.",
+            "Man näht zusammen neue Kleidung."
+          ],
+          "correct": 1,
+          "explanation": {
+            "en": "*Jede bringt Sachen mit, die sie nicht mehr trägt, und nimmt dafür etwas anderes mit* – a swap, no money.",
+            "es": "*Jede bringt Sachen mit, die sie nicht mehr trägt, und nimmt dafür etwas anderes mit*: un intercambio, sin dinero.",
+            "it": "*Jede bringt Sachen mit, die sie nicht mehr trägt, und nimmt dafür etwas anderes mit*: uno scambio, senza soldi.",
+            "fr": "*Jede bringt Sachen mit, die sie nicht mehr trägt, und nimmt dafür etwas anderes mit* : un échange, sans argent.",
+            "pt": "*Jede bringt Sachen mit, die sie nicht mehr trägt, und nimmt dafür etwas anderes mit*: uma troca, sem dinheiro."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was sagt sie über das Geld?",
+          "options": [
+            "Sie hat Geld gespart, obwohl das nicht ihr Ziel war.",
+            "Sie wollte vor allem Geld sparen.",
+            "Sie hat mehr Geld ausgegeben als früher."
+          ],
+          "correct": 0,
+          "explanation": {
+            "en": "*habe ich eine Menge Geld gespart, obwohl das gar nicht mein Ziel war.*",
+            "es": "*habe ich eine Menge Geld gespart, obwohl das gar nicht mein Ziel war.*",
+            "it": "*habe ich eine Menge Geld gespart, obwohl das gar nicht mein Ziel war.*",
+            "fr": "*habe ich eine Menge Geld gespart, obwohl das gar nicht mein Ziel war.*",
+            "pt": "*habe ich eine Menge Geld gespart, obwohl das gar nicht mein Ziel war.*"
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was hat sie mit einer alten Jeans gemacht?",
+          "options": [
+            "Sie hat sie verkauft.",
+            "Sie hat sie auf einer Party getauscht.",
+            "Sie hat daraus eine kurze Hose gemacht."
+          ],
+          "correct": 2,
+          "explanation": {
+            "en": "*Eine alte Jeans habe ich … zu einer kurzen Hose umgenäht.* *umnähen* = to alter by sewing.",
+            "es": "*Eine alte Jeans habe ich … zu einer kurzen Hose umgenäht.* *umnähen* = transformar cosiendo.",
+            "it": "*Eine alte Jeans habe ich … zu einer kurzen Hose umgenäht.* *umnähen* = trasformare cucendo.",
+            "fr": "*Eine alte Jeans habe ich … zu einer kurzen Hose umgenäht.* *umnähen* = transformer en cousant.",
+            "pt": "*Eine alte Jeans habe ich … zu einer kurzen Hose umgenäht.* *umnähen* = transformar costurando."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was hat sie in diesem Jahr neu gekauft?",
+          "options": [
+            "gar nichts",
+            "Unterwäsche und Sportschuhe",
+            "eine neue Jeans"
+          ],
+          "correct": 1,
+          "explanation": {
+            "en": "*Unterwäsche und Sportschuhe habe ich neu gekauft – das war von Anfang an so geplant.*",
+            "es": "*Unterwäsche und Sportschuhe habe ich neu gekauft – das war von Anfang an so geplant.*",
+            "it": "*Unterwäsche und Sportschuhe habe ich neu gekauft – das war von Anfang an so geplant.*",
+            "fr": "*Unterwäsche und Sportschuhe habe ich neu gekauft – das war von Anfang an so geplant.*",
+            "pt": "*Unterwäsche und Sportschuhe habe ich neu gekauft – das war von Anfang an so geplant.*"
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "feststellen",
+          "en": "to notice, realise",
+          "es": "darse cuenta, constatar",
+          "it": "accorgersi, constatare",
+          "fr": "constater",
+          "pt": "constatar"
+        },
+        {
+          "de": "das Sonderangebot",
+          "en": "special offer",
+          "es": "oferta",
+          "it": "offerta speciale",
+          "fr": "promotion",
+          "pt": "promoção"
+        },
+        {
+          "de": "gebraucht",
+          "en": "second-hand, used",
+          "es": "de segunda mano",
+          "it": "usato",
+          "fr": "d'occasion",
+          "pt": "usado, em segunda mão"
+        },
+        {
+          "de": "die Gewohnheit",
+          "en": "habit",
+          "es": "costumbre, hábito",
+          "it": "abitudine",
+          "fr": "habitude",
+          "pt": "hábito"
+        },
+        {
+          "de": "umnähen",
+          "en": "to alter (by sewing)",
+          "es": "transformar cosiendo",
+          "it": "trasformare cucendo",
+          "fr": "retoucher, transformer",
+          "pt": "transformar costurando"
+        },
+        {
+          "de": "streng",
+          "en": "strict",
+          "es": "estricto",
+          "it": "severo, rigido",
+          "fr": "strict",
+          "pt": "rigoroso"
+        }
+      ]
+    },
+    {
+      "id": "rd-027",
+      "title": {
+        "en": "Email: a neighbour asks for help",
+        "es": "Email: una vecina pide ayuda",
+        "it": "E-mail: una vicina chiede aiuto",
+        "fr": "E-mail : une voisine demande de l'aide",
+        "pt": "E-mail: uma vizinha pede ajuda"
+      },
+      "topic": "neighbours",
+      "difficulty": "easy",
+      "textType": "email",
+      "texts": [
+        {
+          "heading": "Betreff: Kleine Bitte während meines Urlaubs",
+          "body": "Hallo Luca,\n\nich hoffe, es geht dir und deiner Familie gut! Ich habe eine Bitte: Ab Freitag besuche ich zwei Wochen lang meine Schwester in Kanada. Könntest du in dieser Zeit ab und zu nach meiner Wohnung schauen?\n\nEs wäre toll, wenn du zweimal pro Woche meine Pflanzen gießen könntest. Die großen im Wohnzimmer brauchen viel Wasser, der Kaktus in der Küche gar keins. Außerdem wäre es super, wenn du meinen Briefkasten leerst, damit er nicht überquillt. Die Post kannst du einfach auf den Küchentisch legen.\n\nDen Schlüssel bringe ich dir am Donnerstagabend vorbei, wenn du nichts dagegen hast. Ich klingle so gegen sieben bei dir. Um meinen Kater Moritz musst du dich nicht kümmern, er wohnt in der Zeit bei meiner Tochter.\n\nAls kleines Dankeschön bringe ich dir natürlich etwas Leckeres mit! Falls es dir nicht passt, sag es mir bitte ehrlich, dann frage ich Frau Becker aus dem Erdgeschoss.\n\nViele Grüße\nRenate (2. Stock)"
+        }
+      ],
+      "questions": [
+        {
+          "type": "short",
+          "question": "Wie lange ist Renate weg?",
+          "answers": [
+            "zwei Wochen",
+            "2 Wochen",
+            "14 Tage",
+            "vierzehn Tage",
+            "für zwei Wochen",
+            "für 2 Wochen"
+          ],
+          "explanation": {
+            "en": "*Ab Freitag besuche ich zwei Wochen lang meine Schwester.*",
+            "es": "*Ab Freitag besuche ich zwei Wochen lang meine Schwester.* Dos semanas.",
+            "it": "*Ab Freitag besuche ich zwei Wochen lang meine Schwester.* Due settimane.",
+            "fr": "*Ab Freitag besuche ich zwei Wochen lang meine Schwester.* Deux semaines.",
+            "pt": "*Ab Freitag besuche ich zwei Wochen lang meine Schwester.* Duas semanas."
+          }
+        },
+        {
+          "type": "short",
+          "question": "Wie oft soll Luca die Pflanzen gießen?",
+          "answers": [
+            "zweimal pro Woche",
+            "zweimal in der Woche",
+            "zweimal die Woche",
+            "2-mal pro Woche",
+            "2 mal pro Woche",
+            "zweimal wöchentlich",
+            "zweimal"
+          ],
+          "explanation": {
+            "en": "*wenn du zweimal pro Woche meine Pflanzen gießen könntest.*",
+            "es": "*wenn du zweimal pro Woche meine Pflanzen gießen könntest.* Dos veces por semana.",
+            "it": "*wenn du zweimal pro Woche meine Pflanzen gießen könntest.* Due volte alla settimana.",
+            "fr": "*wenn du zweimal pro Woche meine Pflanzen gießen könntest.* Deux fois par semaine.",
+            "pt": "*wenn du zweimal pro Woche meine Pflanzen gießen könntest.* Duas vezes por semana."
+          }
+        },
+        {
+          "type": "short",
+          "question": "Welche Pflanze braucht kein Wasser?",
+          "answers": [
+            "der Kaktus",
+            "Kaktus",
+            "den Kaktus",
+            "der Kaktus in der Küche"
+          ],
+          "explanation": {
+            "en": "*der Kaktus in der Küche gar keins* – *keins* = kein Wasser.",
+            "es": "*der Kaktus in der Küche gar keins*: *keins* = nada de agua.",
+            "it": "*der Kaktus in der Küche gar keins*: *keins* = niente acqua.",
+            "fr": "*der Kaktus in der Küche gar keins* : *keins* = pas d'eau du tout.",
+            "pt": "*der Kaktus in der Küche gar keins*: *keins* = nenhuma água."
+          }
+        },
+        {
+          "type": "short",
+          "question": "Wohin soll Luca die Post legen?",
+          "answers": [
+            "auf den Küchentisch",
+            "Küchentisch",
+            "auf den Tisch in der Küche",
+            "den Küchentisch"
+          ],
+          "explanation": {
+            "en": "*Die Post kannst du einfach auf den Küchentisch legen.* (*legen* + accusative: *auf den*)",
+            "es": "*Die Post kannst du einfach auf den Küchentisch legen.* (*legen* + acusativo: *auf den*)",
+            "it": "*Die Post kannst du einfach auf den Küchentisch legen.* (*legen* + accusativo: *auf den*)",
+            "fr": "*Die Post kannst du einfach auf den Küchentisch legen.* (*legen* + accusatif : *auf den*)",
+            "pt": "*Die Post kannst du einfach auf den Küchentisch legen.* (*legen* + acusativo: *auf den*)"
+          }
+        },
+        {
+          "type": "short",
+          "question": "Wer kümmert sich um den Kater?",
+          "answers": [
+            "Renates Tochter",
+            "ihre Tochter",
+            "die Tochter",
+            "Tochter",
+            "die Tochter von Renate"
+          ],
+          "explanation": {
+            "en": "*er wohnt in der Zeit bei meiner Tochter* – Renate's daughter, not Luca.",
+            "es": "*er wohnt in der Zeit bei meiner Tochter*: la hija de Renate, no Luca.",
+            "it": "*er wohnt in der Zeit bei meiner Tochter*: la figlia di Renate, non Luca.",
+            "fr": "*er wohnt in der Zeit bei meiner Tochter* : la fille de Renate, pas Luca.",
+            "pt": "*er wohnt in der Zeit bei meiner Tochter*: a filha da Renate, não o Luca."
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "gießen",
+          "en": "to water (plants)",
+          "es": "regar",
+          "it": "annaffiare",
+          "fr": "arroser",
+          "pt": "regar"
+        },
+        {
+          "de": "überquellen",
+          "en": "to overflow",
+          "es": "desbordarse",
+          "it": "traboccare",
+          "fr": "déborder",
+          "pt": "transbordar"
+        },
+        {
+          "de": "sich kümmern um",
+          "en": "to take care of",
+          "es": "ocuparse de",
+          "it": "occuparsi di",
+          "fr": "s'occuper de",
+          "pt": "cuidar de"
+        },
+        {
+          "de": "passen (+ Dat.)",
+          "en": "to suit, be convenient",
+          "es": "venir bien",
+          "it": "andare bene",
+          "fr": "convenir",
+          "pt": "dar jeito"
+        },
+        {
+          "de": "das Dankeschön",
+          "en": "small thank-you",
+          "es": "detalle de agradecimiento",
+          "it": "pensierino di ringraziamento",
+          "fr": "petit remerciement",
+          "pt": "agradecimento"
+        }
+      ]
+    },
+    {
+      "id": "rd-028",
+      "title": {
+        "en": "Article: volunteers in sports clubs",
+        "es": "Artículo: voluntarios en los clubes deportivos",
+        "it": "Articolo: volontari nelle società sportive",
+        "fr": "Article : les bénévoles des clubs de sport",
+        "pt": "Artigo: voluntários nos clubes desportivos"
+      },
+      "topic": "sport",
+      "difficulty": "hard",
+      "textType": "article",
+      "texts": [
+        {
+          "heading": "Ohne sie läuft nichts: Ehrenamtliche im Sportverein",
+          "body": "Wer am Samstagmorgen über einen Sportplatz geht, sieht sie überall: Menschen, die Kinder trainieren, Würstchen verkaufen, Linien auf den Rasen malen oder an der Kasse sitzen. Die meisten von ihnen bekommen dafür kein Geld. Ohne diese Ehrenamtlichen könnten viele Vereine ihr Angebot nicht aufrechterhalten.\n\nAllerdings wird es immer schwieriger, Freiwillige zu finden. Viele Menschen haben wegen Beruf und Familie wenig freie Zeit und möchten sich nicht für viele Jahre fest verpflichten. Früher war es normal, dass jemand zwanzig Jahre lang die Kasse des Vereins führte. Heute engagieren sich die Leute lieber für ein bestimmtes Projekt, zum Beispiel für ein Turnier oder eine Feier.\n\nEinige Vereine haben darauf reagiert. Der TSV Hohenbrück bietet zum Beispiel sogenannte Mitmach-Pakete an: Wer helfen möchte, trägt sich online für einzelne Aufgaben ein, etwa für zwei Stunden Kuchenverkauf. Andere Vereine bezahlen ihren Trainerinnen und Trainern eine Fortbildung oder laden alle Helfer einmal im Jahr zu einem Dankeschön-Abend ein.\n\nFür die Helfer selbst lohnt sich das Engagement oft mehr, als sie erwartet haben. Viele berichten, dass sie neue Freunde gefunden und Fähigkeiten gelernt haben, die ihnen auch im Beruf nützen, etwa Organisation oder den Umgang mit Konflikten. Jugendliche können sich ihr Ehrenamt außerdem schriftlich bestätigen lassen – das macht sich gut in einer Bewerbung.\n\nFachleute sind sich einig: Das Ehrenamt hat Zukunft, aber nur, wenn die Vereine flexibler werden."
+        }
+      ],
+      "questions": [
+        {
+          "type": "tf",
+          "statement": "Die meisten Helfer im Sportverein bekommen Geld für ihre Arbeit.",
+          "correct": false,
+          "explanation": {
+            "en": "*Die meisten von ihnen bekommen dafür kein Geld.*",
+            "es": "*Die meisten von ihnen bekommen dafür kein Geld.* La mayoría no cobra.",
+            "it": "*Die meisten von ihnen bekommen dafür kein Geld.* La maggior parte non è pagata.",
+            "fr": "*Die meisten von ihnen bekommen dafür kein Geld.* La plupart ne sont pas payés.",
+            "pt": "*Die meisten von ihnen bekommen dafür kein Geld.* A maioria não recebe dinheiro."
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Viele Menschen wollen sich heute nicht mehr für lange Zeit an eine Aufgabe binden.",
+          "correct": true,
+          "explanation": {
+            "en": "*möchten sich nicht für viele Jahre fest verpflichten* – they prefer single projects.",
+            "es": "*möchten sich nicht für viele Jahre fest verpflichten*: prefieren proyectos concretos.",
+            "it": "*möchten sich nicht für viele Jahre fest verpflichten*: preferiscono progetti singoli.",
+            "fr": "*möchten sich nicht für viele Jahre fest verpflichten* : ils préfèrent des projets ponctuels.",
+            "pt": "*möchten sich nicht für viele Jahre fest verpflichten*: preferem projetos pontuais."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was ist ein „Mitmach-Paket“?",
+          "options": [
+            "ein Sportkurs für neue Mitglieder",
+            "ein Geschenk für die Helfer",
+            "eine Möglichkeit, einzelne kurze Aufgaben zu übernehmen"
+          ],
+          "correct": 2,
+          "explanation": {
+            "en": "*Wer helfen möchte, trägt sich online für einzelne Aufgaben ein, etwa für zwei Stunden Kuchenverkauf.*",
+            "es": "*Wer helfen möchte, trägt sich online für einzelne Aufgaben ein, etwa für zwei Stunden Kuchenverkauf.*",
+            "it": "*Wer helfen möchte, trägt sich online für einzelne Aufgaben ein, etwa für zwei Stunden Kuchenverkauf.*",
+            "fr": "*Wer helfen möchte, trägt sich online für einzelne Aufgaben ein, etwa für zwei Stunden Kuchenverkauf.*",
+            "pt": "*Wer helfen möchte, trägt sich online für einzelne Aufgaben ein, etwa für zwei Stunden Kuchenverkauf.*"
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Welchen Vorteil haben die Helfer laut Text?",
+          "options": [
+            "Sie bekommen kostenlos Sportkleidung.",
+            "Sie lernen Dinge, die auch im Beruf nützlich sind.",
+            "Sie müssen keinen Mitgliedsbeitrag zahlen."
+          ],
+          "correct": 1,
+          "explanation": {
+            "en": "*Fähigkeiten …, die ihnen auch im Beruf nützen, etwa Organisation oder den Umgang mit Konflikten.*",
+            "es": "*Fähigkeiten …, die ihnen auch im Beruf nützen, etwa Organisation oder den Umgang mit Konflikten.*",
+            "it": "*Fähigkeiten …, die ihnen auch im Beruf nützen, etwa Organisation oder den Umgang mit Konflikten.*",
+            "fr": "*Fähigkeiten …, die ihnen auch im Beruf nützen, etwa Organisation oder den Umgang mit Konflikten.*",
+            "pt": "*Fähigkeiten …, die ihnen auch im Beruf nützen, etwa Organisation oder den Umgang mit Konflikten.*"
+          }
+        },
+        {
+          "type": "tf",
+          "statement": "Jugendliche können eine schriftliche Bestätigung für ihr Ehrenamt bekommen.",
+          "correct": true,
+          "explanation": {
+            "en": "*Jugendliche können sich ihr Ehrenamt außerdem schriftlich bestätigen lassen* – useful for job applications.",
+            "es": "*Jugendliche können sich ihr Ehrenamt außerdem schriftlich bestätigen lassen*: útil para buscar trabajo.",
+            "it": "*Jugendliche können sich ihr Ehrenamt außerdem schriftlich bestätigen lassen*: utile per le candidature.",
+            "fr": "*Jugendliche können sich ihr Ehrenamt außerdem schriftlich bestätigen lassen* : utile pour postuler.",
+            "pt": "*Jugendliche können sich ihr Ehrenamt außerdem schriftlich bestätigen lassen*: útil para candidaturas."
+          }
+        },
+        {
+          "type": "mc",
+          "question": "Was meinen die Fachleute?",
+          "options": [
+            "Die Vereine müssen flexibler werden.",
+            "Das Ehrenamt wird bald verschwinden.",
+            "Die Vereine sollten alle Helfer bezahlen."
+          ],
+          "correct": 0,
+          "explanation": {
+            "en": "*Das Ehrenamt hat Zukunft, aber nur, wenn die Vereine flexibler werden.*",
+            "es": "*Das Ehrenamt hat Zukunft, aber nur, wenn die Vereine flexibler werden.*",
+            "it": "*Das Ehrenamt hat Zukunft, aber nur, wenn die Vereine flexibler werden.*",
+            "fr": "*Das Ehrenamt hat Zukunft, aber nur, wenn die Vereine flexibler werden.*",
+            "pt": "*Das Ehrenamt hat Zukunft, aber nur, wenn die Vereine flexibler werden.*"
+          }
+        }
+      ],
+      "glossary": [
+        {
+          "de": "das Ehrenamt",
+          "en": "voluntary work",
+          "es": "voluntariado",
+          "it": "volontariato",
+          "fr": "bénévolat",
+          "pt": "voluntariado"
+        },
+        {
+          "de": "aufrechterhalten",
+          "en": "to maintain, keep up",
+          "es": "mantener",
+          "it": "mantenere",
+          "fr": "maintenir",
+          "pt": "manter"
+        },
+        {
+          "de": "sich verpflichten",
+          "en": "to commit oneself",
+          "es": "comprometerse",
+          "it": "impegnarsi",
+          "fr": "s'engager",
+          "pt": "comprometer-se"
+        },
+        {
+          "de": "sich engagieren",
+          "en": "to get involved",
+          "es": "implicarse",
+          "it": "impegnarsi",
+          "fr": "s'investir",
+          "pt": "envolver-se"
+        },
+        {
+          "de": "bestätigen",
+          "en": "to confirm, certify",
+          "es": "confirmar, certificar",
+          "it": "confermare, certificare",
+          "fr": "confirmer, attester",
+          "pt": "confirmar, certificar"
+        },
+        {
+          "de": "sich einig sein",
+          "en": "to agree",
+          "es": "estar de acuerdo",
+          "it": "essere d'accordo",
+          "fr": "être d'accord",
+          "pt": "estar de acordo"
         }
       ]
     }

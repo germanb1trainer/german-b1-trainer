@@ -198,6 +198,26 @@ label.field { display: flex; flex-direction: column; gap: 4px; font-size: .78rem
 .player-status { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .main-audio { width: 100%; margin: 4px 0 6px; }
 #lSource:empty { display: none; }
+
+/* ---------- Reading ---------- */
+#rdMain > .card:first-child { border-top: 0; padding-top: 0; }
+.rd-texts { margin-top: 14px; display: flex; flex-direction: column; gap: 14px; }
+.rd-text { font-family: var(--font-read); font-size: 1.08rem; line-height: 1.65; padding: 14px 16px; background: var(--panel-2); border-radius: var(--radius); }
+.rd-text h4 { font-family: var(--font); font-size: 1rem; margin-bottom: .6rem; }
+.rd-text p:last-child { margin-bottom: 0; }
+.rd-text.labeled { position: relative; padding-left: 52px; }
+.rd-label { position: absolute; left: 14px; top: 14px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--panel); font-family: var(--font); font-weight: 700; font-size: .9rem; display: flex; align-items: center; justify-content: center; }
+.rd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rd-grid .rd-text { font-size: 1rem; }
+.rd-glossary summary { cursor: pointer; list-style: none; }
+.rd-glossary summary::-webkit-details-marker { display: none; }
+.rd-glossary summary h3 { display: inline; }
+.rd-glossary summary::before { content: "▸ "; color: var(--muted); }
+.rd-glossary[open] summary::before { content: "▾ "; }
+.rd-glossary dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 12px 0 0; }
+.rd-glossary dt { font-family: var(--font-read); font-weight: 600; }
+.rd-glossary dd { margin: 0; color: var(--muted); }
+.rd-match .btn { min-width: 2.6rem; justify-content: center; }
 .question { padding: 16px 0; border-top: 1px solid var(--line); }
 .question:first-child { border-top: 0; padding-top: 4px; }
 .q-text { font-family: var(--font-read); font-size: 1.12rem; margin-bottom: 10px; }
@@ -350,6 +370,9 @@ table.stats th { color: var(--muted); font-weight: 600; font-size: .72rem; text-
 
   /* Listening & writing */
   .two-col, .write-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .rd-grid { grid-template-columns: minmax(0, 1fr); }
+  .rd-glossary dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .rd-glossary dd { margin-bottom: 8px; }
   .item-btn { min-height: 48px; }
   .player { flex-direction: column; align-items: stretch; }
   .player .grp { flex-wrap: wrap; }
@@ -359,6 +382,8 @@ table.stats th { color: var(--muted); font-weight: 600; font-size: .72rem; text-
   #lFileRate { flex: 1; }
   .q-opts { flex-direction: column; }
   .q-opts .btn { width: 100%; justify-content: flex-start; }
+  .q-opts.rd-match { flex-direction: row; }
+  .q-opts.rd-match .btn { width: auto; justify-content: center; }
   .task-tabs { flex-direction: column; gap: 0; border-bottom: 0; }
   .task-tabs .btn { width: 100%; justify-content: flex-start; border-bottom: 1px solid var(--line); border-left: 2px solid transparent; padding-left: 10px; }
   .task-tabs .btn.on { border-bottom-color: var(--line); border-left-color: var(--text); }

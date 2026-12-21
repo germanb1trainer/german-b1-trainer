@@ -15,7 +15,7 @@ const LANGS = [
 const I18N = {
   en: {
     "nav.grammar": "Grammar & Vocabulary", "nav.listening": "Listening", "nav.writing": "Writing", "nav.resources": "Resources & Videos", "nav.progress": "Progress", "nav.settings": "Settings",
-    "top.overall": "Overall", "top.overallTip": "Overall progress: grammar exercises currently correct + listening tasks completed + writing tasks within the word range", "menu.open": "Open menu",
+    "top.overall": "Overall", "top.overallTip": "Overall progress: grammar exercises currently correct + listening and reading tasks completed + writing tasks within the word range", "menu.open": "Open menu",
     "diff.easy": "easy", "diff.medium": "medium", "diff.hard": "hard", "diff.all": "All levels",
     "type.gap": "Fill in the gap", "type.decl": "Declension", "type.mc": "Multiple choice", "type.order": "Word order",
     "instr.gap": "Type the missing word(s). Press Enter to check.",
@@ -73,9 +73,9 @@ const I18N = {
     "s.intro": "Language, appearance and your saved data.", "s.lang": "Language of the interface and explanations",
     "s.langNote": "Exercises, audio and model texts always stay in German. Explanations appear in your language when the database has a translation; otherwise they are shown in English.",
     "s.theme": "Appearance", "s.light": "Light", "s.dark": "Dark", "s.system": "System",
-    "s.data": "Your data", "s.dataNote": "Progress is saved automatically in this browser. Export a backup regularly: it contains grammar stats, listening scores, writing drafts and checklist ticks.",
+    "s.data": "Your data", "s.dataNote": "Progress is saved automatically in this browser. Export a backup regularly: it contains grammar stats, listening and reading scores, writing drafts and checklist ticks.",
     "s.export": "⤓ Export progress (JSON)", "s.import": "⤒ Import progress (JSON)", "s.resetG": "Reset grammar stats only", "s.resetAll": "↺ Reset all statistics",
-    "s.db": "Database: {g} grammar items · {l} listening · {w} writing · {r} resource topics.", "s.langSaved": "Language saved.",
+    "s.db": "Database: {g} grammar items · {l} listening · {rd} reading · {w} writing · {r} resource topics.", "s.langSaved": "Language saved.",
     "s.legal": "Legal & Privacy", "s.privacyShort": "No account, no tracking, no analytics, no ads. Your progress is saved only on this device; nobody else can see it.", "s.lp.privacy": "Privacy Policy", "s.lp.terms": "Terms of Use", "s.lp.imprint": "Legal Notice", "s.lp.notices": "Trademarks & content", "s.lp.licenses": "Third-party licences", "s.lp.langNote": "The legal documents are available in English and Spanish.", "s.legalText": "Independent study tool. It is not affiliated with, sponsored or endorsed by the Goethe-Institut, telc, ÖSD, the Escuelas Oficiales de Idiomas (EOI) or any of the YouTube channels linked. Exam and channel names are used only to describe the exam format and public YouTube searches. No official logos, exam papers or videos are used or copied: all exercises, dialogues and model texts were written for this app, and the listening audio uses synthetic voices. Using the app does not guarantee passing any exam.",
     "app.dataMissing": "The exercises could not be loaded. Keep the data/ folder (data/exercises.js) next to this HTML file and reload the page.",
     "topic.subordinate-clauses": "Grammar: Subordinate clauses & connectors", "topic.adjective-endings": "Grammar: Adjective endings & articles", "topic.prepositions-cases": "Grammar: Prepositions & cases",
@@ -87,7 +87,52 @@ const I18N = {
     "topic.home": "Home", "topic.free-time": "Free time", "topic.health": "Health",
     "topic.shopping": "Shopping", "topic.travel": "Travel", "topic.mobility": "Mobility",
     "topic.work": "Work",
-    "d.exported": "Progress exported.", "d.confirmReset": "Reset ALL statistics, listening scores and writing drafts? This cannot be undone (export first if unsure).",
+    "nav.reading": "Reading",
+    "rd.intro": "Original B1 reading texts. Read, answer every question, then check: each answer comes with a short explanation and the key words.",
+    "rd.questions": "Questions",
+    "rd.check": "Check answers",
+    "rd.tryAgain": "Try again",
+    "rd.score": "Score: {s} / {n}",
+    "rd.answerAll": "Answer all questions first ({n} left).",
+    "rd.best": "Best: {b}/{n}",
+    "rd.notDone": "Not done",
+    "rd.attemptsBest": "Attempts: {a} · best {b}/{n}",
+    "rd.none": "No reading items yet.",
+    "rd.words": "≈ {n} words",
+    "rd.glossary": "Key words",
+    "rd.yes": "Yes (ja)",
+    "rd.no": "No (nein)",
+    "rd.noMatch": "0 – no ad fits",
+    "rd.shortPh": "Short answer in German…",
+    "rd.task.tf": "Read the text. Are the statements true (richtig) or false (falsch)?",
+    "rd.task.yn": "Read the opinions. Choose yes (ja) or no (nein) for each statement.",
+    "rd.task.mc": "Read the text and choose the right answer for each question.",
+    "rd.task.match": "Read the ads. Which ad fits each person? Use each ad only once. If no ad fits, choose 0.",
+    "rd.task.short": "Answer in German with one word or a short phrase. Small slips with capital letters or umlauts are accepted.",
+    "rtype.blog": "Blog post",
+    "rtype.news": "Local news",
+    "rtype.ads": "Classified ads",
+    "rtype.rules": "Rules",
+    "rtype.email": "Email",
+    "rtype.brochure": "Brochure",
+    "rtype.forum": "Forum",
+    "rtype.instructions": "Instructions",
+    "rtype.programme": "Programme",
+    "rtype.review": "Review",
+    "rtype.article": "Article",
+    "rtype.letter": "Letter to the editor",
+    "rtype.notice": "Notice",
+    "rtype.diary": "Diary",
+    "rtype.info": "Information",
+    "topic.studies": "Studies & courses",
+    "topic.culture": "Culture",
+    "topic.environment": "Environment",
+    "topic.neighbours": "Neighbours",
+    "topic.family": "Family",
+    "topic.technology": "Technology",
+    "topic.sport": "Sport",
+    "p.rDone": "Reading completed",
+    "d.exported": "Progress exported.", "d.confirmReset": "Reset ALL statistics, listening and reading scores and writing drafts? This cannot be undone (export first if unsure).",
     "d.resetDone": "All statistics reset.", "d.confirmResetG": "Reset grammar statistics only?", "d.resetGDone": "Grammar statistics reset.",
     "d.tooLarge": "The file is too large (max. 2 MB).", "d.badFile": "This file does not look like a German B1 Trainer export.", "d.confirmImport": "Replace your current progress with the imported file?",
     "d.imported": "Progress imported.", "d.importFailed": "Import failed: {e}", "d.readFail": "Could not read the file.",
@@ -95,7 +140,7 @@ const I18N = {
   },
   es: {
     "nav.grammar": "Gramática y vocabulario", "nav.listening": "Comprensión auditiva", "nav.writing": "Expresión escrita", "nav.resources": "Recursos y vídeos", "nav.progress": "Progreso", "nav.settings": "Ajustes",
-    "top.overall": "Total", "top.overallTip": "Progreso total: ejercicios de gramática correctos + audios completados + redacciones dentro del rango de palabras", "menu.open": "Abrir menú",
+    "top.overall": "Total", "top.overallTip": "Progreso total: ejercicios de gramática correctos + audios y lecturas completados + redacciones dentro del rango de palabras", "menu.open": "Abrir menú",
     "diff.easy": "fácil", "diff.medium": "medio", "diff.hard": "difícil", "diff.all": "Todos los niveles",
     "type.gap": "Rellenar el hueco", "type.decl": "Declinación", "type.mc": "Opción múltiple", "type.order": "Orden de palabras",
     "instr.gap": "Escribe la(s) palabra(s) que faltan. Pulsa Enter para comprobar.",
@@ -153,9 +198,9 @@ const I18N = {
     "s.intro": "Idioma, apariencia y tus datos guardados.", "s.lang": "Idioma de la interfaz y de las explicaciones",
     "s.langNote": "Los ejercicios, los audios y los textos modelo siempre están en alemán. Las explicaciones aparecen en tu idioma cuando la base de datos tiene traducción; si no, se muestran en inglés.",
     "s.theme": "Apariencia", "s.light": "Claro", "s.dark": "Oscuro", "s.system": "Sistema",
-    "s.data": "Tus datos", "s.dataNote": "El progreso se guarda automáticamente en este navegador. Exporta una copia de seguridad con regularidad: incluye estadísticas de gramática, puntuaciones de audios, borradores y marcas de las listas.",
+    "s.data": "Tus datos", "s.dataNote": "El progreso se guarda automáticamente en este navegador. Exporta una copia de seguridad con regularidad: incluye estadísticas de gramática, puntuaciones de audios y lecturas, borradores y marcas de las listas.",
     "s.export": "⤓ Exportar progreso (JSON)", "s.import": "⤒ Importar progreso (JSON)", "s.resetG": "Reiniciar solo gramática", "s.resetAll": "↺ Reiniciar todas las estadísticas",
-    "s.db": "Base de datos: {g} ejercicios de gramática · {l} audios · {w} redacciones · {r} temas de recursos.", "s.langSaved": "Idioma guardado.",
+    "s.db": "Base de datos: {g} ejercicios de gramática · {l} audios · {rd} lecturas · {w} redacciones · {r} temas de recursos.", "s.langSaved": "Idioma guardado.",
     "s.legal": "Legal y privacidad", "s.privacyShort": "Sin cuenta, sin seguimiento, sin analítica, sin anuncios. Tu progreso se guarda solo en este dispositivo; nadie más puede verlo.", "s.lp.privacy": "Política de Privacidad", "s.lp.terms": "Términos de Uso", "s.lp.imprint": "Aviso legal", "s.lp.notices": "Marcas y contenido", "s.lp.licenses": "Licencias de terceros", "s.lp.langNote": "Los documentos legales están disponibles en inglés y en español.", "s.legalText": "Herramienta de estudio independiente. No está afiliada, patrocinada ni avalada por el Goethe-Institut, telc, ÖSD, las Escuelas Oficiales de Idiomas (EOI) ni ninguno de los canales de YouTube enlazados. Los nombres de exámenes y canales solo se usan para describir el formato del examen y búsquedas públicas de YouTube. No se usan ni se copian logotipos oficiales, exámenes ni vídeos: todos los ejercicios, diálogos y textos modelo se han escrito para esta app, y los audios usan voces sintéticas. Usar la app no garantiza aprobar ningún examen.",
     "app.dataMissing": "No se han podido cargar los ejercicios. Deja la carpeta data/ (data/exercises.js) junto a este archivo HTML y recarga la página.",
     "topic.subordinate-clauses": "Gramática: Oraciones subordinadas y conectores", "topic.adjective-endings": "Gramática: Terminaciones de adjetivos y artículos", "topic.prepositions-cases": "Gramática: Preposiciones y casos",
@@ -167,6 +212,51 @@ const I18N = {
     "topic.home": "Casa", "topic.free-time": "Tiempo libre", "topic.health": "Salud",
     "topic.shopping": "Compras", "topic.travel": "Viajes", "topic.mobility": "Movilidad",
     "topic.work": "Trabajo",
+    "nav.reading": "Comprensión lectora",
+    "rd.intro": "Textos de lectura B1 originales. Lee, responde a todas las preguntas y corrige: cada respuesta incluye una breve explicación y las palabras clave.",
+    "rd.questions": "Preguntas",
+    "rd.check": "Corregir respuestas",
+    "rd.tryAgain": "Volver a intentarlo",
+    "rd.score": "Puntuación: {s} / {n}",
+    "rd.answerAll": "Responde primero a todas las preguntas (faltan {n}).",
+    "rd.best": "Mejor: {b}/{n}",
+    "rd.notDone": "Sin hacer",
+    "rd.attemptsBest": "Intentos: {a} · mejor {b}/{n}",
+    "rd.none": "Todavía no hay textos de lectura.",
+    "rd.words": "≈ {n} palabras",
+    "rd.glossary": "Palabras clave",
+    "rd.yes": "Sí (ja)",
+    "rd.no": "No (nein)",
+    "rd.noMatch": "0 – ningún anuncio",
+    "rd.shortPh": "Respuesta corta en alemán…",
+    "rd.task.tf": "Lee el texto. ¿Las afirmaciones son verdaderas (richtig) o falsas (falsch)?",
+    "rd.task.yn": "Lee las opiniones. Elige sí (ja) o no (nein) para cada afirmación.",
+    "rd.task.mc": "Lee el texto y elige la respuesta correcta para cada pregunta.",
+    "rd.task.match": "Lee los anuncios. ¿Qué anuncio corresponde a cada persona? Usa cada anuncio una sola vez. Si ninguno encaja, elige 0.",
+    "rd.task.short": "Responde en alemán con una palabra o una frase corta. Se aceptan pequeños fallos de mayúsculas o diéresis.",
+    "rtype.blog": "Entrada de blog",
+    "rtype.news": "Noticia local",
+    "rtype.ads": "Anuncios",
+    "rtype.rules": "Normas",
+    "rtype.email": "Email",
+    "rtype.brochure": "Folleto",
+    "rtype.forum": "Foro",
+    "rtype.instructions": "Instrucciones",
+    "rtype.programme": "Programa",
+    "rtype.review": "Reseña",
+    "rtype.article": "Artículo",
+    "rtype.letter": "Carta al director",
+    "rtype.notice": "Aviso",
+    "rtype.diary": "Diario",
+    "rtype.info": "Información",
+    "topic.studies": "Estudios y cursos",
+    "topic.culture": "Cultura",
+    "topic.environment": "Medio ambiente",
+    "topic.neighbours": "Vecinos",
+    "topic.family": "Familia",
+    "topic.technology": "Tecnología",
+    "topic.sport": "Deporte",
+    "p.rDone": "Lecturas completadas",
     "d.exported": "Progreso exportado.", "d.confirmReset": "¿Reiniciar TODAS las estadísticas, puntuaciones y borradores? No se puede deshacer (exporta antes si tienes dudas).",
     "d.resetDone": "Estadísticas reiniciadas.", "d.confirmResetG": "¿Reiniciar solo las estadísticas de gramática?", "d.resetGDone": "Estadísticas de gramática reiniciadas.",
     "d.tooLarge": "El archivo es demasiado grande (máx. 2 MB).", "d.badFile": "Este archivo no parece una exportación de German B1 Trainer.", "d.confirmImport": "¿Sustituir tu progreso actual por el archivo importado?",
@@ -175,7 +265,7 @@ const I18N = {
   },
   it: {
     "nav.grammar": "Grammatica e lessico", "nav.listening": "Ascolto", "nav.writing": "Scrittura", "nav.resources": "Risorse e video", "nav.progress": "Progressi", "nav.settings": "Impostazioni",
-    "top.overall": "Totale", "top.overallTip": "Progresso totale: esercizi di grammatica corretti + ascolti completati + testi nel numero di parole richiesto", "menu.open": "Apri menu",
+    "top.overall": "Totale", "top.overallTip": "Progresso totale: esercizi di grammatica corretti + ascolti e letture completati + testi nel numero di parole richiesto", "menu.open": "Apri menu",
     "diff.easy": "facile", "diff.medium": "medio", "diff.hard": "difficile", "diff.all": "Tutti i livelli",
     "type.gap": "Completa lo spazio", "type.decl": "Declinazione", "type.mc": "Scelta multipla", "type.order": "Ordine delle parole",
     "instr.gap": "Scrivi la/e parola/e mancante/i. Premi Invio per controllare.",
@@ -233,9 +323,9 @@ const I18N = {
     "s.intro": "Lingua, aspetto e dati salvati.", "s.lang": "Lingua dell'interfaccia e delle spiegazioni",
     "s.langNote": "Esercizi, audio e testi modello restano sempre in tedesco. Le spiegazioni compaiono nella tua lingua se il database ha una traduzione; altrimenti in inglese.",
     "s.theme": "Aspetto", "s.light": "Chiaro", "s.dark": "Scuro", "s.system": "Sistema",
-    "s.data": "I tuoi dati", "s.dataNote": "I progressi vengono salvati automaticamente in questo browser. Esporta regolarmente un backup: contiene statistiche di grammatica, punteggi degli ascolti, bozze e spunte delle checklist.",
+    "s.data": "I tuoi dati", "s.dataNote": "I progressi vengono salvati automaticamente in questo browser. Esporta regolarmente un backup: contiene statistiche di grammatica, punteggi di ascolto e lettura, bozze e spunte delle checklist.",
     "s.export": "⤓ Esporta progressi (JSON)", "s.import": "⤒ Importa progressi (JSON)", "s.resetG": "Azzera solo la grammatica", "s.resetAll": "↺ Azzera tutte le statistiche",
-    "s.db": "Database: {g} esercizi di grammatica · {l} ascolti · {w} compiti di scrittura · {r} risorse.", "s.langSaved": "Lingua salvata.",
+    "s.db": "Database: {g} esercizi di grammatica · {l} ascolti · {rd} letture · {w} compiti di scrittura · {r} risorse.", "s.langSaved": "Lingua salvata.",
     "s.legal": "Note legali e privacy", "s.privacyShort": "Nessun account, nessun tracciamento, nessuna analisi, nessuna pubblicità. I tuoi progressi sono salvati solo su questo dispositivo; nessun altro può vederli.", "s.lp.privacy": "Informativa sulla privacy", "s.lp.terms": "Condizioni d'uso", "s.lp.imprint": "Note legali", "s.lp.notices": "Marchi e contenuti", "s.lp.licenses": "Licenze di terze parti", "s.lp.langNote": "I documenti legali sono disponibili in inglese e in spagnolo.", "s.legalText": "Strumento di studio indipendente. Non è affiliato, sponsorizzato né approvato dal Goethe-Institut, da telc, dall'ÖSD, dalle Escuelas Oficiales de Idiomas (EOI) né da alcuno dei canali YouTube collegati. I nomi degli esami e dei canali servono solo a descrivere il formato dell'esame e ricerche pubbliche su YouTube. Non vengono usati né copiati loghi ufficiali, prove d'esame o video: tutti gli esercizi, i dialoghi e i testi modello sono stati scritti per questa app e gli audio usano voci sintetiche. Usare l'app non garantisce il superamento di alcun esame.",
     "app.dataMissing": "Impossibile caricare gli esercizi. Tieni la cartella data/ (data/exercises.js) accanto a questo file HTML e ricarica la pagina.",
     "topic.subordinate-clauses": "Grammatica: Frasi secondarie e connettivi", "topic.adjective-endings": "Grammatica: Desinenze degli aggettivi e articoli", "topic.prepositions-cases": "Grammatica: Preposizioni e casi",
@@ -247,6 +337,51 @@ const I18N = {
     "topic.home": "Casa", "topic.free-time": "Tempo libero", "topic.health": "Salute",
     "topic.shopping": "Acquisti", "topic.travel": "Viaggi", "topic.mobility": "Mobilità",
     "topic.work": "Lavoro",
+    "nav.reading": "Lettura",
+    "rd.intro": "Testi di lettura B1 originali. Leggi, rispondi a tutte le domande e verifica: ogni risposta ha una breve spiegazione e le parole chiave.",
+    "rd.questions": "Domande",
+    "rd.check": "Verifica le risposte",
+    "rd.tryAgain": "Riprova",
+    "rd.score": "Punteggio: {s} / {n}",
+    "rd.answerAll": "Rispondi prima a tutte le domande (ne mancano {n}).",
+    "rd.best": "Migliore: {b}/{n}",
+    "rd.notDone": "Da fare",
+    "rd.attemptsBest": "Tentativi: {a} · migliore {b}/{n}",
+    "rd.none": "Ancora nessun testo di lettura.",
+    "rd.words": "≈ {n} parole",
+    "rd.glossary": "Parole chiave",
+    "rd.yes": "Sì (ja)",
+    "rd.no": "No (nein)",
+    "rd.noMatch": "0 – nessun annuncio",
+    "rd.shortPh": "Risposta breve in tedesco…",
+    "rd.task.tf": "Leggi il testo. Le affermazioni sono vere (richtig) o false (falsch)?",
+    "rd.task.yn": "Leggi le opinioni. Scegli sì (ja) o no (nein) per ogni affermazione.",
+    "rd.task.mc": "Leggi il testo e scegli la risposta giusta per ogni domanda.",
+    "rd.task.match": "Leggi gli annunci. Quale annuncio va bene per ogni persona? Usa ogni annuncio una sola volta. Se nessuno va bene, scegli 0.",
+    "rd.task.short": "Rispondi in tedesco con una parola o una frase breve. Piccoli errori di maiuscole o dieresi sono accettati.",
+    "rtype.blog": "Post di blog",
+    "rtype.news": "Notizia locale",
+    "rtype.ads": "Annunci",
+    "rtype.rules": "Regolamento",
+    "rtype.email": "E-mail",
+    "rtype.brochure": "Opuscolo",
+    "rtype.forum": "Forum",
+    "rtype.instructions": "Istruzioni",
+    "rtype.programme": "Programma",
+    "rtype.review": "Recensione",
+    "rtype.article": "Articolo",
+    "rtype.letter": "Lettera al giornale",
+    "rtype.notice": "Avviso",
+    "rtype.diary": "Diario",
+    "rtype.info": "Informazioni",
+    "topic.studies": "Studio e corsi",
+    "topic.culture": "Cultura",
+    "topic.environment": "Ambiente",
+    "topic.neighbours": "Vicini",
+    "topic.family": "Famiglia",
+    "topic.technology": "Tecnologia",
+    "topic.sport": "Sport",
+    "p.rDone": "Letture completate",
     "d.exported": "Progressi esportati.", "d.confirmReset": "Azzerare TUTTE le statistiche, i punteggi e le bozze? Non si può annullare (esporta prima se hai dubbi).",
     "d.resetDone": "Statistiche azzerate.", "d.confirmResetG": "Azzerare solo le statistiche di grammatica?", "d.resetGDone": "Statistiche di grammatica azzerate.",
     "d.tooLarge": "Il file è troppo grande (max. 2 MB).", "d.badFile": "Questo file non sembra un'esportazione di German B1 Trainer.", "d.confirmImport": "Sostituire i progressi attuali con il file importato?",
@@ -255,7 +390,7 @@ const I18N = {
   },
   fr: {
     "nav.grammar": "Grammaire et vocabulaire", "nav.listening": "Compréhension orale", "nav.writing": "Expression écrite", "nav.resources": "Ressources et vidéos", "nav.progress": "Progrès", "nav.settings": "Paramètres",
-    "top.overall": "Total", "top.overallTip": "Progrès total : exercices de grammaire réussis + écoutes terminées + rédactions dans la bonne longueur", "menu.open": "Ouvrir le menu",
+    "top.overall": "Total", "top.overallTip": "Progrès total : exercices de grammaire réussis + écoutes et lectures terminées + rédactions dans la bonne longueur", "menu.open": "Ouvrir le menu",
     "diff.easy": "facile", "diff.medium": "moyen", "diff.hard": "difficile", "diff.all": "Tous les niveaux",
     "type.gap": "Texte à trous", "type.decl": "Déclinaison", "type.mc": "Choix multiple", "type.order": "Ordre des mots",
     "instr.gap": "Écris le ou les mots manquants. Appuie sur Entrée pour vérifier.",
@@ -313,9 +448,9 @@ const I18N = {
     "s.intro": "Langue, apparence et données enregistrées.", "s.lang": "Langue de l'interface et des explications",
     "s.langNote": "Les exercices, les audios et les textes modèles restent toujours en allemand. Les explications s'affichent dans ta langue quand la base de données contient une traduction ; sinon en anglais.",
     "s.theme": "Apparence", "s.light": "Clair", "s.dark": "Sombre", "s.system": "Système",
-    "s.data": "Tes données", "s.dataNote": "Les progrès sont enregistrés automatiquement dans ce navigateur. Exporte régulièrement une sauvegarde : elle contient les statistiques de grammaire, les scores d'écoute, les brouillons et les cases cochées.",
+    "s.data": "Tes données", "s.dataNote": "Les progrès sont enregistrés automatiquement dans ce navigateur. Exporte régulièrement une sauvegarde : elle contient les statistiques de grammaire, les scores d'écoute et de lecture, les brouillons et les cases cochées.",
     "s.export": "⤓ Exporter les progrès (JSON)", "s.import": "⤒ Importer les progrès (JSON)", "s.resetG": "Réinitialiser seulement la grammaire", "s.resetAll": "↺ Réinitialiser toutes les statistiques",
-    "s.db": "Base de données : {g} exercices de grammaire · {l} écoutes · {w} rédactions · {r} fiches de ressources.", "s.langSaved": "Langue enregistrée.",
+    "s.db": "Base de données : {g} exercices de grammaire · {l} écoutes · {rd} lectures · {w} rédactions · {r} fiches de ressources.", "s.langSaved": "Langue enregistrée.",
     "s.legal": "Mentions légales et confidentialité", "s.privacyShort": "Pas de compte, pas de suivi, pas de statistiques, pas de publicité. Ta progression est enregistrée uniquement sur cet appareil ; personne d'autre ne peut la voir.", "s.lp.privacy": "Politique de confidentialité", "s.lp.terms": "Conditions d'utilisation", "s.lp.imprint": "Mentions légales", "s.lp.notices": "Marques et contenu", "s.lp.licenses": "Licences tierces", "s.lp.langNote": "Les documents juridiques sont disponibles en anglais et en espagnol.", "s.legalText": "Outil d'étude indépendant. Il n'est ni affilié au Goethe-Institut, à telc, à l'ÖSD, aux Escuelas Oficiales de Idiomas (EOI) ou aux chaînes YouTube liées, ni parrainé ou approuvé par eux. Les noms des examens et des chaînes servent uniquement à décrire le format de l'examen et des recherches publiques sur YouTube. Aucun logo officiel, sujet d'examen ou vidéo n'est utilisé ni copié : tous les exercices, dialogues et textes modèles ont été écrits pour cette application, et les audios utilisent des voix de synthèse. Utiliser l'application ne garantit la réussite d'aucun examen.",
     "app.dataMissing": "Impossible de charger les exercices. Garde le dossier data/ (data/exercises.js) à côté de ce fichier HTML et recharge la page.",
     "topic.subordinate-clauses": "Grammaire : Subordonnées et connecteurs", "topic.adjective-endings": "Grammaire : Terminaisons des adjectifs et articles", "topic.prepositions-cases": "Grammaire : Prépositions et cas",
@@ -327,6 +462,51 @@ const I18N = {
     "topic.home": "Maison", "topic.free-time": "Loisirs", "topic.health": "Santé",
     "topic.shopping": "Achats", "topic.travel": "Voyages", "topic.mobility": "Mobilité",
     "topic.work": "Travail",
+    "nav.reading": "Compréhension écrite",
+    "rd.intro": "Textes de lecture B1 originaux. Lis, réponds à toutes les questions, puis vérifie : chaque réponse a une courte explication et les mots clés.",
+    "rd.questions": "Questions",
+    "rd.check": "Vérifier les réponses",
+    "rd.tryAgain": "Réessayer",
+    "rd.score": "Score : {s} / {n}",
+    "rd.answerAll": "Réponds d'abord à toutes les questions (il en reste {n}).",
+    "rd.best": "Meilleur : {b}/{n}",
+    "rd.notDone": "À faire",
+    "rd.attemptsBest": "Essais : {a} · meilleur {b}/{n}",
+    "rd.none": "Pas encore de textes de lecture.",
+    "rd.words": "≈ {n} mots",
+    "rd.glossary": "Mots clés",
+    "rd.yes": "Oui (ja)",
+    "rd.no": "Non (nein)",
+    "rd.noMatch": "0 – aucune annonce",
+    "rd.shortPh": "Réponse courte en allemand…",
+    "rd.task.tf": "Lis le texte. Les affirmations sont-elles vraies (richtig) ou fausses (falsch) ?",
+    "rd.task.yn": "Lis les opinions. Choisis oui (ja) ou non (nein) pour chaque affirmation.",
+    "rd.task.mc": "Lis le texte et choisis la bonne réponse à chaque question.",
+    "rd.task.match": "Lis les annonces. Quelle annonce convient à chaque personne ? Utilise chaque annonce une seule fois. Si aucune ne convient, choisis 0.",
+    "rd.task.short": "Réponds en allemand par un mot ou une courte expression. Les petites erreurs de majuscules ou de trémas sont acceptées.",
+    "rtype.blog": "Article de blog",
+    "rtype.news": "Info locale",
+    "rtype.ads": "Petites annonces",
+    "rtype.rules": "Règlement",
+    "rtype.email": "E-mail",
+    "rtype.brochure": "Dépliant",
+    "rtype.forum": "Forum",
+    "rtype.instructions": "Mode d'emploi",
+    "rtype.programme": "Programme",
+    "rtype.review": "Critique",
+    "rtype.article": "Article",
+    "rtype.letter": "Courrier des lecteurs",
+    "rtype.notice": "Avis",
+    "rtype.diary": "Journal intime",
+    "rtype.info": "Informations",
+    "topic.studies": "Études et cours",
+    "topic.culture": "Culture",
+    "topic.environment": "Environnement",
+    "topic.neighbours": "Voisins",
+    "topic.family": "Famille",
+    "topic.technology": "Technologie",
+    "topic.sport": "Sport",
+    "p.rDone": "Lectures terminées",
     "d.exported": "Progrès exportés.", "d.confirmReset": "Réinitialiser TOUTES les statistiques, scores et brouillons ? C'est irréversible (exporte d'abord en cas de doute).",
     "d.resetDone": "Statistiques réinitialisées.", "d.confirmResetG": "Réinitialiser seulement les statistiques de grammaire ?", "d.resetGDone": "Statistiques de grammaire réinitialisées.",
     "d.tooLarge": "Le fichier est trop volumineux (max. 2 Mo).", "d.badFile": "Ce fichier ne ressemble pas à une exportation de German B1 Trainer.", "d.confirmImport": "Remplacer tes progrès actuels par le fichier importé ?",
@@ -335,7 +515,7 @@ const I18N = {
   },
   pt: {
     "nav.grammar": "Gramática e vocabulário", "nav.listening": "Compreensão auditiva", "nav.writing": "Produção escrita", "nav.resources": "Recursos e vídeos", "nav.progress": "Progresso", "nav.settings": "Definições",
-    "top.overall": "Total", "top.overallTip": "Progresso total: exercícios de gramática certos + áudios concluídos + textos dentro do número de palavras", "menu.open": "Abrir menu",
+    "top.overall": "Total", "top.overallTip": "Progresso total: exercícios de gramática certos + áudios e leituras concluídos + textos dentro do número de palavras", "menu.open": "Abrir menu",
     "diff.easy": "fácil", "diff.medium": "médio", "diff.hard": "difícil", "diff.all": "Todos os níveis",
     "type.gap": "Preencher a lacuna", "type.decl": "Declinação", "type.mc": "Escolha múltipla", "type.order": "Ordem das palavras",
     "instr.gap": "Escreve a(s) palavra(s) em falta. Carrega em Enter para verificar.",
@@ -393,9 +573,9 @@ const I18N = {
     "s.intro": "Idioma, aparência e os teus dados guardados.", "s.lang": "Idioma da interface e das explicações",
     "s.langNote": "Os exercícios, os áudios e os textos modelo ficam sempre em alemão. As explicações aparecem no teu idioma quando a base de dados tem tradução; caso contrário, em inglês.",
     "s.theme": "Aparência", "s.light": "Claro", "s.dark": "Escuro", "s.system": "Sistema",
-    "s.data": "Os teus dados", "s.dataNote": "O progresso é guardado automaticamente neste navegador. Exporta uma cópia de segurança com regularidade: inclui estatísticas de gramática, pontuações dos áudios, rascunhos e marcas das listas.",
+    "s.data": "Os teus dados", "s.dataNote": "O progresso é guardado automaticamente neste navegador. Exporta uma cópia de segurança com regularidade: inclui estatísticas de gramática, pontuações dos áudios e das leituras, rascunhos e marcas das listas.",
     "s.export": "⤓ Exportar progresso (JSON)", "s.import": "⤒ Importar progresso (JSON)", "s.resetG": "Repor só a gramática", "s.resetAll": "↺ Repor todas as estatísticas",
-    "s.db": "Base de dados: {g} exercícios de gramática · {l} áudios · {w} tarefas de escrita · {r} temas de recursos.", "s.langSaved": "Idioma guardado.",
+    "s.db": "Base de dados: {g} exercícios de gramática · {l} áudios · {rd} leituras · {w} tarefas de escrita · {r} temas de recursos.", "s.langSaved": "Idioma guardado.",
     "s.legal": "Informação legal e privacidade", "s.privacyShort": "Sem conta, sem rastreio, sem estatísticas, sem anúncios. O teu progresso é guardado apenas neste dispositivo; mais ninguém o pode ver.", "s.lp.privacy": "Política de Privacidade", "s.lp.terms": "Termos de Utilização", "s.lp.imprint": "Aviso legal", "s.lp.notices": "Marcas e conteúdo", "s.lp.licenses": "Licenças de terceiros", "s.lp.langNote": "Os documentos legais estão disponíveis em inglês e em espanhol.", "s.legalText": "Ferramenta de estudo independente. Não está afiliada, patrocinada nem apoiada pelo Goethe-Institut, pela telc, pelo ÖSD, pelas Escuelas Oficiales de Idiomas (EOI) nem por nenhum dos canais de YouTube indicados. Os nomes dos exames e dos canais são usados apenas para descrever o formato do exame e pesquisas públicas no YouTube. Não são usados nem copiados logótipos oficiais, provas de exame ou vídeos: todos os exercícios, diálogos e textos-modelo foram escritos para esta app, e os áudios usam vozes sintéticas. Usar a app não garante a aprovação em nenhum exame.",
     "app.dataMissing": "Não foi possível carregar os exercícios. Mantém a pasta data/ (data/exercises.js) junto deste ficheiro HTML e recarrega a página.",
     "topic.subordinate-clauses": "Gramática: Orações subordinadas e conectores", "topic.adjective-endings": "Gramática: Terminações dos adjetivos e artigos", "topic.prepositions-cases": "Gramática: Preposições e casos",
@@ -407,6 +587,51 @@ const I18N = {
     "topic.home": "Casa", "topic.free-time": "Tempos livres", "topic.health": "Saúde",
     "topic.shopping": "Compras", "topic.travel": "Viagens", "topic.mobility": "Mobilidade",
     "topic.work": "Trabalho",
+    "nav.reading": "Compreensão escrita",
+    "rd.intro": "Textos de leitura B1 originais. Lê, responde a todas as perguntas e corrige: cada resposta tem uma breve explicação e as palavras-chave.",
+    "rd.questions": "Perguntas",
+    "rd.check": "Corrigir respostas",
+    "rd.tryAgain": "Tentar de novo",
+    "rd.score": "Pontuação: {s} / {n}",
+    "rd.answerAll": "Responde primeiro a todas as perguntas (faltam {n}).",
+    "rd.best": "Melhor: {b}/{n}",
+    "rd.notDone": "Por fazer",
+    "rd.attemptsBest": "Tentativas: {a} · melhor {b}/{n}",
+    "rd.none": "Ainda não há textos de leitura.",
+    "rd.words": "≈ {n} palavras",
+    "rd.glossary": "Palavras-chave",
+    "rd.yes": "Sim (ja)",
+    "rd.no": "Não (nein)",
+    "rd.noMatch": "0 – nenhum anúncio",
+    "rd.shortPh": "Resposta curta em alemão…",
+    "rd.task.tf": "Lê o texto. As afirmações são verdadeiras (richtig) ou falsas (falsch)?",
+    "rd.task.yn": "Lê as opiniões. Escolhe sim (ja) ou não (nein) para cada afirmação.",
+    "rd.task.mc": "Lê o texto e escolhe a resposta certa para cada pergunta.",
+    "rd.task.match": "Lê os anúncios. Que anúncio serve a cada pessoa? Usa cada anúncio só uma vez. Se nenhum servir, escolhe 0.",
+    "rd.task.short": "Responde em alemão com uma palavra ou uma frase curta. Pequenos erros de maiúsculas ou tremas são aceites.",
+    "rtype.blog": "Publicação de blogue",
+    "rtype.news": "Notícia local",
+    "rtype.ads": "Anúncios",
+    "rtype.rules": "Regras",
+    "rtype.email": "E-mail",
+    "rtype.brochure": "Folheto",
+    "rtype.forum": "Fórum",
+    "rtype.instructions": "Instruções",
+    "rtype.programme": "Programa",
+    "rtype.review": "Crítica",
+    "rtype.article": "Artigo",
+    "rtype.letter": "Carta ao diretor",
+    "rtype.notice": "Aviso",
+    "rtype.diary": "Diário",
+    "rtype.info": "Informação",
+    "topic.studies": "Estudos e cursos",
+    "topic.culture": "Cultura",
+    "topic.environment": "Ambiente",
+    "topic.neighbours": "Vizinhos",
+    "topic.family": "Família",
+    "topic.technology": "Tecnologia",
+    "topic.sport": "Desporto",
+    "p.rDone": "Leituras concluídas",
     "d.exported": "Progresso exportado.", "d.confirmReset": "Repor TODAS as estatísticas, pontuações e rascunhos? Não é possível desfazer (exporta primeiro se tiveres dúvidas).",
     "d.resetDone": "Estatísticas repostas.", "d.confirmResetG": "Repor só as estatísticas de gramática?", "d.resetGDone": "Estatísticas de gramática repostas.",
     "d.tooLarge": "O ficheiro é demasiado grande (máx. 2 MB).", "d.badFile": "Este ficheiro não parece uma exportação do German B1 Trainer.", "d.confirmImport": "Substituir o teu progresso atual pelo ficheiro importado?",
@@ -448,6 +673,7 @@ function locLang(v) { return v && typeof v === "object" && v[LANG] ? LANG : "en"
 const STORAGE_KEY = "germanB1Trainer.v1";
 const PLAYER_PREFS_KEY = "germanB1Trainer.voicePrefs";   // historical name; now only stores the playback speed
 const EXERCISE_TYPES = ["gap", "decl", "mc", "order"];
+const READING_Q_TYPES = ["tf", "yn", "mc", "match", "short"];
 const DIFFICULTIES = ["easy", "medium", "hard"];
 const SPEED_OPTIONS = [0.8, 0.95, 1, 1.15];
 const SUBORDINATORS = ["weil", "dass", "obwohl", "wenn", "ob", "damit", "nachdem", "bevor", "während", "falls", "sodass", "seitdem", "als ob"];
@@ -512,9 +738,9 @@ function compareText(input, answers) {
 }
 
 /* ---------- State & persistence (structure unchanged since v1) ---------- */
-const TABS = ["grammar", "listening", "writing", "resources", "progress", "settings"];
+const TABS = ["grammar", "listening", "reading", "writing", "resources", "progress", "settings"];
 function defaultState() {
-  return { version: 1, theme: null, lastTab: "grammar", grammar: {}, listening: {}, writing: {} };
+  return { version: 1, theme: null, lastTab: "grammar", grammar: {}, listening: {}, reading: {}, writing: {} };
 }
 /* ---------- Progress schema (SECURITY) ----------
    Everything read from localStorage or from an imported file goes through
@@ -569,6 +795,7 @@ function sanitizeState(p) {
   if (typeof p.lastTab === "string" && TABS.indexOf(p.lastTab) >= 0) s.lastTab = p.lastTab;
   s.grammar = cleanMap(p.grammar, cleanGrammar);
   s.listening = cleanMap(p.listening, cleanListening);
+  s.reading = cleanMap(p.reading, cleanListening);   // same record shape as listening
   s.writing = cleanMap(p.writing, cleanWriting);
   return s;
 }
@@ -605,6 +832,7 @@ const SRC = SOURCE_DB || {};
 const DB = {
   grammar: arr(SRC.grammar),
   listening: byDifficulty(arr(SRC.listening)),
+  reading: byDifficulty(arr(SRC.reading)),
   writing: byDifficulty(arr(SRC.writing)),
   resources: arr(SRC.resources),
   channels: arr(SRC.channels)
@@ -614,6 +842,7 @@ const TOPIC_ALIASES = {"Subordinate clauses & connectors": "subordinate-clauses"
 const topicId = v => (typeof v === "string" && TOPIC_ALIASES[v]) || v;
 DB.grammar.forEach(ex => { if (ex) ex.topic = topicId(ex.topic); });
 DB.listening.forEach(it => { if (it) it.topic = topicId(it.topic); });
+DB.reading.forEach(it => { if (it) it.topic = topicId(it.topic); });
 DB.resources.forEach(r => { if (r && r.practiceTopic) r.practiceTopic = topicId(r.practiceTopic); });
 (function validateDB() {
   const seen = new Set();
@@ -628,8 +857,23 @@ DB.resources.forEach(r => { if (r && r.practiceTopic) r.practiceTopic = topicId(
     if (problems.length) { console.warn("EXERCISE_DB.grammar[" + i + "] skipped:", problems.join(", "), ex); return false; }
     seen.add(ex.id); return true;
   });
-  // ids must also be unique inside listening, writing and resources (progress is stored by id)
-  ["listening", "writing", "resources"].forEach(key => {
+  // reading items need texts[] and valid questions; a broken item is skipped, not fatal
+  DB.reading = DB.reading.filter((it, i) => {
+    const problems = [];
+    if (!it || !Array.isArray(it.texts) || !it.texts.length) problems.push("needs texts[]");
+    else if (!Array.isArray(it.questions) || !it.questions.length) problems.push("needs questions[]");
+    else it.questions.forEach((q, qi) => {
+      if (!q || READING_Q_TYPES.indexOf(q.type) < 0) problems.push("q" + qi + ": unknown type");
+      else if ((q.type === "tf" || q.type === "yn") && typeof q.correct !== "boolean") problems.push("q" + qi + ": correct must be true/false");
+      else if (q.type === "mc" && (!Array.isArray(q.options) || typeof q.correct !== "number" || !q.options[q.correct])) problems.push("q" + qi + ": mc needs options + valid correct index");
+      else if (q.type === "match" && readingMatchLabels(it).indexOf(String(q.correct)) < 0) problems.push("q" + qi + ": match correct must be a text label (or 0 with matchNone)");
+      else if (q.type === "short" && (!Array.isArray(q.answers) || !q.answers.length)) problems.push("q" + qi + ": short needs answers[]");
+    });
+    if (problems.length) { console.warn("EXERCISE_DB.reading[" + i + "] skipped:", problems.join(", "), it); return false; }
+    return true;
+  });
+  // ids must also be unique inside listening, reading, writing and resources (progress is stored by id)
+  ["listening", "reading", "writing", "resources"].forEach(key => {
     const ids = new Set();
     DB[key] = DB[key].filter((item, i) => {
       if (!item || !item.id || ids.has(item.id)) { console.warn("EXERCISE_DB." + key + "[" + i + "] skipped: missing or duplicate id", item); return false; }
@@ -656,9 +900,10 @@ function writingInRange(task) {
   return wc >= task.wordRange[0] && wc <= task.wordRange[1];
 }
 function updateGlobalProgress() {
-  const total = DB.grammar.length + DB.listening.length + DB.writing.length;
+  const total = DB.grammar.length + DB.listening.length + DB.reading.length + DB.writing.length;
   const done = grammarCount("correct") +
     DB.listening.filter(l => state.listening[l.id] && state.listening[l.id].completed).length +
+    DB.reading.filter(r => state.reading[r.id] && state.reading[r.id].completed).length +
     DB.writing.filter(writingInRange).length;
   const pct = total ? Math.round(done / total * 100) : 0;
   $("#globalBar").style.width = pct + "%";
@@ -1335,6 +1580,151 @@ function checkListening(item) {
 }
 
 /* =====================================================================
+   READING MODULE (Lesen)
+   Items live in EXERCISE_DB.reading (see the READING schema at the top of
+   data/exercises.js). Question types: tf (richtig/falsch), yn (ja/nein),
+   mc (a/b/c), match (texts A, B, C … and optionally 0) and short (typed
+   answer, checked with the same tolerant compareText() as grammar).
+   Progress is stored like listening: state.reading[id] = { attempts, best, last, completed, ts }.
+   ===================================================================== */
+const RD = { currentId: null, answers: {}, checked: false };
+function readingWordCount(item) {
+  return item.texts.reduce((n, tx) => n + countWords(String(tx.heading || "").replace(/\*\*/g, "")) + countWords(String(tx.body || "").replace(/\*\*/g, "")), 0);
+}
+function readingMatchLabels(item) {
+  const labels = item.texts.map(tx => tx.label).filter(Boolean).map(String);
+  return item.matchNone ? labels.concat("0") : labels;
+}
+/* German text body: blank line = new paragraph; **bold** and single line breaks are kept. */
+function readingBodyHTML(body) {
+  return String(body || "").split(/\n{2,}/).map(p => '<p>' + fmt(p) + '</p>').join("");
+}
+
+function renderReading() {
+  $("#tab-reading").innerHTML =
+    '<div class="section-head"><h2>' + esc(t("nav.reading")) + '</h2><p class="muted">' + esc(t("rd.intro")) + '</p></div>' +
+    '<div class="two-col"><div class="item-list" id="rdList"></div><div id="rdMain"></div></div>';
+  renderReadingList();
+  openReading(RD.currentId || (DB.reading[0] && DB.reading[0].id));
+}
+
+function renderReadingList() {
+  $("#rdList").innerHTML = DB.reading.map(item => {
+    const rec = state.reading[item.id];
+    return '<button type="button" class="item-btn' + (item.id === RD.currentId ? " active" : "") + '" data-id="' + esc(item.id) + '">' +
+      '<span class="t">' + esc(loc(item.title)) + '</span>' +
+      '<span class="row"><span class="badge">' + esc(t("rtype." + item.textType)) + '</span><span class="badge ' + esc(item.difficulty) + '" data-diff="' + esc(item.difficulty) + '">' + esc(diffLabel(item.difficulty)) + '</span>' +
+      '<span class="small muted">' + esc(rec ? t("rd.best", { b: rec.best, n: item.questions.length }) : t("rd.notDone")) + '</span></span></button>';
+  }).join("");
+  $$("#rdList .item-btn").forEach(b => b.addEventListener("click", () => openReading(b.dataset.id)));
+}
+
+function openReading(id) {
+  const item = DB.reading.find(r => r.id === id);
+  if (!item) { $("#rdMain").innerHTML = '<div class="card">' + esc(t("rd.none")) + '</div>'; return; }
+  RD.currentId = id; RD.answers = {}; RD.checked = false;
+  $$("#rdList .item-btn").forEach(b => b.classList.toggle("active", b.dataset.id === id));
+  const rec = state.reading[id];
+  const isAds = item.texts.length > 1 && item.texts.every(tx => tx.label);
+  const types = Array.from(new Set(item.questions.map(q => q.type)));
+  const textsHTML = item.texts.map(tx =>
+    '<div class="rd-text' + (tx.label ? " labeled" : "") + '" lang="de">' +
+      (tx.label ? '<span class="rd-label">' + esc(tx.label) + '</span>' : '') +
+      (tx.heading ? '<h4>' + fmt(tx.heading) + '</h4>' : '') + readingBodyHTML(tx.body) +
+    '</div>').join("");
+  const gloss = Array.isArray(item.glossary) && item.glossary.length
+    ? '<details class="card rd-glossary"><summary><h3>' + esc(t("rd.glossary")) + '</h3></summary><dl>' +
+        item.glossary.map(g => '<dt lang="de">' + esc(g.de) + '</dt><dd>' + esc(loc(g)) + '</dd>').join("") +
+      '</dl></details>'
+    : '';
+  $("#rdMain").innerHTML =
+    '<div class="card">' +
+      '<div class="ex-meta"><span class="badge accent">' + esc(topicLabel(item.topic)) + '</span><span class="badge">' + esc(t("rtype." + item.textType)) + '</span><span class="badge ' + esc(item.difficulty) + '">' + esc(diffLabel(item.difficulty)) + '</span>' +
+      '<span class="small muted">' + esc(t("rd.words", { n: readingWordCount(item) })) + '</span>' +
+      '<span class="spacer"></span>' + (rec ? '<span class="small muted">' + esc(t("rd.attemptsBest", { a: rec.attempts, b: rec.best, n: item.questions.length })) + '</span>' : '') + '</div>' +
+      '<h3>' + esc(loc(item.title)) + '</h3>' +
+      types.map(ty => '<p class="muted small">' + esc(t("rd.task." + ty)) + '</p>').join("") +
+      '<div class="rd-texts' + (isAds ? " rd-grid" : "") + '">' + textsHTML + '</div>' +
+    '</div>' +
+    gloss +
+    '<div class="card"><h3>' + esc(t("rd.questions")) + '</h3><div id="rdQuestions"></div>' +
+      '<div class="ex-actions"><button type="button" class="btn primary" id="rdCheck">' + esc(t("rd.check")) + '</button><button type="button" class="btn" id="rdRetry">' + esc(t("rd.tryAgain")) + '</button>' +
+      '<span class="spacer"></span><span id="rdScore" class="small"></span></div>' +
+    '</div>';
+  $("#rdCheck").addEventListener("click", () => checkReading(item));
+  $("#rdRetry").addEventListener("click", () => openReading(item.id));
+  renderReadingQuestions(item);
+}
+
+function readingOptions(item, q) {
+  if (q.type === "tf") return [["true", t("l.true")], ["false", t("l.false")]];
+  if (q.type === "yn") return [["true", t("rd.yes")], ["false", t("rd.no")]];
+  if (q.type === "mc") return q.options.map((o, oi) => [String(oi), String.fromCharCode(97 + oi) + ") " + o]);
+  if (q.type === "match") return readingMatchLabels(item).map(l => [l, l === "0" ? t("rd.noMatch") : l]);
+  return [];
+}
+
+function renderReadingQuestions(item) {
+  const box = $("#rdQuestions");
+  box.innerHTML = item.questions.map((q, qi) => {
+    const text = q.type === "mc" || q.type === "short" ? q.question : q.statement;
+    const body = q.type === "short"
+      ? '<div class="row"><input type="text" class="gap-input rd-input" data-q="' + qi + '" lang="de" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="' + esc(t("rd.shortPh")) + '"></div>'
+      : '<div class="q-opts' + (q.type === "match" ? " rd-match" : "") + '">' + readingOptions(item, q).map(o => '<button type="button" class="btn sm" lang="de" data-v="' + esc(o[0]) + '">' + esc(o[1]) + '</button>').join("") + '</div>';
+    return '<div class="question" data-q="' + qi + '"><div class="q-text" lang="de">' + (qi + 1) + '. ' + esc(text) + '</div>' + body + '<div class="q-fb"></div></div>';
+  }).join("") + (item.questions.some(q => q.type === "short") ? charBarHTML() : "");
+  box.onclick = e => {
+    const b = e.target.closest(".q-opts .btn"); if (!b || RD.checked) return;
+    const qd = b.closest(".question");
+    RD.answers[Number(qd.dataset.q)] = b.dataset.v;
+    $$(".q-opts .btn", qd).forEach(x => x.classList.toggle("on", x === b));
+  };
+  box.oninput = e => {
+    const inp = e.target.closest(".rd-input"); if (!inp || RD.checked) return;
+    const qi = Number(inp.dataset.q);
+    if (inp.value.trim()) RD.answers[qi] = inp.value; else delete RD.answers[qi];
+  };
+  box.onkeydown = e => { if (e.key === "Enter" && e.target.closest(".rd-input")) { e.preventDefault(); checkReading(item); } };
+}
+
+function checkReading(item) {
+  if (RD.checked) return;
+  const missing = item.questions.length - Object.keys(RD.answers).length;
+  if (missing > 0) { toast(t("rd.answerAll", { n: missing })); return; }
+  RD.checked = true;
+  let score = 0;
+  item.questions.forEach((q, qi) => {
+    const qd = $('#rdQuestions .question[data-q="' + qi + '"]');
+    let ok, correctLabel, note = "";
+    if (q.type === "short") {
+      const inp = $(".rd-input", qd);
+      const res = compareText(RD.answers[qi], q.answers);
+      ok = res.status === "correct"; if (res.note) note = res.note;
+      inp.disabled = true; inp.classList.add(ok ? "is-ok" : "is-bad");
+      correctLabel = q.answers[0];
+    } else {
+      const correctVal = String(q.correct);
+      ok = RD.answers[qi] === correctVal;
+      $$(".q-opts .btn", qd).forEach(b => {
+        b.disabled = true; b.classList.remove("on");
+        if (b.dataset.v === correctVal) b.classList.add("correct");
+        else if (b.dataset.v === RD.answers[qi]) b.classList.add("wrong");
+      });
+      const opt = readingOptions(item, q).find(o => o[0] === correctVal);
+      correctLabel = opt ? opt[1] : correctVal;
+    }
+    if (ok) score++;
+    $(".q-fb", qd).innerHTML = '<div class="q-expl ' + (ok ? "ok" : "bad") + '">' + (ok ? "✓ " : "✗ " + esc(t("g.correctAnswer")) + ' <strong lang="de">' + esc(correctLabel) + "</strong>. ") +
+      (note ? '<em>' + esc(note) + '</em> ' : '') + fmt(q.explanation) + '</div>';
+  });
+  const rec = state.reading[item.id] || { attempts: 0, best: 0 };
+  rec.attempts++; rec.last = score; rec.best = Math.max(rec.best || 0, score); rec.completed = true; rec.ts = Date.now();
+  state.reading[item.id] = rec; saveState();
+  $("#rdScore").innerHTML = '<strong>' + esc(t("rd.score", { s: score, n: item.questions.length })) + '</strong>';
+  renderReadingList();
+}
+
+/* =====================================================================
    WRITING MODULE
    ===================================================================== */
 const W = { currentId: null, saveTimer: null };
@@ -1579,6 +1969,8 @@ function renderProgress() {
   Object.keys(state.grammar).forEach(k => { if (byId[k]) { attempts += state.grammar[k].attempts || 0; corrects += state.grammar[k].correct || 0; } });
   const lDone = DB.listening.filter(l => state.listening[l.id] && state.listening[l.id].completed);
   const lAvg = lDone.length ? Math.round(lDone.reduce((s, l) => s + state.listening[l.id].best / l.questions.length, 0) / lDone.length * 100) : 0;
+  const rDone = DB.reading.filter(r => state.reading[r.id] && state.reading[r.id].completed);
+  const rAvg = rDone.length ? Math.round(rDone.reduce((s, r) => s + state.reading[r.id].best / r.questions.length, 0) / rDone.length * 100) : 0;
   const wDone = DB.writing.filter(writingInRange).length;
   const statCard = (label, value, sub) => '<div class="card"><div class="small muted">' + esc(label) + '</div><div class="num">' + esc(value) + '</div><div class="small muted">' + esc(sub) + '</div></div>';
   const table = (heads, rows) => '<table class="stats"><thead><tr>' + heads.map(h => '<th>' + esc(t(h)) + '</th>').join("") + '</tr></thead><tbody>' + rows + '</tbody></table>';
@@ -1599,12 +1991,15 @@ function renderProgress() {
       statCard(t("p.gCorrect"), gCorrect + ' / ' + gAll, t("p.toReview", { n: gMissed })) +
       statCard(t("p.accuracy"), attempts ? Math.round(corrects / attempts * 100) + "%" : "–", t("p.attempts", { n: attempts })) +
       statCard(t("p.lDone"), lDone.length + ' / ' + DB.listening.length, t("p.avgBest", { v: lDone.length ? lAvg + "%" : "–" })) +
+      statCard(t("p.rDone"), rDone.length + ' / ' + DB.reading.length, t("p.avgBest", { v: rDone.length ? rAvg + "%" : "–" })) +
       statCard(t("p.wDone"), wDone + ' / ' + DB.writing.length, t("p.drafts")) +
     '</div>' +
     '<div class="card"><h3>' + esc(t("p.byTopic")) + '</h3>' + table(["th.topic", "th.items", "th.correct", "th.missed", "th.accuracy", "th.mastery"], topicRows) +
       (gMissed ? '<div class="ex-actions"><button type="button" class="btn primary" id="pRetry">' + esc(t("p.retry", { n: gMissed })) + '</button></div>' : '') + '</div>' +
     '<div class="card"><h3>' + esc(t("nav.listening")) + '</h3>' + table(["th.title", "th.attempts", "th.best", "th.last"],
       DB.listening.map(l => { const r = state.listening[l.id]; return '<tr><td>' + esc(loc(l.title)) + '</td><td>' + num(r ? r.attempts : 0) + '</td><td>' + (r ? num(r.best) + "/" + num(l.questions.length) : "–") + '</td><td>' + (r && r.last !== undefined ? num(r.last) + "/" + num(l.questions.length) : "–") + '</td></tr>'; }).join("")) + '</div>' +
+    '<div class="card"><h3>' + esc(t("nav.reading")) + '</h3>' + table(["th.title", "th.attempts", "th.best", "th.last"],
+      DB.reading.map(r => { const x = state.reading[r.id]; return '<tr><td>' + esc(loc(r.title)) + '</td><td>' + num(x ? x.attempts : 0) + '</td><td>' + (x ? num(x.best) + "/" + num(r.questions.length) : "–") + '</td><td>' + (x && x.last !== undefined ? num(x.last) + "/" + num(r.questions.length) : "–") + '</td></tr>'; }).join("")) + '</div>' +
     '<div class="card"><h3>' + esc(t("nav.writing")) + '</h3>' + table(["th.task", "th.words", "th.target", "th.status"],
       DB.writing.map(w => { const r = state.writing[w.id]; const wc = r && r.text ? countWords(r.text) : 0; return '<tr><td>' + esc(loc(w.title)) + '</td><td>' + num(wc) + '</td><td>' + num(w.wordRange[0]) + '–' + num(w.wordRange[1]) + '</td><td>' + (writingInRange(w) ? '<span class="ok-text">' + esc(t("w.inRange")) + '</span>' : esc(wc ? t("p.draft") : t("p.notStarted"))) + '</td></tr>'; }).join("")) + '</div>';
   applyBars($("#tab-progress"));
@@ -1630,7 +2025,7 @@ function renderSettings() {
       '<button type="button" class="btn" data-action="import">' + esc(t("s.import")) + '</button>' +
       '<button type="button" class="btn danger" data-action="reset-grammar">' + esc(t("s.resetG")) + '</button>' +
       '<button type="button" class="btn danger" data-action="reset">' + esc(t("s.resetAll")) + '</button>' +
-    '</div><p class="small muted db-line">' + esc(t("s.db", { g: DB.grammar.length, l: DB.listening.length, w: DB.writing.length, r: DB.resources.length })) + '</p></div>' +
+    '</div><p class="small muted db-line">' + esc(t("s.db", { g: DB.grammar.length, l: DB.listening.length, rd: DB.reading.length, w: DB.writing.length, r: DB.resources.length })) + '</p></div>' +
     renderLegalCard();
   $("#sLang").addEventListener("change", e => setLanguage(e.target.value));
   $$("[data-theme-choice]").forEach(b => b.addEventListener("click", () => {
@@ -1702,7 +2097,7 @@ $("#importFile").addEventListener("change", e => {
     try {
       const parsed = safeJSONParse(String(reader.result));
       const incoming = isObj(parsed) && isObj(parsed.state) ? parsed.state : parsed;
-      if (!isObj(incoming) || !(isObj(incoming.grammar) || isObj(incoming.listening) || isObj(incoming.writing))) throw new Error(t("d.badFile"));
+      if (!isObj(incoming) || !(isObj(incoming.grammar) || isObj(incoming.listening) || isObj(incoming.reading) || isObj(incoming.writing))) throw new Error(t("d.badFile"));
       const clean = sanitizeState(incoming);
       if (!confirm(t("d.confirmImport"))) return;
       state = clean; saveState(); applyTheme(); afterDataChange(); toast(t("d.imported"));
@@ -1803,7 +2198,7 @@ if (mobileNavQuery.addEventListener) mobileNavQuery.addEventListener("change", o
 /* =====================================================================
    INIT
    ===================================================================== */
-const RENDERERS = { grammar: renderGrammar, listening: renderListening, writing: renderWriting, resources: renderResources, progress: renderProgress, settings: renderSettings };
+const RENDERERS = { grammar: renderGrammar, listening: renderListening, reading: renderReading, writing: renderWriting, resources: renderResources, progress: renderProgress, settings: renderSettings };
 applyTheme();
 applyStaticI18n();
 showTab(state.lastTab);
