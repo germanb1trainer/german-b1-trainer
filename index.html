@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- SECURITY: Content Security Policy. Only the app's own files run: no inline scripts, no eval(), no iframes, no outside connections.
+     ipc: / http://ipc.localhost are only used by the Tauri desktop shell. frame-ancestors / HSTS come from the HTTP headers (public/_headers). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self'; connect-src 'self' ipc: http://ipc.localhost; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>German B1 Trainer</title>
+<meta name="description" content="Offline German B1 practice: grammar, vocabulary, listening and writing.">
+<!-- PWA / installability -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="B1 Trainer">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">Deutsch <span>B1</span> Trainer</div>
+    <button class="nav-btn" data-tab="grammar" type="button"><span class="ico">✎</span><span data-i18n="nav.grammar">Grammar &amp; Vocabulary</span></button>
+    <button class="nav-btn" data-tab="listening" type="button"><span class="ico">🎧</span><span data-i18n="nav.listening">Listening</span></button>
+    <button class="nav-btn" data-tab="writing" type="button"><span class="ico">✉</span><span data-i18n="nav.writing">Writing</span></button>
+    <button class="nav-btn" data-tab="resources" type="button"><span class="ico">▶</span><span data-i18n="nav.resources">Resources &amp; Videos</span></button>
+    <button class="nav-btn" data-tab="progress" type="button"><span class="ico">📊</span><span data-i18n="nav.progress">Progress</span></button>
+    <div class="nav-sep"></div>
+    <button class="nav-btn" data-tab="settings" type="button"><span class="ico">⚙</span><span data-i18n="nav.settings">Settings</span></button>
+  </aside>
+  <div class="nav-backdrop" id="navBackdrop"></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="btn ghost menu-toggle" id="menuToggle" type="button" aria-label="Open menu" data-i18n-aria="menu.open" aria-expanded="false">☰</button>
+      <div class="title" id="pageTitle">Grammar &amp; Vocabulary</div>
+      <div class="progress-wrap" data-i18n-title="top.overallTip" title="Overall progress">
+        <span class="small muted" data-i18n="top.overall">Overall</span>
+        <div class="progress"><div id="globalBar"></div></div>
+        <span class="small" id="globalPct">0%</span>
+      </div>
+    </header>
+    <main class="content">
+      <section id="tab-grammar" class="tab"></section>
+      <section id="tab-listening" class="tab hidden"></section>
+      <section id="tab-writing" class="tab hidden"></section>
+      <section id="tab-resources" class="tab hidden"></section>
+      <section id="tab-progress" class="tab hidden"></section>
+      <section id="tab-settings" class="tab hidden"></section>
+    </main>
+  </div>
+</div>
+<input type="file" id="importFile" accept="application/json,.json" class="hidden">
+<div class="toast" id="toast"></div>
+<!-- Exercise data (edit/add batches there): data/exercises.js · audio: audio/l-xxx.mp3 -->
+<script src="data/exercises.js"></script>
+<script src="js/app.js"></script>
+<!-- Platform layer: service worker (web), native export/links/audio (Capacitor, Tauri). Safe to remove for a plain web build. -->
+<script src="js/platform.js"></script>
+</body>
+</html>
