@@ -184,6 +184,52 @@ label.field { display: flex; flex-direction: column; gap: 4px; font-size: .78rem
 .legend .lg-correct { background: var(--ok); }
 .legend .lg-missed { background: var(--bad); }
 
+/* ---------- Declensions (exercise card shares the Grammar styles) ---------- */
+#dcCard .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 32px; margin: 0 0 26px; }
+#dcCard .ex-question strong { font-weight: 600; background: var(--accent-soft); border-radius: 4px; padding: 0 4px; }
+.dc-panel-grid { grid-template-columns: 2fr 1.2fr 1fr 1.4fr; }
+.dc-ref { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); margin: 0 0 14px; }
+.dc-ref summary { cursor: pointer; padding: 10px 14px; border-radius: var(--radius); list-style: none; }
+.dc-ref summary::-webkit-details-marker { display: none; }
+.dc-ref summary::before { content: "▸ "; color: var(--muted); }
+.dc-ref[open] > summary::before, .dc-ref-case[open] > summary::before { content: "▾ "; }
+.dc-ref summary:hover { background: var(--panel-2); }
+.dc-ref summary:focus-visible, .dc-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.dc-ref-case { border-top: 1px solid var(--line); }
+.dc-ref-case > :not(summary) { margin-left: 14px; margin-right: 14px; }
+.dc-use { max-width: 70ch; margin-top: 4px; }
+.dc-pron { margin-bottom: 4px; }
+.dc-scroll { overflow-x: auto; }
+.dc-table { border-collapse: collapse; width: 100%; font-size: .95rem; margin-bottom: 10px; }
+.dc-table th, .dc-table td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.dc-table th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+.dc-table td { font-family: var(--font-read); font-size: 1.05rem; hyphens: manual; }
+.dc-table td strong, .dc-example strong { color: var(--accent); }
+.dc-fill { table-layout: fixed; }
+.dc-fill thead td { width: 18%; }
+input.dc-cell { width: 100%; min-width: 0; font-family: var(--font-read); font-size: 1.05rem; padding: 5px 8px; }
+.dc-pre { display: block; font-size: .9rem; color: var(--muted); }
+.dc-cell.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.dc-cell.is-bad { border-color: var(--bad); background: var(--bad-soft); }
+.dc-fix:not(:empty) { display: block; color: var(--ok); font-weight: 600; font-size: .95rem; margin-top: 2px; }
+@media (max-width: 768px) {
+  #dcCard .card { padding: 16px 14px; margin-bottom: 18px; }
+  #dcCard .ex-actions .spacer, #dcCard .key-hint { display: none; }
+  .dc-ref summary { min-height: 44px; }
+  .dc-ref-case > :not(summary) { margin-left: 10px; margin-right: 10px; }
+  .dc-table th, .dc-table td { padding: 6px 4px 6px 0; }
+  .dc-table th { font-size: .74rem; }
+  .dc-table td { font-size: .88rem; }
+  input.dc-cell { font-size: 1rem; padding: 7px 5px; }
+  /* fill-in tables: one block per row, two cells per line, so every input stays wide enough */
+  .dc-fill, .dc-fill tbody { display: block; }
+  .dc-fill thead { display: none; }
+  .dc-fill tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .dc-fill th { grid-column: 1 / -1; padding: 0; border: 0; font-size: .85rem; color: var(--text); }
+  .dc-fill td { padding: 0; border: 0; }
+  .dc-fill td::before { content: attr(data-h); display: block; font-family: var(--font); font-size: .74rem; color: var(--muted); }
+}
+
 /* ---------- Listening ---------- */
 .two-col { display: grid; grid-template-columns: 240px 1fr; gap: 36px; align-items: start; }
 .item-list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }

@@ -45,6 +45,29 @@
    dass er kommt."). Commas and final marks are ignored when checking, so
    they are never tiles, but the feedback always shows the punctuated sentence.
 
+   DECLENSIONS item schema (tab "Declensions"; ids dc-001, dc-002 …)
+   Same fields as GRAMMAR (id, topic, difficulty, instruction, question, answers / options + correct,
+   explanation) with these differences:
+   {
+     "topic": "dc-definite" | "dc-indefinite" | "dc-possessive" | "dc-demonstrative" | "dc-pronouns" |
+              "dc-relative" | "dc-adjectives" | "dc-nouns" | "dc-nominalised" | "dc-mixed",   the block
+     "type": "gap" | "decl" | "mc" | "case" | "table",
+     "case": "nom" | "akk" | "dat" | "gen"   or a list of them (tables); used by the case filter
+     "question": "…"                          type "case": mark the part to identify with **bold**
+     "correct": "dat"                         type "case" only: the right case id
+     "table": {                               type "table" only
+       "columns": ["m", "f", "n", "pl"],      gender ids, case ids or literal German text
+       "rows": [{ "head": "nom", "cells": ["der", { "answers": ["die"] }, { "pre": "das", "answers": ["neue"] }] }]
+     }                                        string = given form; object = cell to fill in ("pre" = text before it)
+   }
+   DECLENSION TABLES ("declensionTables"): reference tables above the exercises, one per case.
+   { "id", "case", "question", "use": {…}, "rows": [{ "label": {…}, "cells": ["d**er**", …] }],
+     "pronouns", "reflexive" (optional), "example", "translation": {…} }
+
+   TRANSLATION (optional, grammar and declensions)
+   "translation": { "en": "…", "es": "…", "it": "…", "fr": "…", "pt": "…" }   the solved German sentence in each
+   language. Shown in the feedback after checking, in the language chosen in Settings.
+
    LISTENING item schema
    {
      "id", "title", "topic" (topic id), "difficulty", "kind": "dialogue" | "monologue",
@@ -127,6 +150,13 @@ window.EXERCISE_DB = {
         "it": "**weil** manda il verbo coniugato alla **fine** della sua frase. Con un verbo modale l'infinito sta subito prima del modale coniugato: *…, weil ich in Wien arbeiten **möchte**.* Se la frase con weil viene prima, conta come posizione 1, quindi la principale comincia con il verbo: *Weil …möchte, **lerne** ich Deutsch.*",
         "fr": "**weil** envoie le verbe conjugué à la **fin** de sa proposition. Avec un verbe de modalité, l'infinitif se place juste avant le modal conjugué : *…, weil ich in Wien arbeiten **möchte**.* Si la proposition avec weil vient en premier, elle compte comme position 1 : la principale commence donc par son verbe : *Weil …möchte, **lerne** ich Deutsch.*",
         "pt": "**weil** manda o verbo conjugado para o **fim** da sua oração. Com um verbo modal, o infinitivo fica logo antes do modal conjugado: *…, weil ich in Wien arbeiten **möchte**.* Se a oração com weil vier primeiro, conta como posição 1, por isso a oração principal começa pelo verbo: *Weil …möchte, **lerne** ich Deutsch.*"
+      },
+      "translation": {
+        "en": "I'm learning German because I'd like to work in Vienna.",
+        "es": "Aprendo alemán porque me gustaría trabajar en Viena.",
+        "it": "Imparo il tedesco perché vorrei lavorare a Vienna.",
+        "fr": "J'apprends l'allemand parce que je voudrais travailler à Vienne.",
+        "pt": "Aprendo alemão porque gostaria de trabalhar em Viena."
       }
     },
     {
@@ -143,6 +173,13 @@ window.EXERCISE_DB = {
         "it": "Dopo **dass** il verbo coniugato va alla fine: *…, dass er morgen nicht **kommt**.* Espressioni tipiche del B1 che lo introducono: *Ich glaube / denke / finde / hoffe, dass …*",
         "fr": "Après **dass**, le verbe conjugué va à la fin : *…, dass er morgen nicht **kommt**.* Déclencheurs typiques au niveau B1 : *Ich glaube / denke / finde / hoffe, dass …*",
         "pt": "Depois de **dass**, o verbo conjugado vai para o fim: *…, dass er morgen nicht **kommt**.* Expressões típicas do B1 que o introduzem: *Ich glaube / denke / finde / hoffe, dass …*"
+      },
+      "translation": {
+        "en": "I think he isn't coming tomorrow.",
+        "es": "Creo que mañana no viene.",
+        "it": "Credo che domani non venga.",
+        "fr": "Je crois qu'il ne vient pas demain.",
+        "pt": "Acho que ele não vem amanhã."
       }
     },
     {
@@ -159,6 +196,13 @@ window.EXERCISE_DB = {
         "it": "**obwohl** (anche se, sebbene) è una congiunzione subordinante → verbo alla fine: *obwohl es **regnet***. Quando la subordinata viene prima, la principale comincia con il verbo coniugato (schema *verbo, verbo*): *Obwohl es regnet, **gehen** wir spazieren.*",
         "fr": "**obwohl** (bien que) est une conjonction de subordination → verbe à la fin : *obwohl es **regnet***. Quand la subordonnée vient en premier, la principale commence par le verbe conjugué (schéma *verbe, verbe*) : *Obwohl es regnet, **gehen** wir spazieren.*",
         "pt": "**obwohl** (embora) é uma conjunção subordinativa → verbo no fim: *obwohl es **regnet***. Quando a subordinada vem primeiro, a principal começa pelo verbo conjugado (padrão *verbo, verbo*): *Obwohl es regnet, **gehen** wir spazieren.*"
+      },
+      "translation": {
+        "en": "Although it's raining, we're going for a walk.",
+        "es": "Aunque llueve, vamos a pasear.",
+        "it": "Anche se piove, andiamo a passeggiare.",
+        "fr": "Bien qu'il pleuve, nous allons nous promener.",
+        "pt": "Embora esteja a chover, vamos passear."
       }
     },
     {
@@ -175,6 +219,13 @@ window.EXERCISE_DB = {
         "it": "I verbi separabili si scrivono **come una sola parola alla fine** della subordinata: *du kommst … an* → *wenn du zu Hause **ankommst***. Nella principale (imperativo) il prefisso resta separato: *Ruf mich **an**.*",
         "fr": "Les verbes à particule séparable s'écrivent **en un seul mot à la fin** d'une subordonnée : *du kommst … an* → *wenn du zu Hause **ankommst***. Dans la principale (impératif), la particule reste séparée : *Ruf mich **an**.*",
         "pt": "Os verbos separáveis escrevem-se **numa só palavra no fim** da oração subordinada: *du kommst … an* → *wenn du zu Hause **ankommst***. Na oração principal (imperativo), o prefixo continua separado: *Ruf mich **an**.*"
+      },
+      "translation": {
+        "en": "Call me when you get home!",
+        "es": "¡Llámame cuando llegues a casa!",
+        "it": "Chiamami quando arrivi a casa!",
+        "fr": "Appelle-moi quand tu arrives à la maison !",
+        "pt": "Liga-me quando chegares a casa!"
       }
     },
     {
@@ -194,6 +245,13 @@ window.EXERCISE_DB = {
         "it": "In una subordinata al Perfekt **il participio viene prima e l'ausiliare per ultimo**: *…, weil sie die ganze Nacht **gearbeitet hat**.* (Non *hat gearbeitet*.)",
         "fr": "Dans une subordonnée au Perfekt, **le participe vient d'abord et l'auxiliaire en dernier** : *…, weil sie die ganze Nacht **gearbeitet hat**.* (Pas *hat gearbeitet*.)",
         "pt": "Numa subordinada no Perfekt, **o particípio vem primeiro e o auxiliar no fim**: *…, weil sie die ganze Nacht **gearbeitet hat**.* (Não *hat gearbeitet*.)"
+      },
+      "translation": {
+        "en": "She's tired because she worked all night.",
+        "es": "Está cansada porque ha trabajado toda la noche.",
+        "it": "È stanca perché ha lavorato tutta la notte.",
+        "fr": "Elle est fatiguée parce qu'elle a travaillé toute la nuit.",
+        "pt": "Ela está cansada porque trabalhou a noite toda."
       }
     },
     {
@@ -210,6 +268,13 @@ window.EXERCISE_DB = {
         "it": "Usa **als** per un **evento unico o un periodo preciso del passato** (*als ich ein Kind war*). Usa **wenn** per azioni ripetute nel passato (*immer wenn …*) e per presente e futuro. **wann** è solo una parola interrogativa (*Wann kommst du?*).",
         "fr": "Utilise **als** pour un **événement unique ou une période précise du passé** (*als ich ein Kind war*). Utilise **wenn** pour des actions répétées dans le passé (*immer wenn …*) et pour le présent ou le futur. **wann** n'est qu'un mot interrogatif (*Wann kommst du?*).",
         "pt": "Usa **als** para um **acontecimento único ou um período concreto do passado** (*als ich ein Kind war*). Usa **wenn** para ações repetidas no passado (*immer wenn …*) e para o presente ou o futuro. **wann** é apenas uma palavra interrogativa (*Wann kommst du?*)."
+      },
+      "translation": {
+        "en": "When I was a child, I lived in Seville.",
+        "es": "Cuando era niño, vivía en Sevilla.",
+        "it": "Quando ero bambino, abitavo a Siviglia.",
+        "fr": "Quand j'étais enfant, j'habitais à Séville.",
+        "pt": "Quando era criança, morava em Sevilha."
       }
     },
     {
@@ -226,6 +291,13 @@ window.EXERCISE_DB = {
         "it": "Le **domande indirette sì/no** si introducono con **ob** (se): *Ist der Zug pünktlich?* → *Ich weiß nicht, **ob** der Zug pünktlich ist.* Il verbo va comunque alla fine.",
         "fr": "Les **questions indirectes fermées (oui/non)** sont introduites par **ob** (si) : *Ist der Zug pünktlich?* → *Ich weiß nicht, **ob** der Zug pünktlich ist.* Le verbe va toujours à la fin.",
         "pt": "As **perguntas indiretas de sim/não** são introduzidas por **ob** (se): *Ist der Zug pünktlich?* → *Ich weiß nicht, **ob** der Zug pünktlich ist.* O verbo continua a ir para o fim."
+      },
+      "translation": {
+        "en": "I don't know if the train is on time today.",
+        "es": "No sé si el tren llega hoy puntual.",
+        "it": "Non so se oggi il treno è puntuale.",
+        "fr": "Je ne sais pas si le train est à l'heure aujourd'hui.",
+        "pt": "Não sei se o comboio hoje está à hora certa."
       }
     },
     {
@@ -242,6 +314,13 @@ window.EXERCISE_DB = {
         "it": "Il verbo (*fahren*) è in **posizione 2**, quindi serve un **avverbio** che occupi la posizione 1. **deshalb** (perciò) esprime una conseguenza. *Weil/obwohl* manderebbero il verbo alla fine; *trotzdem* (comunque) ha il significato sbagliato.",
         "fr": "Le verbe (*fahren*) est en **position 2**, il faut donc un **adverbe** qui occupe la position 1. **deshalb** (c'est pourquoi) exprime une conséquence. *Weil/obwohl* enverraient le verbe à la fin ; *trotzdem* (quand même) donne le mauvais sens.",
         "pt": "O verbo (*fahren*) está na **posição 2**, por isso precisamos de um **advérbio** que ocupe a posição 1. **deshalb** (por isso) exprime uma consequência. *Weil/obwohl* mandariam o verbo para o fim; *trotzdem* (mesmo assim) dá o sentido errado."
+      },
+      "translation": {
+        "en": "It's raining heavily. That's why we're going by car today.",
+        "es": "Llueve mucho. Por eso hoy vamos en coche.",
+        "it": "Piove forte. Perciò oggi andiamo in macchina.",
+        "fr": "Il pleut fort. C'est pourquoi nous prenons la voiture aujourd'hui.",
+        "pt": "Está a chover muito. Por isso hoje vamos de carro."
       }
     },
     {
@@ -257,6 +336,13 @@ window.EXERCISE_DB = {
         "it": "**trotzdem** = comunque / tuttavia (contrasto). È un avverbio in posizione 1, quindi il verbo segue subito: *Trotzdem **habe** ich …*. È corretto anche **dennoch**, più formale. Confronta: *Obwohl ich müde war, habe ich gelernt.* (stesso significato, ma con una subordinata).",
         "fr": "**trotzdem** = quand même / pourtant (opposition). C'est un adverbe en position 1, donc le verbe suit immédiatement : *Trotzdem **habe** ich …*. **dennoch**, plus soutenu, est aussi correct. Compare : *Obwohl ich müde war, habe ich gelernt.* (même sens, mais avec une subordonnée).",
         "pt": "**trotzdem** = mesmo assim / contudo (contraste). É um advérbio na posição 1, por isso o verbo vem logo a seguir: *Trotzdem **habe** ich …*. Também está correto **dennoch**, mais formal. Compara: *Obwohl ich müde war, habe ich gelernt.* (mesmo sentido, mas com oração subordinada)."
+      },
+      "translation": {
+        "en": "I was very tired. Nevertheless, I studied until midnight.",
+        "es": "Estaba muy cansado. Aun así, estudié hasta medianoche.",
+        "it": "Ero molto stanco. Ciononostante ho studiato fino a mezzanotte.",
+        "fr": "J'étais très fatigué. Pourtant, j'ai étudié jusqu'à minuit.",
+        "pt": "Estava muito cansado. Mesmo assim, estudei até à meia-noite."
       }
     },
     {
@@ -272,6 +358,13 @@ window.EXERCISE_DB = {
         "it": "Senza articolo → **declinazione forte**: è l'aggettivo a mostrare la desinenza del caso. *Tee* è maschile, all'accusativo (complemento oggetto di *trinken*) → *den* → **heißen** Tee.",
         "fr": "Sans article → **déclinaison forte** : c'est l'adjectif qui porte la marque du cas. *Tee* est masculin, à l'accusatif (complément de *trinken*) → *den* → **heißen** Tee.",
         "pt": "Sem artigo → **declinação forte**: é o adjetivo que mostra a terminação do caso. *Tee* é masculino e está no acusativo (complemento de *trinken*) → *den* → **heißen** Tee."
+      },
+      "translation": {
+        "en": "I like drinking hot tea in the morning.",
+        "es": "Por la mañana me gusta tomar té caliente.",
+        "it": "La mattina bevo volentieri tè caldo.",
+        "fr": "Le matin, j'aime boire du thé chaud.",
+        "pt": "De manhã gosto de beber chá quente."
       }
     },
     {
@@ -287,6 +380,13 @@ window.EXERCISE_DB = {
         "it": "Dopo l'articolo determinativo l'aggettivo prende la desinenza **debole**. Al **dativo** (dopo *mit*) la desinenza debole è sempre **-en**: *mit dem **roten** Auto.*",
         "fr": "Après un article défini, l'adjectif prend la terminaison **faible**. Au **datif** (après *mit*), la terminaison faible est toujours **-en** : *mit dem **roten** Auto.*",
         "pt": "Depois de um artigo definido, o adjetivo tem a terminação **fraca**. No **dativo** (depois de *mit*), a terminação fraca é sempre **-en**: *mit dem **roten** Auto.*"
+      },
+      "translation": {
+        "en": "That's the man with the red car.",
+        "es": "Ese es el hombre del coche rojo.",
+        "it": "Quello è l'uomo con la macchina rossa.",
+        "fr": "C'est l'homme à la voiture rouge.",
+        "pt": "Aquele é o homem do carro vermelho."
       }
     },
     {
@@ -302,6 +402,13 @@ window.EXERCISE_DB = {
         "it": "*eine Wohnung* = femminile, accusativo. Al femminile nominativo e accusativo sono uguali: **eine schöne** Wohnung.",
         "fr": "*eine Wohnung* = féminin, accusatif. Au féminin, le nominatif et l'accusatif sont identiques : **eine schöne** Wohnung.",
         "pt": "*eine Wohnung* = feminino, acusativo. No feminino, o nominativo e o acusativo são iguais: **eine schöne** Wohnung."
+      },
+      "translation": {
+        "en": "We've finally found a nice flat.",
+        "es": "Por fin hemos encontrado un piso bonito.",
+        "it": "Finalmente abbiamo trovato un bell'appartamento.",
+        "fr": "Nous avons enfin trouvé un bel appartement.",
+        "pt": "Finalmente encontrámos um apartamento bonito."
       }
     },
     {
@@ -317,6 +424,13 @@ window.EXERCISE_DB = {
         "it": "Maschile accusativo dopo *einen* → **-en**: *einen **kleinen** Hund.* L'accusativo maschile è l'unico caso del singolare in cui il maschile cambia (der → den).",
         "fr": "Masculin accusatif après *einen* → **-en** : *einen **kleinen** Hund.* L'accusatif masculin est le seul cas du singulier où le masculin change (der → den).",
         "pt": "Masculino acusativo depois de *einen* → **-en**: *einen **kleinen** Hund.* O acusativo masculino é o único caso do singular em que o masculino muda (der → den)."
+      },
+      "translation": {
+        "en": "My brother has a small dog.",
+        "es": "Mi hermano tiene un perro pequeño.",
+        "it": "Mio fratello ha un cane piccolo.",
+        "fr": "Mon frère a un petit chien.",
+        "pt": "O meu irmão tem um cão pequeno."
       }
     },
     {
@@ -332,6 +446,13 @@ window.EXERCISE_DB = {
         "it": "*ein* non segnala il genere neutro (ein Problem), quindi deve farlo l'aggettivo: neutro nominativo/accusativo dopo *ein* → **-es** (da *das*): *ein **großes** Problem.*",
         "fr": "*ein* ne montre pas le genre neutre (ein Problem), c'est donc l'adjectif qui doit le faire : neutre nominatif/accusatif après *ein* → **-es** (de *das*) : *ein **großes** Problem.*",
         "pt": "*ein* não indica o género neutro (ein Problem), por isso tem de ser o adjetivo a mostrá-lo: neutro nominativo/acusativo depois de *ein* → **-es** (de *das*): *ein **großes** Problem.*"
+      },
+      "translation": {
+        "en": "That's really a big problem.",
+        "es": "Eso es realmente un gran problema.",
+        "it": "Questo è davvero un grande problema.",
+        "fr": "C'est vraiment un gros problème.",
+        "pt": "Isso é mesmo um grande problema."
       }
     },
     {
@@ -348,6 +469,13 @@ window.EXERCISE_DB = {
         "it": "**trotz** regge il **genitivo**: *des Wetters*. Dopo *des* (articolo determinativo) la desinenza debole al genitivo è sempre **-en**: *trotz des **schlechten** Wetters.*",
         "fr": "**trotz** se construit avec le **génitif** : *des Wetters*. Après *des* (article défini), la terminaison faible au génitif est toujours **-en** : *trotz des **schlechten** Wetters.*",
         "pt": "**trotz** rege o **genitivo**: *des Wetters*. Depois de *des* (artigo definido), a terminação fraca no genitivo é sempre **-en**: *trotz des **schlechten** Wetters.*"
+      },
+      "translation": {
+        "en": "Despite the bad weather, we went hiking.",
+        "es": "A pesar del mal tiempo, hicimos senderismo.",
+        "it": "Nonostante il brutto tempo, abbiamo fatto un'escursione.",
+        "fr": "Malgré le mauvais temps, nous avons fait une randonnée.",
+        "pt": "Apesar do mau tempo, fizemos uma caminhada."
       }
     },
     {
@@ -363,6 +491,13 @@ window.EXERCISE_DB = {
         "it": "Senza articolo + **dativo** (dopo *bei*) + neutro (*das Wetter*) → la desinenza forte copia l'articolo *dem* → **kaltem** Wetter.",
         "fr": "Sans article + **datif** (après *bei*) + neutre (*das Wetter*) → la terminaison forte reprend l'article *dem* → **kaltem** Wetter.",
         "pt": "Sem artigo + **dativo** (depois de *bei*) + neutro (*das Wetter*) → a terminação forte copia o artigo *dem* → **kaltem** Wetter."
+      },
+      "translation": {
+        "en": "In cold weather we prefer to stay at home.",
+        "es": "Cuando hace frío preferimos quedarnos en casa.",
+        "it": "Con il freddo preferiamo restare a casa.",
+        "fr": "Par temps froid, nous préférons rester à la maison.",
+        "pt": "Com tempo frio preferimos ficar em casa."
       }
     },
     {
@@ -378,6 +513,13 @@ window.EXERCISE_DB = {
         "it": "*geben* regge una persona al **dativo** (chi riceve) e una cosa all'accusativo. Femminile dativo: **die → der**: *Ich gebe **der** Lehrerin das Buch.*",
         "fr": "*geben* se construit avec une personne au **datif** (celle qui reçoit) et une chose à l'accusatif. Féminin datif : **die → der** : *Ich gebe **der** Lehrerin das Buch.*",
         "pt": "*geben* leva uma pessoa no **dativo** (quem recebe) e uma coisa no acusativo. Feminino no dativo: **die → der**: *Ich gebe **der** Lehrerin das Buch.*"
+      },
+      "translation": {
+        "en": "I'll give the book back to the teacher tomorrow.",
+        "es": "Mañana le devuelvo el libro a la profesora.",
+        "it": "Domani restituisco il libro all'insegnante.",
+        "fr": "Je rends le livre à la professeure demain.",
+        "pt": "Amanhã devolvo o livro à professora."
       }
     },
     {
@@ -394,6 +536,13 @@ window.EXERCISE_DB = {
         "it": "*an* è una **preposizione con doppio caso** (Wechselpräposition). Movimento/direzione (**Wohin?**) → **accusativo**: *Ich hänge das Bild an **die** Wand.* (qui *hängen* significa appendere qualcosa, con movimento).",
         "fr": "*an* est une **préposition mixte** (Wechselpräposition). Mouvement/direction (**Wohin?**) → **accusatif** : *Ich hänge das Bild an **die** Wand.* (ici *hängen* veut dire accrocher quelque chose, avec mouvement).",
         "pt": "*an* é uma **preposição de duplo caso** (Wechselpräposition). Movimento/direção (**Wohin?**) → **acusativo**: *Ich hänge das Bild an **die** Wand.* (aqui *hängen* significa pendurar algo, com movimento)."
+      },
+      "translation": {
+        "en": "I'm hanging the picture on the wall.",
+        "es": "Cuelgo el cuadro en la pared.",
+        "it": "Appendo il quadro alla parete.",
+        "fr": "J'accroche le tableau au mur.",
+        "pt": "Penduro o quadro na parede."
       }
     },
     {
@@ -410,6 +559,13 @@ window.EXERCISE_DB = {
         "it": "Luogo, senza movimento (**Wo?**) → **dativo**: *Das Bild hängt an **der** Wand.* Confronta con *Ich hänge das Bild an die Wand* (Wohin? → accusativo).",
         "fr": "Lieu, sans mouvement (**Wo?**) → **datif** : *Das Bild hängt an **der** Wand.* Compare avec *Ich hänge das Bild an die Wand* (Wohin? → accusatif).",
         "pt": "Lugar, sem movimento (**Wo?**) → **dativo**: *Das Bild hängt an **der** Wand.* Compara com *Ich hänge das Bild an die Wand* (Wohin? → acusativo)."
+      },
+      "translation": {
+        "en": "The picture is hanging on the wall.",
+        "es": "El cuadro está colgado en la pared.",
+        "it": "Il quadro è appeso alla parete.",
+        "fr": "Le tableau est accroché au mur.",
+        "pt": "O quadro está pendurado na parede."
       }
     },
     {
@@ -425,6 +581,13 @@ window.EXERCISE_DB = {
         "it": "**nach** regge sempre il **dativo** (aus, bei, mit, nach, seit, von, zu, gegenüber). *der Unterricht* (masch.) → dativo **dem** Unterricht.",
         "fr": "**nach** se construit toujours avec le **datif** (aus, bei, mit, nach, seit, von, zu, gegenüber). *der Unterricht* (masc.) → datif **dem** Unterricht.",
         "pt": "**nach** rege sempre o **dativo** (aus, bei, mit, nach, seit, von, zu, gegenüber). *der Unterricht* (masc.) → dativo **dem** Unterricht."
+      },
+      "translation": {
+        "en": "After class I go to the café.",
+        "es": "Después de clase voy a la cafetería.",
+        "it": "Dopo la lezione vado al bar.",
+        "fr": "Après le cours, je vais au café.",
+        "pt": "Depois da aula vou ao café."
       }
     },
     {
@@ -440,6 +603,13 @@ window.EXERCISE_DB = {
         "it": "Verbo con preposizione fissa: **warten auf + accusativo**. *der Bus* → **den** Bus. (Nota: *seit* + dativo per il tempo: *seit zwanzig Minuten*.)",
         "fr": "Verbe à préposition fixe : **warten auf + accusatif**. *der Bus* → **den** Bus. (Remarque : *seit* + datif pour la durée : *seit zwanzig Minuten*.)",
         "pt": "Verbo com preposição fixa: **warten auf + acusativo**. *der Bus* → **den** Bus. (Atenção: *seit* + dativo para o tempo: *seit zwanzig Minuten*.)"
+      },
+      "translation": {
+        "en": "We've been waiting for the bus for twenty minutes.",
+        "es": "Llevamos veinte minutos esperando el autobús.",
+        "it": "Aspettiamo l'autobus già da venti minuti.",
+        "fr": "Nous attendons le bus depuis vingt minutes.",
+        "pt": "Estamos à espera do autocarro há vinte minutos."
       }
     },
     {
@@ -456,6 +626,13 @@ window.EXERCISE_DB = {
         "it": "**während** regge il **genitivo** (come *wegen, trotz, statt*). *die Sommerferien* è plurale → genitivo plurale **der**: *während **der** Sommerferien.*",
         "fr": "**während** se construit avec le **génitif** (comme *wegen, trotz, statt*). *die Sommerferien* est au pluriel → génitif pluriel **der** : *während **der** Sommerferien.*",
         "pt": "**während** rege o **genitivo** (como *wegen, trotz, statt*). *die Sommerferien* é plural → genitivo plural **der**: *während **der** Sommerferien.*"
+      },
+      "translation": {
+        "en": "I work in a hotel during the summer holidays.",
+        "es": "Durante las vacaciones de verano trabajo en un hotel.",
+        "it": "Durante le vacanze estive lavoro in un hotel.",
+        "fr": "Pendant les vacances d'été, je travaille dans un hôtel.",
+        "pt": "Durante as férias de verão trabalho num hotel."
       }
     },
     {
@@ -471,6 +648,13 @@ window.EXERCISE_DB = {
         "it": "Impara i verbi insieme alla loro preposizione: **sich interessieren für + accusativo**. *Ich interessiere mich **für** Politik / für den Sport.*",
         "fr": "Apprends les verbes avec leur préposition : **sich interessieren für + accusatif**. *Ich interessiere mich **für** Politik / für den Sport.*",
         "pt": "Aprende os verbos juntamente com a sua preposição: **sich interessieren für + acusativo**. *Ich interessiere mich **für** Politik / für den Sport.*"
+      },
+      "translation": {
+        "en": "I'm very interested in politics.",
+        "es": "Me interesa mucho la política.",
+        "it": "Mi interesso molto di politica.",
+        "fr": "Je m'intéresse beaucoup à la politique.",
+        "pt": "Interesso-me muito por política."
       }
     },
     {
@@ -486,6 +670,13 @@ window.EXERCISE_DB = {
         "it": "**sich freuen auf + Akk.** = non vedere l'ora di qualcosa (nel futuro). **sich freuen über + Akk.** = essere contento di qualcosa (già successo o presente): *Ich freue mich über dein Geschenk.*",
         "fr": "**sich freuen auf + Akk.** = se réjouir d'avance de quelque chose (dans le futur). **sich freuen über + Akk.** = être content de quelque chose (déjà arrivé ou présent) : *Ich freue mich über dein Geschenk.*",
         "pt": "**sich freuen auf + Akk.** = estar ansioso por algo (no futuro). **sich freuen über + Akk.** = ficar contente com algo (que já aconteceu ou é presente): *Ich freue mich über dein Geschenk.*"
+      },
+      "translation": {
+        "en": "I'm already looking forward to the weekend!",
+        "es": "¡Ya tengo ganas de que llegue el fin de semana!",
+        "it": "Non vedo l'ora che arrivi il fine settimana!",
+        "fr": "Je me réjouis déjà d'être au week-end !",
+        "pt": "Já estou ansioso pelo fim de semana!"
       }
     },
     {
@@ -501,6 +692,13 @@ window.EXERCISE_DB = {
         "it": "I verbi di **movimento da A a B** (fahren, gehen, fliegen, kommen) e di cambiamento di stato (aufstehen, einschlafen) formano il Perfekt con **sein**: *Ich **bin** gefahren.*",
         "fr": "Les verbes de **déplacement d'un point A à un point B** (fahren, gehen, fliegen, kommen) et de changement d'état (aufstehen, einschlafen) forment le Perfekt avec **sein** : *Ich **bin** gefahren.*",
         "pt": "Os verbos de **movimento de A para B** (fahren, gehen, fliegen, kommen) e de mudança de estado (aufstehen, einschlafen) formam o Perfekt com **sein**: *Ich **bin** gefahren.*"
+      },
+      "translation": {
+        "en": "Yesterday I went to Berlin by train.",
+        "es": "Ayer fui a Berlín en tren.",
+        "it": "Ieri sono andato a Berlino in treno.",
+        "fr": "Hier, je suis allé à Berlin en train.",
+        "pt": "Ontem fui a Berlim de comboio."
       }
     },
     {
@@ -516,6 +714,13 @@ window.EXERCISE_DB = {
         "it": "Sia nel parlato sia nello scritto **haben, sein** e i **verbi modali** si usano di solito al **Präteritum**, anche in una conversazione: *ich **hatte**, ich war, ich konnte*. Il Perfekt (*ich habe gehabt*) suona pesante.",
         "fr": "À l'oral comme à l'écrit, **haben, sein** et les **verbes de modalité** s'emploient en général au **Präteritum**, même dans une conversation : *ich **hatte**, ich war, ich konnte*. Le Perfekt (*ich habe gehabt*) sonne lourd.",
         "pt": "Tanto na fala como na escrita, **haben, sein** e os **verbos modais** usam-se normalmente no **Präteritum**, mesmo numa conversa: *ich **hatte**, ich war, ich konnte*. O Perfekt (*ich habe gehabt*) soa pesado."
+      },
+      "translation": {
+        "en": "As a child I unfortunately had no time for hobbies.",
+        "es": "De niño, por desgracia, no tenía tiempo para aficiones.",
+        "it": "Da bambino purtroppo non avevo tempo per gli hobby.",
+        "fr": "Enfant, je n'avais malheureusement pas le temps d'avoir des loisirs.",
+        "pt": "Em criança, infelizmente, não tinha tempo para passatempos."
       }
     },
     {
@@ -532,6 +737,13 @@ window.EXERCISE_DB = {
         "it": "Verbi modali al passato → **Präteritum** (senza Umlaut): *wollen → wollten*. Soggetto *wir* → **wollten**. *wollte* è la forma di ich/er/sie/es.",
         "fr": "Verbes de modalité au passé → **Präteritum** (sans tréma) : *wollen → wollten*. Sujet *wir* → **wollten**. *wollte* est la forme de ich/er/sie/es.",
         "pt": "Verbos modais no passado → **Präteritum** (sem trema): *wollen → wollten*. Sujeito *wir* → **wollten**. *wollte* é a forma de ich/er/sie/es."
+      },
+      "translation": {
+        "en": "Last year we wanted to fly to Italy, but then I got ill.",
+        "es": "El año pasado queríamos volar a Italia, pero me puse enfermo.",
+        "it": "L'anno scorso volevamo andare in Italia in aereo, ma poi mi sono ammalato.",
+        "fr": "L'année dernière, nous voulions prendre l'avion pour l'Italie, mais je suis tombé malade.",
+        "pt": "No ano passado queríamos ir de avião a Itália, mas depois adoeci."
       }
     },
     {
@@ -547,6 +759,13 @@ window.EXERCISE_DB = {
         "it": "*lesen* è un verbo forte (irregolare): il Partizip II termina in **-en**: *ge-les-en* → **gelesen**. Ausiliare: *haben* (nessun movimento).",
         "fr": "*lesen* est un verbe fort (irrégulier) : le Partizip II se termine en **-en** : *ge-les-en* → **gelesen**. Auxiliaire : *haben* (pas de déplacement).",
         "pt": "*lesen* é um verbo forte (irregular): o Partizip II termina em **-en**: *ge-les-en* → **gelesen**. Auxiliar: *haben* (não há movimento)."
+      },
+      "translation": {
+        "en": "Have you read the email from Ms Berger yet?",
+        "es": "¿Ya has leído el correo de la señora Berger?",
+        "it": "Hai già letto l'e-mail della signora Berger?",
+        "fr": "Tu as déjà lu l'e-mail de madame Berger ?",
+        "pt": "Já leste o e-mail da senhora Berger?"
       }
     },
     {
@@ -562,6 +781,13 @@ window.EXERCISE_DB = {
         "it": "I verbi separabili mettono **-ge-** tra il prefisso e la radice: *an + ge + fangen* → **angefangen**.",
         "fr": "Les verbes à particule séparable placent **-ge-** entre la particule et le radical : *an + ge + fangen* → **angefangen**.",
         "pt": "Os verbos separáveis põem **-ge-** entre o prefixo e a raiz: *an + ge + fangen* → **angefangen**."
+      },
+      "translation": {
+        "en": "The film already started at 8 p.m.",
+        "es": "La película ya ha empezado a las 20:00.",
+        "it": "Il film è già cominciato alle 20.",
+        "fr": "Le film a déjà commencé à 20 heures.",
+        "pt": "O filme já começou às 20 horas."
       }
     },
     {
@@ -578,6 +804,13 @@ window.EXERCISE_DB = {
         "it": "*machen* forma il Perfekt con **haben** (né movimento né cambiamento di stato): *Was **hast** du gemacht?*",
         "fr": "*machen* forme le Perfekt avec **haben** (ni déplacement ni changement d'état) : *Was **hast** du gemacht?*",
         "pt": "*machen* forma o Perfekt com **haben** (nem movimento nem mudança de estado): *Was **hast** du gemacht?*"
+      },
+      "translation": {
+        "en": "What did you do yesterday evening?",
+        "es": "¿Qué hiciste ayer por la noche?",
+        "it": "Che cosa hai fatto ieri sera?",
+        "fr": "Qu'est-ce que tu as fait hier soir ?",
+        "pt": "O que fizeste ontem à noite?"
       }
     },
     {
@@ -593,6 +826,13 @@ window.EXERCISE_DB = {
         "it": "I verbi modali perdono l'Umlaut al Präteritum: *können → konnte*. ich/er/sie/es hanno la stessa forma: **konnte**.",
         "fr": "Les verbes de modalité perdent leur tréma au Präteritum : *können → konnte*. ich/er/sie/es ont la même forme : **konnte**.",
         "pt": "Os verbos modais perdem o trema no Präteritum: *können → konnte*. ich/er/sie/es têm a mesma forma: **konnte**."
+      },
+      "translation": {
+        "en": "Unfortunately I couldn't come to the party yesterday.",
+        "es": "Por desgracia, ayer no pude ir a la fiesta.",
+        "it": "Purtroppo ieri non sono potuto venire alla festa.",
+        "fr": "Malheureusement, je n'ai pas pu venir à la fête hier.",
+        "pt": "Infelizmente ontem não pude ir à festa."
       }
     },
     {
@@ -608,6 +848,13 @@ window.EXERCISE_DB = {
         "it": "Condizione irreale (non ho tempo) → **Konjunktiv II**. Per *haben*, *sein* e i modali si usa la forma propria, non *würde + infinito*: *haben → **hätte***.",
         "fr": "Condition irréelle (je n'ai pas le temps) → **Konjunktiv II**. Pour *haben*, *sein* et les verbes de modalité, on emploie la forme propre, pas *würde + infinitif* : *haben → **hätte***.",
         "pt": "Condição irreal (não tenho tempo) → **Konjunktiv II**. Para *haben*, *sein* e os modais usa-se a forma própria, não *würde + infinitivo*: *haben → **hätte***."
+      },
+      "translation": {
+        "en": "If I had more time, I would do sport more often.",
+        "es": "Si tuviera más tiempo, haría deporte más a menudo.",
+        "it": "Se avessi più tempo, farei sport più spesso.",
+        "fr": "Si j'avais plus de temps, je ferais du sport plus souvent.",
+        "pt": "Se tivesse mais tempo, faria desporto mais vezes."
       }
     },
     {
@@ -624,6 +871,13 @@ window.EXERCISE_DB = {
         "it": "Per le **richieste cortesi** usa il Konjunktiv II: **Könnten** Sie …? / Würden Sie …? / Hätten Sie …? *Können Sie* è corretto ma meno cortese; *Konnten* è Präteritum.",
         "fr": "Pour les **demandes polies**, utilise le Konjunktiv II : **Könnten** Sie …? / Würden Sie …? / Hätten Sie …? *Können Sie* est correct mais moins poli ; *Konnten* est un Präteritum.",
         "pt": "Para **pedidos delicados** usa o Konjunktiv II: **Könnten** Sie …? / Würden Sie …? / Hätten Sie …? *Können Sie* está correto, mas é menos cortês; *Konnten* é Präteritum."
+      },
+      "translation": {
+        "en": "Could you help me for a moment, please?",
+        "es": "¿Podría ayudarme un momento, por favor?",
+        "it": "Potrebbe aiutarmi un attimo, per favore?",
+        "fr": "Pourriez-vous m'aider un instant, s'il vous plaît ?",
+        "pt": "Podia ajudar-me um momento, por favor?"
       }
     },
     {
@@ -639,6 +893,13 @@ window.EXERCISE_DB = {
         "it": "Per dare un consiglio: *An deiner Stelle **würde** ich … + infinito* (Al tuo posto …). È comune anche: *Du **solltest** zum Arzt gehen.*",
         "fr": "Pour donner un conseil : *An deiner Stelle **würde** ich … + infinitif* (À ta place, je …). On dit aussi souvent : *Du **solltest** zum Arzt gehen.*",
         "pt": "Para dar um conselho: *An deiner Stelle **würde** ich … + infinitivo* (No teu lugar, eu …). Também é comum: *Du **solltest** zum Arzt gehen.*"
+      },
+      "translation": {
+        "en": "If I were you, I'd go to the doctor.",
+        "es": "En tu lugar, yo iría al médico.",
+        "it": "Al posto tuo andrei dal medico.",
+        "fr": "À ta place, j'irais chez le médecin.",
+        "pt": "No teu lugar, eu iria ao médico."
       }
     },
     {
@@ -654,6 +915,13 @@ window.EXERCISE_DB = {
         "it": "*sein* → Konjunktiv II **wäre** (ich wäre, du wärst, er wäre, wir wären). Nella produzione scritta B1 non usare *würde sein*.",
         "fr": "*sein* → Konjunktiv II **wäre** (ich wäre, du wärst, er wäre, wir wären). N'utilise pas *würde sein* dans tes textes de niveau B1.",
         "pt": "*sein* → Konjunktiv II **wäre** (ich wäre, du wärst, er wäre, wir wären). Não uses *würde sein* nos textos escritos do B1."
+      },
+      "translation": {
+        "en": "If I were rich, I would travel around the world.",
+        "es": "Si fuera rico, daría la vuelta al mundo.",
+        "it": "Se fossi ricco, farei il giro del mondo.",
+        "fr": "Si j'étais riche, je ferais le tour du monde.",
+        "pt": "Se fosse rico, daria a volta ao mundo."
       }
     },
     {
@@ -670,6 +938,13 @@ window.EXERCISE_DB = {
         "it": "I desideri su qualcosa di irreale usano il **Konjunktiv II**: *Ich wünschte, ich **könnte** …* (con Umlaut). *konnte* (senza Umlaut) è solo Präteritum.",
         "fr": "Les souhaits portant sur quelque chose d'irréel emploient le **Konjunktiv II** : *Ich wünschte, ich **könnte** …* (avec tréma). *konnte* (sans tréma) n'est qu'un Präteritum.",
         "pt": "Os desejos sobre algo irreal usam o **Konjunktiv II**: *Ich wünschte, ich **könnte** …* (com trema). *konnte* (sem trema) é apenas Präteritum."
+      },
+      "translation": {
+        "en": "I wish I could speak German better.",
+        "es": "Ojalá pudiera hablar mejor alemán.",
+        "it": "Vorrei saper parlare meglio il tedesco.",
+        "fr": "J'aimerais pouvoir mieux parler allemand.",
+        "pt": "Quem me dera saber falar melhor alemão."
       }
     },
     {
@@ -686,6 +961,13 @@ window.EXERCISE_DB = {
         "it": "Genere e numero del pronome relativo dipendono dal nome (*der Kollege*, masch.), ma il **caso** lo decide il verbo della relativa: **helfen + Dativ** → **dem**.",
         "fr": "Le genre et le nombre du pronom relatif viennent du nom (*der Kollege*, masc.), mais le **cas** dépend du verbe de la relative : **helfen + Dativ** → **dem**.",
         "pt": "O género e o número do pronome relativo vêm do substantivo (*der Kollege*, masc.), mas o **caso** é decidido pelo verbo da oração relativa: **helfen + Dativ** → **dem**."
+      },
+      "translation": {
+        "en": "That's the colleague I helped yesterday.",
+        "es": "Ese es el compañero al que ayudé ayer.",
+        "it": "Quello è il collega che ho aiutato ieri.",
+        "fr": "C'est le collègue que j'ai aidé hier.",
+        "pt": "É o colega que ajudei ontem."
       }
     },
     {
@@ -701,6 +983,13 @@ window.EXERCISE_DB = {
         "it": "*die Frau* (femm.) è il **soggetto** della relativa (*sie steht dort*) → nominativo **die**. Il verbo (*steht*) va alla fine.",
         "fr": "*die Frau* (fém.) est le **sujet** de la relative (*sie steht dort*) → nominatif **die**. Le verbe (*steht*) va à la fin.",
         "pt": "*die Frau* (fem.) é o **sujeito** da oração relativa (*sie steht dort*) → nominativo **die**. O verbo (*steht*) vai para o fim."
+      },
+      "translation": {
+        "en": "The woman standing over there at the window is my boss.",
+        "es": "La mujer que está allí junto a la ventana es mi jefa.",
+        "it": "La donna che sta là alla finestra è la mia capa.",
+        "fr": "La femme qui se tient là-bas à la fenêtre est ma cheffe.",
+        "pt": "A mulher que está ali à janela é a minha chefe."
       }
     },
     {
@@ -716,6 +1005,13 @@ window.EXERCISE_DB = {
         "it": "*das Buch* è neutro ed è il **complemento oggetto** di *lese* (accusativo). Neutro accusativo = **das**.",
         "fr": "*das Buch* est neutre et c'est le **complément d'objet** de *lese* (accusatif). Neutre accusatif = **das**.",
         "pt": "*das Buch* é neutro e é o **complemento direto** de *lese* (acusativo). Neutro acusativo = **das**."
+      },
+      "translation": {
+        "en": "The book I'm reading at the moment is very exciting.",
+        "es": "El libro que estoy leyendo es muy interesante.",
+        "it": "Il libro che sto leggendo è molto avvincente.",
+        "fr": "Le livre que je lis en ce moment est très captivant.",
+        "pt": "O livro que estou a ler é muito interessante."
       }
     },
     {
@@ -732,6 +1028,13 @@ window.EXERCISE_DB = {
         "it": "Preposizione + pronome relativo: **è la preposizione a decidere il caso**. *mit* + dativo, *der Schlüssel* (masch.) → **mit dem**. La preposizione sta davanti al pronome.",
         "fr": "Préposition + pronom relatif : **c'est la préposition qui décide du cas**. *mit* + datif, *der Schlüssel* (masc.) → **mit dem**. La préposition se place devant le pronom.",
         "pt": "Preposição + pronome relativo: **é a preposição que decide o caso**. *mit* + dativo, *der Schlüssel* (masc.) → **mit dem**. A preposição fica antes do pronome."
+      },
+      "translation": {
+        "en": "Where is the key you can open the cellar with?",
+        "es": "¿Dónde está la llave con la que se abre el sótano?",
+        "it": "Dov'è la chiave con cui si apre la cantina?",
+        "fr": "Où est la clé avec laquelle on ouvre la cave ?",
+        "pt": "Onde está a chave com que se abre a cave?"
       }
     },
     {
@@ -748,6 +1051,13 @@ window.EXERCISE_DB = {
         "it": "La relativa viene **subito dopo il nome** a cui si riferisce e il suo verbo va alla **fine**: *einen Freund, **der** in München **wohnt***. *der* = nominativo (lui abita lì).",
         "fr": "La relative se place **juste après le nom** qu'elle décrit, et son verbe va à la **fin** : *einen Freund, **der** in München **wohnt***. *der* = nominatif (c'est lui qui habite là).",
         "pt": "A oração relativa vem **logo a seguir ao substantivo** que descreve, e o seu verbo vai para o **fim**: *einen Freund, **der** in München **wohnt***. *der* = nominativo (ele mora lá)."
+      },
+      "translation": {
+        "en": "I have a friend who lives in Munich.",
+        "es": "Tengo un amigo que vive en Múnich.",
+        "it": "Ho un amico che vive a Monaco.",
+        "fr": "J'ai un ami qui habite à Munich.",
+        "pt": "Tenho um amigo que mora em Munique."
       }
     },
     {
@@ -768,6 +1078,13 @@ window.EXERCISE_DB = {
         "it": "Dopo espressioni come *Lust haben, Zeit haben, es ist schwer, vergessen, versuchen* si usa **zu + infinito** alla **fine**: *Ich habe keine Lust, heute Abend **zu kochen**.*",
         "fr": "Après des expressions comme *Lust haben, Zeit haben, es ist schwer, vergessen, versuchen*, on emploie **zu + infinitif** à la **fin** : *Ich habe keine Lust, heute Abend **zu kochen**.*",
         "pt": "Depois de expressões como *Lust haben, Zeit haben, es ist schwer, vergessen, versuchen* usa-se **zu + infinitivo** no **fim**: *Ich habe keine Lust, heute Abend **zu kochen**.*"
+      },
+      "translation": {
+        "en": "I don't feel like cooking tonight.",
+        "es": "No me apetece cocinar esta noche.",
+        "it": "Stasera non ho voglia di cucinare.",
+        "fr": "Je n'ai pas envie de cuisiner ce soir.",
+        "pt": "Hoje à noite não me apetece cozinhar."
       }
     },
     {
@@ -783,6 +1100,13 @@ window.EXERCISE_DB = {
         "it": "Con i verbi separabili **zu va tra il prefisso e la radice** e si scrive tutto attaccato: *ab + zu + schließen* → **abzuschließen**.",
         "fr": "Avec les verbes à particule séparable, **zu se place entre la particule et le radical**, en un seul mot : *ab + zu + schließen* → **abzuschließen**.",
         "pt": "Com os verbos separáveis, **zu fica entre o prefixo e a raiz** e escreve-se tudo junto: *ab + zu + schließen* → **abzuschließen**."
+      },
+      "translation": {
+        "en": "Don't forget to lock the door!",
+        "es": "¡No te olvides de cerrar la puerta con llave!",
+        "it": "Non dimenticare di chiudere a chiave la porta!",
+        "fr": "N'oublie pas de fermer la porte à clé !",
+        "pt": "Não te esqueças de trancar a porta!"
       }
     },
     {
@@ -799,6 +1123,13 @@ window.EXERCISE_DB = {
         "it": "**Niente zu dopo i verbi modali** (können, müssen, wollen, dürfen, sollen, möchten) né dopo *werden, lassen*: *Ich kann nicht **kommen**.*",
         "fr": "**Pas de zu après les verbes de modalité** (können, müssen, wollen, dürfen, sollen, möchten) ni après *werden, lassen* : *Ich kann nicht **kommen**.*",
         "pt": "**Sem zu depois dos verbos modais** (können, müssen, wollen, dürfen, sollen, möchten) nem depois de *werden, lassen*: *Ich kann nicht **kommen**.*"
+      },
+      "translation": {
+        "en": "Unfortunately I can't come today.",
+        "es": "Por desgracia, hoy no puedo ir.",
+        "it": "Purtroppo oggi non posso venire.",
+        "fr": "Malheureusement, je ne peux pas venir aujourd'hui.",
+        "pt": "Infelizmente hoje não posso ir."
       }
     },
     {
@@ -814,6 +1145,13 @@ window.EXERCISE_DB = {
         "it": "Passivo = **werden + Partizip II**. Al Präteritum: *wurde + Partizip II*: *Das Rathaus **wurde** 1920 gebaut.* Conta l'azione, non chi l'ha fatta.",
         "fr": "Passif = **werden + Partizip II**. Au Präteritum : *wurde + Partizip II* : *Das Rathaus **wurde** 1920 gebaut.* On met l'accent sur l'action, pas sur la personne qui l'a faite.",
         "pt": "Passiva = **werden + Partizip II**. No Präteritum: *wurde + Partizip II*: *Das Rathaus **wurde** 1920 gebaut.* O foco está na ação, não em quem a fez."
+      },
+      "translation": {
+        "en": "The town hall was built in 1920.",
+        "es": "El ayuntamiento se construyó en 1920.",
+        "it": "Il municipio fu costruito nel 1920.",
+        "fr": "L'hôtel de ville a été construit en 1920.",
+        "pt": "A câmara municipal foi construída em 1920."
       }
     },
     {
@@ -829,6 +1167,13 @@ window.EXERCISE_DB = {
         "it": "Passivo al presente: **wird/werden + Partizip II**. Il soggetto è *viel Brot* (singolare) → **wird** gegessen.",
         "fr": "Passif au présent : **wird/werden + Partizip II**. Le sujet est *viel Brot* (singulier) → **wird** gegessen.",
         "pt": "Passiva no presente: **wird/werden + Partizip II**. O sujeito é *viel Brot* (singular) → **wird** gegessen."
+      },
+      "translation": {
+        "en": "A lot of bread is eaten in Germany.",
+        "es": "En Alemania se come mucho pan.",
+        "it": "In Germania si mangia molto pane.",
+        "fr": "En Allemagne, on mange beaucoup de pain.",
+        "pt": "Na Alemanha come-se muito pão."
       }
     },
     {
@@ -845,6 +1190,13 @@ window.EXERCISE_DB = {
         "it": "Passivo con verbo modale: **modale + Partizip II + werden** (l'infinito proprio alla fine): *Die Pakete müssen **verschickt werden**.*",
         "fr": "Passif avec un verbe de modalité : **modal + Partizip II + werden** (l'infinitif tout à la fin) : *Die Pakete müssen **verschickt werden**.*",
         "pt": "Passiva com verbo modal: **modal + Partizip II + werden** (o infinitivo mesmo no fim): *Die Pakete müssen **verschickt werden**.*"
+      },
+      "translation": {
+        "en": "The parcels still have to be sent today.",
+        "es": "Los paquetes tienen que enviarse hoy mismo.",
+        "it": "I pacchi devono essere spediti oggi stesso.",
+        "fr": "Les colis doivent encore être expédiés aujourd'hui.",
+        "pt": "As encomendas têm de ser enviadas ainda hoje."
       }
     },
     {
@@ -861,6 +1213,13 @@ window.EXERCISE_DB = {
         "it": "**einen Termin vereinbaren/machen** = prendere un appuntamento (medico, ufficio, parrucchiere). *ein Treffen* è un incontro tra persone; *das Datum* è una data del calendario.",
         "fr": "**einen Termin vereinbaren/machen** = prendre rendez-vous (médecin, administration, coiffeur). *ein Treffen* est une rencontre entre personnes ; *das Datum* est une date du calendrier.",
         "pt": "**einen Termin vereinbaren/machen** = marcar uma consulta ou hora (médico, serviços, cabeleireiro). *ein Treffen* é um encontro entre pessoas; *das Datum* é uma data do calendário."
+      },
+      "translation": {
+        "en": "I have to make an appointment at the dentist's.",
+        "es": "Tengo que pedir cita en el dentista.",
+        "it": "Devo prendere un appuntamento dal dentista.",
+        "fr": "Je dois prendre rendez-vous chez le dentiste.",
+        "pt": "Tenho de marcar uma consulta no dentista."
       }
     },
     {
@@ -877,6 +1236,13 @@ window.EXERCISE_DB = {
         "it": "**jemandem einen Rat geben** = dare un consiglio a qualcuno. *Hilfe, Meinung, Antwort* sono femminili (*eine*), quindi *einen* non va bene nemmeno grammaticalmente.",
         "fr": "**jemandem einen Rat geben** = donner un conseil à quelqu'un. *Hilfe, Meinung, Antwort* sont féminins (*eine*), donc *einen* ne convient pas non plus grammaticalement.",
         "pt": "**jemandem einen Rat geben** = dar um conselho a alguém. *Hilfe, Meinung, Antwort* são femininos (*eine*), por isso *einen* também não encaixa gramaticalmente."
+      },
+      "translation": {
+        "en": "I don't know if I should take the new job. Can you give me some advice?",
+        "es": "No sé si debo aceptar el nuevo puesto. ¿Me puedes dar un consejo?",
+        "it": "Non so se accettare il nuovo posto. Puoi darmi un consiglio?",
+        "fr": "Je ne sais pas si je dois accepter le nouveau poste. Tu peux me donner un conseil ?",
+        "pt": "Não sei se devo aceitar o novo emprego. Podes dar-me um conselho?"
       }
     },
     {
@@ -892,6 +1258,13 @@ window.EXERCISE_DB = {
         "it": "**sich bewerben um + Akk.** = candidarsi per (un posto di lavoro). *Ich bewerbe mich **um** die Stelle.* Anche: *sich bei einer Firma bewerben* (presso un'azienda).",
         "fr": "**sich bewerben um + Akk.** = postuler à (un poste). *Ich bewerbe mich **um** die Stelle.* Aussi : *sich bei einer Firma bewerben* (auprès d'une entreprise).",
         "pt": "**sich bewerben um + Akk.** = candidatar-se a (um emprego). *Ich bewerbe mich **um** die Stelle.* Também: *sich bei einer Firma bewerben* (a uma empresa)."
+      },
+      "translation": {
+        "en": "I'd like to apply for the job as a nurse.",
+        "es": "Me gustaría solicitar el puesto de enfermero.",
+        "it": "Vorrei candidarmi per il posto di infermiere.",
+        "fr": "Je voudrais postuler au poste d'infirmier.",
+        "pt": "Gostaria de me candidatar ao lugar de enfermeiro."
       }
     },
     {
@@ -908,6 +1281,13 @@ window.EXERCISE_DB = {
         "it": "**die Miete** = l'affitto (si paga ogni mese). *der Mieter* = inquilino; *die Kaution* = cauzione (si paga una volta); *die Rechnung* = fattura, conto.",
         "fr": "**die Miete** = le loyer (payé chaque mois). *der Mieter* = locataire ; *die Kaution* = caution (payée une seule fois) ; *die Rechnung* = facture.",
         "pt": "**die Miete** = a renda / o aluguel (paga-se todos os meses). *der Mieter* = inquilino; *die Kaution* = caução (paga-se uma vez); *die Rechnung* = fatura, conta."
+      },
+      "translation": {
+        "en": "The flat is too expensive: the rent is 1,200 euros a month.",
+        "es": "El piso es demasiado caro: el alquiler es de 1.200 euros al mes.",
+        "it": "L'appartamento è troppo caro: l'affitto è di 1.200 euro al mese.",
+        "fr": "L'appartement est trop cher : le loyer est de 1 200 euros par mois.",
+        "pt": "O apartamento é demasiado caro: a renda é de 1200 euros por mês."
       }
     },
     {
@@ -923,6 +1303,13 @@ window.EXERCISE_DB = {
         "it": "**jemandem Bescheid sagen/geben** = far sapere qualcosa a qualcuno. Molto frequente nelle e-mail: *Bitte sag mir bis Freitag **Bescheid**.* È un sostantivo → B maiuscola.",
         "fr": "**jemandem Bescheid sagen/geben** = prévenir quelqu'un, le tenir au courant. Très fréquent dans les e-mails : *Bitte sag mir bis Freitag **Bescheid**.* C'est un nom → B majuscule.",
         "pt": "**jemandem Bescheid sagen/geben** = avisar alguém, dar notícias. Muito frequente em e-mails: *Bitte sag mir bis Freitag **Bescheid**.* É um substantivo → B maiúsculo."
+      },
+      "translation": {
+        "en": "Could you please let me know if the appointment is still available?",
+        "es": "¿Podría avisarme de si la cita sigue libre, por favor?",
+        "it": "Potrebbe farmi sapere se l'appuntamento è ancora libero, per favore?",
+        "fr": "Pourriez-vous me dire si le rendez-vous est encore libre, s'il vous plaît ?",
+        "pt": "Podia avisar-me se a hora ainda está livre, por favor?"
       }
     },
     {
@@ -938,6 +1325,13 @@ window.EXERCISE_DB = {
         "it": "**Ich hätte gern …** è il modo cortese standard per ordinare al bar, in un negozio o al ristorante. È più gentile di *Ich will …* o *Ich bekomme …*. *haben* → Konjunktiv II **hätte**.",
         "fr": "**Ich hätte gern …** est la formule polie habituelle pour commander dans un café, un magasin ou un restaurant. C'est plus doux que *Ich will …* ou *Ich bekomme …*. *haben* → Konjunktiv II **hätte**.",
         "pt": "**Ich hätte gern …** é a forma educada habitual de pedir num café, numa loja ou num restaurante. É mais suave do que *Ich will …* ou *Ich bekomme …*. *haben* → Konjunktiv II **hätte**."
+      },
+      "translation": {
+        "en": "I'd like a coffee with milk, please.",
+        "es": "Quisiera un café con leche, por favor.",
+        "it": "Vorrei un caffè con latte, per favore.",
+        "fr": "Je voudrais un café au lait, s'il vous plaît.",
+        "pt": "Queria um café com leite, por favor."
       }
     },
     {
@@ -954,6 +1348,13 @@ window.EXERCISE_DB = {
         "it": "Usa **sollte + infinito** per dare consigli: *Du **solltest** früher ins Bett gehen.* (Dovresti …). Con *du* la desinenza è **-st**. *sollst* (Präsens) suona come un ordine di qualcun altro, e *solltet* è la forma di *ihr*.",
         "fr": "Utilise **sollte + infinitif** pour donner un conseil : *Du **solltest** früher ins Bett gehen.* (Tu devrais …). Avec *du*, la terminaison est **-st**. *sollst* (Präsens) ressemble à un ordre venant de quelqu'un d'autre, et *solltet* est la forme de *ihr*.",
         "pt": "Usa **sollte + infinitivo** para dar conselhos: *Du **solltest** früher ins Bett gehen.* (Devias …). Com *du*, a terminação é **-st**. *sollst* (Präsens) soa a uma ordem de outra pessoa, e *solltet* é a forma de *ihr*."
+      },
+      "translation": {
+        "en": "You look very tired. You should go to bed earlier today.",
+        "es": "Pareces muy cansado. Hoy deberías acostarte antes.",
+        "it": "Sembri molto stanco. Oggi dovresti andare a letto prima.",
+        "fr": "Tu as l'air très fatigué. Tu devrais te coucher plus tôt aujourd'hui.",
+        "pt": "Pareces muito cansado. Hoje devias ir para a cama mais cedo."
       }
     },
     {
@@ -969,6 +1370,13 @@ window.EXERCISE_DB = {
         "it": "È una condizione irreale: il tempo *non* è bello. Nella frase con wenn usa il Konjunktiv II di *sein*: **wäre**. Il verbo va alla fine della frase con wenn e la principale comincia con il verbo (*könnten*).",
         "fr": "C'est une condition irréelle : il ne fait *pas* beau. Dans la proposition avec wenn, emploie le Konjunktiv II de *sein* : **wäre**. Le verbe va à la fin de la proposition avec wenn, et la principale commence par le verbe (*könnten*).",
         "pt": "É uma condição irreal: o tempo *não* está bom. Na oração com wenn, usa o Konjunktiv II de *sein*: **wäre**. O verbo vai para o fim da oração com wenn, e a principal começa pelo verbo (*könnten*)."
+      },
+      "translation": {
+        "en": "If the weather were nicer, we could have a barbecue in the garden.",
+        "es": "Si hiciera mejor tiempo, podríamos hacer una barbacoa en el jardín.",
+        "it": "Se il tempo fosse più bello, potremmo fare una grigliata in giardino.",
+        "fr": "S'il faisait plus beau, nous pourrions faire un barbecue dans le jardin.",
+        "pt": "Se o tempo estivesse melhor, podíamos fazer um churrasco no jardim."
       }
     },
     {
@@ -985,6 +1393,13 @@ window.EXERCISE_DB = {
         "it": "**Wenn ich du wäre, würde ich …** = Se fossi in te, … La frase con wenn finisce con *wäre*. Quando viene prima, la principale comincia con il verbo coniugato **würde** e l'infinito (*annehmen*) va alla fine.",
         "fr": "**Wenn ich du wäre, würde ich …** = Si j'étais toi, je … La proposition avec wenn se termine par *wäre*. Quand elle vient en premier, la principale commence par le verbe conjugué **würde**, et l'infinitif (*annehmen*) va à la fin.",
         "pt": "**Wenn ich du wäre, würde ich …** = Se eu fosse tu, … A oração com wenn termina em *wäre*. Quando vem primeiro, a principal começa pelo verbo conjugado **würde**, e o infinitivo (*annehmen*) vai para o fim."
+      },
+      "translation": {
+        "en": "If I were you, I'd take the job.",
+        "es": "Si yo fuera tú, aceptaría el puesto.",
+        "it": "Se fossi in te, accetterei il posto.",
+        "fr": "Si j'étais toi, j'accepterais le poste.",
+        "pt": "Se eu fosse a ti, aceitava o emprego."
       }
     },
     {
@@ -1001,6 +1416,13 @@ window.EXERCISE_DB = {
         "it": "Le richieste cortesi usano **würde + infinito**: ***Würdest** du mir bitte … geben?* La forma di *du* è *würdest*. *Wirst* è futuro/presente e *wurdest* è Präteritum (senza Umlaut), quindi nessuna delle due è cortese qui.",
         "fr": "Les demandes polies emploient **würde + infinitif** : ***Würdest** du mir bitte … geben?* La forme de *du* est *würdest*. *Wirst* est un futur/présent et *wurdest* un Präteritum (sans tréma), donc aucun des deux n'est poli ici.",
         "pt": "Os pedidos delicados usam **würde + infinitivo**: ***Würdest** du mir bitte … geben?* A forma de *du* é *würdest*. *Wirst* é futuro/presente e *wurdest* é Präteritum (sem trema), por isso nenhum dos dois é cortês aqui."
+      },
+      "translation": {
+        "en": "Would you please pass me the salt?",
+        "es": "¿Me pasarías la sal, por favor?",
+        "it": "Mi passeresti il sale, per favore?",
+        "fr": "Tu me passerais le sel, s'il te plaît ?",
+        "pt": "Passavas-me o sal, por favor?"
       }
     },
     {
@@ -1016,6 +1438,13 @@ window.EXERCISE_DB = {
         "it": "Per un desiderio su qualcosa che ora non è reale, usa **Ich wünschte, ich + Konjunktiv II**. Con *haben* si usa la forma propria **hätte**, non *würde haben*.",
         "fr": "Pour un souhait concernant quelque chose qui n'est pas réel maintenant, utilise **Ich wünschte, ich + Konjunktiv II**. Avec *haben*, on emploie la forme propre **hätte**, pas *würde haben*.",
         "pt": "Para um desejo sobre algo que agora não é real, usa **Ich wünschte, ich + Konjunktiv II**. Com *haben* usa-se a forma própria **hätte**, não *würde haben*."
+      },
+      "translation": {
+        "en": "I have so little free time. I wish I had more holiday.",
+        "es": "Tengo muy poco tiempo libre. Ojalá tuviera más vacaciones.",
+        "it": "Ho così poco tempo libero. Vorrei avere più ferie.",
+        "fr": "J'ai si peu de temps libre. J'aimerais avoir plus de vacances.",
+        "pt": "Tenho tão pouco tempo livre. Quem me dera ter mais férias."
       }
     },
     {
@@ -1032,6 +1461,13 @@ window.EXERCISE_DB = {
         "it": "Con la maggior parte dei verbi, la principale di una condizione irreale usa **würde + infinito**: *… **würde** ich einen Tanzkurs **machen**.* *werde* = futuro, *wurde* = Präteritum/passivo, e *wäre* non si combina con *machen*.",
         "fr": "Pour la plupart des verbes, la principale d'une condition irréelle emploie **würde + infinitif** : *… **würde** ich einen Tanzkurs **machen**.* *werde* = futur, *wurde* = Präteritum/passif, et *wäre* ne va pas avec *machen*.",
         "pt": "Com a maioria dos verbos, a oração principal de uma condição irreal usa **würde + infinitivo**: *… **würde** ich einen Tanzkurs **machen**.* *werde* = futuro, *wurde* = Präteritum/passiva, e *wäre* não combina com *machen*."
+      },
+      "translation": {
+        "en": "If I had more time, I would take a dance course.",
+        "es": "Si tuviera más tiempo, haría un curso de baile.",
+        "it": "Se avessi più tempo, farei un corso di ballo.",
+        "fr": "Si j'avais plus de temps, je prendrais des cours de danse.",
+        "pt": "Se tivesse mais tempo, fazia um curso de dança."
       }
     },
     {
@@ -1047,6 +1483,13 @@ window.EXERCISE_DB = {
         "it": "Usa **Wir könnten …** per fare una proposta in modo gentile (utilissimo in Sprechen Teil 1 e Schreiben Teil 1). *können* → Konjunktiv II **könnten**, con Umlaut. Senza Umlaut, *konnten* è solo Präteritum.",
         "fr": "Utilise **Wir könnten …** pour faire une proposition aimable (très utile en Sprechen Teil 1 et Schreiben Teil 1). *können* → Konjunktiv II **könnten**, avec tréma. Sans tréma, *konnten* n'est qu'un Präteritum.",
         "pt": "Usa **Wir könnten …** para fazer uma sugestão simpática (muito útil em Sprechen Teil 1 e Schreiben Teil 1). *können* → Konjunktiv II **könnten**, com trema. Sem trema, *konnten* é apenas Präteritum."
+      },
+      "translation": {
+        "en": "We could go to the cinema together on Saturday. Would you like to?",
+        "es": "Podríamos ir juntos al cine el sábado. ¿Te apetece?",
+        "it": "Sabato potremmo andare insieme al cinema. Ti va?",
+        "fr": "On pourrait aller au cinéma ensemble samedi. Ça te dit ?",
+        "pt": "Podíamos ir juntos ao cinema no sábado. Apetece-te?"
       }
     },
     {
@@ -1063,6 +1506,13 @@ window.EXERCISE_DB = {
         "it": "**Es wäre schön, wenn …** (Sarebbe bello se …) è un invito o un desiderio espresso con cortesia. *sein* → **wäre**. *würde* richiederebbe un infinito (*würde … sein*), che suona goffo.",
         "fr": "**Es wäre schön, wenn …** (Ce serait bien si …) est une invitation ou un souhait poli. *sein* → **wäre**. *würde* demanderait un infinitif (*würde … sein*), ce qui est maladroit.",
         "pt": "**Es wäre schön, wenn …** (Seria bom se …) é um convite ou um desejo educado. *sein* → **wäre**. *würde* precisaria de um infinitivo (*würde … sein*), o que soa desajeitado."
+      },
+      "translation": {
+        "en": "It would be nice if you could come to my party on Friday.",
+        "es": "Estaría bien que pudieras venir a mi fiesta el viernes.",
+        "it": "Sarebbe bello se venerdì potessi venire alla mia festa.",
+        "fr": "Ce serait bien que tu puisses venir à ma fête vendredi.",
+        "pt": "Era bom que pudesses vir à minha festa na sexta-feira."
       }
     },
     {
@@ -1079,6 +1529,13 @@ window.EXERCISE_DB = {
         "it": "Qui ci sono due strutture del B1. **Könnten Sie …?** rende la richiesta cortese. **wo der Bahnhof ist** è una domanda indiretta: dopo una parola interrogativa all'interno di una frase, il verbo va alla **fine** (*Wo ist der Bahnhof?* → *…, wo der Bahnhof **ist***).",
         "fr": "Il y a ici deux structures du B1. **Könnten Sie …?** rend la demande polie. **wo der Bahnhof ist** est une question indirecte : après un mot interrogatif à l'intérieur d'une phrase, le verbe va à la **fin** (*Wo ist der Bahnhof?* → *…, wo der Bahnhof **ist***).",
         "pt": "Há aqui duas estruturas do B1. **Könnten Sie …?** torna o pedido educado. **wo der Bahnhof ist** é uma pergunta indireta: depois de uma palavra interrogativa dentro de uma frase, o verbo vai para o **fim** (*Wo ist der Bahnhof?* → *…, wo der Bahnhof **ist***)."
+      },
+      "translation": {
+        "en": "Could you please tell me where the station is?",
+        "es": "¿Podría decirme dónde está la estación, por favor?",
+        "it": "Potrebbe dirmi dov'è la stazione, per favore?",
+        "fr": "Pourriez-vous me dire où se trouve la gare, s'il vous plaît ?",
+        "pt": "Podia dizer-me onde fica a estação, por favor?"
       }
     },
     {
@@ -1094,6 +1551,13 @@ window.EXERCISE_DB = {
         "it": "Il verbo modale *können* ha una forma propria di Konjunktiv II: **könnte** (ich/er/sie/es). Nella frase con wenn va proprio alla fine, dopo l'infinito: *…, wenn ich besser Deutsch sprechen **könnte***.",
         "fr": "Le verbe de modalité *können* a sa propre forme de Konjunktiv II : **könnte** (ich/er/sie/es). Dans la proposition avec wenn, il va tout à la fin, après l'infinitif : *…, wenn ich besser Deutsch sprechen **könnte***.",
         "pt": "O verbo modal *können* tem a sua própria forma de Konjunktiv II: **könnte** (ich/er/sie/es). Na oração com wenn vai mesmo para o fim, depois do infinitivo: *…, wenn ich besser Deutsch sprechen **könnte***."
+      },
+      "translation": {
+        "en": "If I could speak German better, I would study in Germany.",
+        "es": "Si supiera hablar mejor alemán, estudiaría en Alemania.",
+        "it": "Se sapessi parlare meglio il tedesco, studierei in Germania.",
+        "fr": "Si je parlais mieux allemand, je ferais mes études en Allemagne.",
+        "pt": "Se soubesse falar melhor alemão, estudava na Alemanha."
       }
     },
     {
@@ -1110,6 +1574,13 @@ window.EXERCISE_DB = {
         "it": "È un desiderio su una situazione presente irreale (non sono in spiaggia). *sein* → **wäre**: *Ich **wäre** jetzt lieber am Strand.* *lieber* = piuttosto, più volentieri. *bin* esprimerebbe un fatto.",
         "fr": "C'est un souhait sur une situation présente irréelle (je ne suis pas à la plage). *sein* → **wäre** : *Ich **wäre** jetzt lieber am Strand.* *lieber* = plutôt, de préférence. *bin* exprimerait un fait.",
         "pt": "É um desejo sobre uma situação presente irreal (não estou na praia). *sein* → **wäre**: *Ich **wäre** jetzt lieber am Strand.* *lieber* = de preferência. *bin* afirmaria um facto."
+      },
+      "translation": {
+        "en": "It's been raining for days. I'd rather be on the beach in Spain right now!",
+        "es": "Lleva días lloviendo. ¡Preferiría estar ahora en la playa en España!",
+        "it": "Piove da giorni. Preferirei essere in spiaggia in Spagna adesso!",
+        "fr": "Il pleut depuis des jours. Je préférerais être à la plage en Espagne !",
+        "pt": "Chove há dias. Preferia estar agora na praia em Espanha!"
       }
     },
     {
@@ -1125,6 +1596,13 @@ window.EXERCISE_DB = {
         "it": "**Hätten Sie (kurz) Zeit?** è la forma cortese di *Haben Sie Zeit?* Con *Sie* la forma è **hätten**. Sta all'inizio perché è una domanda sì/no, quindi ha la maiuscola.",
         "fr": "**Hätten Sie (kurz) Zeit?** est la forme polie de *Haben Sie Zeit?* Avec *Sie*, la forme est **hätten**. Il est en première position car c'est une question fermée (oui/non) : il prend donc une majuscule.",
         "pt": "**Hätten Sie (kurz) Zeit?** é a forma educada de *Haben Sie Zeit?* Com *Sie*, a forma é **hätten**. Fica em primeiro lugar porque é uma pergunta de sim/não, por isso leva maiúscula."
+      },
+      "translation": {
+        "en": "Excuse me, would you perhaps have a moment for me?",
+        "es": "Disculpe, ¿tendría un momento para mí?",
+        "it": "Mi scusi, avrebbe un attimo per me?",
+        "fr": "Excusez-moi, auriez-vous un instant à m'accorder ?",
+        "pt": "Desculpe, teria um momento para mim?"
       }
     },
     {
@@ -1141,6 +1619,13 @@ window.EXERCISE_DB = {
         "it": "**Ich würde gern wissen, …** (Vorrei sapere …) è un modo cortese per chiedere informazioni, soprattutto nelle e-mail formali. La frase con *wann* è una domanda indiretta, quindi il suo verbo va alla fine (*beginnt*).",
         "fr": "**Ich würde gern wissen, …** (J'aimerais savoir …) est une façon polie de demander une information, surtout dans les e-mails formels. La proposition avec *wann* est une question indirecte : son verbe va donc à la fin (*beginnt*).",
         "pt": "**Ich würde gern wissen, …** (Gostaria de saber …) é uma forma educada de pedir informações, sobretudo em e-mails formais. A oração com *wann* é uma pergunta indireta, por isso o verbo vai para o fim (*beginnt*)."
+      },
+      "translation": {
+        "en": "Hello, I'd like to know when the next German course starts.",
+        "es": "Buenos días, me gustaría saber cuándo empieza el próximo curso de alemán.",
+        "it": "Buongiorno, vorrei sapere quando comincia il prossimo corso di tedesco.",
+        "fr": "Bonjour, j'aimerais savoir quand commence le prochain cours d'allemand.",
+        "pt": "Bom dia, gostava de saber quando começa o próximo curso de alemão."
       }
     },
     {
@@ -1157,6 +1642,13 @@ window.EXERCISE_DB = {
         "it": "**Es wäre besser, wenn …** è un modo cortese per proporre un'alternativa. Nella frase con wenn il Konjunktiv II *würden* va alla **fine**, dopo l'infinito: *…, wenn wir den Zug **nehmen würden***.",
         "fr": "**Es wäre besser, wenn …** est une façon polie de proposer une autre solution. Dans la proposition avec wenn, le Konjunktiv II *würden* va à la **fin**, après l'infinitif : *…, wenn wir den Zug **nehmen würden***.",
         "pt": "**Es wäre besser, wenn …** é uma forma educada de sugerir uma alternativa. Na oração com wenn, o Konjunktiv II *würden* vai para o **fim**, depois do infinitivo: *…, wenn wir den Zug **nehmen würden***."
+      },
+      "translation": {
+        "en": "It would be better if we took the train.",
+        "es": "Sería mejor que cogiéramos el tren.",
+        "it": "Sarebbe meglio se prendessimo il treno.",
+        "fr": "Ce serait mieux si nous prenions le train.",
+        "pt": "Seria melhor irmos de comboio."
       }
     },
     {
@@ -1172,6 +1664,13 @@ window.EXERCISE_DB = {
         "it": "Passivo al presente = **werden + Partizip II**. Il soggetto *die Briefe* è **plurale**, quindi si usa **werden** (non *wird*). Il participio *gebracht* va alla fine.",
         "fr": "Passif au présent = **werden + Partizip II**. Le sujet *die Briefe* est au **pluriel**, donc on emploie **werden** (pas *wird*). Le participe *gebracht* va à la fin.",
         "pt": "Passiva no presente = **werden + Partizip II**. O sujeito *die Briefe* está no **plural**, por isso usa-se **werden** (não *wird*). O particípio *gebracht* vai para o fim."
+      },
+      "translation": {
+        "en": "The letters are delivered at nine o'clock every morning.",
+        "es": "Las cartas se traen todas las mañanas a las nueve.",
+        "it": "Le lettere vengono portate ogni mattina alle nove.",
+        "fr": "Les lettres sont apportées tous les matins à neuf heures.",
+        "pt": "As cartas são entregues todas as manhãs às nove horas."
       }
     },
     {
@@ -1188,6 +1687,13 @@ window.EXERCISE_DB = {
         "it": "Nel passivo la **persona che compie l'azione** (l'agente) si introduce con **von + Dativ**: *von **dem** Arzt* (spesso abbreviato in *vom Arzt*). **durch + Akk.** si usa per un mezzo o un canale, non per la persona che agisce.",
         "fr": "Au passif, la **personne qui fait l'action** (l'agent) est introduite par **von + Dativ** : *von **dem** Arzt* (souvent contracté en *vom Arzt*). **durch + Akk.** s'emploie pour un moyen ou un intermédiaire, pas pour la personne qui agit.",
         "pt": "Na passiva, a **pessoa que realiza a ação** (o agente) é introduzida por **von + Dativ**: *von **dem** Arzt* (muitas vezes abreviado para *vom Arzt*). **durch + Akk.** usa-se para um meio ou canal, não para a pessoa que age."
+      },
+      "translation": {
+        "en": "The patient was examined by the doctor yesterday.",
+        "es": "El paciente fue examinado ayer por el médico.",
+        "it": "Il paziente è stato visitato ieri dal medico.",
+        "fr": "Le patient a été examiné hier par le médecin.",
+        "pt": "O doente foi examinado ontem pelo médico."
       }
     },
     {
@@ -1204,6 +1710,13 @@ window.EXERCISE_DB = {
         "it": "**durch + Akkusativ** introduce il **mezzo** con cui avviene qualcosa in una frase passiva: *durch einen Brief* (tramite una lettera). *von* richiederebbe il dativo (*von einem Brief*) e si usa per l'agente. Anche *mit* richiederebbe il dativo (*mit einem Brief*).",
         "fr": "**durch + Akkusativ** introduit le **moyen** par lequel quelque chose se fait dans une phrase passive : *durch einen Brief* (au moyen d'une lettre). *von* demanderait le datif (*von einem Brief*) et s'emploie pour l'agent. *mit* demanderait aussi le datif (*mit einem Brief*).",
         "pt": "**durch + Akkusativ** introduz o **meio** pelo qual algo acontece numa frase passiva: *durch einen Brief* (por meio de uma carta). *von* precisaria do dativo (*von einem Brief*) e usa-se para o agente. *mit* também precisaria do dativo (*mit einem Brief*)."
+      },
+      "translation": {
+        "en": "All customers are informed about the new prices by letter.",
+        "es": "Se informa a todos los clientes de los nuevos precios mediante una carta.",
+        "it": "Tutti i clienti vengono informati dei nuovi prezzi con una lettera.",
+        "fr": "Tous les clients sont informés des nouveaux prix par courrier.",
+        "pt": "Todos os clientes são informados dos novos preços por carta."
       }
     },
     {
@@ -1219,6 +1732,13 @@ window.EXERCISE_DB = {
         "it": "Il passivo ha bisogno del **Partizip II** alla fine. I verbi in **-ieren** lo formano **senza ge-**: *kontrollieren → **kontrolliert***, *reparieren → repariert*.",
         "fr": "Le passif a besoin du **Partizip II** à la fin. Les verbes en **-ieren** le forment **sans ge-** : *kontrollieren → **kontrolliert***, *reparieren → repariert*.",
         "pt": "A passiva precisa do **Partizip II** no fim. Os verbos terminados em **-ieren** formam-no **sem ge-**: *kontrollieren → **kontrolliert***, *reparieren → repariert*."
+      },
+      "translation": {
+        "en": "The homework will be checked by the teacher tomorrow.",
+        "es": "La profesora corregirá los deberes mañana.",
+        "it": "I compiti verranno controllati domani dall'insegnante.",
+        "fr": "Les devoirs seront corrigés demain par la professeure.",
+        "pt": "Os trabalhos de casa vão ser corrigidos amanhã pela professora."
       }
     },
     {
@@ -1234,6 +1754,13 @@ window.EXERCISE_DB = {
         "it": "Passivo al Präteritum = **wurde + Partizip II**. *reparieren* finisce in -ieren, quindi niente *ge-*: **repariert**. Non diciamo chi l'ha riparata, perché conta l'azione.",
         "fr": "Passif au Präteritum = **wurde + Partizip II**. *reparieren* se termine en -ieren, donc pas de *ge-* : **repariert**. On ne dit pas qui l'a réparée, car c'est l'action qui compte.",
         "pt": "Passiva no Präteritum = **wurde + Partizip II**. *reparieren* termina em -ieren, por isso não leva *ge-*: **repariert**. Não dizemos quem o reparou, porque o que importa é a ação."
+      },
+      "translation": {
+        "en": "My car was repaired at the garage yesterday.",
+        "es": "Mi coche fue reparado ayer en el taller.",
+        "it": "La mia macchina è stata riparata ieri in officina.",
+        "fr": "Ma voiture a été réparée hier au garage.",
+        "pt": "O meu carro foi reparado ontem na oficina."
       }
     },
     {
@@ -1250,6 +1777,13 @@ window.EXERCISE_DB = {
         "it": "Il soggetto è *die Gäste* (plurale) e *immer* indica un fatto generale al presente, quindi si usa il passivo al Präsens con **werden**. *wird* è singolare, *wurde* è Präteritum singolare e *worden* compare solo nel passivo al Perfekt.",
         "fr": "Le sujet est *die Gäste* (pluriel) et *immer* indique un fait général au présent : on emploie donc le passif au Präsens avec **werden**. *wird* est au singulier, *wurde* est un Präteritum singulier et *worden* n'apparaît qu'au passif du Perfekt.",
         "pt": "O sujeito é *die Gäste* (plural) e *immer* indica um facto geral no presente, por isso usa-se a passiva no Präsens com **werden**. *wird* é singular, *wurde* é Präteritum singular e *worden* só aparece na passiva do Perfekt."
+      },
+      "translation": {
+        "en": "In this restaurant guests are always welcomed very warmly.",
+        "es": "En este restaurante siempre se recibe a los clientes con mucha amabilidad.",
+        "it": "In questo ristorante i clienti vengono sempre accolti con molta gentilezza.",
+        "fr": "Dans ce restaurant, les clients sont toujours accueillis très aimablement.",
+        "pt": "Neste restaurante os clientes são sempre recebidos com muita simpatia."
       }
     },
     {
@@ -1266,6 +1800,13 @@ window.EXERCISE_DB = {
         "it": "In una principale al passivo **wird** resta in **posizione 2** e il **Partizip II** (*geputzt*) va alla fine. L'espressione di tempo *jede Woche* può anche aprire la frase: *Jede Woche **wird** die Wohnung **geputzt**.*",
         "fr": "Dans une principale au passif, **wird** reste en **position 2** et le **Partizip II** (*geputzt*) va à la fin. Le complément de temps *jede Woche* peut aussi commencer la phrase : *Jede Woche **wird** die Wohnung **geputzt**.*",
         "pt": "Numa oração principal na passiva, **wird** fica na **posição 2** e o **Partizip II** (*geputzt*) vai para o fim. A expressão de tempo *jede Woche* também pode começar a frase: *Jede Woche **wird** die Wohnung **geputzt**.*"
+      },
+      "translation": {
+        "en": "The flat is cleaned every week.",
+        "es": "El piso se limpia todas las semanas.",
+        "it": "L'appartamento viene pulito ogni settimana.",
+        "fr": "L'appartement est nettoyé chaque semaine.",
+        "pt": "O apartamento é limpo todas as semanas."
       }
     },
     {
@@ -1282,6 +1823,13 @@ window.EXERCISE_DB = {
         "it": "Passivo al Präteritum: **wurde** in posizione 2 e **gefunden** alla fine. L'agente si introduce con **von + Dativ**: *von **der** Polizei* (femminile dativo).",
         "fr": "Passif au Präteritum : **wurde** en position 2 et **gefunden** à la fin. L'agent est introduit par **von + Dativ** : *von **der** Polizei* (féminin datif).",
         "pt": "Passiva no Präteritum: **wurde** na posição 2 e **gefunden** no fim. O agente vem com **von + Dativ**: *von **der** Polizei* (feminino, dativo)."
+      },
+      "translation": {
+        "en": "The thief was found by the police.",
+        "es": "El ladrón fue encontrado por la policía.",
+        "it": "Il ladro è stato trovato dalla polizia.",
+        "fr": "Le voleur a été retrouvé par la police.",
+        "pt": "O ladrão foi encontrado pela polícia."
       }
     },
     {
@@ -1298,6 +1846,13 @@ window.EXERCISE_DB = {
         "it": "Le frasi con **man** si trasformano spesso al passivo, e *man* semplicemente scompare. Il nuovo soggetto è *Deutsch* (singolare), quindi si usa **wird** + *gesprochen*.",
         "fr": "Les phrases avec **man** se transforment souvent au passif, et *man* disparaît simplement. Le nouveau sujet est *Deutsch* (singulier), donc on emploie **wird** + *gesprochen*.",
         "pt": "As frases com **man** passam-se muitas vezes para a passiva, e *man* simplesmente desaparece. O novo sujeito é *Deutsch* (singular), por isso usa-se **wird** + *gesprochen*."
+      },
+      "translation": {
+        "en": "German is spoken here.",
+        "es": "Aquí se habla alemán.",
+        "it": "Qui si parla tedesco.",
+        "fr": "Ici, on parle allemand.",
+        "pt": "Aqui fala-se alemão."
       }
     },
     {
@@ -1313,6 +1868,13 @@ window.EXERCISE_DB = {
         "it": "Passivo con verbo modale: **modale + Partizip II + werden**. *bezahlen* ha il prefisso inseparabile *be-*, quindi niente *ge-*: **bezahlt**. Confronta: *gekauft* con *bezahlt*, *verkauft*, *erklärt*.",
         "fr": "Passif avec un verbe de modalité : **modal + Partizip II + werden**. *bezahlen* a le préfixe inséparable *be-*, donc pas de *ge-* : **bezahlt**. Compare : *gekauft* et *bezahlt*, *verkauft*, *erklärt*.",
         "pt": "Passiva com verbo modal: **modal + Partizip II + werden**. *bezahlen* tem o prefixo inseparável *be-*, por isso não leva *ge-*: **bezahlt**. Compara: *gekauft* com *bezahlt*, *verkauft*, *erklärt*."
+      },
+      "translation": {
+        "en": "The bill must be paid by Friday.",
+        "es": "La factura tiene que pagarse antes del viernes.",
+        "it": "La fattura deve essere pagata entro venerdì.",
+        "fr": "La facture doit être payée d'ici vendredi.",
+        "pt": "A fatura tem de ser paga até sexta-feira."
       }
     },
     {
@@ -1329,6 +1891,13 @@ window.EXERCISE_DB = {
         "it": "Passivo al Präteritum con soggetto **plurale** (*die Kinder*) → **wurden**. *wurde* è singolare, *werden* è Präsens e *worden* si usa solo nel passivo al Perfekt (*sind … abgeholt worden*).",
         "fr": "Passif au Präteritum avec un sujet au **pluriel** (*die Kinder*) → **wurden**. *wurde* est au singulier, *werden* au Präsens, et *worden* ne s'emploie qu'au passif du Perfekt (*sind … abgeholt worden*).",
         "pt": "Passiva no Präteritum com sujeito no **plural** (*die Kinder*) → **wurden**. *wurde* é singular, *werden* é Präsens e *worden* só se usa na passiva do Perfekt (*sind … abgeholt worden*)."
+      },
+      "translation": {
+        "en": "Yesterday the children were picked up by their grandparents.",
+        "es": "Ayer los abuelos recogieron a los niños.",
+        "it": "Ieri i bambini sono stati presi dai nonni.",
+        "fr": "Hier, les enfants ont été récupérés par leurs grands-parents.",
+        "pt": "Ontem as crianças foram recolhidas pelos avós."
       }
     },
     {
@@ -1344,6 +1913,13 @@ window.EXERCISE_DB = {
         "it": "Il soggetto *der Termin* è singolare e l'azione è passata, quindi si usa **wurde + Partizip II**. *absagen* (annullare, disdire) è separabile, perciò il participio è *ab**ge**sagt*.",
         "fr": "Le sujet *der Termin* est au singulier et l'action est passée : on emploie donc **wurde + Partizip II**. *absagen* (annuler) est séparable, son participe est donc *ab**ge**sagt*.",
         "pt": "O sujeito *der Termin* é singular e a ação é passada, por isso usa-se **wurde + Partizip II**. *absagen* (cancelar) é separável, por isso o particípio é *ab**ge**sagt*."
+      },
+      "translation": {
+        "en": "Unfortunately the dentist's appointment was cancelled.",
+        "es": "Por desgracia, se canceló la cita con el dentista.",
+        "it": "Purtroppo l'appuntamento dal dentista è stato annullato.",
+        "fr": "Le rendez-vous chez le dentiste a malheureusement été annulé.",
+        "pt": "Infelizmente a consulta no dentista foi cancelada."
       }
     },
     {
@@ -1360,6 +1936,13 @@ window.EXERCISE_DB = {
         "it": "Solo **werden + Partizip II** è passivo: *Die Tür **wird geöffnet**.* (qualcuno la apre). *Die Tür ist offen* descrive uno stato con un aggettivo. *Ich öffne* è attivo e *öffnet sich* è un verbo riflessivo.",
         "fr": "Seul **werden + Partizip II** est un passif : *Die Tür **wird geöffnet**.* (quelqu'un l'ouvre). *Die Tür ist offen* décrit un état avec un adjectif. *Ich öffne* est à l'actif, et *öffnet sich* est un verbe pronominal.",
         "pt": "Só **werden + Partizip II** é passiva: *Die Tür **wird geöffnet**.* (alguém a abre). *Die Tür ist offen* descreve um estado com um adjetivo. *Ich öffne* é ativa, e *öffnet sich* é um verbo reflexo."
+      },
+      "translation": {
+        "en": "Which sentence is in the passive? The door is being opened.",
+        "es": "¿Qué oración está en pasiva? Se abre la puerta.",
+        "it": "Quale frase è al passivo? La porta viene aperta.",
+        "fr": "Quelle phrase est au passif ? On ouvre la porte.",
+        "pt": "Que frase está na passiva? A porta é aberta."
       }
     },
     {
@@ -1376,6 +1959,13 @@ window.EXERCISE_DB = {
         "it": "Attivo: *Mein Vater kocht das Essen.* Al passivo l'oggetto diventa soggetto (*das Essen*) e la persona che agisce passa a **von + Dativ**: *von mein**em** Vater* (maschile dativo).",
         "fr": "Actif : *Mein Vater kocht das Essen.* Au passif, le complément devient sujet (*das Essen*) et la personne qui agit passe dans **von + Dativ** : *von mein**em** Vater* (masculin datif).",
         "pt": "Ativa: *Mein Vater kocht das Essen.* Na passiva, o complemento passa a sujeito (*das Essen*) e a pessoa que age passa para **von + Dativ**: *von mein**em** Vater* (masculino, dativo)."
+      },
+      "translation": {
+        "en": "The food is cooked by my father.",
+        "es": "La comida la prepara mi padre.",
+        "it": "Il cibo viene cucinato da mio padre.",
+        "fr": "Le repas est préparé par mon père.",
+        "pt": "A comida é feita pelo meu pai."
       }
     },
     {
@@ -1391,6 +1981,13 @@ window.EXERCISE_DB = {
         "it": "La telefonata non è una persona ma la **causa o il mezzo** del risveglio, quindi si usa **durch + Akkusativ** (*durch **einen** Anruf*). Con una persona si userebbe *von*: *Ich wurde **von** meiner Schwester geweckt.*",
         "fr": "L'appel n'est pas une personne mais la **cause ou le moyen** du réveil : on emploie donc **durch + Akkusativ** (*durch **einen** Anruf*). Avec une personne, on utiliserait *von* : *Ich wurde **von** meiner Schwester geweckt.*",
         "pt": "A chamada não é uma pessoa, mas a **causa ou o meio** de eu ter acordado, por isso usa-se **durch + Akkusativ** (*durch **einen** Anruf*). Com uma pessoa usar-se-ia *von*: *Ich wurde **von** meiner Schwester geweckt.*"
+      },
+      "translation": {
+        "en": "Last night I was woken up by a loud phone call.",
+        "es": "Esta noche me despertó una llamada muy ruidosa.",
+        "it": "Stanotte sono stato svegliato da una telefonata rumorosa.",
+        "fr": "Cette nuit, j'ai été réveillé par un appel bruyant.",
+        "pt": "Esta noite fui acordado por uma chamada barulhenta."
       }
     },
     {
@@ -1406,6 +2003,13 @@ window.EXERCISE_DB = {
         "it": "*der Mann* è maschile ed è il **soggetto** della relativa (*er wohnt neben mir*), quindi si usa il nominativo **der**. Il verbo *wohnt* va alla fine della relativa.",
         "fr": "*der Mann* est masculin et c'est le **sujet** de la relative (*er wohnt neben mir*) : on emploie donc le nominatif **der**. Le verbe *wohnt* va à la fin de la relative.",
         "pt": "*der Mann* é masculino e é o **sujeito** da oração relativa (*er wohnt neben mir*), por isso usa-se o nominativo **der**. O verbo *wohnt* vai para o fim da relativa."
+      },
+      "translation": {
+        "en": "The man who lives next to me works at the post office.",
+        "es": "El hombre que vive al lado de mi casa trabaja en Correos.",
+        "it": "L'uomo che abita accanto a me lavora alle poste.",
+        "fr": "L'homme qui habite à côté de chez moi travaille à la poste.",
+        "pt": "O homem que mora ao meu lado trabalha nos correios."
       }
     },
     {
@@ -1421,6 +2025,13 @@ window.EXERCISE_DB = {
         "it": "*der Film* è maschile e nella relativa è il **complemento oggetto** di *empfehlen* (*ich habe dir den Film empfohlen*), quindi si usa l'**accusativo den**. Solo la forma maschile cambia dal nominativo all'accusativo.",
         "fr": "*der Film* est masculin et, dans la relative, c'est le **complément d'objet direct** de *empfehlen* (*ich habe dir den Film empfohlen*) : on emploie donc l'**accusatif den**. Seule la forme masculine change entre le nominatif et l'accusatif.",
         "pt": "*der Film* é masculino e, dentro da oração relativa, é o **complemento direto** de *empfehlen* (*ich habe dir den Film empfohlen*), por isso usa-se o **acusativo den**. Só a forma masculina muda do nominativo para o acusativo."
+      },
+      "translation": {
+        "en": "That's the film I recommended to you last week.",
+        "es": "Esa es la película que te recomendé la semana pasada.",
+        "it": "Quello è il film che ti ho consigliato la settimana scorsa.",
+        "fr": "C'est le film que je t'ai recommandé la semaine dernière.",
+        "pt": "É o filme que te recomendei na semana passada."
       }
     },
     {
@@ -1437,6 +2048,13 @@ window.EXERCISE_DB = {
         "it": "*geben* regge una persona al **dativo** (chi riceve qualcosa). Il nome è plurale (*die Kinder*) e il **pronome relativo al dativo plurale è denen**. È l'unica forma diversa dall'articolo (*den*).",
         "fr": "*geben* se construit avec une personne au **datif** (celle qui reçoit). Le nom est au pluriel (*die Kinder*), et le **pronom relatif au datif pluriel est denen**. C'est la seule forme différente de l'article (*den*).",
         "pt": "*geben* leva uma pessoa no **dativo** (quem recebe algo). O substantivo está no plural (*die Kinder*), e o **pronome relativo no dativo plural é denen**. É a única forma diferente do artigo (*den*)."
+      },
+      "translation": {
+        "en": "The children we gave the present to were very happy.",
+        "es": "Los niños a los que les dimos el regalo se alegraron mucho.",
+        "it": "I bambini a cui abbiamo dato il regalo sono stati molto contenti.",
+        "fr": "Les enfants à qui nous avons donné le cadeau étaient très contents.",
+        "pt": "As crianças a quem demos o presente ficaram muito contentes."
       }
     },
     {
@@ -1453,6 +2071,13 @@ window.EXERCISE_DB = {
         "it": "**È la preposizione a decidere il caso**: *mit* + dativo. *die Kollegin* è femminile singolare, quindi il dativo femminile è **der**: *mit **der** ich fahre*. La preposizione sta subito prima del pronome relativo.",
         "fr": "**C'est la préposition qui décide du cas** : *mit* + datif. *die Kollegin* est féminin singulier, donc le datif féminin est **der** : *mit **der** ich fahre*. La préposition se place juste devant le pronom relatif.",
         "pt": "**É a preposição que decide o caso**: *mit* + dativo. *die Kollegin* é feminino singular, por isso o dativo feminino é **der**: *mit **der** ich fahre*. A preposição fica logo antes do pronome relativo."
+      },
+      "translation": {
+        "en": "That's my colleague I go to work with every day.",
+        "es": "Esa es mi compañera con la que voy al trabajo todos los días.",
+        "it": "Quella è la collega con cui vado al lavoro ogni giorno.",
+        "fr": "C'est ma collègue avec qui je vais au travail tous les jours.",
+        "pt": "É a minha colega com quem vou para o trabalho todos os dias."
       }
     },
     {
@@ -1468,6 +2093,13 @@ window.EXERCISE_DB = {
         "it": "*in* è una preposizione con doppio caso. *wohnen* descrive un luogo (**Wo?**), quindi si usa il **dativo**. *das Hotel* è neutro, quindi il dativo è **dem**: *in dem* ihr gewohnt habt. (Nel parlato quotidiano si sente anche *wo*.)",
         "fr": "*in* est une préposition mixte. *wohnen* décrit un lieu (**Wo?**), donc on emploie le **datif**. *das Hotel* est neutre, donc le datif est **dem** : *in dem* ihr gewohnt habt. (À l'oral, on entend aussi *wo*.)",
         "pt": "*in* é uma preposição de duplo caso. *wohnen* descreve um lugar (**Wo?**), por isso usa-se o **dativo**. *das Hotel* é neutro, por isso o dativo é **dem**: *in dem* ihr gewohnt habt. (Na linguagem do dia a dia também se ouve *wo*.)"
+      },
+      "translation": {
+        "en": "What's the name of the hotel you stayed in last summer?",
+        "es": "¿Cómo se llama el hotel en el que os alojasteis el verano pasado?",
+        "it": "Come si chiama l'hotel in cui avete alloggiato l'estate scorsa?",
+        "fr": "Comment s'appelle l'hôtel où vous avez logé l'été dernier ?",
+        "pt": "Como se chama o hotel em que ficaram no verão passado?"
       }
     },
     {
@@ -1484,6 +2116,13 @@ window.EXERCISE_DB = {
         "it": "La relativa si mette **subito dopo il nome** che descrive, anche a metà frase: *Die Stadt, **in der** ich geboren **bin**, liegt am Meer.* Il suo verbo va alla fine, poi la principale continua con il proprio verbo (*liegt*).",
         "fr": "La relative se place **juste après le nom** qu'elle décrit, même au milieu de la phrase : *Die Stadt, **in der** ich geboren **bin**, liegt am Meer.* Son verbe va à la fin, puis la principale reprend avec son verbe (*liegt*).",
         "pt": "A oração relativa coloca-se **logo a seguir ao substantivo** que descreve, mesmo no meio da frase: *Die Stadt, **in der** ich geboren **bin**, liegt am Meer.* O seu verbo vai para o fim, e depois a principal continua com o seu verbo (*liegt*)."
+      },
+      "translation": {
+        "en": "The town I was born in is by the sea.",
+        "es": "La ciudad en la que nací está junto al mar.",
+        "it": "La città in cui sono nato è sul mare.",
+        "fr": "La ville où je suis né est au bord de la mer.",
+        "pt": "A cidade em que nasci fica à beira-mar."
       }
     },
     {
@@ -1500,6 +2139,13 @@ window.EXERCISE_DB = {
         "it": "*die Wohnung* è femminile ed è il **soggetto** della relativa (*sie hat einen Balkon*), quindi si usa il nominativo **die**. (*einen Balkon* è l'oggetto di *hat* e non influisce sul pronome.)",
         "fr": "*die Wohnung* est féminin et c'est le **sujet** de la relative (*sie hat einen Balkon*) : on emploie donc le nominatif **die**. (*einen Balkon* est le complément de *hat* et n'a pas d'effet sur le pronom.)",
         "pt": "*die Wohnung* é feminino e é o **sujeito** da oração relativa (*sie hat einen Balkon*), por isso usa-se o nominativo **die**. (*einen Balkon* é o complemento de *hat* e não afeta o pronome.)"
+      },
+      "translation": {
+        "en": "I'm looking for a flat that has a balcony and a big kitchen.",
+        "es": "Busco un piso que tenga balcón y una cocina grande.",
+        "it": "Cerco un appartamento che abbia un balcone e una cucina grande.",
+        "fr": "Je cherche un appartement qui a un balcon et une grande cuisine.",
+        "pt": "Procuro um apartamento que tenha varanda e uma cozinha grande."
       }
     },
     {
@@ -1515,6 +2161,13 @@ window.EXERCISE_DB = {
         "it": "*die Leute* è plurale ed è il **soggetto** della relativa, quindi si usa il nominativo plurale **die**. Il verbo è al plurale: *sitzen*.",
         "fr": "*die Leute* est au pluriel et c'est le **sujet** de la relative : on emploie donc le nominatif pluriel **die**. Le verbe s'accorde au pluriel : *sitzen*.",
         "pt": "*die Leute* é plural e é o **sujeito** da oração relativa, por isso usa-se o nominativo plural **die**. O verbo concorda no plural: *sitzen*."
+      },
+      "translation": {
+        "en": "Do you know the people sitting at the table over there?",
+        "es": "¿Conoces a la gente que está sentada en aquella mesa?",
+        "it": "Conosci le persone sedute a quel tavolo laggiù?",
+        "fr": "Tu connais les gens qui sont assis à la table là-bas ?",
+        "pt": "Conheces as pessoas que estão sentadas ali à mesa?"
       }
     },
     {
@@ -1531,6 +2184,13 @@ window.EXERCISE_DB = {
         "it": "**vertrauen** è un verbo che regge il dativo (come *helfen, danken, gefallen, glauben*): *Ich vertraue **dem** Arzt.* *der Arzt* è maschile, quindi il pronome relativo al dativo è **dem**.",
         "fr": "**vertrauen** est un verbe qui se construit avec le datif (comme *helfen, danken, gefallen, glauben*) : *Ich vertraue **dem** Arzt.* *der Arzt* est masculin, donc le pronom relatif au datif est **dem**.",
         "pt": "**vertrauen** é um verbo de dativo (como *helfen, danken, gefallen, glauben*): *Ich vertraue **dem** Arzt.* *der Arzt* é masculino, por isso o pronome relativo no dativo é **dem**."
+      },
+      "translation": {
+        "en": "The doctor I have trusted for years is retiring next month.",
+        "es": "El médico en el que confío desde hace años se jubila el mes que viene.",
+        "it": "Il medico di cui mi fido da anni va in pensione il mese prossimo.",
+        "fr": "Le médecin en qui j'ai confiance depuis des années prend sa retraite le mois prochain.",
+        "pt": "O médico em quem confio há anos reforma-se no próximo mês."
       }
     },
     {
@@ -1547,6 +2207,13 @@ window.EXERCISE_DB = {
         "it": "*verkaufen* regge una persona al dativo (a chi?) e una cosa all'accusativo. *die Frau* è femminile, quindi il dativo è **der**: *die Frau, **der** ich mein Fahrrad verkauft **habe***. Non confonderlo con il nominativo maschile *der*: qui è dativo femminile.",
         "fr": "*verkaufen* se construit avec une personne au datif (à qui ?) et une chose à l'accusatif. *die Frau* est féminin, donc le datif est **der** : *die Frau, **der** ich mein Fahrrad verkauft **habe***. Ne le confonds pas avec le nominatif masculin *der* : ici, c'est un datif féminin.",
         "pt": "*verkaufen* leva uma pessoa no dativo (a quem?) e uma coisa no acusativo. *die Frau* é feminino, por isso o dativo é **der**: *die Frau, **der** ich mein Fahrrad verkauft **habe***. Não confundas com o nominativo masculino *der*: aqui é dativo feminino."
+      },
+      "translation": {
+        "en": "That's the woman I sold my bike to.",
+        "es": "Esa es la mujer a la que le vendí mi bicicleta.",
+        "it": "Quella è la donna a cui ho venduto la mia bicicletta.",
+        "fr": "C'est la femme à qui j'ai vendu mon vélo.",
+        "pt": "É a mulher a quem vendi a minha bicicleta."
       }
     },
     {
@@ -1562,6 +2229,13 @@ window.EXERCISE_DB = {
         "it": "Il verbo con preposizione fissa è **sich interessieren für + Akkusativ**. *ein Thema* è neutro e l'accusativo neutro è **das**: *für **das** ich mich interessiere*.",
         "fr": "Le verbe à préposition fixe est **sich interessieren für + Akkusativ**. *ein Thema* est neutre, et l'accusatif neutre est **das** : *für **das** ich mich interessiere*.",
         "pt": "O verbo com preposição fixa é **sich interessieren für + Akkusativ**. *ein Thema* é neutro, e o acusativo neutro é **das**: *für **das** ich mich interessiere*."
+      },
+      "translation": {
+        "en": "Environmental protection is a topic I'm very interested in.",
+        "es": "La protección del medio ambiente es un tema que me interesa mucho.",
+        "it": "La tutela dell'ambiente è un tema che mi interessa molto.",
+        "fr": "La protection de l'environnement est un sujet qui m'intéresse beaucoup.",
+        "pt": "A proteção do ambiente é um tema que me interessa muito."
       }
     },
     {
@@ -1578,6 +2252,13 @@ window.EXERCISE_DB = {
         "it": "**warten auf + Akkusativ**. Il nome è plurale (*die Freunde*) e l'accusativo plurale è **die**. *denen* sarebbe dativo plurale, che l'*auf* di *warten auf* non regge.",
         "fr": "**warten auf + Akkusativ**. Le nom est au pluriel (*die Freunde*), et l'accusatif pluriel est **die**. *denen* serait un datif pluriel, que le *auf* de *warten auf* n'accepte pas.",
         "pt": "**warten auf + Akkusativ**. O substantivo está no plural (*die Freunde*), e o acusativo plural é **die**. *denen* seria dativo plural, que o *auf* de *warten auf* não rege."
+      },
+      "translation": {
+        "en": "The friends I'm waiting for are unfortunately always late.",
+        "es": "Los amigos a los que espero siempre llegan tarde, por desgracia.",
+        "it": "Gli amici che aspetto purtroppo arrivano sempre in ritardo.",
+        "fr": "Les amis que j'attends sont malheureusement toujours en retard.",
+        "pt": "Os amigos por quem espero chegam infelizmente sempre atrasados."
       }
     },
     {
@@ -1593,6 +2274,13 @@ window.EXERCISE_DB = {
         "it": "*ein Geschäft* è neutro ed è il **soggetto** della relativa (*es hat sonntags geöffnet*), quindi si usa il nominativo **das**. Ricorda la virgola prima del pronome relativo.",
         "fr": "*ein Geschäft* est neutre et c'est le **sujet** de la relative (*es hat sonntags geöffnet*) : on emploie donc le nominatif **das**. N'oublie pas la virgule devant le pronom relatif.",
         "pt": "*ein Geschäft* é neutro e é o **sujeito** da oração relativa (*es hat sonntags geöffnet*), por isso usa-se o nominativo **das**. Lembra-te da vírgula antes do pronome relativo."
+      },
+      "translation": {
+        "en": "Is there a shop in your neighbourhood that is open on Sundays too?",
+        "es": "¿Hay en tu barrio alguna tienda que abra también los domingos?",
+        "it": "Nel tuo quartiere c'è un negozio aperto anche la domenica?",
+        "fr": "Y a-t-il dans ton quartier un magasin ouvert aussi le dimanche ?",
+        "pt": "Há no teu bairro alguma loja que também abra ao domingo?"
       }
     },
     {
@@ -1609,6 +2297,13 @@ window.EXERCISE_DB = {
         "it": "Il verbo con la sua preposizione è **sich anmelden für + Akkusativ**. *der Kurs* è maschile, quindi l'accusativo è **den**: *für **den** ich mich angemeldet habe*.",
         "fr": "Le verbe et sa préposition : **sich anmelden für + Akkusativ**. *der Kurs* est masculin, donc l'accusatif est **den** : *für **den** ich mich angemeldet habe*.",
         "pt": "O verbo com a sua preposição é **sich anmelden für + Akkusativ**. *der Kurs* é masculino, por isso o acusativo é **den**: *für **den** ich mich angemeldet habe*."
+      },
+      "translation": {
+        "en": "The course I signed up for starts in March.",
+        "es": "El curso en el que me he inscrito empieza en marzo.",
+        "it": "Il corso a cui mi sono iscritto comincia a marzo.",
+        "fr": "Le cours auquel je me suis inscrit commence en mars.",
+        "pt": "O curso em que me inscrevi começa em março."
       }
     },
     {
@@ -1625,6 +2320,13 @@ window.EXERCISE_DB = {
         "it": "*einen Kollegen* è maschile (n-Deklination: *Kollege → Kollegen*). Nella relativa **helfen** regge il **dativo**, quindi il pronome è **dem**. Il verbo *helfe* va alla fine.",
         "fr": "*einen Kollegen* est masculin (n-Deklination : *Kollege → Kollegen*). Dans la relative, **helfen** se construit avec le **datif**, donc le pronom est **dem**. Le verbe *helfe* va à la fin.",
         "pt": "*einen Kollegen* é masculino (n-Deklination: *Kollege → Kollegen*). Na oração relativa, **helfen** rege o **dativo**, por isso o pronome é **dem**. O verbo *helfe* vai para o fim."
+      },
+      "translation": {
+        "en": "I have a colleague I often help.",
+        "es": "Tengo un compañero al que ayudo a menudo.",
+        "it": "Ho un collega che aiuto spesso.",
+        "fr": "J'ai un collègue que j'aide souvent.",
+        "pt": "Tenho um colega que ajudo muitas vezes."
       }
     },
     {
@@ -1640,6 +2342,13 @@ window.EXERCISE_DB = {
         "it": "Caso: **nominativo** (*der Kollege* è il soggetto). Dopo l'articolo determinativo (*der*) l'aggettivo prende la desinenza debole. Al nominativo singolare questa desinenza è sempre **-e**: *der **neue** Kollege*.",
         "fr": "Cas : **nominatif** (*der Kollege* est le sujet). Après un article défini (*der*), l'adjectif prend la terminaison faible. Au nominatif singulier, cette terminaison est toujours **-e** : *der **neue** Kollege*.",
         "pt": "Caso: **nominativo** (*der Kollege* é o sujeito). Depois de um artigo definido (*der*), o adjetivo tem a terminação fraca. No nominativo singular essa terminação é sempre **-e**: *der **neue** Kollege*."
+      },
+      "translation": {
+        "en": "The new colleague comes from Poland.",
+        "es": "El nuevo compañero es de Polonia.",
+        "it": "Il nuovo collega viene dalla Polonia.",
+        "fr": "Le nouveau collègue vient de Pologne.",
+        "pt": "O novo colega é da Polónia."
       }
     },
     {
@@ -1655,6 +2364,13 @@ window.EXERCISE_DB = {
         "it": "Caso: **accusativo** (complemento oggetto di *kennen*). Con i nomi maschili *der* diventa *den*, e dopo *den* la desinenza dell'aggettivo è **-en**: *den **alten** Mann*.",
         "fr": "Cas : **accusatif** (complément d'objet direct de *kennen*). Avec les noms masculins, *der* devient *den*, et après *den* la terminaison de l'adjectif est **-en** : *den **alten** Mann*.",
         "pt": "Caso: **acusativo** (complemento direto de *kennen*). Com os substantivos masculinos, *der* passa a *den*, e depois de *den* a terminação do adjetivo é **-en**: *den **alten** Mann*."
+      },
+      "translation": {
+        "en": "Do you know the old man over there?",
+        "es": "¿Conoces al anciano de allí?",
+        "it": "Conosci quell'uomo anziano laggiù?",
+        "fr": "Tu connais le vieil homme là-bas ?",
+        "pt": "Conheces o homem idoso ali?"
       }
     },
     {
@@ -1670,6 +2386,13 @@ window.EXERCISE_DB = {
         "it": "Caso: **dativo**, perché *in* + luogo (*Wo?*) regge il dativo. *das Dorf* è neutro, quindi *ein* diventa *einem*. Dopo *einem* l'articolo mostra già il caso, quindi l'aggettivo prende solo **-en**: *in einem **kleinen** Dorf*. Al dativo gli aggettivi dopo un articolo finiscono sempre in -en.",
         "fr": "Cas : **datif**, car *in* + lieu (*Wo?*) se construit avec le datif. *das Dorf* est neutre, donc *ein* devient *einem*. Après *einem*, l'article montre déjà le cas : l'adjectif prend simplement **-en** : *in einem **kleinen** Dorf*. Au datif, les adjectifs placés après un article se terminent toujours en -en.",
         "pt": "Caso: **dativo**, porque *in* + lugar (*Wo?*) rege o dativo. *das Dorf* é neutro, por isso *ein* passa a *einem*. Depois de *einem* o artigo já mostra o caso, por isso o adjetivo leva apenas **-en**: *in einem **kleinen** Dorf*. No dativo, os adjetivos depois de um artigo terminam sempre em -en."
+      },
+      "translation": {
+        "en": "I live in a small village in the mountains.",
+        "es": "Vivo en un pueblo pequeño en las montañas.",
+        "it": "Abito in un piccolo paese in montagna.",
+        "fr": "J'habite dans un petit village à la montagne.",
+        "pt": "Moro numa pequena aldeia nas montanhas."
       }
     },
     {
@@ -1685,6 +2408,13 @@ window.EXERCISE_DB = {
         "it": "Caso: **nominativo** (con *sein* entrambi i lati sono al nominativo). Con i nomi maschili *ein* non ha desinenza e non mostra il genere, quindi deve mostrarlo l'aggettivo con **-er** (da *der*): *ein **guter** Koch*.",
         "fr": "Cas : **nominatif** (avec *sein*, les deux côtés sont au nominatif). Avec les noms masculins, *ein* n'a pas de terminaison et ne montre pas le genre : l'adjectif doit donc le montrer avec **-er** (de *der*) : *ein **guter** Koch*.",
         "pt": "Caso: **nominativo** (com *sein*, os dois lados estão no nominativo). Com substantivos masculinos, *ein* não tem terminação e não mostra o género, por isso o adjetivo tem de o mostrar com **-er** (de *der*): *ein **guter** Koch*."
+      },
+      "translation": {
+        "en": "My father is a good cook.",
+        "es": "Mi padre es un buen cocinero.",
+        "it": "Mio padre è un bravo cuoco.",
+        "fr": "Mon père est un bon cuisinier.",
+        "pt": "O meu pai é um bom cozinheiro."
       }
     },
     {
@@ -1700,6 +2430,13 @@ window.EXERCISE_DB = {
         "it": "Caso: **accusativo** (oggetto di *trinken*), senza articolo (*viel* non è un articolo). Senza articolo l'aggettivo prende da solo la desinenza dell'articolo. L'accusativo neutro *das* diventa **-es**: ***frisches** Wasser*.",
         "fr": "Cas : **accusatif** (complément de *trinken*), sans article (*viel* n'est pas un article). Sans article, l'adjectif prend lui-même la terminaison de l'article. L'accusatif neutre *das* devient **-es** : ***frisches** Wasser*.",
         "pt": "Caso: **acusativo** (complemento de *trinken*), sem artigo (*viel* não é um artigo). Sem artigo, o adjetivo assume a terminação do artigo. O acusativo neutro *das* passa a **-es**: ***frisches** Wasser*."
+      },
+      "translation": {
+        "en": "After sport we drink a lot of fresh water.",
+        "es": "Después de hacer deporte bebemos mucha agua fresca.",
+        "it": "Dopo lo sport beviamo molta acqua fresca.",
+        "fr": "Après le sport, nous buvons beaucoup d'eau fraîche.",
+        "pt": "Depois do desporto bebemos muita água fresca."
       }
     },
     {
@@ -1716,6 +2453,13 @@ window.EXERCISE_DB = {
         "it": "Caso: **accusativo plurale** (oggetto di *kaufen*). Dopo l'articolo determinativo al **plurale** (*die* Schuhe) l'aggettivo finisce sempre in **-en**, in tutti i casi: *die **schwarzen** Schuhe*.",
         "fr": "Cas : **accusatif pluriel** (complément de *kaufen*). Après l'article défini au **pluriel** (*die* Schuhe), l'adjectif se termine toujours en **-en**, à tous les cas : *die **schwarzen** Schuhe*.",
         "pt": "Caso: **acusativo plural** (complemento de *kaufen*). Depois do artigo definido no **plural** (*die* Schuhe), o adjetivo termina sempre em **-en**, em todos os casos: *die **schwarzen** Schuhe*."
+      },
+      "translation": {
+        "en": "Yesterday I bought the black shoes from the shop window.",
+        "es": "Ayer compré los zapatos negros del escaparate.",
+        "it": "Ieri ho comprato le scarpe nere della vetrina.",
+        "fr": "Hier, j'ai acheté les chaussures noires de la vitrine.",
+        "pt": "Ontem comprei os sapatos pretos da montra."
       }
     },
     {
@@ -1731,6 +2475,13 @@ window.EXERCISE_DB = {
         "it": "Caso: **accusativo plurale** (oggetto di *haben*), **senza articolo**. Senza articolo l'aggettivo prende la desinenza dell'articolo: il plurale *die* diventa **-e**: ***lange** Haare*. Confronta con l'articolo: *die **langen** Haare*.",
         "fr": "Cas : **accusatif pluriel** (complément de *haben*), **sans article**. Sans article, l'adjectif prend la terminaison de l'article : le pluriel *die* devient **-e** : ***lange** Haare*. Compare avec un article : *die **langen** Haare*.",
         "pt": "Caso: **acusativo plural** (complemento de *haben*), **sem artigo**. Sem artigo, o adjetivo assume a terminação do artigo: o plural *die* passa a **-e**: ***lange** Haare*. Compara com artigo: *die **langen** Haare*."
+      },
+      "translation": {
+        "en": "My sister has very long hair.",
+        "es": "Mi hermana tiene el pelo muy largo.",
+        "it": "Mia sorella ha i capelli molto lunghi.",
+        "fr": "Ma sœur a les cheveux très longs.",
+        "pt": "A minha irmã tem o cabelo muito comprido."
       }
     },
     {
@@ -1747,6 +2498,13 @@ window.EXERCISE_DB = {
         "it": "Caso: **dativo plurale** (*mit* regge sempre il dativo), senza articolo. L'articolo del dativo plurale è *den*, quindi l'aggettivo prende **-en**: *mit **guten** Freunden*. Anche il nome aggiunge **-n** al dativo plurale: *Freunde* diventa *Freunden*.",
         "fr": "Cas : **datif pluriel** (*mit* se construit toujours avec le datif), sans article. L'article du datif pluriel est *den*, donc l'adjectif prend **-en** : *mit **guten** Freunden*. Le nom prend aussi un **-n** au datif pluriel : *Freunde* devient *Freunden*.",
         "pt": "Caso: **dativo plural** (*mit* rege sempre o dativo), sem artigo. O artigo do dativo plural é *den*, por isso o adjetivo leva **-en**: *mit **guten** Freunden*. O substantivo também ganha **-n** no dativo plural: *Freunde* passa a *Freunden*."
+      },
+      "translation": {
+        "en": "Life is simply more fun with good friends.",
+        "es": "Con buenos amigos la vida es más divertida.",
+        "it": "Con dei buoni amici la vita è semplicemente più divertente.",
+        "fr": "Avec de bons amis, la vie est tout simplement plus amusante.",
+        "pt": "Com bons amigos a vida é simplesmente mais divertida."
       }
     },
     {
@@ -1762,6 +2520,13 @@ window.EXERCISE_DB = {
         "it": "Caso: **dativo** (la persona che riceve il regalo con *schenken*). *die Schwester* è femminile, quindi *seine* diventa *seiner*. Dopo un articolo al dativo l'aggettivo finisce sempre in **-en**: *seiner **jungen** Schwester*.",
         "fr": "Cas : **datif** (la personne qui reçoit le cadeau avec *schenken*). *die Schwester* est féminin, donc *seine* devient *seiner*. Après un article au datif, l'adjectif se termine toujours en **-en** : *seiner **jungen** Schwester*.",
         "pt": "Caso: **dativo** (a pessoa que recebe o presente com *schenken*). *die Schwester* é feminino, por isso *seine* passa a *seiner*. Depois de um artigo no dativo, o adjetivo termina sempre em **-en**: *seiner **jungen** Schwester*."
+      },
+      "translation": {
+        "en": "He's giving his young sister a book for her birthday.",
+        "es": "Le regala a su hermana pequeña un libro por su cumpleaños.",
+        "it": "Regala a sua sorella piccola un libro per il compleanno.",
+        "fr": "Il offre un livre à sa jeune sœur pour son anniversaire.",
+        "pt": "Ele oferece à irmã mais nova um livro nos anos."
       }
     },
     {
@@ -1778,6 +2543,13 @@ window.EXERCISE_DB = {
         "it": "Caso: **accusativo** (oggetto di *haben*). *die Küche* è femminile e l'articolo femminile è *eine* sia al nominativo sia all'accusativo, quindi la desinenza dell'aggettivo è **-e** in entrambi: *eine **moderne** Küche*.",
         "fr": "Cas : **accusatif** (complément de *haben*). *die Küche* est féminin, et l'article féminin est *eine* au nominatif comme à l'accusatif : la terminaison de l'adjectif est donc **-e** dans les deux cas : *eine **moderne** Küche*.",
         "pt": "Caso: **acusativo** (complemento de *haben*). *die Küche* é feminino, e o artigo feminino é *eine* tanto no nominativo como no acusativo, por isso a terminação do adjetivo é **-e** em ambos: *eine **moderne** Küche*."
+      },
+      "translation": {
+        "en": "The new flat has a modern kitchen.",
+        "es": "El piso nuevo tiene una cocina moderna.",
+        "it": "Il nuovo appartamento ha una cucina moderna.",
+        "fr": "Le nouvel appartement a une cuisine moderne.",
+        "pt": "O apartamento novo tem uma cozinha moderna."
       }
     },
     {
@@ -1793,6 +2565,13 @@ window.EXERCISE_DB = {
         "it": "Caso: **accusativo** (oggetto di *suchen*). *das Zimmer* è neutro e *ein* non ha desinenza, quindi non mostra il genere. Lo mostra l'aggettivo con **-es** (da *das*): *ein **günstiges** Zimmer*.",
         "fr": "Cas : **accusatif** (complément de *suchen*). *das Zimmer* est neutre et *ein* n'a pas de terminaison : il ne montre donc pas le genre. C'est l'adjectif qui le montre avec **-es** (de *das*) : *ein **günstiges** Zimmer*.",
         "pt": "Caso: **acusativo** (complemento de *suchen*). *das Zimmer* é neutro, e *ein* não tem terminação, por isso não mostra o género. Quem o mostra é o adjetivo, com **-es** (de *das*): *ein **günstiges** Zimmer*."
+      },
+      "translation": {
+        "en": "I'm looking for a cheap room near the university.",
+        "es": "Busco una habitación económica cerca de la universidad.",
+        "it": "Cerco una stanza economica vicino all'università.",
+        "fr": "Je cherche une chambre pas chère près de l'université.",
+        "pt": "Procuro um quarto barato perto da universidade."
       }
     },
     {
@@ -1808,6 +2587,13 @@ window.EXERCISE_DB = {
         "it": "Caso: **dativo**, perché *helfen* regge il dativo. Il femminile *die* diventa *der* al dativo. Dopo un articolo determinativo al dativo l'aggettivo finisce in **-en**: *der **alten** Frau*. Non confondere questo *der* con il nominativo maschile!",
         "fr": "Cas : **datif**, car *helfen* se construit avec le datif. Le féminin *die* devient *der* au datif. Après un article défini au datif, l'adjectif se termine en **-en** : *der **alten** Frau*. Ne confonds pas ce *der* avec le nominatif masculin !",
         "pt": "Caso: **dativo**, porque *helfen* é um verbo de dativo. O feminino *die* passa a *der* no dativo. Depois de um artigo definido no dativo, o adjetivo termina em **-en**: *der **alten** Frau*. Não confundas este *der* com o nominativo masculino!"
+      },
+      "translation": {
+        "en": "I'm helping the old woman with her suitcase.",
+        "es": "Ayudo a la anciana con su maleta.",
+        "it": "Aiuto la signora anziana con la valigia.",
+        "fr": "J'aide la vieille dame à porter sa valise.",
+        "pt": "Ajudo a senhora idosa com a mala."
       }
     },
     {
@@ -1824,6 +2610,13 @@ window.EXERCISE_DB = {
         "it": "Caso: **dativo** (*mit*), **senza articolo**. *die Sahne* è femminile e l'articolo femminile al dativo è *der*, quindi l'aggettivo prende **-er**: *mit **frischer** Sahne*. L'aggettivo fa il lavoro dell'articolo.",
         "fr": "Cas : **datif** (*mit*), **sans article**. *die Sahne* est féminin, et l'article féminin au datif est *der* : l'adjectif prend donc **-er** : *mit **frischer** Sahne*. L'adjectif joue le rôle de l'article.",
         "pt": "Caso: **dativo** (*mit*), **sem artigo**. *die Sahne* é feminino, e o artigo feminino no dativo é *der*, por isso o adjetivo leva **-er**: *mit **frischer** Sahne*. O adjetivo faz o trabalho do artigo."
+      },
+      "translation": {
+        "en": "For dessert there's apple cake with fresh cream.",
+        "es": "De postre hay tarta de manzana con nata fresca.",
+        "it": "Per dessert c'è torta di mele con panna fresca.",
+        "fr": "En dessert, il y a du gâteau aux pommes avec de la crème fraîche.",
+        "pt": "Para sobremesa há bolo de maçã com natas frescas."
       }
     },
     {
@@ -1839,6 +2632,13 @@ window.EXERCISE_DB = {
         "it": "Caso: **nominativo** (dopo *sein*). *die Idee* è femminile e *kein* funziona come *ein*: *keine*. Il femminile al nominativo e all'accusativo prende **-e**: *keine **schlechte** Idee*.",
         "fr": "Cas : **nominatif** (après *sein*). *die Idee* est féminin, et *kein* fonctionne comme *ein* : *keine*. Le féminin au nominatif et à l'accusatif prend **-e** : *keine **schlechte** Idee*.",
         "pt": "Caso: **nominativo** (com *sein*). *die Idee* é feminino, e *kein* funciona como *ein*: *keine*. O feminino no nominativo e no acusativo leva **-e**: *keine **schlechte** Idee*."
+      },
+      "translation": {
+        "en": "A picnic in the park? That's not a bad idea!",
+        "es": "¿Un pícnic en el parque? ¡No es mala idea!",
+        "it": "Un picnic al parco? Non è una cattiva idea!",
+        "fr": "Un pique-nique au parc ? Ce n'est pas une mauvaise idée !",
+        "pt": "Um piquenique no parque? Não é má ideia!"
       }
     },
     {
@@ -1855,6 +2655,13 @@ window.EXERCISE_DB = {
         "it": "Caso: **accusativo** (oggetto di *verbringen*). *der Urlaub* è maschile, quindi *unser* diventa *unseren*. Dopo un articolo maschile all'accusativo l'aggettivo finisce sempre in **-en**: *unseren **letzten** Urlaub*.",
         "fr": "Cas : **accusatif** (complément de *verbringen*). *der Urlaub* est masculin, donc *unser* devient *unseren*. Après un article masculin à l'accusatif, l'adjectif se termine toujours en **-en** : *unseren **letzten** Urlaub*.",
         "pt": "Caso: **acusativo** (complemento de *verbringen*). *der Urlaub* é masculino, por isso *unser* passa a *unseren*. Depois de um artigo masculino no acusativo, o adjetivo termina sempre em **-en**: *unseren **letzten** Urlaub*."
+      },
+      "translation": {
+        "en": "We spent our last holiday in Italy.",
+        "es": "Pasamos nuestras últimas vacaciones en Italia.",
+        "it": "Abbiamo passato le ultime vacanze in Italia.",
+        "fr": "Nous avons passé nos dernières vacances en Italie.",
+        "pt": "Passámos as nossas últimas férias em Itália."
       }
     },
     {
@@ -1871,6 +2678,13 @@ window.EXERCISE_DB = {
         "it": "*in* è una preposizione con doppio caso (Wechselpräposition). *stellen* descrive un movimento verso un luogo (**Wohin?** → in den Kühlschrank), quindi regge l'**accusativo**. *der Kühlschrank* è maschile, quindi diventa **den**.",
         "fr": "*in* est une préposition mixte (Wechselpräposition). *stellen* décrit un mouvement vers un lieu (**Wohin?** → in den Kühlschrank) : elle se construit donc avec l'**accusatif**. *der Kühlschrank* est masculin, donc il devient **den**.",
         "pt": "*in* é uma preposição de duplo caso (Wechselpräposition). *stellen* descreve um movimento para um lugar (**Wohin?** → in den Kühlschrank), por isso rege o **acusativo**. *der Kühlschrank* é masculino, por isso passa a **den**."
+      },
+      "translation": {
+        "en": "I'm putting the milk in the fridge.",
+        "es": "Pongo la leche en el frigorífico.",
+        "it": "Metto il latte in frigorifero.",
+        "fr": "Je mets le lait au réfrigérateur.",
+        "pt": "Ponho o leite no frigorífico."
       }
     },
     {
@@ -1887,6 +2701,13 @@ window.EXERCISE_DB = {
         "it": "Con *unter* e un **luogo** (**Wo?**: il gatto è già lì e ci resta) si usa il **dativo**. *das Bett* è neutro, quindi il dativo è **dem**.",
         "fr": "Avec *unter* et un **lieu** (**Wo?** : le chat y est déjà et y reste), on emploie le **datif**. *das Bett* est neutre, donc le datif est **dem**.",
         "pt": "Com *unter* e um **lugar** (**Wo?**: o gato já está lá e fica lá), usa-se o **dativo**. *das Bett* é neutro, por isso o dativo é **dem**."
+      },
+      "translation": {
+        "en": "The cat is sleeping under the bed.",
+        "es": "El gato duerme debajo de la cama.",
+        "it": "Il gatto dorme sotto il letto.",
+        "fr": "Le chat dort sous le lit.",
+        "pt": "O gato dorme debaixo da cama."
       }
     },
     {
@@ -1903,6 +2724,13 @@ window.EXERCISE_DB = {
         "it": "Stessa preposizione, caso diverso! *laufen unter* indica un movimento verso un nuovo luogo (**Wohin?**), quindi si usa l'**accusativo**. *das Bett* resta **das**. Confronta: *Sie schläft unter **dem** Bett* (Wo?).",
         "fr": "Même préposition, cas différent ! *laufen unter* exprime un mouvement vers un nouvel endroit (**Wohin?**) : on emploie donc l'**accusatif**. *das Bett* reste **das**. Compare : *Sie schläft unter **dem** Bett* (Wo?).",
         "pt": "A mesma preposição, um caso diferente! *laufen unter* indica movimento para um sítio novo (**Wohin?**), por isso usa-se o **acusativo**. *das Bett* fica **das**. Compara: *Sie schläft unter **dem** Bett* (Wo?)."
+      },
+      "translation": {
+        "en": "The cat is scared and quickly runs under the bed.",
+        "es": "El gato tiene miedo y corre a meterse debajo de la cama.",
+        "it": "Il gatto ha paura e corre subito sotto il letto.",
+        "fr": "Le chat a peur et court vite sous le lit.",
+        "pt": "O gato tem medo e corre depressa para debaixo da cama."
       }
     },
     {
@@ -1918,6 +2746,13 @@ window.EXERCISE_DB = {
         "it": "*hängen* (senza oggetto) descrive una **posizione**: *Wo hängt das Foto?*. Con la preposizione a doppio caso *über* questo significa **dativo**: *das Sofa* diventa **dem** Sofa.",
         "fr": "*hängen* (sans complément) décrit une **position** : *Wo hängt das Foto?*. Avec la préposition mixte *über*, cela veut dire **datif** : *das Sofa* devient **dem** Sofa.",
         "pt": "*hängen* (sem complemento) descreve uma **posição**: *Wo hängt das Foto?*. Com a preposição de duplo caso *über*, isso significa **dativo**: *das Sofa* passa a **dem** Sofa."
+      },
+      "translation": {
+        "en": "A big photo of my family hangs above the sofa.",
+        "es": "Encima del sofá hay colgada una foto grande de mi familia.",
+        "it": "Sopra il divano è appesa una grande foto della mia famiglia.",
+        "fr": "Une grande photo de ma famille est accrochée au-dessus du canapé.",
+        "pt": "Por cima do sofá está pendurada uma fotografia grande da minha família."
       }
     },
     {
@@ -1933,6 +2768,13 @@ window.EXERCISE_DB = {
         "it": "*legen* = mettere giù qualcosa, appoggiare (movimento, **Wohin?**). Con la preposizione a doppio caso *auf* questo significa **accusativo**: il maschile *der Tisch* diventa **den** Tisch. Dopo: *die Zeitung liegt auf **dem** Tisch* (Wo?).",
         "fr": "*legen* = poser quelque chose à plat (mouvement, **Wohin?**). Avec la préposition mixte *auf*, cela veut dire **accusatif** : le masculin *der Tisch* devient **den** Tisch. Ensuite : *die Zeitung liegt auf **dem** Tisch* (Wo?).",
         "pt": "*legen* = pousar algo (deitado) num sítio (movimento, **Wohin?**). Com a preposição de duplo caso *auf*, isso significa **acusativo**: o masculino *der Tisch* passa a **den** Tisch. Depois: *die Zeitung liegt auf **dem** Tisch* (Wo?)."
+      },
+      "translation": {
+        "en": "I'm putting the newspaper on the table.",
+        "es": "Dejo el periódico en la mesa.",
+        "it": "Metto il giornale sul tavolo.",
+        "fr": "Je pose le journal sur la table.",
+        "pt": "Ponho o jornal em cima da mesa."
       }
     },
     {
@@ -1949,6 +2791,13 @@ window.EXERCISE_DB = {
         "it": "*warten* descrive un **luogo** (**Wo?**), quindi la preposizione a doppio caso *vor* regge il **dativo**. *das Haus* diventa **dem** Haus. (*vor* + dativo si usa anche per il tempo: *vor einem Jahr*.)",
         "fr": "*warten* décrit un **lieu** (**Wo?**) : la préposition mixte *vor* se construit donc avec le **datif**. *das Haus* devient **dem** Haus. (*vor* + datif s'emploie aussi pour le temps : *vor einem Jahr*.)",
         "pt": "*warten* descreve um **lugar** (**Wo?**), por isso a preposição de duplo caso *vor* rege o **dativo**. *das Haus* passa a **dem** Haus. (*vor* + dativo também se usa para o tempo: *vor einem Jahr*.)"
+      },
+      "translation": {
+        "en": "Your taxi is already waiting in front of the house.",
+        "es": "Tu taxi ya está esperando delante de la casa.",
+        "it": "Il tuo taxi aspetta già davanti a casa.",
+        "fr": "Ton taxi attend déjà devant la maison.",
+        "pt": "O teu táxi já está à espera em frente à casa."
       }
     },
     {
@@ -1964,6 +2813,13 @@ window.EXERCISE_DB = {
         "it": "*stellen* = mettere qualcosa (in piedi) da qualche parte (movimento, **Wohin?**). Con la preposizione a doppio caso *hinter* questo significa **accusativo**. Il femminile *die* resta **die** all'accusativo.",
         "fr": "*stellen* = mettre quelque chose debout quelque part (mouvement, **Wohin?**). Avec la préposition mixte *hinter*, cela veut dire **accusatif**. Le féminin *die* reste **die** à l'accusatif.",
         "pt": "*stellen* = pôr algo (de pé) num sítio (movimento, **Wohin?**). Com a preposição de duplo caso *hinter*, isso significa **acusativo**. O feminino *die* fica **die** no acusativo."
+      },
+      "translation": {
+        "en": "Please put your bike behind the garage!",
+        "es": "¡Pon la bicicleta detrás del garaje, por favor!",
+        "it": "Metti la bicicletta dietro il garage, per favore!",
+        "fr": "Mets ton vélo derrière le garage, s'il te plaît !",
+        "pt": "Põe a bicicleta atrás da garagem, por favor!"
       }
     },
     {
@@ -1980,6 +2836,13 @@ window.EXERCISE_DB = {
         "it": "*sitzen* è un verbo di **posizione** (**Wo?**), quindi la preposizione a doppio caso *neben* regge il **dativo**. *die Freundin* è femminile e la desinenza del dativo femminile è **-er**: *neben mein**er** Freundin*.",
         "fr": "*sitzen* est un verbe de **position** (**Wo?**) : la préposition mixte *neben* se construit donc avec le **datif**. *die Freundin* est féminin, et la terminaison du datif féminin est **-er** : *neben mein**er** Freundin*.",
         "pt": "*sitzen* é um verbo de **posição** (**Wo?**), por isso a preposição de duplo caso *neben* rege o **dativo**. *die Freundin* é feminino, e a terminação do dativo feminino é **-er**: *neben mein**er** Freundin*."
+      },
+      "translation": {
+        "en": "At the cinema I always sit next to my friend.",
+        "es": "En el cine siempre me siento al lado de mi amiga.",
+        "it": "Al cinema mi siedo sempre accanto alla mia amica.",
+        "fr": "Au cinéma, je suis toujours assis à côté de mon amie.",
+        "pt": "No cinema sento-me sempre ao lado da minha amiga."
       }
     },
     {
@@ -1996,6 +2859,13 @@ window.EXERCISE_DB = {
         "it": "*sich setzen* = sedersi, che è un movimento (**Wohin?**). Perciò *neben* regge l'**accusativo**. *der Bruder* è maschile, quindi l'accusativo è *mein**en***. Confronta: *Ich sitze neben mein**em** Bruder* (Wo? dativo).",
         "fr": "*sich setzen* = s'asseoir, c'est un mouvement (**Wohin?**). *neben* se construit donc avec l'**accusatif**. *der Bruder* est masculin, donc l'accusatif est *mein**en***. Compare : *Ich sitze neben mein**em** Bruder* (Wo? datif).",
         "pt": "*sich setzen* = sentar-se, que é um movimento (**Wohin?**). Por isso *neben* rege o **acusativo**. *der Bruder* é masculino, por isso o acusativo é *mein**en***. Compara: *Ich sitze neben mein**em** Bruder* (Wo? dativo)."
+      },
+      "translation": {
+        "en": "Come on, sit down next to my brother!",
+        "es": "¡Ven, siéntate al lado de mi hermano!",
+        "it": "Vieni, siediti accanto a mio fratello!",
+        "fr": "Viens, assieds-toi à côté de mon frère !",
+        "pt": "Anda, senta-te ao lado do meu irmão!"
       }
     },
     {
@@ -2011,6 +2881,13 @@ window.EXERCISE_DB = {
         "it": "*sein* + luogo descrive una **posizione** (**Wo?**), quindi la preposizione a doppio caso *zwischen* regge il **dativo** per entrambi i nomi: *die Bank* diventa **der** Bank e *der Supermarkt* diventa *dem* Supermarkt.",
         "fr": "*sein* + lieu décrit un **emplacement** (**Wo?**) : la préposition mixte *zwischen* se construit donc avec le **datif** pour les deux noms : *die Bank* devient **der** Bank, et *der Supermarkt* devient *dem* Supermarkt.",
         "pt": "*sein* + lugar descreve uma **localização** (**Wo?**), por isso a preposição de duplo caso *zwischen* rege o **dativo** para os dois substantivos: *die Bank* passa a **der** Bank, e *der Supermarkt* passa a *dem* Supermarkt."
+      },
+      "translation": {
+        "en": "The pharmacy is between the bank and the supermarket.",
+        "es": "La farmacia está entre el banco y el supermercado.",
+        "it": "La farmacia è tra la banca e il supermercato.",
+        "fr": "La pharmacie est entre la banque et le supermarché.",
+        "pt": "A farmácia fica entre o banco e o supermercado."
       }
     },
     {
@@ -2027,6 +2904,13 @@ window.EXERCISE_DB = {
         "it": "*fahren an* indica una destinazione (**Wohin?**), quindi la preposizione a doppio caso *an* regge l'**accusativo**. *das Meer* resta **das** (spesso contratto in *ans Meer*). Una volta arrivati: *Wir sind **am** (= an dem) Meer*.",
         "fr": "*fahren an* exprime une destination (**Wohin?**) : la préposition mixte *an* se construit donc avec l'**accusatif**. *das Meer* reste **das** (souvent contracté en *ans Meer*). Une fois sur place : *Wir sind **am** (= an dem) Meer*.",
         "pt": "*fahren an* indica um destino (**Wohin?**), por isso a preposição de duplo caso *an* rege o **acusativo**. *das Meer* fica **das** (muitas vezes contraído em *ans Meer*). Depois de lá chegar: *Wir sind **am** (= an dem) Meer*."
+      },
+      "translation": {
+        "en": "Every summer we go to the seaside.",
+        "es": "En verano vamos todos los años al mar.",
+        "it": "In estate andiamo ogni anno al mare.",
+        "fr": "En été, nous allons chaque année à la mer.",
+        "pt": "No verão vamos todos os anos para o mar."
       }
     },
     {
@@ -2042,6 +2926,13 @@ window.EXERCISE_DB = {
         "it": "**mit** regge sempre il **dativo**, che ci sia movimento o no. *das Fahrrad* diventa **dem** Fahrrad. (*zur* = zu der, e anche *zu* regge sempre il dativo.)",
         "fr": "**mit** se construit toujours avec le **datif**, qu'il y ait mouvement ou non. *das Fahrrad* devient **dem** Fahrrad. (*zur* = zu der, et *zu* est aussi toujours suivi du datif.)",
         "pt": "**mit** rege sempre o **dativo**, haja movimento ou não. *das Fahrrad* passa a **dem** Fahrrad. (*zur* = zu der, e *zu* também rege sempre o dativo.)"
+      },
+      "translation": {
+        "en": "I go to work by bike every day.",
+        "es": "Todos los días voy al trabajo en bicicleta.",
+        "it": "Vado al lavoro in bicicletta ogni giorno.",
+        "fr": "Je vais au travail à vélo tous les jours.",
+        "pt": "Vou para o trabalho de bicicleta todos os dias."
       }
     },
     {
@@ -2057,6 +2948,13 @@ window.EXERCISE_DB = {
         "it": "**für** regge sempre l'**accusativo** (*durch, für, gegen, ohne, um*). *die Großmutter* è femminile e l'accusativo femminile è uguale al nominativo: **meine**.",
         "fr": "**für** se construit toujours avec l'**accusatif** (*durch, für, gegen, ohne, um*). *die Großmutter* est féminin, et l'accusatif féminin est identique au nominatif : **meine**.",
         "pt": "**für** rege sempre o **acusativo** (*durch, für, gegen, ohne, um*). *die Großmutter* é feminino, e o acusativo feminino é igual ao nominativo: **meine**."
+      },
+      "translation": {
+        "en": "This present is for my grandmother.",
+        "es": "Este regalo es para mi abuela.",
+        "it": "Questo regalo è per mia nonna.",
+        "fr": "Ce cadeau est pour ma grand-mère.",
+        "pt": "Este presente é para a minha avó."
       }
     },
     {
@@ -2073,6 +2971,13 @@ window.EXERCISE_DB = {
         "it": "**seit** regge sempre il **dativo** ed esprime qualcosa che è cominciato nel passato ed è ancora vero (nota il presente *lerne*). *das Jahr* è neutro, quindi *ein* diventa **einem**.",
         "fr": "**seit** se construit toujours avec le **datif** et exprime quelque chose qui a commencé dans le passé et qui dure encore (remarque le présent *lerne*). *das Jahr* est neutre, donc *ein* devient **einem**.",
         "pt": "**seit** rege sempre o **dativo** e exprime algo que começou no passado e continua a ser verdade (repara no presente *lerne*). *das Jahr* é neutro, por isso *ein* passa a **einem**."
+      },
+      "translation": {
+        "en": "I've been learning German for a year now.",
+        "es": "Llevo un año aprendiendo alemán.",
+        "it": "Studio tedesco ormai da un anno.",
+        "fr": "J'apprends l'allemand depuis un an maintenant.",
+        "pt": "Estou a aprender alemão há um ano."
       }
     },
     {
@@ -2088,6 +2993,13 @@ window.EXERCISE_DB = {
         "it": "**ohne** regge sempre l'**accusativo**. *die Kinder* è plurale e l'accusativo plurale è uguale al nominativo: **unsere**. (Anche *in den Urlaub* è accusativo: Wohin?)",
         "fr": "**ohne** se construit toujours avec l'**accusatif**. *die Kinder* est au pluriel, et l'accusatif pluriel est identique au nominatif : **unsere**. (*in den Urlaub* est aussi à l'accusatif : Wohin?)",
         "pt": "**ohne** rege sempre o **acusativo**. *die Kinder* é plural, e o acusativo plural é igual ao nominativo: **unsere**. (*in den Urlaub* também é acusativo: Wohin?)"
+      },
+      "translation": {
+        "en": "This year we went on holiday without our children.",
+        "es": "Este año nos hemos ido de vacaciones sin nuestros hijos.",
+        "it": "Quest'anno siamo andati in vacanza senza i nostri figli.",
+        "fr": "Cette année, nous sommes partis en vacances sans nos enfants.",
+        "pt": "Este ano fomos de férias sem os nossos filhos."
       }
     },
     {
@@ -2104,6 +3016,13 @@ window.EXERCISE_DB = {
         "it": "Il **genitivo** esprime il possesso (di chi?). Con i nomi maschili e neutri l'articolo finisce in **-es** (*des, eines, meines*) e il nome prende **-s/-es**: *das Auto **meines** Vater**s***.",
         "fr": "Le **génitif** exprime la possession (à qui ?). Avec les noms masculins et neutres, l'article se termine en **-es** (*des, eines, meines*) et le nom prend **-s/-es** : *das Auto **meines** Vater**s***.",
         "pt": "O **genitivo** exprime posse (de quem?). Com substantivos masculinos e neutros, o artigo termina em **-es** (*des, eines, meines*) e o substantivo ganha **-s/-es**: *das Auto **meines** Vater**s***."
+      },
+      "translation": {
+        "en": "That's my father's car.",
+        "es": "Ese es el coche de mi padre.",
+        "it": "Quella è la macchina di mio padre.",
+        "fr": "C'est la voiture de mon père.",
+        "pt": "É o carro do meu pai."
       }
     },
     {
@@ -2119,6 +3038,13 @@ window.EXERCISE_DB = {
         "it": "Possesso → **genitivo**. Il neutro *das* diventa **des** e un nome di una sillaba prende spesso **-es**: *die Farbe **des** Haus**es***.",
         "fr": "Possession → **génitif**. Le neutre *das* devient **des**, et un nom d'une syllabe prend souvent **-es** : *die Farbe **des** Haus**es***.",
         "pt": "Posse → **genitivo**. O neutro *das* passa a **des**, e um substantivo de uma sílaba ganha muitas vezes **-es**: *die Farbe **des** Haus**es***."
+      },
+      "translation": {
+        "en": "I don't like the colour of the house.",
+        "es": "No me gusta el color de la casa.",
+        "it": "Il colore della casa non mi piace.",
+        "fr": "La couleur de la maison ne me plaît pas.",
+        "pt": "Não gosto da cor da casa."
       }
     },
     {
@@ -2134,6 +3060,13 @@ window.EXERCISE_DB = {
         "it": "Genitivo femminile: *die* diventa **der** e il nome **non prende desinenza**: *der Name **der** Lehrerin*. (Solo maschili e neutri aggiungono -s.)",
         "fr": "Génitif féminin : *die* devient **der**, et le nom **ne prend pas de terminaison** : *der Name **der** Lehrerin*. (Seuls les masculins et les neutres ajoutent -s.)",
         "pt": "Genitivo feminino: *die* passa a **der**, e o substantivo **não leva terminação**: *der Name **der** Lehrerin*. (Só os masculinos e neutros acrescentam -s.)"
+      },
+      "translation": {
+        "en": "The teacher's name is Ms Wolf.",
+        "es": "La profesora se llama señora Wolf.",
+        "it": "Il nome dell'insegnante è signora Wolf.",
+        "fr": "Le nom de la professeure est madame Wolf.",
+        "pt": "O nome da professora é senhora Wolf."
       }
     },
     {
@@ -2150,6 +3083,13 @@ window.EXERCISE_DB = {
         "it": "**wegen** (a causa di) regge il **genitivo** nel tedesco scritto e standard. *der Regen* è maschile, quindi il genitivo è **des** Regen**s**. Nel parlato quotidiano sentirai anche *wegen dem Regen*, ma all'esame usa il genitivo.",
         "fr": "**wegen** (à cause de) se construit avec le **génitif** à l'écrit et en allemand standard. *der Regen* est masculin, donc le génitif est **des** Regen**s**. À l'oral, tu entendras aussi *wegen dem Regen*, mais à l'examen, utilise le génitif.",
         "pt": "**wegen** (por causa de) rege o **genitivo** no alemão escrito e padrão. *der Regen* é masculino, por isso o genitivo é **des** Regen**s**. Na fala do dia a dia também vais ouvir *wegen dem Regen*, mas no exame usa o genitivo."
+      },
+      "translation": {
+        "en": "The football match is cancelled today because of the rain.",
+        "es": "El partido de fútbol de hoy se cancela por la lluvia.",
+        "it": "A causa della pioggia oggi la partita di calcio è annullata.",
+        "fr": "À cause de la pluie, le match de football est annulé aujourd'hui.",
+        "pt": "Por causa da chuva, o jogo de futebol de hoje foi cancelado."
       }
     },
     {
@@ -2165,6 +3105,13 @@ window.EXERCISE_DB = {
         "it": "**trotz** (nonostante) regge il **genitivo**. *die Kälte* è femminile, quindi il genitivo è **der** Kälte, senza desinenza sul nome. Confronta con una subordinata: *Obwohl es kalt ist, …*",
         "fr": "**trotz** (malgré) se construit avec le **génitif**. *die Kälte* est féminin, donc le génitif est **der** Kälte, sans terminaison sur le nom. Compare avec une subordonnée : *Obwohl es kalt ist, …*",
         "pt": "**trotz** (apesar de) rege o **genitivo**. *die Kälte* é feminino, por isso o genitivo é **der** Kälte, sem terminação no substantivo. Compara com uma subordinada: *Obwohl es kalt ist, …*"
+      },
+      "translation": {
+        "en": "Despite the cold, there are a lot of people in the park today.",
+        "es": "A pesar del frío, hoy hay mucha gente en el parque.",
+        "it": "Nonostante il freddo, oggi al parco c'è molta gente.",
+        "fr": "Malgré le froid, il y a beaucoup de monde au parc aujourd'hui.",
+        "pt": "Apesar do frio, hoje há muita gente no parque."
       }
     },
     {
@@ -2181,6 +3128,13 @@ window.EXERCISE_DB = {
         "it": "**während** (durante) regge il **genitivo**. *der Film* è maschile, quindi il genitivo è **des** Film**s**. Ricorda di aggiungere la **-s** anche al nome.",
         "fr": "**während** (pendant) se construit avec le **génitif**. *der Film* est masculin, donc le génitif est **des** Film**s**. N'oublie pas d'ajouter aussi le **-s** au nom.",
         "pt": "**während** (durante) rege o **genitivo**. *der Film* é masculino, por isso o genitivo é **des** Film**s**. Lembra-te de acrescentar também o **-s** ao substantivo."
+      },
+      "translation": {
+        "en": "You are not allowed to phone in the cinema during the film.",
+        "es": "Durante la película no se puede hablar por teléfono en el cine.",
+        "it": "Durante il film al cinema non si può telefonare.",
+        "fr": "Pendant le film, il est interdit de téléphoner au cinéma.",
+        "pt": "Durante o filme não se pode telefonar no cinema."
       }
     },
     {
@@ -2196,6 +3150,13 @@ window.EXERCISE_DB = {
         "it": "**statt** (invece di) regge il **genitivo**. *der Kuchen* è maschile, quindi l'articolo indeterminativo al genitivo è **eines** e il nome prende **-s**: *statt **eines** Kuchens*.",
         "fr": "**statt** (au lieu de) se construit avec le **génitif**. *der Kuchen* est masculin, donc l'article indéfini au génitif est **eines**, et le nom prend **-s** : *statt **eines** Kuchens*.",
         "pt": "**statt** (em vez de) rege o **genitivo**. *der Kuchen* é masculino, por isso o artigo indefinido no genitivo é **eines**, e o substantivo ganha **-s**: *statt **eines** Kuchens*."
+      },
+      "translation": {
+        "en": "I'd rather have an ice cream instead of a cake.",
+        "es": "En vez de un pastel, preferiría un helado.",
+        "it": "Invece di una torta preferirei un gelato.",
+        "fr": "Au lieu d'un gâteau, je préférerais une glace.",
+        "pt": "Em vez de um bolo, preferia um gelado."
       }
     },
     {
@@ -2212,6 +3173,13 @@ window.EXERCISE_DB = {
         "it": "Con i **nomi propri** il genitivo è solo **-s**, **senza apostrofo** e senza articolo: ***Annas** Fahrrad*. La forma all'inglese *Anna's* è un errore frequente (si vede sulle insegne dei negozi, ma nel tedesco standard è sbagliata).",
         "fr": "Avec les **noms propres**, le génitif se forme simplement avec **-s**, **sans apostrophe** et sans article : ***Annas** Fahrrad*. La forme à l'anglaise *Anna's* est une erreur fréquente (on la voit sur des enseignes, mais elle est fautive en allemand standard).",
         "pt": "Com **nomes próprios**, o genitivo é só **-s**, **sem apóstrofo** e sem artigo: ***Annas** Fahrrad*. A forma à inglesa *Anna's* é um erro frequente (vê-se em letreiros de lojas, mas está errada no alemão padrão)."
+      },
+      "translation": {
+        "en": "Is that Anna's bike? It's been outside the door for days.",
+        "es": "¿Es la bicicleta de Anna? Lleva días delante de la puerta.",
+        "it": "È la bicicletta di Anna? È davanti alla porta da giorni.",
+        "fr": "C'est le vélo d'Anna ? Il est devant la porte depuis des jours.",
+        "pt": "É a bicicleta da Anna? Está à porta há dias."
       }
     },
     {
@@ -2228,6 +3196,13 @@ window.EXERCISE_DB = {
         "it": "I nomi che finiscono in **-s, -ß, -x, -z** non possono prendere un'altra *-s* al genitivo, quindi prendono un **apostrofo**: ***Thomas'** neue Freundin*, *Max' Auto*. Nel parlato si dice spesso *die neue Freundin von Thomas*.",
         "fr": "Les noms se terminant par **-s, -ß, -x, -z** ne peuvent pas prendre un autre *-s* au génitif : ils prennent une **apostrophe** à la place : ***Thomas'** neue Freundin*, *Max' Auto*. À l'oral, on dit souvent *die neue Freundin von Thomas*.",
         "pt": "Os nomes terminados em **-s, -ß, -x, -z** não podem levar outro *-s* no genitivo, por isso levam um **apóstrofo**: ***Thomas'** neue Freundin*, *Max' Auto*. Na fala, as pessoas dizem muitas vezes *die neue Freundin von Thomas*."
+      },
+      "translation": {
+        "en": "Have you met Thomas's new girlfriend yet?",
+        "es": "¿Ya has conocido a la nueva novia de Thomas?",
+        "it": "Hai già conosciuto la nuova ragazza di Thomas?",
+        "fr": "Tu as déjà rencontré la nouvelle copine de Thomas ?",
+        "pt": "Já conheceste a nova namorada do Thomas?"
       }
     },
     {
@@ -2243,6 +3218,13 @@ window.EXERCISE_DB = {
         "it": "**Genitivo plurale**: la desinenza dell'articolo è **-er** per tutti i generi (*der, meiner, unserer*) e il nome non prende niente: *die Meinung **meiner** Eltern*.",
         "fr": "**Génitif pluriel** : la terminaison de l'article est **-er** pour tous les genres (*der, meiner, unserer*), et le nom ne prend pas de terminaison supplémentaire : *die Meinung **meiner** Eltern*.",
         "pt": "**Genitivo plural**: a terminação do artigo é **-er** para todos os géneros (*der, meiner, unserer*), e o substantivo não ganha mais nada: *die Meinung **meiner** Eltern*."
+      },
+      "translation": {
+        "en": "My parents' opinion is very important to me.",
+        "es": "La opinión de mis padres es muy importante para mí.",
+        "it": "L'opinione dei miei genitori è molto importante per me.",
+        "fr": "L'avis de mes parents est très important pour moi.",
+        "pt": "A opinião dos meus pais é muito importante para mim."
       }
     },
     {
@@ -2259,6 +3241,13 @@ window.EXERCISE_DB = {
         "it": "Dopo un articolo al **genitivo** l'aggettivo finisce sempre in **-en**: *des **kleinen** Zimmers*. L'articolo *des* e la desinenza *-s* del nome mostrano già il caso.",
         "fr": "Après un article au **génitif**, l'adjectif se termine toujours en **-en** : *des **kleinen** Zimmers*. L'article *des* et la terminaison *-s* du nom montrent déjà le cas.",
         "pt": "Depois de um artigo no **genitivo**, o adjetivo termina sempre em **-en**: *des **kleinen** Zimmers*. O artigo *des* e a terminação *-s* do substantivo já mostram o caso."
+      },
+      "translation": {
+        "en": "The door of the small room no longer closes.",
+        "es": "La puerta de la habitación pequeña ya no se puede cerrar.",
+        "it": "La porta della stanza piccola non si chiude più.",
+        "fr": "La porte de la petite chambre ne ferme plus.",
+        "pt": "A porta do quarto pequeno já não fecha."
       }
     },
     {
@@ -2274,6 +3263,13 @@ window.EXERCISE_DB = {
         "it": "**wegen** regge il **genitivo**. *die Erkältung* è femminile, quindi il possessivo prende la desinenza del genitivo femminile **-er**: *wegen **meiner** Erkältung*.",
         "fr": "**wegen** se construit avec le **génitif**. *die Erkältung* est féminin, donc le possessif prend la terminaison du génitif féminin **-er** : *wegen **meiner** Erkältung*.",
         "pt": "**wegen** rege o **genitivo**. *die Erkältung* é feminino, por isso o possessivo leva a terminação do genitivo feminino **-er**: *wegen **meiner** Erkältung*."
+      },
+      "translation": {
+        "en": "I couldn't go to work yesterday because of my cold.",
+        "es": "Ayer no pude ir a trabajar por mi resfriado.",
+        "it": "A causa del raffreddore ieri non sono potuto andare al lavoro.",
+        "fr": "À cause de mon rhume, je n'ai pas pu aller travailler hier.",
+        "pt": "Por causa da minha constipação, ontem não pude ir trabalhar."
       }
     },
     {
@@ -2290,6 +3286,13 @@ window.EXERCISE_DB = {
         "it": "*der Nachbar* appartiene alla **n-Deklination** (come *der Kollege, der Junge, der Mensch*). Questi nomi prendono **-n/-en** in tutti i casi tranne il nominativo singolare, e al genitivo **non prendono -s**: *des **Nachbarn***.",
         "fr": "*der Nachbar* fait partie de la **n-Deklination** (comme *der Kollege, der Junge, der Mensch*). Ces noms prennent **-n/-en** à tous les cas sauf au nominatif singulier, et au génitif ils **ne prennent pas de -s** : *des **Nachbarn***.",
         "pt": "*der Nachbar* pertence à **n-Deklination** (como *der Kollege, der Junge, der Mensch*). Estes substantivos levam **-n/-en** em todos os casos exceto no nominativo singular, e no genitivo **não levam -s**: *des **Nachbarn***."
+      },
+      "translation": {
+        "en": "That's the neighbour's car. He always parks in front of our garage.",
+        "es": "Ese es el coche del vecino. Siempre aparca delante de nuestro garaje.",
+        "it": "Quella è la macchina del vicino. Parcheggia sempre davanti al nostro garage.",
+        "fr": "C'est la voiture du voisin. Il se gare toujours devant notre garage.",
+        "pt": "É o carro do vizinho. Estaciona sempre em frente à nossa garagem."
       }
     },
     {
@@ -2310,6 +3313,13 @@ window.EXERCISE_DB = {
         "it": "Un gruppo al genitivo come *wegen des Streiks* funziona come **un'unica unità**. Se viene per primo, il verbo (*fahren*) segue in **posizione 2**: *Wegen des Streiks **fahren** heute keine Züge.* *der Streik* è maschile, quindi il genitivo è *des Streik**s***.",
         "fr": "Un groupe au génitif comme *wegen des Streiks* fonctionne comme **un seul bloc**. S'il vient en premier, le verbe (*fahren*) suit en **position 2** : *Wegen des Streiks **fahren** heute keine Züge.* *der Streik* est masculin, donc le génitif est *des Streik**s***.",
         "pt": "Um grupo no genitivo como *wegen des Streiks* funciona como **uma só unidade**. Se vier primeiro, o verbo (*fahren*) fica na **posição 2**: *Wegen des Streiks **fahren** heute keine Züge.* *der Streik* é masculino, por isso o genitivo é *des Streik**s***."
+      },
+      "translation": {
+        "en": "Because of the strike there are no trains today.",
+        "es": "Por la huelga, hoy no circulan trenes.",
+        "it": "A causa dello sciopero oggi non ci sono treni.",
+        "fr": "À cause de la grève, aucun train ne circule aujourd'hui.",
+        "pt": "Por causa da greve, hoje não há comboios."
       }
     },
     {
@@ -2325,6 +3335,13 @@ window.EXERCISE_DB = {
         "it": "*das Ende* + **genitivo** (la fine di che cosa?). *der Monat* è maschile, quindi *der* diventa **des** e il nome prende **-s**: *am Ende **des** Monats*.",
         "fr": "*das Ende* + **génitif** (la fin de quoi ?). *der Monat* est masculin, donc *der* devient **des** et le nom prend **-s** : *am Ende **des** Monats*.",
         "pt": "*das Ende* + **genitivo** (o fim de quê?). *der Monat* é masculino, por isso *der* passa a **des** e o substantivo ganha **-s**: *am Ende **des** Monats*."
+      },
+      "translation": {
+        "en": "At the end of the month I always have little money.",
+        "es": "A fin de mes siempre tengo poco dinero.",
+        "it": "Alla fine del mese ho sempre pochi soldi.",
+        "fr": "À la fin du mois, j'ai toujours peu d'argent.",
+        "pt": "No fim do mês tenho sempre pouco dinheiro."
       }
     },
     {
@@ -2341,6 +3358,13 @@ window.EXERCISE_DB = {
         "it": "**damit** (affinché) introduce uno scopo e manda il verbo coniugato alla **fine**: *…, damit du mich **verstehst**.* Usa *damit* quando le due frasi hanno **soggetti diversi** (ich / du).",
         "fr": "**damit** (pour que) introduit un but et envoie le verbe conjugué à la **fin** : *…, damit du mich **verstehst**.* Utilise *damit* quand les deux propositions ont des **sujets différents** (ich / du).",
         "pt": "**damit** (para que) introduz uma finalidade e manda o verbo conjugado para o **fim**: *…, damit du mich **verstehst**.* Usa *damit* quando as duas orações têm **sujeitos diferentes** (ich / du)."
+      },
+      "translation": {
+        "en": "I speak slowly so that you understand me.",
+        "es": "Hablo despacio para que me entiendas.",
+        "it": "Parlo lentamente perché tu mi capisca.",
+        "fr": "Je parle lentement pour que tu me comprennes.",
+        "pt": "Falo devagar para que me entendas."
       }
     },
     {
@@ -2357,6 +3381,13 @@ window.EXERCISE_DB = {
         "it": "**bevor** (prima che / prima di) è una congiunzione subordinante, quindi il verbo va alla **fine**: *bevor ich zur Arbeit **gehe***. Quando la frase con bevor viene prima, la principale comincia con il proprio verbo: *…, **trinke** ich einen Kaffee.*",
         "fr": "**bevor** (avant que / avant de) est une conjonction de subordination : le verbe va donc à la **fin** : *bevor ich zur Arbeit **gehe***. Quand la proposition avec bevor vient en premier, la principale commence par son verbe : *…, **trinke** ich einen Kaffee.*",
         "pt": "**bevor** (antes de / antes que) é uma conjunção subordinativa, por isso o verbo vai para o **fim**: *bevor ich zur Arbeit **gehe***. Quando a oração com bevor vem primeiro, a principal começa pelo seu verbo: *…, **trinke** ich einen Kaffee.*"
+      },
+      "translation": {
+        "en": "Before I go to work, I drink a coffee.",
+        "es": "Antes de ir a trabajar, me tomo un café.",
+        "it": "Prima di andare al lavoro bevo un caffè.",
+        "fr": "Avant d'aller au travail, je bois un café.",
+        "pt": "Antes de ir para o trabalho, bebo um café."
       }
     },
     {
@@ -2376,6 +3407,13 @@ window.EXERCISE_DB = {
         "it": "**nachdem** (dopo che) richiede un tempo **un passo più indietro nel passato** rispetto alla principale: Plusquamperfekt (*hatten gesehen*) + Perfekt (*sind gegangen*). Nella frase con nachdem l'ausiliare va per ultimo: *nachdem sie den Film gesehen **hatten***.",
         "fr": "**nachdem** (après que) demande un temps **un cran plus loin dans le passé** que la principale : Plusquamperfekt (*hatten gesehen*) + Perfekt (*sind gegangen*). Dans la proposition avec nachdem, l'auxiliaire va en dernier : *nachdem sie den Film gesehen **hatten***.",
         "pt": "**nachdem** (depois de / depois que) precisa de um tempo **um passo mais atrás no passado** do que a oração principal: Plusquamperfekt (*hatten gesehen*) + Perfekt (*sind gegangen*). Na oração com nachdem, o auxiliar vai para o fim: *nachdem sie den Film gesehen **hatten***."
+      },
+      "translation": {
+        "en": "After they had seen the film, they went home.",
+        "es": "Después de ver la película, se fueron a casa.",
+        "it": "Dopo aver visto il film, sono andati a casa.",
+        "fr": "Après avoir vu le film, ils sont rentrés chez eux.",
+        "pt": "Depois de verem o filme, foram para casa."
       }
     },
     {
@@ -2392,6 +3430,13 @@ window.EXERCISE_DB = {
         "it": "Come congiunzione **während** (mentre) collega due azioni che avvengono **nello stesso momento**, e il verbo va alla **fine**: *während ich **koche***. Poi la principale comincia con il proprio verbo: ***hört** mein Mann Musik*.",
         "fr": "Comme conjonction, **während** (pendant que) relie deux actions **simultanées**, et le verbe va à la **fin** : *während ich **koche***. Ensuite, la principale commence par son verbe : ***hört** mein Mann Musik*.",
         "pt": "Como conjunção, **während** (enquanto) liga duas ações que acontecem **ao mesmo tempo**, e o verbo vai para o **fim**: *während ich **koche***. Depois a principal começa pelo seu verbo: ***hört** mein Mann Musik*."
+      },
+      "translation": {
+        "en": "While I cook, my husband listens to music.",
+        "es": "Mientras yo cocino, mi marido escucha música.",
+        "it": "Mentre cucino, mio marito ascolta musica.",
+        "fr": "Pendant que je cuisine, mon mari écoute de la musique.",
+        "pt": "Enquanto eu cozinho, o meu marido ouve música."
       }
     },
     {
@@ -2408,6 +3453,13 @@ window.EXERCISE_DB = {
         "it": "**obwohl** (anche se) esprime un contrasto inatteso e il suo verbo va alla **fine**: *obwohl es sehr teuer **ist***. Confronta con *trotzdem*: *Es ist teuer. Trotzdem **kauft** sie es.* (verbo in posizione 2).",
         "fr": "**obwohl** (bien que) exprime une opposition inattendue, et son verbe va à la **fin** : *obwohl es sehr teuer **ist***. Compare avec *trotzdem* : *Es ist teuer. Trotzdem **kauft** sie es.* (verbe en position 2).",
         "pt": "**obwohl** (embora) exprime um contraste inesperado, e o seu verbo vai para o **fim**: *obwohl es sehr teuer **ist***. Compara com *trotzdem*: *Es ist teuer. Trotzdem **kauft** sie es.* (verbo na posição 2)."
+      },
+      "translation": {
+        "en": "She's buying the dress although it's very expensive.",
+        "es": "Se compra el vestido aunque es muy caro.",
+        "it": "Compra il vestito anche se è molto caro.",
+        "fr": "Elle achète la robe bien qu'elle soit très chère.",
+        "pt": "Ela compra o vestido embora seja muito caro."
       }
     },
     {
@@ -2424,6 +3476,13 @@ window.EXERCISE_DB = {
         "it": "In una subordinata un verbo separabile **non si separa**. Va alla fine come una sola parola: *du kommst bald zurück* → *dass du bald **zurückkommst***.",
         "fr": "Dans une subordonnée, un verbe à particule séparable **ne se sépare pas**. Il va à la fin, en un seul mot : *du kommst bald zurück* → *dass du bald **zurückkommst***.",
         "pt": "Numa oração subordinada, um verbo separável **não se separa**. Vai para o fim numa só palavra: *du kommst bald zurück* → *dass du bald **zurückkommst***."
+      },
+      "translation": {
+        "en": "I hope you'll be back soon.",
+        "es": "Espero que vuelvas pronto.",
+        "it": "Spero che tu torni presto.",
+        "fr": "J'espère que tu reviendras bientôt.",
+        "pt": "Espero que voltes em breve."
       }
     },
     {
@@ -2440,6 +3499,13 @@ window.EXERCISE_DB = {
         "it": "**als** si usa per **un singolo evento nel passato**. Il verbo va alla fine e il verbo separabile si scrive come una sola parola: *als ich in Berlin **ankam*** (Präteritum di *ankommen*). Poi la principale comincia con il proprio verbo: ***hat** es geregnet*.",
         "fr": "**als** s'emploie pour **un seul événement passé**. Le verbe va à la fin, et le verbe à particule s'écrit en un seul mot : *als ich in Berlin **ankam*** (Präteritum de *ankommen*). Ensuite, la principale commence par son verbe : ***hat** es geregnet*.",
         "pt": "**als** usa-se para **um único acontecimento no passado**. O verbo vai para o fim, e o verbo separável escreve-se numa só palavra: *als ich in Berlin **ankam*** (Präteritum de *ankommen*). Depois a principal começa pelo seu verbo: ***hat** es geregnet*."
+      },
+      "translation": {
+        "en": "When I arrived in Berlin, it was raining.",
+        "es": "Cuando llegué a Berlín, llovía.",
+        "it": "Quando sono arrivato a Berlino, pioveva.",
+        "fr": "Quand je suis arrivé à Berlin, il pleuvait.",
+        "pt": "Quando cheguei a Berlim, estava a chover."
       }
     },
     {
@@ -2456,6 +3522,13 @@ window.EXERCISE_DB = {
         "it": "La frase indica lo **scopo** dello studio, quindi si usa **damit** (affinché). *weil* darebbe una causa già esistente (*weil ich die Prüfung bestehe* = perché supero l'esame, che qui non ha senso).",
         "fr": "La proposition donne le **but** des révisions : on emploie donc **damit** (pour que). *weil* donnerait une cause déjà existante (*weil ich die Prüfung bestehe* = parce que je réussis l'examen, ce qui n'a pas de sens ici).",
         "pt": "A oração indica o **objetivo** de estudar, por isso usa-se **damit** (para que). *weil* daria uma causa que já existe (*weil ich die Prüfung bestehe* = porque passo no exame, o que aqui não faz sentido)."
+      },
+      "translation": {
+        "en": "I study every evening so that I pass the exam.",
+        "es": "Estudio todas las noches para aprobar el examen.",
+        "it": "Studio ogni sera per superare l'esame.",
+        "fr": "J'étudie tous les soirs pour réussir l'examen.",
+        "pt": "Estudo todas as noites para passar no exame."
       }
     },
     {
@@ -2472,6 +3545,13 @@ window.EXERCISE_DB = {
         "it": "Spegnere la luce avviene **prima** di uscire, quindi si usa **bevor**. *nachdem* richiederebbe un'azione precedente già conclusa e un altro tempo (*nachdem du … verlassen hast*), e *als* è solo per il passato.",
         "fr": "On éteint la lumière **avant** de partir : on emploie donc **bevor**. *nachdem* demanderait une action antérieure terminée et un autre temps (*nachdem du … verlassen hast*), et *als* ne s'emploie qu'au passé.",
         "pt": "Apagar a luz acontece **antes** de sair, por isso usa-se **bevor**. *nachdem* precisaria de uma ação anterior já concluída e de outro tempo verbal (*nachdem du … verlassen hast*), e *als* é só para o passado."
+      },
+      "translation": {
+        "en": "Please turn off the light before you leave the flat.",
+        "es": "Apaga la luz antes de salir del piso, por favor.",
+        "it": "Spegni la luce prima di uscire di casa, per favore.",
+        "fr": "Éteins la lumière avant de quitter l'appartement, s'il te plaît.",
+        "pt": "Apaga a luz antes de saíres de casa, por favor."
       }
     },
     {
@@ -2488,6 +3568,13 @@ window.EXERCISE_DB = {
         "it": "*Immer* indica un'azione **ripetuta** nel passato, quindi la congiunzione è **wenn** (ogni volta che). **als** è solo per un evento **singolo** o un periodo del passato, e *wann* è una parola interrogativa.",
         "fr": "*Immer* indique une action **répétée** dans le passé : la conjonction est donc **wenn** (chaque fois que). **als** ne s'emploie que pour un événement **unique** ou une période du passé, et *wann* est un mot interrogatif.",
         "pt": "*Immer* indica uma ação **repetida** no passado, por isso a conjunção é **wenn** (sempre que). **als** é só para um acontecimento **único** ou um período do passado, e *wann* é uma palavra interrogativa."
+      },
+      "translation": {
+        "en": "Whenever I visited my grandma, she baked a cake.",
+        "es": "Siempre que visitaba a mi abuela, ella hacía un pastel.",
+        "it": "Ogni volta che andavo a trovare mia nonna, faceva una torta.",
+        "fr": "Chaque fois que je rendais visite à ma grand-mère, elle faisait un gâteau.",
+        "pt": "Sempre que visitava a minha avó, ela fazia um bolo."
       }
     },
     {
@@ -2503,6 +3590,13 @@ window.EXERCISE_DB = {
         "it": "Dopo i verbi di sapere, pensare e dire (*wissen, glauben, sagen, hoffen*) un'affermazione si introduce con **dass** e il verbo va alla fine: *…, dass du diese Woche viele Termine **hast***. Non confonderlo con *das* (articolo/pronome).",
         "fr": "Après les verbes de savoir, de pensée et de parole (*wissen, glauben, sagen, hoffen*), une affirmation est introduite par **dass**, et le verbe va à la fin : *…, dass du diese Woche viele Termine **hast***. Ne le confonds pas avec *das* (article/pronom).",
         "pt": "Depois de verbos de saber, pensar e dizer (*wissen, glauben, sagen, hoffen*), uma afirmação é introduzida por **dass**, e o verbo vai para o fim: *…, dass du diese Woche viele Termine **hast***. Não confundas com *das* (artigo/pronome)."
+      },
+      "translation": {
+        "en": "I know that you have a lot of appointments this week.",
+        "es": "Sé que esta semana tienes muchas citas.",
+        "it": "So che questa settimana hai molti impegni.",
+        "fr": "Je sais que tu as beaucoup de rendez-vous cette semaine.",
+        "pt": "Sei que tens muitos compromissos esta semana."
       }
     },
     {
@@ -2518,6 +3612,13 @@ window.EXERCISE_DB = {
         "it": "È una **condizione** (se), quindi si usa **wenn** oppure **falls** (nel caso in cui). Entrambe mandano il verbo alla fine: *…, wenn das Wetter schlecht **ist***.",
         "fr": "C'est une **condition** (si) : on emploie donc **wenn** ou **falls** (au cas où). Les deux envoient le verbe à la fin : *…, wenn das Wetter schlecht **ist***.",
         "pt": "É uma **condição** (se), por isso usa-se **wenn** ou **falls** (caso). Ambas mandam o verbo para o fim: *…, wenn das Wetter schlecht **ist***."
+      },
+      "translation": {
+        "en": "We'll stay at home tomorrow if the weather is bad.",
+        "es": "Mañana nos quedamos en casa si hace mal tiempo.",
+        "it": "Domani restiamo a casa se il tempo è brutto.",
+        "fr": "Demain, nous restons à la maison s'il fait mauvais.",
+        "pt": "Amanhã ficamos em casa se o tempo estiver mau."
       }
     },
     {
@@ -2534,6 +3635,13 @@ window.EXERCISE_DB = {
         "it": "In una frase con weil il **verbo coniugato va per ultimo**. Con un verbo modale significa **infinito + modale** alla fine: *weil ich nicht **kommen kann***. Non usare mai *zu* dopo un verbo modale.",
         "fr": "Dans une proposition avec weil, le **verbe conjugué est en dernier**. Avec un verbe de modalité, cela donne **infinitif + modal** à la fin : *weil ich nicht **kommen kann***. N'utilise jamais *zu* après un verbe de modalité.",
         "pt": "Numa oração com weil, o **verbo conjugado fica em último lugar**. Com um verbo modal, isso significa **infinitivo + modal** no fim: *weil ich nicht **kommen kann***. Nunca uses *zu* depois de um verbo modal."
+      },
+      "translation": {
+        "en": "I'm sad because I can't come to your party.",
+        "es": "Estoy triste porque no puedo ir a tu fiesta.",
+        "it": "Sono triste perché non posso venire alla tua festa.",
+        "fr": "Je suis triste parce que je ne peux pas venir à ta fête.",
+        "pt": "Estou triste porque não posso ir à tua festa."
       }
     },
     {
@@ -2549,6 +3657,13 @@ window.EXERCISE_DB = {
         "it": "La frase con nachdem descrive l'azione **precedente**, quindi usa il **Plusquamperfekt**: *hatte/war + Partizip II*. L'ausiliare *hatte* va proprio alla fine: *nachdem ich die E-Mail geschrieben **hatte***.",
         "fr": "La proposition avec nachdem décrit l'action **antérieure** : elle est donc au **Plusquamperfekt** : *hatte/war + Partizip II*. L'auxiliaire *hatte* va tout à la fin : *nachdem ich die E-Mail geschrieben **hatte***.",
         "pt": "A oração com nachdem descreve a ação **anterior**, por isso usa o **Plusquamperfekt**: *hatte/war + Partizip II*. O auxiliar *hatte* vai mesmo para o fim: *nachdem ich die E-Mail geschrieben **hatte***."
+      },
+      "translation": {
+        "en": "After I had written the email, I sent it immediately.",
+        "es": "Después de escribir el correo, lo envié enseguida.",
+        "it": "Dopo aver scritto l'e-mail, l'ho spedita subito.",
+        "fr": "Après avoir écrit l'e-mail, je l'ai envoyé tout de suite.",
+        "pt": "Depois de escrever o e-mail, enviei-o logo."
       }
     },
     {
@@ -2565,6 +3680,13 @@ window.EXERCISE_DB = {
         "it": "*gleichzeitig* (contemporaneamente) è l'indizio: usa **während** per due azioni simultanee. Dato che la subordinata viene prima, la principale comincia con il verbo **kann**.",
         "fr": "*gleichzeitig* (en même temps) est l'indice : utilise **während** pour deux actions simultanées. Comme la subordonnée vient en premier, la principale commence par le verbe **kann**.",
         "pt": "*gleichzeitig* (ao mesmo tempo) é a pista: usa **während** para duas ações simultâneas. Como a subordinada vem primeiro, a principal começa pelo verbo **kann**."
+      },
+      "translation": {
+        "en": "While I'm on the phone, I can't write emails at the same time.",
+        "es": "Mientras hablo por teléfono, no puedo escribir correos a la vez.",
+        "it": "Mentre telefono non posso scrivere e-mail contemporaneamente.",
+        "fr": "Pendant que je téléphone, je ne peux pas écrire des e-mails en même temps.",
+        "pt": "Enquanto falo ao telefone, não consigo escrever e-mails ao mesmo tempo."
       }
     },
     {
@@ -2581,6 +3703,13 @@ window.EXERCISE_DB = {
         "it": "**um … zu + infinito** esprime uno scopo quando **le due parti hanno lo stesso soggetto** (ich lerne / ich arbeite). *um* apre il gruppo e **zu + infinito** va alla fine: *um in Österreich **zu arbeiten***.",
         "fr": "**um … zu + infinitif** exprime un but quand **les deux parties ont le même sujet** (ich lerne / ich arbeite). *um* ouvre le groupe et **zu + infinitif** va à la fin : *um in Österreich **zu arbeiten***.",
         "pt": "**um … zu + infinitivo** exprime uma finalidade quando **as duas partes têm o mesmo sujeito** (ich lerne / ich arbeite). *um* abre o grupo e **zu + infinitivo** vai para o fim: *um in Österreich **zu arbeiten***."
+      },
+      "translation": {
+        "en": "I'm learning German in order to work in Austria.",
+        "es": "Aprendo alemán para trabajar en Austria.",
+        "it": "Imparo il tedesco per lavorare in Austria.",
+        "fr": "J'apprends l'allemand pour travailler en Autriche.",
+        "pt": "Aprendo alemão para trabalhar na Áustria."
       }
     },
     {
@@ -2597,6 +3726,13 @@ window.EXERCISE_DB = {
         "it": "**ohne … zu + infinito** = senza fare qualcosa. Il pronome riflessivo va prima di *zu*: *ohne **sich** zu verabschieden*. L'infinito va alla fine del gruppo.",
         "fr": "**ohne … zu + infinitif** = sans faire quelque chose. Le pronom réfléchi se place avant *zu* : *ohne **sich** zu verabschieden*. L'infinitif va à la fin du groupe.",
         "pt": "**ohne … zu + infinitivo** = sem fazer algo. O pronome reflexo vem antes de *zu*: *ohne **sich** zu verabschieden*. O infinitivo vai para o fim do grupo."
+      },
+      "translation": {
+        "en": "He left without saying goodbye.",
+        "es": "Se fue sin despedirse.",
+        "it": "Se n'è andato senza salutare.",
+        "fr": "Il est parti sans dire au revoir.",
+        "pt": "Ele foi-se embora sem se despedir."
       }
     },
     {
@@ -2613,6 +3749,13 @@ window.EXERCISE_DB = {
         "it": "**anstatt … zu + infinito** = invece di fare qualcosa. Quando il gruppo con zu viene prima, conta come posizione 1, quindi il verbo segue subito: ***sieht** er … fern*. Il prefisso separabile *fern* va alla fine della principale.",
         "fr": "**anstatt … zu + infinitif** = au lieu de faire quelque chose. Quand le groupe avec zu vient en premier, il compte comme position 1 : le verbe suit donc immédiatement : ***sieht** er … fern*. La particule séparable *fern* va à la fin de la principale.",
         "pt": "**anstatt … zu + infinitivo** = em vez de fazer algo. Quando o grupo com zu vem primeiro, conta como posição 1, por isso o verbo vem logo a seguir: ***sieht** er … fern*. O prefixo separável *fern* vai para o fim da oração principal."
+      },
+      "translation": {
+        "en": "Instead of studying, he watches TV all evening.",
+        "es": "En vez de estudiar, se pasa la noche viendo la tele.",
+        "it": "Invece di studiare, guarda la TV tutta la sera.",
+        "fr": "Au lieu d'étudier, il regarde la télé toute la soirée.",
+        "pt": "Em vez de estudar, ele vê televisão a noite toda."
       }
     },
     {
@@ -2628,6 +3771,13 @@ window.EXERCISE_DB = {
         "it": "Dopo **um** serve sempre **zu + infinito** alla fine: *um ein Geschenk **zu kaufen***. Stesso soggetto nelle due parti (ich gehe / ich kaufe).",
         "fr": "Après **um**, il faut toujours **zu + infinitif** à la fin : *um ein Geschenk **zu kaufen***. Même sujet dans les deux parties (ich gehe / ich kaufe).",
         "pt": "Depois de **um** precisas sempre de **zu + infinitivo** no fim: *um ein Geschenk **zu kaufen***. Mesmo sujeito nas duas partes (ich gehe / ich kaufe)."
+      },
+      "translation": {
+        "en": "I'm going into town to buy a present for my sister.",
+        "es": "Voy al centro a comprar un regalo para mi hermana.",
+        "it": "Vado in centro a comprare un regalo per mia sorella.",
+        "fr": "Je vais en ville pour acheter un cadeau à ma sœur.",
+        "pt": "Vou à cidade comprar um presente para a minha irmã."
       }
     },
     {
@@ -2643,6 +3793,13 @@ window.EXERCISE_DB = {
         "it": "Dopo **es ist + aggettivo** (*wichtig, schwer, leicht, schön*) si usa **zu + infinito**: *Es ist wichtig, jeden Tag **zu üben**.*",
         "fr": "Après **es ist + adjectif** (*wichtig, schwer, leicht, schön*), on emploie **zu + infinitif** : *Es ist wichtig, jeden Tag **zu üben**.*",
         "pt": "Depois de **es ist + adjetivo** (*wichtig, schwer, leicht, schön*) usa-se **zu + infinitivo**: *Es ist wichtig, jeden Tag **zu üben**.*"
+      },
+      "translation": {
+        "en": "It's important to practise a little every day.",
+        "es": "Es importante practicar un poco cada día.",
+        "it": "È importante esercitarsi un po' ogni giorno.",
+        "fr": "Il est important de s'exercer un peu chaque jour.",
+        "pt": "É importante praticar um pouco todos os dias."
       }
     },
     {
@@ -2658,6 +3815,13 @@ window.EXERCISE_DB = {
         "it": "*Zeit haben* + **zu + infinito**. Con un verbo **separabile** *zu* va **tra il prefisso e la radice**, tutto attaccato: *an + zu + rufen* → **anzurufen**.",
         "fr": "*Zeit haben* + **zu + infinitif**. Avec un verbe à particule **séparable**, *zu* se place **entre la particule et le radical**, en un seul mot : *an + zu + rufen* → **anzurufen**.",
         "pt": "*Zeit haben* + **zu + infinitivo**. Com um verbo **separável**, *zu* fica **entre o prefixo e a raiz**, tudo junto: *an + zu + rufen* → **anzurufen**."
+      },
+      "translation": {
+        "en": "Do you have time to give me a quick call tomorrow?",
+        "es": "¿Tienes tiempo mañana para llamarme un momento?",
+        "it": "Domani hai tempo di farmi una breve telefonata?",
+        "fr": "Tu as le temps de m'appeler rapidement demain ?",
+        "pt": "Tens tempo amanhã para me ligares um instante?"
       }
     },
     {
@@ -2674,6 +3838,13 @@ window.EXERCISE_DB = {
         "it": "L'infinito con **zu** alla fine indica che serve **um … zu** (scopo, stesso soggetto). *damit* richiederebbe una frase completa con un proprio soggetto e un verbo coniugato (*damit ich Geld spare*).",
         "fr": "L'infinitif avec **zu** à la fin montre qu'il faut **um … zu** (but, même sujet). *damit* demanderait une proposition complète avec son propre sujet et un verbe conjugué (*damit ich Geld spare*).",
         "pt": "O infinitivo com **zu** no fim mostra que precisamos de **um … zu** (finalidade, mesmo sujeito). *damit* precisaria de uma oração completa com sujeito próprio e verbo conjugado (*damit ich Geld spare*)."
+      },
+      "translation": {
+        "en": "I go by bike every day to save money.",
+        "es": "Voy todos los días en bicicleta para ahorrar dinero.",
+        "it": "Vado ogni giorno in bicicletta per risparmiare soldi.",
+        "fr": "Je prends le vélo tous les jours pour économiser de l'argent.",
+        "pt": "Vou todos os dias de bicicleta para poupar dinheiro."
       }
     },
     {
@@ -2690,6 +3861,13 @@ window.EXERCISE_DB = {
         "it": "I soggetti sono **diversi** (ich erkläre / du verstehst) e c'è un verbo coniugato alla fine (*verstehst*), quindi serve **damit**. *um … zu* funziona solo con lo stesso soggetto e un infinito.",
         "fr": "Les sujets sont **différents** (ich erkläre / du verstehst) et il y a un verbe conjugué à la fin (*verstehst*) : il faut donc **damit**. *um … zu* ne fonctionne qu'avec le même sujet et un infinitif.",
         "pt": "Os sujeitos são **diferentes** (ich erkläre / du verstehst) e há um verbo conjugado no fim (*verstehst*), por isso precisas de **damit**. *um … zu* só funciona com o mesmo sujeito e um infinitivo."
+      },
+      "translation": {
+        "en": "I'll explain it to you again so that you understand it better.",
+        "es": "Te lo explico otra vez para que lo entiendas mejor.",
+        "it": "Te lo spiego ancora una volta perché tu lo capisca meglio.",
+        "fr": "Je te l'explique encore une fois pour que tu comprennes mieux.",
+        "pt": "Explico-te outra vez para perceberes melhor."
       }
     },
     {
@@ -2706,6 +3884,13 @@ window.EXERCISE_DB = {
         "it": "Il senso è «senza provarla prima», quindi si usa **ohne … zu + infinito**. *um … zu* vorrebbe dire che l'ha comprata *per* provarla, che non ha senso.",
         "fr": "Le sens est « sans l'essayer avant » : on emploie donc **ohne … zu + infinitif**. *um … zu* voudrait dire qu'il l'a achetée *pour* l'essayer, ce qui n'a pas de sens.",
         "pt": "O sentido é «sem o testar antes», por isso usa-se **ohne … zu + infinitivo**. *um … zu* significaria que o comprou *para* o testar, o que não faz sentido."
+      },
+      "translation": {
+        "en": "He bought the used car without testing it first.",
+        "es": "Compró el coche usado sin probarlo antes.",
+        "it": "Ha comprato l'auto usata senza provarla prima.",
+        "fr": "Il a acheté la voiture d'occasion sans l'essayer avant.",
+        "pt": "Ele comprou o carro usado sem o experimentar antes."
       }
     },
     {
@@ -2722,6 +3907,13 @@ window.EXERCISE_DB = {
         "it": "**versuchen** (cercare di) è seguito da **zu + infinito**: *Ich versuche, weniger Zucker **zu essen**.* Altri verbi così: *anfangen, aufhören, vergessen, vorhaben, beschließen*.",
         "fr": "**versuchen** (essayer de) est suivi de **zu + infinitif** : *Ich versuche, weniger Zucker **zu essen**.* Autres verbes de ce type : *anfangen, aufhören, vergessen, vorhaben, beschließen*.",
         "pt": "**versuchen** (tentar) é seguido de **zu + infinitivo**: *Ich versuche, weniger Zucker **zu essen**.* Outros verbos assim: *anfangen, aufhören, vergessen, vorhaben, beschließen*."
+      },
+      "translation": {
+        "en": "I'm trying to eat less sugar.",
+        "es": "Intento comer menos azúcar.",
+        "it": "Cerco di mangiare meno zucchero.",
+        "fr": "J'essaie de manger moins de sucre.",
+        "pt": "Tento comer menos açúcar."
       }
     },
     {
@@ -2737,6 +3929,13 @@ window.EXERCISE_DB = {
         "it": "*zumachen* è separabile (prefisso *zu-*). La particella dell'infinito *zu* va tra il prefisso e la radice: *zu + zu + machen* → **zuzumachen**. Sì, ha davvero due *zu*!",
         "fr": "*zumachen* est séparable (particule *zu-*). Le *zu* de l'infinitif se place entre la particule et le radical : *zu + zu + machen* → **zuzumachen**. Oui, il y a vraiment deux *zu* !",
         "pt": "*zumachen* é separável (prefixo *zu-*). A partícula do infinitivo *zu* fica entre o prefixo e a raiz: *zu + zu + machen* → **zuzumachen**. Sim, tem mesmo dois *zu*!"
+      },
+      "translation": {
+        "en": "Please don't forget to close all the windows before you go!",
+        "es": "¡No olvides cerrar todas las ventanas antes de irte, por favor!",
+        "it": "Non dimenticare di chiudere tutte le finestre prima di andare via, per favore!",
+        "fr": "N'oublie pas de fermer toutes les fenêtres avant de partir, s'il te plaît !",
+        "pt": "Não te esqueças de fechar todas as janelas antes de saíres, por favor!"
       }
     },
     {
@@ -2753,6 +3952,13 @@ window.EXERCISE_DB = {
         "it": "**vorhaben** (avere in programma) regge **zu + infinito**: *Ich habe vor, in Wien **zu studieren**.* L'infinito con zu usa sempre la forma semplice dell'infinito, mai un participio.",
         "fr": "**vorhaben** (avoir l'intention de) se construit avec **zu + infinitif** : *Ich habe vor, in Wien **zu studieren**.* L'infinitif avec zu utilise toujours la forme simple de l'infinitif, jamais un participe.",
         "pt": "**vorhaben** (ter planeado) leva **zu + infinitivo**: *Ich habe vor, in Wien **zu studieren**.* O infinitivo com zu usa sempre a forma simples do infinitivo, nunca um particípio."
+      },
+      "translation": {
+        "en": "I plan to study in Vienna next year.",
+        "es": "Tengo pensado estudiar en Viena el año que viene.",
+        "it": "Ho intenzione di studiare a Vienna l'anno prossimo.",
+        "fr": "J'ai l'intention d'étudier à Vienne l'année prochaine.",
+        "pt": "Tenciono estudar em Viena no próximo ano."
       }
     },
     {
@@ -2769,6 +3975,13 @@ window.EXERCISE_DB = {
         "it": "All'imperativo il prefisso separabile *auf* va alla fine della **frase principale**: *Hör endlich **auf***. Poi segue il gruppo dell'infinito con zu (dopo una virgola), con **zu trinken** proprio alla fine.",
         "fr": "À l'impératif, la particule séparable *auf* va à la fin de la **principale** : *Hör endlich **auf***. Puis vient le groupe infinitif avec zu (après une virgule), avec **zu trinken** tout à la fin.",
         "pt": "No imperativo, o prefixo separável *auf* vai para o fim da **oração principal**: *Hör endlich **auf***. Depois vem o grupo do infinitivo com zu (a seguir a uma vírgula), com **zu trinken** mesmo no fim."
+      },
+      "translation": {
+        "en": "Stop drinking so much coffee!",
+        "es": "¡Deja ya de tomar tanto café!",
+        "it": "Smettila di bere così tanto caffè!",
+        "fr": "Arrête enfin de boire autant de café !",
+        "pt": "Para de beber tanto café de uma vez!"
       }
     },
     {
@@ -2784,6 +3997,13 @@ window.EXERCISE_DB = {
         "it": "**anstatt … zu + infinito** (invece di …): *anstatt den Bus **zu nehmen***. Dato che questo gruppo viene prima, la principale comincia con il verbo: ***ist** sie … gegangen*.",
         "fr": "**anstatt … zu + infinitif** (au lieu de …) : *anstatt den Bus **zu nehmen***. Comme ce groupe vient en premier, la principale commence par le verbe : ***ist** sie … gegangen*.",
         "pt": "**anstatt … zu + infinitivo** (em vez de …): *anstatt den Bus **zu nehmen***. Como este grupo vem primeiro, a principal começa pelo verbo: ***ist** sie … gegangen*."
+      },
+      "translation": {
+        "en": "Instead of taking the bus, she walked to work.",
+        "es": "En vez de coger el autobús, fue andando al trabajo.",
+        "it": "Invece di prendere l'autobus, è andata al lavoro a piedi.",
+        "fr": "Au lieu de prendre le bus, elle est allée au travail à pied.",
+        "pt": "Em vez de apanhar o autocarro, ela foi a pé para o trabalho."
       }
     },
     {
@@ -2800,6 +4020,13 @@ window.EXERCISE_DB = {
         "it": "*helfen* + **infinito con zu**. *aufräumen* è separabile, quindi *zu* va dentro: *auf + zu + räumen* → **aufzuräumen** (una sola parola).",
         "fr": "*helfen* + **infinitif avec zu**. *aufräumen* est séparable, donc *zu* se met à l'intérieur : *auf + zu + räumen* → **aufzuräumen** (un seul mot).",
         "pt": "*helfen* + **infinitivo com zu**. *aufräumen* é separável, por isso *zu* vai para dentro: *auf + zu + räumen* → **aufzuräumen** (uma só palavra)."
+      },
+      "translation": {
+        "en": "My brother is helping me tidy up the flat today.",
+        "es": "Mi hermano me ayuda hoy a ordenar el piso.",
+        "it": "Oggi mio fratello mi aiuta a mettere in ordine l'appartamento.",
+        "fr": "Mon frère m'aide à ranger l'appartement aujourd'hui.",
+        "pt": "O meu irmão ajuda-me hoje a arrumar a casa."
       }
     },
     {
@@ -2816,6 +4043,13 @@ window.EXERCISE_DB = {
         "it": "**sowohl … als auch** = sia … sia. Somma due cose: *sowohl Englisch **als auch** Spanisch* (parlo entrambe).",
         "fr": "**sowohl … als auch** = aussi bien … que / à la fois … et. Additionne deux éléments : *sowohl Englisch **als auch** Spanisch* (je parle les deux).",
         "pt": "**sowohl … als auch** = tanto … como. Soma duas coisas: *sowohl Englisch **als auch** Spanisch* (falo as duas)."
+      },
+      "translation": {
+        "en": "I speak both English and Spanish.",
+        "es": "Hablo tanto inglés como español.",
+        "it": "Parlo sia l'inglese che lo spagnolo.",
+        "fr": "Je parle aussi bien anglais qu'espagnol.",
+        "pt": "Falo tanto inglês como espanhol."
       }
     },
     {
@@ -2832,6 +4066,13 @@ window.EXERCISE_DB = {
         "it": "**entweder … oder** = o … o. Scegli **una** delle due opzioni. La seconda parte comincia sempre con *oder*.",
         "fr": "**entweder … oder** = soit … soit / ou bien … ou bien. On choisit **une** des deux possibilités. La deuxième partie commence toujours par *oder*.",
         "pt": "**entweder … oder** = ou … ou. Escolhes **uma** de duas opções. A segunda parte começa sempre com *oder*."
+      },
+      "translation": {
+        "en": "Tonight we can either go to the cinema or watch a film at home.",
+        "es": "Esta noche podemos ir al cine o ver una película en casa.",
+        "it": "Stasera possiamo o andare al cinema o guardare un film a casa.",
+        "fr": "Ce soir, nous pouvons soit aller au cinéma, soit regarder un film à la maison.",
+        "pt": "Hoje à noite podemos ou ir ao cinema ou ver um filme em casa."
       }
     },
     {
@@ -2847,6 +4088,13 @@ window.EXERCISE_DB = {
         "it": "**weder … noch** = né … né. Nega **entrambe** le cose, quindi non aggiungere *nicht* o *kein*: *weder Zeit **noch** Geld* (non *keine Zeit noch*).",
         "fr": "**weder … noch** = ni … ni. Il nie **les deux** éléments : n'ajoute donc pas *nicht* ni *kein* : *weder Zeit **noch** Geld* (et non *keine Zeit noch*).",
         "pt": "**weder … noch** = nem … nem. Nega **as duas** coisas, por isso não acrescentes *nicht* nem *kein*: *weder Zeit **noch** Geld* (não *keine Zeit noch*)."
+      },
+      "translation": {
+        "en": "At the moment I have neither time nor money for a holiday.",
+        "es": "Ahora mismo no tengo ni tiempo ni dinero para unas vacaciones.",
+        "it": "Al momento non ho né tempo né soldi per una vacanza.",
+        "fr": "En ce moment, je n'ai ni le temps ni l'argent pour partir en vacances.",
+        "pt": "De momento não tenho nem tempo nem dinheiro para férias."
       }
     },
     {
@@ -2863,6 +4111,13 @@ window.EXERCISE_DB = {
         "it": "**zwar … aber** = è vero che … ma. *zwar* ammette un punto negativo e *aber* aggiunge il contrasto positivo. *aber* è in posizione 0, quindi segue l'ordine normale: *aber sie **ist** …*",
         "fr": "**zwar … aber** = certes … mais. *zwar* concède un point négatif, et *aber* ajoute l'opposition positive. *aber* est en position 0, donc l'ordre normal suit : *aber sie **ist** …*",
         "pt": "**zwar … aber** = é verdade que … mas. *zwar* admite um ponto negativo, e *aber* acrescenta o contraste positivo. *aber* está na posição 0, por isso segue-se a ordem normal: *aber sie **ist** …*"
+      },
+      "translation": {
+        "en": "The flat is small, but it's very cosy.",
+        "es": "El piso es pequeño, pero muy acogedor.",
+        "it": "L'appartamento è piccolo, sì, ma è molto accogliente.",
+        "fr": "L'appartement est certes petit, mais il est très agréable.",
+        "pt": "O apartamento é pequeno, mas é muito acolhedor."
       }
     },
     {
@@ -2879,6 +4134,13 @@ window.EXERCISE_DB = {
         "it": "**nicht nur … sondern auch** = non solo … ma anche. Dopo *nicht* il «ma» è **sondern**, mai *aber*.",
         "fr": "**nicht nur … sondern auch** = non seulement … mais aussi. Après *nicht*, le « mais » se dit **sondern**, jamais *aber*.",
         "pt": "**nicht nur … sondern auch** = não só … mas também. Depois de *nicht*, o «mas» é **sondern**, nunca *aber*."
+      },
+      "translation": {
+        "en": "My new colleague is not only intelligent but also very helpful.",
+        "es": "Mi nuevo compañero no solo es inteligente, sino también muy servicial.",
+        "it": "Il mio nuovo collega è non solo intelligente, ma anche molto disponibile.",
+        "fr": "Mon nouveau collègue est non seulement intelligent, mais aussi très serviable.",
+        "pt": "O meu novo colega é não só inteligente, mas também muito prestável."
       }
     },
     {
@@ -2894,6 +4156,13 @@ window.EXERCISE_DB = {
         "it": "**je + comparativo …, desto/umso + comparativo …** = più …, meglio … La parte con *je* è una subordinata (verbo alla **fine**: *übe*), e *desto besser* è seguito direttamente dal **verbo**: *desto besser **spreche** ich*.",
         "fr": "**je + comparatif …, desto/umso + comparatif …** = plus …, mieux … La partie avec *je* est une subordonnée (verbe à la **fin** : *übe*), et *desto besser* est directement suivi du **verbe** : *desto besser **spreche** ich*.",
         "pt": "**je + comparativo …, desto/umso + comparativo …** = quanto mais …, melhor … A parte com *je* é uma subordinada (verbo no **fim**: *übe*), e *desto besser* é seguido diretamente do **verbo**: *desto besser **spreche** ich*."
+      },
+      "translation": {
+        "en": "The more I practise, the better I speak.",
+        "es": "Cuanto más practico, mejor hablo.",
+        "it": "Più mi esercito, meglio parlo.",
+        "fr": "Plus je m'exerce, mieux je parle.",
+        "pt": "Quanto mais pratico, melhor falo."
       }
     },
     {
@@ -2910,6 +4179,13 @@ window.EXERCISE_DB = {
         "it": "Due ordini diversi: nella frase con **je** il verbo va alla **fine** (*je länger ich in Deutschland **lebe***). Nella frase con **desto**, *desto + comparativo* occupa la posizione 1 e il verbo viene **subito dopo** (*desto besser **verstehe** ich*).",
         "fr": "Deux ordres différents : dans la proposition avec **je**, le verbe va à la **fin** (*je länger ich in Deutschland **lebe***). Dans la proposition avec **desto**, *desto + comparatif* occupe la position 1 et le verbe vient **juste après** (*desto besser **verstehe** ich*).",
         "pt": "Duas ordens diferentes: na oração com **je**, o verbo vai para o **fim** (*je länger ich in Deutschland **lebe***). Na oração com **desto**, *desto + comparativo* ocupa a posição 1 e o verbo vem **logo a seguir** (*desto besser **verstehe** ich*)."
+      },
+      "translation": {
+        "en": "The longer I live in Germany, the better I understand people.",
+        "es": "Cuanto más tiempo vivo en Alemania, mejor entiendo a la gente.",
+        "it": "Più a lungo vivo in Germania, meglio capisco le persone.",
+        "fr": "Plus je vis longtemps en Allemagne, mieux je comprends les gens.",
+        "pt": "Quanto mais tempo vivo na Alemanha, melhor entendo as pessoas."
       }
     },
     {
@@ -2930,6 +4206,13 @@ window.EXERCISE_DB = {
         "it": "Con **entweder** all'inizio sono corretti entrambi gli ordini (*entweder wir fahren* / *entweder fahren wir*). *entweder* può anche stare dopo il verbo: *Wir fahren entweder mit dem Zug oder …*. **oder** è in posizione 0, quindi la seconda frase mantiene l'ordine normale: *oder wir **nehmen** das Auto*.",
         "fr": "Avec **entweder** en tête, les deux ordres sont corrects (*entweder wir fahren* / *entweder fahren wir*). *entweder* peut aussi se placer après le verbe : *Wir fahren entweder mit dem Zug oder …*. **oder** est en position 0, donc la deuxième proposition garde l'ordre normal : *oder wir **nehmen** das Auto*.",
         "pt": "Com **entweder** no início, as duas ordens estão corretas (*entweder wir fahren* / *entweder fahren wir*). *entweder* também pode vir depois do verbo: *Wir fahren entweder mit dem Zug oder …*. **oder** está na posição 0, por isso a segunda oração mantém a ordem normal: *oder wir **nehmen** das Auto*."
+      },
+      "translation": {
+        "en": "Either we go by train or we take the car.",
+        "es": "O vamos en tren o cogemos el coche.",
+        "it": "O andiamo in treno o prendiamo la macchina.",
+        "fr": "Soit nous y allons en train, soit nous prenons la voiture.",
+        "pt": "Ou vamos de comboio ou levamos o carro."
       }
     },
     {
@@ -2950,6 +4233,13 @@ window.EXERCISE_DB = {
         "it": "*zwar* di solito sta **dopo il verbo** (*Das Hotel war **zwar** teuer*). Se *zwar* apre la frase, occupa la posizione 1 e il verbo segue: *Zwar **war** das Hotel teuer*. *aber* può stare all'inizio della seconda frase o dopo il suo verbo.",
         "fr": "*zwar* se place en général **après le verbe** (*Das Hotel war **zwar** teuer*). Si *zwar* commence la phrase, il occupe la position 1 et le verbe suit : *Zwar **war** das Hotel teuer*. *aber* peut se placer au début de la deuxième proposition ou après son verbe.",
         "pt": "*zwar* costuma vir **depois do verbo** (*Das Hotel war **zwar** teuer*). Se *zwar* abrir a frase, ocupa a posição 1 e o verbo vem a seguir: *Zwar **war** das Hotel teuer*. *aber* pode ficar no início da segunda oração ou depois do seu verbo."
+      },
+      "translation": {
+        "en": "The hotel was expensive, but the food was very good.",
+        "es": "El hotel era caro, pero la comida era muy buena.",
+        "it": "L'hotel era caro, sì, ma si mangiava molto bene.",
+        "fr": "L'hôtel était certes cher, mais la nourriture était très bonne.",
+        "pt": "O hotel era caro, mas a comida era muito boa."
       }
     },
     {
@@ -2966,6 +4256,13 @@ window.EXERCISE_DB = {
         "it": "**weder** va prima del primo elemento e **noch** prima del secondo: *weder Kaffee **noch** Tee*. La frase è già negativa, quindi niente *nicht* in più.",
         "fr": "**weder** se place devant le premier élément et **noch** devant le second : *weder Kaffee **noch** Tee*. La phrase est déjà négative, donc pas de *nicht* en plus.",
         "pt": "**weder** vem antes do primeiro elemento e **noch** antes do segundo: *weder Kaffee **noch** Tee*. A frase já é negativa, por isso não se acrescenta *nicht*."
+      },
+      "translation": {
+        "en": "He drinks neither coffee nor tea.",
+        "es": "No bebe ni café ni té.",
+        "it": "Non beve né caffè né tè.",
+        "fr": "Il ne boit ni café ni thé.",
+        "pt": "Ele não bebe nem café nem chá."
       }
     },
     {
@@ -2982,6 +4279,13 @@ window.EXERCISE_DB = {
         "it": "**Sowohl … als auch** unisce due soggetti in un soggetto **plurale**, quindi il verbo è al plurale: *sowohl meine Mutter als auch mein Vater **sprechen***.",
         "fr": "**Sowohl … als auch** réunit deux sujets en un sujet **pluriel** : le verbe est donc au pluriel : *sowohl meine Mutter als auch mein Vater **sprechen***.",
         "pt": "**Sowohl … als auch** junta dois sujeitos num sujeito **plural**, por isso o verbo vai para o plural: *sowohl meine Mutter als auch mein Vater **sprechen***."
+      },
+      "translation": {
+        "en": "Both my mother and my father speak German very well.",
+        "es": "Tanto mi madre como mi padre hablan muy bien alemán.",
+        "it": "Sia mia madre che mio padre parlano molto bene il tedesco.",
+        "fr": "Ma mère comme mon père parlent très bien allemand.",
+        "pt": "Tanto a minha mãe como o meu pai falam muito bem alemão."
       }
     },
     {
@@ -2997,6 +4301,13 @@ window.EXERCISE_DB = {
         "it": "*oder* più una scelta tra due opzioni → **entweder … oder** (o … o).",
         "fr": "*oder* + un choix entre deux possibilités → **entweder … oder** (soit … soit).",
         "pt": "*oder* mais uma escolha entre duas opções → **entweder … oder** (ou … ou)."
+      },
+      "translation": {
+        "en": "You can come round either today or tomorrow. Both suit me fine.",
+        "es": "Puedes pasarte hoy o mañana. Las dos cosas me van bien.",
+        "it": "Puoi passare o oggi o domani. Mi vanno bene entrambi.",
+        "fr": "Tu peux passer soit aujourd'hui, soit demain. Les deux me conviennent.",
+        "pt": "Podes passar por cá ou hoje ou amanhã. Ambos me dão jeito."
       }
     },
     {
@@ -3013,6 +4324,13 @@ window.EXERCISE_DB = {
         "it": "*je* + comparativo va sempre con **desto** (o *umso*) + comparativo: *je früher …, desto weniger …*. Il verbo segue subito: *desto weniger Verkehr **gibt** es*.",
         "fr": "*je* + comparatif va toujours avec **desto** (ou *umso*) + comparatif : *je früher …, desto weniger …*. Le verbe suit directement : *desto weniger Verkehr **gibt** es*.",
         "pt": "*je* + comparativo combina sempre com **desto** (ou *umso*) + comparativo: *je früher …, desto weniger …*. O verbo vem logo a seguir: *desto weniger Verkehr **gibt** es*."
+      },
+      "translation": {
+        "en": "The earlier we set off, the less traffic there is on the motorway.",
+        "es": "Cuanto antes salgamos, menos tráfico habrá en la autopista.",
+        "it": "Prima partiamo, meno traffico c'è in autostrada.",
+        "fr": "Plus nous partons tôt, moins il y a de circulation sur l'autoroute.",
+        "pt": "Quanto mais cedo sairmos, menos trânsito há na autoestrada."
       }
     },
     {
@@ -3029,6 +4347,13 @@ window.EXERCISE_DB = {
         "it": "**weder … noch** può collegare anche due frasi. *noch* occupa la **posizione 1** della seconda frase, quindi il verbo segue subito: *noch **hat** er …*. È diverso da *oder* o *aber*, che sono in posizione 0.",
         "fr": "**weder … noch** peut aussi relier deux propositions. *noch* occupe la **position 1** de la deuxième proposition, donc le verbe suit immédiatement : *noch **hat** er …*. C'est différent de *oder* ou *aber*, qui sont en position 0.",
         "pt": "**weder … noch** também pode ligar duas orações. *noch* ocupa a **posição 1** da segunda oração, por isso o verbo vem logo a seguir: *noch **hat** er …*. É diferente de *oder* ou *aber*, que estão na posição 0."
+      },
+      "translation": {
+        "en": "He neither called nor wrote me a message.",
+        "es": "Ni ha llamado ni me ha escrito un mensaje.",
+        "it": "Non ha telefonato né mi ha scritto un messaggio.",
+        "fr": "Il n'a ni appelé ni envoyé de message.",
+        "pt": "Ele nem ligou nem me escreveu uma mensagem."
       }
     },
     {
@@ -3044,6 +4369,13 @@ window.EXERCISE_DB = {
         "it": "Il connettivo completo è **nicht nur … sondern auch** (non solo … ma anche). Non dimenticare **auch** dopo *sondern*.",
         "fr": "Le connecteur complet est **nicht nur … sondern auch** (non seulement … mais aussi). N'oublie pas **auch** après *sondern*.",
         "pt": "O conector completo é **nicht nur … sondern auch** (não só … mas também). Não te esqueças de **auch** depois de *sondern*."
+      },
+      "translation": {
+        "en": "She's learning not only German but also French.",
+        "es": "No solo aprende alemán, sino también francés.",
+        "it": "Impara non solo il tedesco, ma anche il francese.",
+        "fr": "Elle apprend non seulement l'allemand, mais aussi le français.",
+        "pt": "Ela aprende não só alemão, mas também francês."
       }
     },
     {
@@ -3059,6 +4391,13 @@ window.EXERCISE_DB = {
         "it": "Con **sein**, anche nel parlato e nelle e-mail, il tedesco preferisce il **Präteritum**: *wir **waren***. Il Perfekt (*wir sind … gewesen*) è corretto ma suona più pesante.",
         "fr": "Avec **sein**, même à l'oral et dans les e-mails, l'allemand préfère le **Präteritum** : *wir **waren***. Le Perfekt (*wir sind … gewesen*) est correct mais sonne plus lourd.",
         "pt": "Com **sein**, mesmo na fala e nos e-mails, o alemão prefere o **Präteritum**: *wir **waren***. O Perfekt (*wir sind … gewesen*) está correto, mas soa mais pesado."
+      },
+      "translation": {
+        "en": "Last summer we were in Portugal for two weeks.",
+        "es": "El verano pasado estuvimos dos semanas en Portugal.",
+        "it": "L'estate scorsa siamo stati due settimane in Portogallo.",
+        "fr": "L'été dernier, nous avons passé deux semaines au Portugal.",
+        "pt": "No verão passado estivemos duas semanas em Portugal."
       }
     },
     {
@@ -3075,6 +4414,13 @@ window.EXERCISE_DB = {
         "it": "Al passato i verbi modali si usano di solito al **Präteritum** e **perdono l'Umlaut**: *müssen → **musste***. *müsste* (con Umlaut) è Konjunktiv II e significa «dovrei/dovrebbe».",
         "fr": "Au passé, les verbes de modalité s'emploient normalement au **Präteritum** et **perdent leur tréma** : *müssen → **musste***. *müsste* (avec tréma) est un Konjunktiv II et veut dire « devrait ».",
         "pt": "No passado, os verbos modais usam-se normalmente no **Präteritum** e **perdem o trema**: *müssen → **musste***. *müsste* (com trema) é Konjunktiv II e significa «teria de»."
+      },
+      "translation": {
+        "en": "Unfortunately I had to go to the doctor yesterday.",
+        "es": "Por desgracia, ayer tuve que ir al médico.",
+        "it": "Purtroppo ieri sono dovuto andare dal medico.",
+        "fr": "Malheureusement, j'ai dû aller chez le médecin hier.",
+        "pt": "Infelizmente ontem tive de ir ao médico."
       }
     },
     {
@@ -3090,6 +4436,13 @@ window.EXERCISE_DB = {
         "it": "**aufstehen** esprime un **cambiamento di stato** (da sdraiato a in piedi), quindi il suo Perfekt usa **sein**: *du **bist** aufgestanden*. Altri verbi così: *einschlafen, aufwachen, werden, sterben*.",
         "fr": "**aufstehen** exprime un **changement d'état** (de couché à debout) : son Perfekt se forme donc avec **sein** : *du **bist** aufgestanden*. Autres verbes de ce type : *einschlafen, aufwachen, werden, sterben*.",
         "pt": "**aufstehen** exprime uma **mudança de estado** (de deitado para de pé), por isso o seu Perfekt usa **sein**: *du **bist** aufgestanden*. Outros verbos assim: *einschlafen, aufwachen, werden, sterben*."
+      },
+      "translation": {
+        "en": "When did you get up this morning?",
+        "es": "¿A qué hora te has levantado esta mañana?",
+        "it": "A che ora ti sei alzato stamattina?",
+        "fr": "À quelle heure t'es-tu levé ce matin ?",
+        "pt": "A que horas te levantaste hoje de manhã?"
       }
     },
     {
@@ -3105,6 +4458,13 @@ window.EXERCISE_DB = {
         "it": "I verbi con **prefisso inseparabile** (*be-, ver-, er-, ent-, emp-, ge-, zer-*) formano il Partizip II **senza ge-**: *besuchen → **besucht***.",
         "fr": "Les verbes à **préfixe inséparable** (*be-, ver-, er-, ent-, emp-, ge-, zer-*) forment le Partizip II **sans ge-** : *besuchen → **besucht***.",
         "pt": "Os verbos com **prefixo inseparável** (*be-, ver-, er-, ent-, emp-, ge-, zer-*) formam o Partizip II **sem ge-**: *besuchen → **besucht***."
+      },
+      "translation": {
+        "en": "We visited our grandparents at the weekend.",
+        "es": "El fin de semana visitamos a nuestros abuelos.",
+        "it": "Nel fine settimana siamo andati a trovare i nonni.",
+        "fr": "Le week-end, nous avons rendu visite à nos grands-parents.",
+        "pt": "No fim de semana visitámos os nossos avós."
       }
     },
     {
@@ -3121,6 +4481,13 @@ window.EXERCISE_DB = {
         "it": "*dürfen* (avere il permesso) al passato → **Präteritum senza Umlaut**: ***durfte***. *dürfte* è Konjunktiv II, e *gedurft* si usa solo senza un altro infinito.",
         "fr": "*dürfen* (avoir le droit) au passé → **Präteritum sans tréma** : ***durfte***. *dürfte* est un Konjunktiv II, et *gedurft* ne s'emploie que sans autre infinitif.",
         "pt": "*dürfen* (ter autorização) no passado → **Präteritum sem trema**: ***durfte***. *dürfte* é Konjunktiv II, e *gedurft* só se usa sem outro infinitivo."
+      },
+      "translation": {
+        "en": "As a child I wasn't allowed to go to the cinema alone in the evening.",
+        "es": "De niño no me dejaban ir solo al cine por la noche.",
+        "it": "Da bambino la sera non potevo andare al cinema da solo.",
+        "fr": "Enfant, je n'avais pas le droit d'aller seul au cinéma le soir.",
+        "pt": "Em criança não podia ir sozinho ao cinema à noite."
       }
     },
     {
@@ -3136,6 +4503,13 @@ window.EXERCISE_DB = {
         "it": "*hinfallen* è separabile (*hin-*) e descrive un movimento o un cambio di posizione, quindi usa **sein**. Il **-ge-** va tra prefisso e radice: *hin + ge + fallen* → **hingefallen**.",
         "fr": "*hinfallen* est séparable (*hin-*) et décrit un mouvement ou un changement de position : il se construit donc avec **sein**. Le **-ge-** se place entre la particule et le radical : *hin + ge + fallen* → **hingefallen**.",
         "pt": "*hinfallen* é separável (*hin-*) e descreve um movimento ou mudança de posição, por isso usa **sein**. O **-ge-** fica entre o prefixo e a raiz: *hin + ge + fallen* → **hingefallen**."
+      },
+      "translation": {
+        "en": "What happened? – I fell over on the ice.",
+        "es": "¿Qué ha pasado? – Me he caído en el hielo.",
+        "it": "Che cosa è successo? – Sono caduto sul ghiaccio.",
+        "fr": "Qu'est-ce qui s'est passé ? – Je suis tombé sur la glace.",
+        "pt": "O que aconteceu? – Caí no gelo."
       }
     },
     {
@@ -3152,6 +4526,13 @@ window.EXERCISE_DB = {
         "it": "*haben* al passato → **Präteritum**: *sie **hatten***. Nota come il racconto mescola i tempi in modo naturale: Präteritum per *haben/sein* e i modali, Perfekt per quasi tutti gli altri verbi (*sind gefahren*).",
         "fr": "*haben* au passé → **Präteritum** : *sie **hatten***. Remarque comme le récit mélange naturellement les temps : Präteritum pour *haben/sein* et les verbes de modalité, Perfekt pour la plupart des autres verbes (*sind gefahren*).",
         "pt": "*haben* no passado → **Präteritum**: *sie **hatten***. Repara como a narração mistura os tempos de forma natural: Präteritum para *haben/sein* e os modais, Perfekt para a maioria dos outros verbos (*sind gefahren*)."
+      },
+      "translation": {
+        "en": "My parents didn't use to have a car. They always went by bike.",
+        "es": "Antes mis padres no tenían coche. Siempre iban en bicicleta.",
+        "it": "Una volta i miei genitori non avevano la macchina. Andavano sempre in bicicletta.",
+        "fr": "Avant, mes parents n'avaient pas de voiture. Ils se déplaçaient toujours à vélo.",
+        "pt": "Antigamente os meus pais não tinham carro. Iam sempre de bicicleta."
       }
     },
     {
@@ -3167,6 +4548,13 @@ window.EXERCISE_DB = {
         "it": "**bleiben** è un'eccezione: né movimento né cambiamento di stato, ma usa comunque **sein** al Perfekt (*ich bin geblieben*). Il suo Partizip II è irregolare: **geblieben**.",
         "fr": "**bleiben** est une exception : ni déplacement ni changement d'état, mais il forme quand même son Perfekt avec **sein** (*ich bin geblieben*). Son Partizip II est irrégulier : **geblieben**.",
         "pt": "**bleiben** é uma exceção: não há movimento nem mudança de estado, mas mesmo assim usa **sein** no Perfekt (*ich bin geblieben*). O seu Partizip II é irregular: **geblieben**."
+      },
+      "translation": {
+        "en": "Did you stay long at the party yesterday?",
+        "es": "¿Te quedaste mucho más rato en la fiesta ayer?",
+        "it": "Ieri sei rimasto ancora a lungo alla festa?",
+        "fr": "Tu es resté encore longtemps à la fête hier ?",
+        "pt": "Ontem ainda ficaste muito tempo na festa?"
       }
     },
     {
@@ -3183,6 +4571,13 @@ window.EXERCISE_DB = {
         "it": "*schicken* ha un complemento oggetto (*eine E-Mail*), quindi forma il Perfekt con **haben**: *Ich **habe** … geschickt*. In una conversazione su un fatto recente il Perfekt è la scelta normale.",
         "fr": "*schicken* a un complément d'objet direct (*eine E-Mail*) : il forme donc le Perfekt avec **haben** : *Ich **habe** … geschickt*. Dans une conversation sur un événement récent, le Perfekt est le choix normal.",
         "pt": "*schicken* tem complemento direto (*eine E-Mail*), por isso forma o Perfekt com **haben**: *Ich **habe** … geschickt*. Numa conversa sobre algo recente, o Perfekt é a escolha normal."
+      },
+      "translation": {
+        "en": "I sent you an email yesterday. Did you get it?",
+        "es": "Ayer te mandé un correo. ¿Lo has recibido?",
+        "it": "Ieri ti ho mandato un'e-mail. L'hai ricevuta?",
+        "fr": "Je t'ai envoyé un e-mail hier. Tu l'as reçu ?",
+        "pt": "Mandei-te um e-mail ontem. Recebeste-o?"
       }
     },
     {
@@ -3199,6 +4594,13 @@ window.EXERCISE_DB = {
         "it": "**einschlafen** (cambiamento di stato) usa **sein**. L'ausiliare *bin* è in **posizione 2** e il participio *ein**ge**schlafen* va alla **fine**.",
         "fr": "**einschlafen** (changement d'état) se construit avec **sein**. L'auxiliaire *bin* est en **position 2** et le participe *ein**ge**schlafen* va à la **fin**.",
         "pt": "**einschlafen** (mudança de estado) usa **sein**. O auxiliar *bin* está na **posição 2** e o particípio *ein**ge**schlafen* vai para o **fim**."
+      },
+      "translation": {
+        "en": "I fell asleep at eleven o'clock yesterday.",
+        "es": "Ayer me dormí a las once.",
+        "it": "Ieri mi sono addormentato alle undici.",
+        "fr": "Hier, je me suis endormi à onze heures.",
+        "pt": "Ontem adormeci às onze horas."
       }
     },
     {
@@ -3218,6 +4620,13 @@ window.EXERCISE_DB = {
         "it": "Due forme di Präteritum tipiche di un racconto: il modale **konnten** (posizione 2, infinito *sehen* alla fine) e **war** nella frase con weil, dove il verbo va alla **fine**.",
         "fr": "Deux formes de Präteritum typiques d'un récit : le modal **konnten** (position 2, infinitif *sehen* à la fin) et **war** dans la proposition avec weil, où le verbe va à la **fin**.",
         "pt": "Duas formas de Präteritum típicas de uma narração: o modal **konnten** (posição 2, infinitivo *sehen* no fim) e **war** na oração com weil, onde o verbo vai para o **fim**."
+      },
+      "translation": {
+        "en": "We couldn't see the film because the cinema was closed.",
+        "es": "No pudimos ver la película porque el cine estaba cerrado.",
+        "it": "Non abbiamo potuto vedere il film perché il cinema era chiuso.",
+        "fr": "Nous n'avons pas pu voir le film parce que le cinéma était fermé.",
+        "pt": "Não pudemos ver o filme porque o cinema estava fechado."
       }
     },
     {
@@ -3233,6 +4642,13 @@ window.EXERCISE_DB = {
         "it": "*beginnen* ha un prefisso inseparabile (*be-*), quindi **niente ge-**, ed è irregolare: **begonnen**. Ausiliare: *haben*.",
         "fr": "*beginnen* a un préfixe inséparable (*be-*), donc **pas de ge-**, et il est irrégulier : **begonnen**. Auxiliaire : *haben*.",
         "pt": "*beginnen* tem um prefixo inseparável (*be-*), por isso **não leva ge-**, e é irregular: **begonnen**. Auxiliar: *haben*."
+      },
+      "translation": {
+        "en": "The lesson started half an hour later today.",
+        "es": "Hoy la clase ha empezado media hora más tarde.",
+        "it": "Oggi la lezione è cominciata mezz'ora più tardi.",
+        "fr": "Aujourd'hui, le cours a commencé une demi-heure plus tard.",
+        "pt": "Hoje a aula começou meia hora mais tarde."
       }
     },
     {
@@ -3249,6 +4665,13 @@ window.EXERCISE_DB = {
         "it": "Per chiedere di un'esperienza passata con *sein* → **Präteritum** *war*: *Wie **war** dein Urlaub?* È una delle domande più frequenti del B1.",
         "fr": "Pour demander comment s'est passée une expérience avec *sein* → **Präteritum** *war* : *Wie **war** dein Urlaub?* C'est l'une des questions les plus fréquentes au niveau B1.",
         "pt": "Para perguntar por uma experiência passada com *sein* → **Präteritum** *war*: *Wie **war** dein Urlaub?* É uma das perguntas mais frequentes do B1."
+      },
+      "translation": {
+        "en": "How was your holiday? – Great, we had fantastic weather the whole time.",
+        "es": "¿Qué tal las vacaciones? – Genial, tuvimos un tiempo estupendo todo el rato.",
+        "it": "Com'è andata la vacanza? – Benissimo, abbiamo avuto sempre un tempo splendido.",
+        "fr": "Comment étaient tes vacances ? – Super, nous avons eu un temps magnifique tout le temps.",
+        "pt": "Como foram as tuas férias? – Ótimas, tivemos sempre um tempo fantástico."
       }
     },
     {
@@ -3264,6 +4687,13 @@ window.EXERCISE_DB = {
         "it": "*verlieren* ha il prefisso inseparabile *ver-* (niente ge-) ed è irregolare: **verloren**. Confronta: *vergessen → vergessen*, *verstehen → verstanden*.",
         "fr": "*verlieren* a le préfixe inséparable *ver-* (pas de ge-) et il est irrégulier : **verloren**. Compare : *vergessen → vergessen*, *verstehen → verstanden*.",
         "pt": "*verlieren* tem o prefixo inseparável *ver-* (sem ge-) e é irregular: **verloren**. Compara: *vergessen → vergessen*, *verstehen → verstanden*."
+      },
+      "translation": {
+        "en": "I've lost my key. Have you seen it, by any chance?",
+        "es": "He perdido la llave. ¿La has visto, por casualidad?",
+        "it": "Ho perso la chiave. L'hai vista, per caso?",
+        "fr": "J'ai perdu ma clé. Tu ne l'aurais pas vue ?",
+        "pt": "Perdi a minha chave. Por acaso viste-a?"
       }
     },
     {
@@ -3280,6 +4710,13 @@ window.EXERCISE_DB = {
         "it": "Le storie scritte, le fiabe, i romanzi e le notizie usano il **Präteritum** per narrare: *Es **war** einmal …* (C'era una volta …). Quando racconti a voce la tua giornata si usa invece il Perfekt.",
         "fr": "Les histoires écrites, les contes, les romans et les informations utilisent le **Präteritum** pour la narration : *Es **war** einmal …* (Il était une fois …). Pour raconter ta journée à l'oral, on utilise plutôt le Perfekt.",
         "pt": "As histórias escritas, os contos, os romances e as notícias usam o **Präteritum** para narrar: *Es **war** einmal …* (Era uma vez …). Ao contar oralmente o teu próprio dia, usa-se antes o Perfekt."
+      },
+      "translation": {
+        "en": "Many fairy tales begin like this: \"Once upon a time there was a king who had three daughters.\"",
+        "es": "Así empiezan muchos cuentos: «Érase una vez un rey que tenía tres hijas».",
+        "it": "Molte fiabe cominciano così: «C'era una volta un re che aveva tre figlie».",
+        "fr": "Beaucoup de contes commencent ainsi : « Il était une fois un roi qui avait trois filles. »",
+        "pt": "Muitos contos começam assim: «Era uma vez um rei que tinha três filhas»."
       }
     },
     {
@@ -3295,6 +4732,13 @@ window.EXERCISE_DB = {
         "it": "Plusquamperfekt = **hatte/war + Partizip II**. Indica l'azione avvenuta **per prima**. *frühstücken* usa *haben* → **hatte**, messo alla fine della frase con nachdem.",
         "fr": "Plusquamperfekt = **hatte/war + Partizip II**. Il marque l'action qui s'est passée **en premier**. *frühstücken* se construit avec *haben* → **hatte**, placé à la fin de la proposition avec nachdem.",
         "pt": "Plusquamperfekt = **hatte/war + Partizip II**. Marca a ação que aconteceu **primeiro**. *frühstücken* usa *haben* → **hatte**, colocado no fim da oração com nachdem."
+      },
+      "translation": {
+        "en": "After I had had breakfast, I went to work.",
+        "es": "Después de desayunar, me fui a trabajar.",
+        "it": "Dopo aver fatto colazione, sono andato al lavoro.",
+        "fr": "Après avoir pris mon petit déjeuner, je suis parti au travail.",
+        "pt": "Depois de tomar o pequeno-almoço, fui para o trabalho."
       }
     },
     {
@@ -3310,6 +4754,13 @@ window.EXERCISE_DB = {
         "it": "*abfahren* è un verbo di movimento, quindi usa **sein**. Al Plusquamperfekt diventa **war**: *nachdem der Zug abgefahren **war***. Siamo arrivati *dopo* che il treno era partito.",
         "fr": "*abfahren* est un verbe de déplacement : il se construit avec **sein**. Au Plusquamperfekt, cela donne **war** : *nachdem der Zug abgefahren **war***. Nous sommes arrivés *après* le départ du train.",
         "pt": "*abfahren* é um verbo de movimento, por isso usa **sein**. No Plusquamperfekt isso passa a **war**: *nachdem der Zug abgefahren **war***. Chegámos *depois* de o comboio ter partido."
+      },
+      "translation": {
+        "en": "After the train had left, we finally got to the station.",
+        "es": "Cuando el tren ya había salido, llegamos por fin a la estación.",
+        "it": "Quando il treno era ormai partito, siamo finalmente arrivati in stazione.",
+        "fr": "Le train était déjà parti quand nous sommes enfin arrivés à la gare.",
+        "pt": "Depois de o comboio ter partido, chegámos finalmente à estação."
       }
     },
     {
@@ -3326,6 +4777,13 @@ window.EXERCISE_DB = {
         "it": "Il film è cominciato **prima** che arrivassimo, quindi si usa il Plusquamperfekt. *anfangen* usa **haben**, quindi la forma è **hatte** … angefangen. *schon* (già) è una tipica parola segnale.",
         "fr": "Le film a commencé **avant** notre arrivée : on emploie donc le Plusquamperfekt. *anfangen* se construit avec **haben**, d'où **hatte** … angefangen. *schon* (déjà) est un mot-signal typique.",
         "pt": "O filme começou **antes** de nós chegarmos, por isso usa-se o Plusquamperfekt. *anfangen* usa **haben**, por isso a forma é **hatte** … angefangen. *schon* (já) é uma palavra-sinal típica."
+      },
+      "translation": {
+        "en": "When we got to the cinema, the film had already started.",
+        "es": "Cuando llegamos al cine, la película ya había empezado.",
+        "it": "Quando siamo arrivati al cinema, il film era già cominciato.",
+        "fr": "Quand nous sommes arrivés au cinéma, le film avait déjà commencé.",
+        "pt": "Quando chegámos ao cinema, o filme já tinha começado."
       }
     },
     {
@@ -3342,6 +4800,13 @@ window.EXERCISE_DB = {
         "it": "*ziehen* (trasferirsi) è un verbo di movimento, quindi usa **sein** → Plusquamperfekt **war gezogen**. Nella frase con nachdem l'ausiliare va per ultimo: *nachdem sie nach Berlin **gezogen war***.",
         "fr": "*ziehen* (déménager) est un verbe de déplacement : il prend **sein** → Plusquamperfekt **war gezogen**. Dans la proposition avec nachdem, l'auxiliaire va en dernier : *nachdem sie nach Berlin **gezogen war***.",
         "pt": "*ziehen* (mudar de casa/cidade) é um verbo de movimento, por isso leva **sein** → Plusquamperfekt **war gezogen**. Na oração com nachdem, o auxiliar vai para o fim: *nachdem sie nach Berlin **gezogen war***."
+      },
+      "translation": {
+        "en": "After she had moved to Berlin, she quickly made new friends.",
+        "es": "Después de mudarse a Berlín, hizo enseguida nuevos amigos.",
+        "it": "Dopo essersi trasferita a Berlino, ha trovato presto nuovi amici.",
+        "fr": "Après avoir déménagé à Berlin, elle s'est vite fait de nouveaux amis.",
+        "pt": "Depois de se mudar para Berlim, ela fez rapidamente novos amigos."
       }
     },
     {
@@ -3361,6 +4826,13 @@ window.EXERCISE_DB = {
         "it": "Prima azione: Plusquamperfekt nella frase con nachdem, verbo alla **fine** (*bestanden **hatte***). Seconda azione: Perfekt nella principale. Quando la frase con nachdem viene prima, la principale comincia con il verbo: ***habe** ich gefeiert*.",
         "fr": "Première action : Plusquamperfekt dans la proposition avec nachdem, verbe à la **fin** (*bestanden **hatte***). Deuxième action : Perfekt dans la principale. Quand la proposition avec nachdem vient en premier, la principale commence par le verbe : ***habe** ich gefeiert*.",
         "pt": "Primeira ação: Plusquamperfekt na oração com nachdem, verbo no **fim** (*bestanden **hatte***). Segunda ação: Perfekt na oração principal. Quando a oração com nachdem vem primeiro, a principal começa pelo verbo: ***habe** ich gefeiert*."
+      },
+      "translation": {
+        "en": "After I had passed the exam, I celebrated.",
+        "es": "Después de aprobar el examen, lo celebré.",
+        "it": "Dopo aver superato l'esame, ho festeggiato.",
+        "fr": "Après avoir réussi l'examen, j'ai fait la fête.",
+        "pt": "Depois de passar no exame, festejei."
       }
     },
     {
@@ -3377,6 +4849,13 @@ window.EXERCISE_DB = {
         "it": "La brutta notte è venuta **prima** della stanchezza, quindi è al Plusquamperfekt (*hatte geschlafen*). Nella frase con weil l'ausiliare **hatte** va per ultimo.",
         "fr": "La mauvaise nuit a eu lieu **avant** la fatigue : elle est donc au Plusquamperfekt (*hatte geschlafen*). Dans la proposition avec weil, l'auxiliaire **hatte** va en dernier.",
         "pt": "A noite mal dormida aconteceu **antes** do cansaço, por isso está no Plusquamperfekt (*hatte geschlafen*). Na oração com weil, o auxiliar **hatte** vai em último lugar."
+      },
+      "translation": {
+        "en": "I was tired because I had slept badly.",
+        "es": "Estaba cansado porque había dormido mal.",
+        "it": "Ero stanco perché avevo dormito male.",
+        "fr": "J'étais fatigué parce que j'avais mal dormi.",
+        "pt": "Estava cansado porque tinha dormido mal."
       }
     },
     {
@@ -3392,6 +4871,13 @@ window.EXERCISE_DB = {
         "it": "Plusquamperfekt: *hatte* + Partizip II. *vergessen* ha il prefisso inseparabile *ver-*, quindi niente *ge-*, e il participio è uguale all'infinito: **vergessen**.",
         "fr": "Plusquamperfekt : *hatte* + Partizip II. *vergessen* a le préfixe inséparable *ver-*, donc pas de *ge-*, et le participe a la même forme que l'infinitif : **vergessen**.",
         "pt": "Plusquamperfekt: *hatte* + Partizip II. *vergessen* tem o prefixo inseparável *ver-*, por isso não leva *ge-*, e o particípio é igual ao infinitivo: **vergessen**."
+      },
+      "translation": {
+        "en": "He had left his passport at home, so he couldn't fly.",
+        "es": "Se había dejado el pasaporte en casa, por eso no pudo volar.",
+        "it": "Aveva dimenticato il passaporto a casa, perciò non ha potuto prendere l'aereo.",
+        "fr": "Il avait oublié son passeport à la maison, c'est pourquoi il n'a pas pu prendre l'avion.",
+        "pt": "Ele tinha-se esquecido do passaporte em casa, por isso não pôde viajar de avião."
       }
     },
     {
@@ -3408,6 +4894,13 @@ window.EXERCISE_DB = {
         "it": "Il tempo di una frase con nachdem dipende dalla principale. Principale al **Präsens** (*sehe*) → frase con nachdem al **Perfekt** (*gemacht habe*). Principale al passato (Präteritum/Perfekt) → frase con nachdem al **Plusquamperfekt** (*gemacht hatte*).",
         "fr": "Le temps d'une proposition avec nachdem dépend de la principale. Principale au **Präsens** (*sehe*) → proposition avec nachdem au **Perfekt** (*gemacht habe*). Principale au passé (Präteritum/Perfekt) → proposition avec nachdem au **Plusquamperfekt** (*gemacht hatte*).",
         "pt": "O tempo de uma oração com nachdem depende da principal. Principal no **Präsens** (*sehe*) → oração com nachdem no **Perfekt** (*gemacht habe*). Principal no passado (Präteritum/Perfekt) → oração com nachdem no **Plusquamperfekt** (*gemacht hatte*)."
+      },
+      "translation": {
+        "en": "After I've done my homework, I watch TV.",
+        "es": "Después de hacer los deberes, veo la tele.",
+        "it": "Dopo aver fatto i compiti, guardo la TV.",
+        "fr": "Après avoir fait mes devoirs, je regarde la télé.",
+        "pt": "Depois de fazer os trabalhos de casa, vejo televisão."
       }
     },
     {
@@ -3423,6 +4916,13 @@ window.EXERCISE_DB = {
         "it": "Chiudere le finestre è avvenuto **prima** di partire, quindi va al Plusquamperfekt: *wir **hatten** … geschlossen*. Con *bevor* l'azione precedente sta nella frase **principale**.",
         "fr": "On a fermé les fenêtres **avant** de partir : c'est donc au Plusquamperfekt : *wir **hatten** … geschlossen*. Avec *bevor*, l'action antérieure se trouve dans la **principale**.",
         "pt": "Fechar as janelas aconteceu **antes** de partir, por isso vai para o Plusquamperfekt: *wir **hatten** … geschlossen*. Com *bevor*, a ação anterior está na oração **principal**."
+      },
+      "translation": {
+        "en": "Before we went on holiday, we had closed all the windows.",
+        "es": "Antes de irnos de vacaciones, habíamos cerrado todas las ventanas.",
+        "it": "Prima di partire per le vacanze avevamo chiuso tutte le finestre.",
+        "fr": "Avant de partir en vacances, nous avions fermé toutes les fenêtres.",
+        "pt": "Antes de irmos de férias, tínhamos fechado todas as janelas."
       }
     },
     {
@@ -3439,6 +4939,13 @@ window.EXERCISE_DB = {
         "it": "L'ausiliare *war* è già nella frase, quindi serve solo il **Partizip II**: *nachdem er nach Hause **gekommen** war*. Plusquamperfekt = *war/hatte* + participio.",
         "fr": "L'auxiliaire *war* est déjà dans la phrase : il ne te faut que le **Partizip II** : *nachdem er nach Hause **gekommen** war*. Plusquamperfekt = *war/hatte* + participe.",
         "pt": "O auxiliar *war* já está na frase, por isso só precisas do **Partizip II**: *nachdem er nach Hause **gekommen** war*. Plusquamperfekt = *war/hatte* + particípio."
+      },
+      "translation": {
+        "en": "After he had come home, he went straight to bed.",
+        "es": "Después de llegar a casa, se fue directamente a la cama.",
+        "it": "Dopo essere tornato a casa, andò subito a letto.",
+        "fr": "Après être rentré chez lui, il est allé directement au lit.",
+        "pt": "Depois de chegar a casa, ele foi logo para a cama."
       }
     },
     {
@@ -3458,6 +4965,13 @@ window.EXERCISE_DB = {
         "it": "*ankommen* usa **sein**, quindi il Plusquamperfekt è *waren angekommen*. Nella frase con nachdem il participio separabile viene prima e l'ausiliare per ultimo: *nachdem wir **angekommen waren***.",
         "fr": "*ankommen* se construit avec **sein** : le Plusquamperfekt est donc *waren angekommen*. Dans la proposition avec nachdem, le participe vient d'abord et l'auxiliaire en dernier : *nachdem wir **angekommen waren***.",
         "pt": "*ankommen* usa **sein**, por isso o Plusquamperfekt é *waren angekommen*. Na oração com nachdem, o particípio separável vem primeiro e o auxiliar no fim: *nachdem wir **angekommen waren***."
+      },
+      "translation": {
+        "en": "After we had arrived, we took a taxi.",
+        "es": "Después de llegar, cogimos un taxi.",
+        "it": "Dopo essere arrivati, abbiamo preso un taxi.",
+        "fr": "Après être arrivés, nous avons pris un taxi.",
+        "pt": "Depois de chegarmos, apanhámos um táxi."
       }
     },
     {
@@ -3473,6 +4987,13 @@ window.EXERCISE_DB = {
         "it": "*gehen* (movimento) usa **sein**. Plusquamperfekt: *waren* + **gegangen**. Gli ospiti se n'erano andati **prima** del momento di cui parliamo.",
         "fr": "*gehen* (déplacement) se construit avec **sein**. Plusquamperfekt : *waren* + **gegangen**. Les invités étaient partis **avant** le moment dont on parle.",
         "pt": "*gehen* (movimento) usa **sein**. Plusquamperfekt: *waren* + **gegangen**. Os convidados tinham ido embora **antes** do momento de que estamos a falar."
+      },
+      "translation": {
+        "en": "The party was already over because all the guests had already gone home.",
+        "es": "La fiesta ya había terminado porque todos los invitados se habían ido a casa.",
+        "it": "La festa era già finita perché tutti gli ospiti erano già andati a casa.",
+        "fr": "La fête était déjà finie parce que tous les invités étaient déjà rentrés chez eux.",
+        "pt": "A festa já tinha acabado porque todos os convidados já tinham ido para casa."
       }
     },
     {
@@ -3489,6 +5010,13 @@ window.EXERCISE_DB = {
         "it": "La frase con nachdem è al Plusquamperfekt (azione precedente), quindi la principale è a un passato semplice: **Präteritum** *gingen* (o Perfekt *sind … gegangen*). Con due Plusquamperfekt si perderebbe la sequenza temporale.",
         "fr": "La proposition avec nachdem est au Plusquamperfekt (action antérieure) : la principale est donc à un passé simple : **Präteritum** *gingen* (ou Perfekt *sind … gegangen*). Avec deux Plusquamperfekt, on perdrait l'ordre chronologique.",
         "pt": "A oração com nachdem está no Plusquamperfekt (ação anterior), por isso a principal vai para um passado simples: **Präteritum** *gingen* (ou Perfekt *sind … gegangen*). Com dois Plusquamperfekt perder-se-ia a sequência temporal."
+      },
+      "translation": {
+        "en": "After it had finally stopped raining, we went for a walk.",
+        "es": "Cuando por fin dejó de llover, salimos a pasear.",
+        "it": "Quando finalmente smise di piovere, andammo a passeggiare.",
+        "fr": "Quand il a enfin cessé de pleuvoir, nous sommes allés nous promener.",
+        "pt": "Depois de finalmente parar de chover, fomos passear."
       }
     },
     {
@@ -3504,6 +5032,13 @@ window.EXERCISE_DB = {
         "it": "Il Plusquamperfekt di *sein* è **war … gewesen**. Descrive la situazione **precedente** all'evento passato (*bekam*). *noch nie* (mai prima) è un segnale tipico.",
         "fr": "Le Plusquamperfekt de *sein* est **war … gewesen**. Il décrit la situation **antérieure** à l'événement passé (*bekam*). *noch nie* (jamais encore) est un signal typique.",
         "pt": "O Plusquamperfekt de *sein* é **war … gewesen**. Descreve a situação **anterior** ao acontecimento passado (*bekam*). *noch nie* (nunca antes) é um sinal típico."
+      },
+      "translation": {
+        "en": "She had never been to Japan before she got a job there in 2019.",
+        "es": "Nunca había estado en Japón antes de conseguir un trabajo allí en 2019.",
+        "it": "Non era mai stata in Giappone prima di trovare lavoro lì nel 2019.",
+        "fr": "Elle n'était jamais allée au Japon avant d'y trouver un emploi en 2019.",
+        "pt": "Ela nunca tinha estado no Japão antes de lá arranjar emprego em 2019."
       }
     },
     {
@@ -3520,6 +5055,13 @@ window.EXERCISE_DB = {
         "it": "Due momenti del passato: l'arrivo (Präteritum *ankam*) e l'inizio del concerto, **ancora prima** (Plusquamperfekt *hatte begonnen*). Nella frase con als il verbo va alla fine. Poi la principale comincia con il proprio verbo: ***hatte** das Konzert …*",
         "fr": "Deux moments du passé : l'arrivée (Präteritum *ankam*) et le début du concert, **encore plus tôt** (Plusquamperfekt *hatte begonnen*). Dans la proposition avec als, le verbe va à la fin. Ensuite, la principale commence par son verbe : ***hatte** das Konzert …*",
         "pt": "Dois momentos do passado: a chegada (Präteritum *ankam*) e o início do concerto, **ainda antes** (Plusquamperfekt *hatte begonnen*). Na oração com als, o verbo vai para o fim. Depois a principal começa pelo seu verbo: ***hatte** das Konzert …*"
+      },
+      "translation": {
+        "en": "When I arrived, the concert had already begun.",
+        "es": "Cuando llegué, el concierto ya había empezado.",
+        "it": "Quando sono arrivato, il concerto era già cominciato.",
+        "fr": "Quand je suis arrivé, le concert avait déjà commencé.",
+        "pt": "Quando cheguei, o concerto já tinha começado."
       }
     },
     {
@@ -3535,6 +5077,13 @@ window.EXERCISE_DB = {
         "it": "**denken an + Akkusativ** = pensare a. *Ich denke **an** meine Kindheit.* (Per un'opinione si usa *denken über*: *Was denkst du über …?*)",
         "fr": "**denken an + Akkusativ** = penser à. *Ich denke **an** meine Kindheit.* (Pour une opinion, on utilise *denken über* : *Was denkst du über …?*)",
         "pt": "**denken an + Akkusativ** = pensar em. *Ich denke **an** meine Kindheit.* (Para uma opinião, usa *denken über*: *Was denkst du über …?*)"
+      },
+      "translation": {
+        "en": "I often think about my childhood in Valencia.",
+        "es": "Pienso a menudo en mi infancia en Valencia.",
+        "it": "Penso spesso alla mia infanzia a Valencia.",
+        "fr": "Je pense souvent à mon enfance à Valence.",
+        "pt": "Penso muitas vezes na minha infância em Valência."
       }
     },
     {
@@ -3551,6 +5100,13 @@ window.EXERCISE_DB = {
         "it": "**sich freuen über + Akk.** = essere contenti di qualcosa che si ha già o che è già successo (il regalo è già arrivato). **sich freuen auf** è per qualcosa di **futuro**.",
         "fr": "**sich freuen über + Akk.** = être content de quelque chose qu'on a déjà ou qui est déjà arrivé (le cadeau a été reçu). **sich freuen auf** s'emploie pour quelque chose de **futur**.",
         "pt": "**sich freuen über + Akk.** = ficar contente com algo que já tens ou que já aconteceu (o presente já foi recebido). **sich freuen auf** é para algo **futuro**."
+      },
+      "translation": {
+        "en": "We were very pleased with your present. Thank you very much!",
+        "es": "Tu regalo nos ha hecho mucha ilusión. ¡Muchas gracias!",
+        "it": "Il tuo regalo ci ha fatto molto piacere. Grazie mille!",
+        "fr": "Ton cadeau nous a fait très plaisir. Merci beaucoup !",
+        "pt": "Gostámos muito do teu presente. Muito obrigado!"
       }
     },
     {
@@ -3566,6 +5122,13 @@ window.EXERCISE_DB = {
         "it": "**achten auf + Akkusativ** = fare attenzione a. *Achte **auf** die Rechtschreibung / auf den Verkehr.*",
         "fr": "**achten auf + Akkusativ** = faire attention à. *Achte **auf** die Rechtschreibung / auf den Verkehr.*",
         "pt": "**achten auf + Akkusativ** = prestar atenção a. *Achte **auf** die Rechtschreibung / auf den Verkehr.*"
+      },
+      "translation": {
+        "en": "Please pay attention to the spelling when you write!",
+        "es": "¡Fíjate en la ortografía al escribir, por favor!",
+        "it": "Quando scrivi, fai attenzione all'ortografia, per favore!",
+        "fr": "Fais attention à l'orthographe en écrivant, s'il te plaît !",
+        "pt": "Ao escrever, tem atenção à ortografia, por favor!"
       }
     },
     {
@@ -3582,6 +5145,13 @@ window.EXERCISE_DB = {
         "it": "**telefonieren mit + Dativ** = parlare al telefono con qualcuno. Allo stesso modo: *sprechen mit*, *sich treffen mit*. *mit* regge sempre il dativo: *mit mein**er** Mutter*.",
         "fr": "**telefonieren mit + Dativ** = parler au téléphone avec quelqu'un. De même : *sprechen mit*, *sich treffen mit*. *mit* est toujours suivi du datif : *mit mein**er** Mutter*.",
         "pt": "**telefonieren mit + Dativ** = falar ao telefone com alguém. Da mesma forma: *sprechen mit*, *sich treffen mit*. *mit* rege sempre o dativo: *mit mein**er** Mutter*."
+      },
+      "translation": {
+        "en": "Yesterday I talked to my mother on the phone for an hour.",
+        "es": "Ayer hablé una hora por teléfono con mi madre.",
+        "it": "Ieri ho parlato un'ora al telefono con mia madre.",
+        "fr": "Hier, j'ai parlé une heure au téléphone avec ma mère.",
+        "pt": "Ontem falei uma hora ao telefone com a minha mãe."
       }
     },
     {
@@ -3597,6 +5167,13 @@ window.EXERCISE_DB = {
         "it": "**sprechen über + Akkusativ** = parlare di un argomento. **sprechen mit + Dativ** = parlare con una persona: *Ich spreche **mit** meiner Lehrerin **über** die Prüfung.*",
         "fr": "**sprechen über + Akkusativ** = parler d'un sujet. **sprechen mit + Dativ** = parler avec une personne : *Ich spreche **mit** meiner Lehrerin **über** die Prüfung.*",
         "pt": "**sprechen über + Akkusativ** = falar sobre um tema. **sprechen mit + Dativ** = falar com uma pessoa: *Ich spreche **mit** meiner Lehrerin **über** die Prüfung.*"
+      },
+      "translation": {
+        "en": "In the German course we often talk about current topics.",
+        "es": "En el curso de alemán hablamos a menudo de temas actuales.",
+        "it": "Al corso di tedesco parliamo spesso di temi attuali.",
+        "fr": "En cours d'allemand, nous parlons souvent de sujets d'actualité.",
+        "pt": "No curso de alemão falamos muitas vezes de temas atuais."
       }
     },
     {
@@ -3613,6 +5190,13 @@ window.EXERCISE_DB = {
         "it": "Per sostituire **una cosa o un'idea** dopo una preposizione si usa **da(r) + preposizione**: *auf den Urlaub* → ***darauf***. (*auf ihn* è per le persone. La *-r-* si aggiunge quando la preposizione comincia per vocale: *dar-auf, dar-über*.)",
         "fr": "Pour remplacer **une chose ou une idée** après une préposition, on utilise **da(r) + préposition** : *auf den Urlaub* → ***darauf***. (*auf ihn* s'emploie pour les personnes. On ajoute un *-r-* quand la préposition commence par une voyelle : *dar-auf, dar-über*.)",
         "pt": "Para substituir **uma coisa ou uma ideia** depois de uma preposição, usa **da(r) + preposição**: *auf den Urlaub* → ***darauf***. (*auf ihn* é para pessoas. O *-r-* acrescenta-se quando a preposição começa por vogal: *dar-auf, dar-über*.)"
+      },
+      "translation": {
+        "en": "Are you looking forward to the holiday? – Yes, I'm really looking forward to it.",
+        "es": "¿Tienes ganas de vacaciones? – Sí, ya tengo muchas ganas.",
+        "it": "Sei contento di andare in vacanza? – Sì, non vedo l'ora.",
+        "fr": "Tu te réjouis de partir en vacances ? – Oui, je m'en réjouis déjà beaucoup.",
+        "pt": "Estás ansioso pelas férias? – Sim, já estou muito ansioso."
       }
     },
     {
@@ -3629,6 +5213,13 @@ window.EXERCISE_DB = {
         "it": "Per chiedere di una **cosa** con un verbo con preposizione si usa **wo(r) + preposizione**. *denken **an*** → ***Woran** denkst du?* (Per una persona: *An wen denkst du?*)",
         "fr": "Pour poser une question sur une **chose** avec un verbe prépositionnel, on utilise **wo(r) + préposition**. *denken **an*** → ***Woran** denkst du?* (Pour une personne : *An wen denkst du?*)",
         "pt": "Para perguntar por uma **coisa** com um verbo com preposição, usa **wo(r) + preposição**. *denken **an*** → ***Woran** denkst du?* (Para uma pessoa: *An wen denkst du?*)"
+      },
+      "translation": {
+        "en": "What are you thinking about? You look so thoughtful.",
+        "es": "¿En qué estás pensando? Pareces muy pensativo.",
+        "it": "A che cosa stai pensando? Hai un'aria così pensierosa.",
+        "fr": "À quoi penses-tu ? Tu as l'air si pensif.",
+        "pt": "Em que estás a pensar? Pareces tão pensativo."
       }
     },
     {
@@ -3644,6 +5235,13 @@ window.EXERCISE_DB = {
         "it": "*sich interessieren **für*** → domanda su una cosa: **wo + für** = ***Wofür***. Non serve la *-r-* perché *für* comincia per consonante.",
         "fr": "*sich interessieren **für*** → question sur une chose : **wo + für** = ***Wofür***. Pas besoin de *-r-*, car *für* commence par une consonne.",
         "pt": "*sich interessieren **für*** → pergunta sobre uma coisa: **wo + für** = ***Wofür***. Não é preciso *-r-* porque *für* começa por consoante."
+      },
+      "translation": {
+        "en": "What are you interested in? – In music and sport.",
+        "es": "¿Qué te interesa? – La música y el deporte.",
+        "it": "Che cosa ti interessa? – La musica e lo sport.",
+        "fr": "À quoi t'intéresses-tu ? – À la musique et au sport.",
+        "pt": "Quais são os teus interesses? – Música e desporto."
       }
     },
     {
@@ -3660,6 +5258,13 @@ window.EXERCISE_DB = {
         "it": "Con le **persone** si mantiene la preposizione e si usa un **pronome personale**: *an deine Ex-Freundin* → ***an sie*** (accusativo, perché *denken an* + Akk.). *daran* è solo per cose e idee.",
         "fr": "Pour les **personnes**, on garde la préposition et on utilise un **pronom personnel** : *an deine Ex-Freundin* → ***an sie*** (accusatif, car *denken an* + Akk.). *daran* ne s'emploie que pour les choses et les idées.",
         "pt": "Com **pessoas**, mantém-se a preposição e usa-se um **pronome pessoal**: *an deine Ex-Freundin* → ***an sie*** (acusativo, porque *denken an* + Akk.). *daran* é só para coisas e ideias."
+      },
+      "translation": {
+        "en": "Do you still think about your ex-girlfriend? – Yes, I sometimes still think about her.",
+        "es": "¿Todavía piensas en tu exnovia? – Sí, a veces todavía pienso en ella.",
+        "it": "Pensi ancora alla tua ex ragazza? – Sì, a volte penso ancora a lei.",
+        "fr": "Tu penses encore à ton ex-copine ? – Oui, je pense encore à elle parfois.",
+        "pt": "Ainda pensas na tua ex-namorada? – Sim, às vezes ainda penso nela."
       }
     },
     {
@@ -3675,6 +5280,13 @@ window.EXERCISE_DB = {
         "it": "*sprechen **über** das Problem* → si sostituisce la cosa con **da(r) + über** = ***darüber***. Si inserisce la *-r-* perché *über* comincia per vocale.",
         "fr": "*sprechen **über** das Problem* → on remplace la chose par **da(r) + über** = ***darüber***. On insère un *-r-* car *über* commence par une voyelle.",
         "pt": "*sprechen **über** das Problem* → substitui-se a coisa por **da(r) + über** = ***darüber***. Insere-se o *-r-* porque *über* começa por vogal."
+      },
+      "translation": {
+        "en": "Have you already talked to your boss about it?",
+        "es": "¿Ya has hablado de eso con tu jefe?",
+        "it": "Ne hai già parlato con il tuo capo?",
+        "fr": "Tu en as déjà parlé avec ton chef ?",
+        "pt": "Já falaste sobre isso com o teu chefe?"
       }
     },
     {
@@ -3691,6 +5303,13 @@ window.EXERCISE_DB = {
         "it": "**Angst haben vor + Dativ** = avere paura di. Qui *vor* regge il dativo: *vor **der** Prüfung*.",
         "fr": "**Angst haben vor + Dativ** = avoir peur de. Ici, *vor* se construit avec le datif : *vor **der** Prüfung*.",
         "pt": "**Angst haben vor + Dativ** = ter medo de. Aqui *vor* rege o dativo: *vor **der** Prüfung*."
+      },
+      "translation": {
+        "en": "Many people are afraid of the oral exam.",
+        "es": "Mucha gente tiene miedo al examen oral.",
+        "it": "Molte persone hanno paura dell'esame orale.",
+        "fr": "Beaucoup de gens ont peur de l'examen oral.",
+        "pt": "Muitas pessoas têm medo do exame oral."
       }
     },
     {
@@ -3706,6 +5325,13 @@ window.EXERCISE_DB = {
         "it": "**teilnehmen an + Dativ** = partecipare a. Per sostituire la cosa: *an dem Kurs* → **da + r + an** = ***daran***.",
         "fr": "**teilnehmen an + Dativ** = participer à. Pour remplacer la chose : *an dem Kurs* → **da + r + an** = ***daran***.",
         "pt": "**teilnehmen an + Dativ** = participar em. Para substituir a coisa: *an dem Kurs* → **da + r + an** = ***daran***."
+      },
+      "translation": {
+        "en": "I'm taking part in a yoga course. – Great, I'm taking part in it too!",
+        "es": "Hago un curso de yoga. – ¡Genial, yo también participo!",
+        "it": "Frequento un corso di yoga. – Fantastico, lo frequento anch'io!",
+        "fr": "Je participe à un cours de yoga. – Super, j'y participe aussi !",
+        "pt": "Participo num curso de ioga. – Boa, eu também participo!"
       }
     },
     {
@@ -3722,6 +5348,13 @@ window.EXERCISE_DB = {
         "it": "**träumen von + Dativ** = sognare (di). *von* regge sempre il dativo: *von **einem** Haus*.",
         "fr": "**träumen von + Dativ** = rêver de. *von* est toujours suivi du datif : *von **einem** Haus*.",
         "pt": "**träumen von + Dativ** = sonhar com. *von* rege sempre o dativo: *von **einem** Haus*."
+      },
+      "translation": {
+        "en": "I dream of a small house by the sea.",
+        "es": "Sueño con una casita junto al mar.",
+        "it": "Sogno una casetta al mare.",
+        "fr": "Je rêve d'une petite maison au bord de la mer.",
+        "pt": "Sonho com uma casinha à beira-mar."
       }
     },
     {
@@ -3738,6 +5371,13 @@ window.EXERCISE_DB = {
         "it": "*sich ärgern **über*** → domanda su una cosa: ***Worüber***. La parola interrogativa occupa la posizione 1, l'ausiliare **hast** la posizione 2 e il participio *geärgert* va alla fine.",
         "fr": "*sich ärgern **über*** → question sur une chose : ***Worüber***. Le mot interrogatif occupe la position 1, l'auxiliaire **hast** la position 2, et le participe *geärgert* va à la fin.",
         "pt": "*sich ärgern **über*** → pergunta sobre uma coisa: ***Worüber***. A palavra interrogativa ocupa a posição 1, o auxiliar **hast** a posição 2 e o particípio *geärgert* vai para o fim."
+      },
+      "translation": {
+        "en": "What did you get so annoyed about?",
+        "es": "¿Por qué te has enfadado tanto?",
+        "it": "Per che cosa ti sei arrabbiato tanto?",
+        "fr": "Qu'est-ce qui t'a tellement énervé ?",
+        "pt": "Com que é que te irritaste tanto?"
       }
     },
     {
@@ -3753,6 +5393,13 @@ window.EXERCISE_DB = {
         "it": "**sich kümmern um + Akkusativ** = occuparsi di, badare a. *Ich kümmere mich **um** die Kinder / um den Hund / um das Problem.*",
         "fr": "**sich kümmern um + Akkusativ** = s'occuper de. *Ich kümmere mich **um** die Kinder / um den Hund / um das Problem.*",
         "pt": "**sich kümmern um + Akkusativ** = cuidar de, tratar de. *Ich kümmere mich **um** die Kinder / um den Hund / um das Problem.*"
+      },
+      "translation": {
+        "en": "I'll look after the children while you work.",
+        "es": "Yo me ocupo de los niños mientras tú trabajas.",
+        "it": "Mi occupo io dei bambini mentre tu lavori.",
+        "fr": "Je m'occupe des enfants pendant que tu travailles.",
+        "pt": "Eu cuido das crianças enquanto tu trabalhas."
       }
     },
     {
@@ -3769,6 +5416,13 @@ window.EXERCISE_DB = {
         "it": "**das Vorstellungsgespräch** = colloquio di lavoro (anche *das Bewerbungsgespräch*). Collocazioni tipiche: *ein Vorstellungsgespräch **haben***, *zum Vorstellungsgespräch **eingeladen werden***.",
         "fr": "**das Vorstellungsgespräch** = entretien d'embauche (aussi *das Bewerbungsgespräch*). Collocations typiques : *ein Vorstellungsgespräch **haben***, *zum Vorstellungsgespräch **eingeladen werden***.",
         "pt": "**das Vorstellungsgespräch** = entrevista de emprego (também *das Bewerbungsgespräch*). Colocações típicas: *ein Vorstellungsgespräch **haben***, *zum Vorstellungsgespräch **eingeladen werden***."
+      },
+      "translation": {
+        "en": "I have a job interview at a software company in Munich next week.",
+        "es": "La semana que viene tengo una entrevista de trabajo en una empresa de software de Múnich.",
+        "it": "La settimana prossima ho un colloquio di lavoro in un'azienda di software a Monaco.",
+        "fr": "La semaine prochaine, j'ai un entretien d'embauche dans une entreprise de logiciels à Munich.",
+        "pt": "Na próxima semana tenho uma entrevista de emprego numa empresa de software em Munique."
       }
     },
     {
@@ -3785,6 +5439,13 @@ window.EXERCISE_DB = {
         "it": "La collocazione fissa è **Überstunden machen** = fare gli straordinari. In tedesco si dice *machen*, mai *tun*. Collegato: *Feierabend machen* = staccare dal lavoro.",
         "fr": "La collocation figée est **Überstunden machen** = faire des heures supplémentaires. On dit *machen*, jamais *tun*. Voir aussi : *Feierabend machen* = finir sa journée de travail.",
         "pt": "A colocação fixa é **Überstunden machen** = fazer horas extra. Em alemão diz-se *machen*, nunca *tun*. Relacionado: *Feierabend machen* = acabar o dia de trabalho."
+      },
+      "translation": {
+        "en": "I did a lot of overtime last month.",
+        "es": "El mes pasado hice muchas horas extra.",
+        "it": "Il mese scorso ho fatto moltissimi straordinari.",
+        "fr": "Le mois dernier, j'ai fait beaucoup d'heures supplémentaires.",
+        "pt": "No mês passado fiz muitas horas extraordinárias."
       }
     },
     {
@@ -3800,6 +5461,13 @@ window.EXERCISE_DB = {
         "it": "**Teilzeit arbeiten** = lavorare part-time; il contrario è **Vollzeit arbeiten** (a tempo pieno). Sono entrambi sostantivi, quindi si scrivono con la maiuscola.",
         "fr": "**Teilzeit arbeiten** = travailler à temps partiel ; le contraire est **Vollzeit arbeiten** (à temps plein). Ce sont deux noms, ils prennent donc une majuscule.",
         "pt": "**Teilzeit arbeiten** = trabalhar a tempo parcial; o contrário é **Vollzeit arbeiten** (a tempo inteiro). Os dois são substantivos, por isso escrevem-se com maiúscula."
+      },
+      "translation": {
+        "en": "I only work 20 hours a week, so part-time.",
+        "es": "Solo trabajo 20 horas a la semana, es decir, a tiempo parcial.",
+        "it": "Lavoro solo 20 ore alla settimana, quindi part-time.",
+        "fr": "Je ne travaille que 20 heures par semaine, donc à temps partiel.",
+        "pt": "Só trabalho 20 horas por semana, ou seja, a tempo parcial."
       }
     },
     {
@@ -3816,6 +5484,13 @@ window.EXERCISE_DB = {
         "it": "**kündigen** = dare le dimissioni (anche: disdire un contratto, per esempio di un appartamento o del telefono). *absagen* = annullare un appuntamento o un evento; *sich abmelden* = cancellarsi/disconnettersi; *ausziehen* = traslocare (lasciare un appartamento).",
         "fr": "**kündigen** = donner sa démission (aussi : résilier un contrat, par ex. de logement ou de téléphone). *absagen* = annuler un rendez-vous ou un événement ; *sich abmelden* = se désinscrire / se déconnecter ; *ausziehen* = quitter un logement.",
         "pt": "**kündigen** = demitir-se (também: rescindir um contrato, p. ex. de casa ou de telefone). *absagen* = cancelar uma marcação ou um evento; *sich abmelden* = cancelar a inscrição / terminar sessão; *ausziehen* = sair de casa (mudar-se)."
+      },
+      "translation": {
+        "en": "I don't feel like doing this job any more. I'm going to resign at the end of the month.",
+        "es": "Ya no tengo ganas de seguir en este trabajo. Voy a dejarlo a final de mes.",
+        "it": "Non ho più voglia di fare questo lavoro. Mi licenzierò a fine mese.",
+        "fr": "Je n'ai plus envie de faire ce travail. Je vais démissionner à la fin du mois.",
+        "pt": "Já não tenho vontade de continuar neste emprego. Vou despedir-me no fim do mês."
       }
     },
     {
@@ -3831,6 +5506,13 @@ window.EXERCISE_DB = {
         "it": "**das Gehalt** = stipendio (di solito mensile, lavori d'ufficio); **der Lohn** = salario, paga (spesso oraria o per lavori manuali). Collocazioni: *ein gutes Gehalt **verdienen***, *das Gehalt **bekommen***. *brutto* = lordo, *netto* = netto.",
         "fr": "**das Gehalt** = salaire (en général mensuel, travail de bureau) ; **der Lohn** = paie (souvent à l'heure ou pour un travail manuel). Collocations : *ein gutes Gehalt **verdienen***, *das Gehalt **bekommen***. *brutto* = brut, *netto* = net.",
         "pt": "**das Gehalt** = ordenado (normalmente mensal, trabalho de escritório); **der Lohn** = salário, paga (muitas vezes à hora ou por trabalho manual). Colocações: *ein gutes Gehalt **verdienen***, *das Gehalt **bekommen***. *brutto* = bruto, *netto* = líquido."
+      },
+      "translation": {
+        "en": "My salary is 2,100 euros gross a month.",
+        "es": "Mi sueldo es de 2.100 euros brutos al mes.",
+        "it": "Il mio stipendio è di 2.100 euro lordi al mese.",
+        "fr": "Mon salaire est de 2 100 euros brut par mois.",
+        "pt": "O meu salário é de 2100 euros brutos por mês."
       }
     },
     {
@@ -3846,6 +5528,13 @@ window.EXERCISE_DB = {
         "it": "**geschäftlich** (o **beruflich**) = per lavoro, per affari. *Sie ist geschäftlich unterwegs* = è in viaggio di lavoro. Il contrario è **privat**: *Ich bin privat hier.*",
         "fr": "**geschäftlich** (ou **beruflich**) = pour affaires, pour le travail. *Sie ist geschäftlich unterwegs* = elle est en déplacement professionnel. Le contraire est **privat** : *Ich bin privat hier.*",
         "pt": "**geschäftlich** (ou **beruflich**) = em negócios, por trabalho. *Sie ist geschäftlich unterwegs* = está em viagem de negócios. O contrário é **privat**: *Ich bin privat hier.*"
+      },
+      "translation": {
+        "en": "Ms Weber isn't in the office this week, she's in Hamburg on business.",
+        "es": "La señora Weber no está esta semana en la oficina, está en Hamburgo por trabajo.",
+        "it": "Questa settimana la signora Weber non è in ufficio, è ad Amburgo per lavoro.",
+        "fr": "Madame Weber n'est pas au bureau cette semaine, elle est à Hambourg pour affaires.",
+        "pt": "A senhora Weber não está no escritório esta semana, está em Hamburgo em trabalho."
       }
     },
     {
@@ -3862,6 +5551,13 @@ window.EXERCISE_DB = {
         "it": "**unterschreiben** = firmare (sostantivo: *die Unterschrift*). Coppia tipica: *ein Formular **ausfüllen** und **unterschreiben***, *einen Vertrag unterschreiben*. *beschreiben* = descrivere; *unterstreichen* = sottolineare.",
         "fr": "**unterschreiben** = signer (nom : *die Unterschrift*). Association typique : *ein Formular **ausfüllen** und **unterschreiben***, *einen Vertrag unterschreiben*. *beschreiben* = décrire ; *unterstreichen* = souligner.",
         "pt": "**unterschreiben** = assinar (substantivo: *die Unterschrift*). Par típico: *ein Formular **ausfüllen** und **unterschreiben***, *einen Vertrag unterschreiben*. *beschreiben* = descrever; *unterstreichen* = sublinhar."
+      },
+      "translation": {
+        "en": "Could you please fill in the form and sign here?",
+        "es": "¿Podría rellenar el formulario y firmar aquí, por favor?",
+        "it": "Potrebbe compilare il modulo e firmare qui, per favore?",
+        "fr": "Pourriez-vous remplir le formulaire et signer ici, s'il vous plaît ?",
+        "pt": "Podia preencher o formulário e assinar aqui, por favor?"
       }
     },
     {
@@ -3878,6 +5574,13 @@ window.EXERCISE_DB = {
         "it": "**Erfahrung(en) sammeln** = fare esperienza, un'espressione molto frequente nei curriculum e nei colloqui. *Berufserfahrung haben* = avere esperienza lavorativa. *keine Ahnung haben* = non averne idea.",
         "fr": "**Erfahrung(en) sammeln** = acquérir de l'expérience, une expression très fréquente dans les CV et les entretiens. *Berufserfahrung haben* = avoir de l'expérience professionnelle. *keine Ahnung haben* = ne pas avoir la moindre idée.",
         "pt": "**Erfahrung(en) sammeln** = ganhar experiência, uma expressão muito frequente em currículos e entrevistas. *Berufserfahrung haben* = ter experiência profissional. *keine Ahnung haben* = não fazer ideia."
+      },
+      "translation": {
+        "en": "I worked in a hotel for three years and gained a lot of experience there.",
+        "es": "Trabajé tres años en un hotel y allí adquirí mucha experiencia.",
+        "it": "Ho lavorato tre anni in un hotel e lì ho fatto molta esperienza.",
+        "fr": "J'ai travaillé trois ans dans un hôtel et j'y ai acquis beaucoup d'expérience.",
+        "pt": "Trabalhei três anos num hotel e ganhei lá muita experiência."
       }
     },
     {
@@ -3893,6 +5596,13 @@ window.EXERCISE_DB = {
         "it": "**das Praktikum** = tirocinio, stage. Collocazione: *ein Praktikum **machen*** (bei einer Firma). La persona è *der Praktikant / die Praktikantin*.",
         "fr": "**das Praktikum** = stage en entreprise. Collocation : *ein Praktikum **machen*** (bei einer Firma). La personne est *der Praktikant / die Praktikantin*.",
         "pt": "**das Praktikum** = estágio. Colocação: *ein Praktikum **machen*** (bei einer Firma). A pessoa é *der Praktikant / die Praktikantin*."
+      },
+      "translation": {
+        "en": "I'd like to do an internship to get to know the profession better.",
+        "es": "Me gustaría hacer unas prácticas para conocer mejor la profesión.",
+        "it": "Vorrei fare un tirocinio per conoscere meglio la professione.",
+        "fr": "J'aimerais faire un stage pour mieux connaître le métier.",
+        "pt": "Gostava de fazer um estágio para conhecer melhor a profissão."
       }
     },
     {
@@ -3909,6 +5619,13 @@ window.EXERCISE_DB = {
         "it": "**die Bewerbung** = candidatura. Collocazioni: *eine Bewerbung **schreiben / schicken***. *per E-Mail* = via e-mail (anche *per Post*). Perfekt: *habe* in posizione 2 e il participio *geschickt* alla fine.",
         "fr": "**die Bewerbung** = candidature. Collocations : *eine Bewerbung **schreiben / schicken***. *per E-Mail* = par e-mail (aussi *per Post*). Perfekt : *habe* en position 2 et le participe *geschickt* à la fin.",
         "pt": "**die Bewerbung** = candidatura a um emprego. Colocações: *eine Bewerbung **schreiben / schicken***. *per E-Mail* = por e-mail (também *per Post*). Perfekt: *habe* na posição 2 e o particípio *geschickt* no fim."
+      },
+      "translation": {
+        "en": "I sent my application by email.",
+        "es": "He enviado mi solicitud por correo electrónico.",
+        "it": "Ho mandato la mia candidatura per e-mail.",
+        "fr": "J'ai envoyé ma candidature par e-mail.",
+        "pt": "Enviei a minha candidatura por e-mail."
       }
     },
     {
@@ -3925,6 +5642,13 @@ window.EXERCISE_DB = {
         "it": "**der Vermieter / die Vermieterin** = il padrone / la padrona di casa: la persona che *ti* affitta l'appartamento. *der Mieter* = l'inquilino (tu). Per le riparazioni si contatta il padrone di casa o la *Hausverwaltung* (amministrazione dello stabile).",
         "fr": "**der Vermieter / die Vermieterin** = le propriétaire / la propriétaire (bailleur) : la personne qui *te* loue le logement. *der Mieter* = le locataire (toi). Pour les réparations, on contacte le propriétaire ou la *Hausverwaltung* (gérance de l'immeuble).",
         "pt": "**der Vermieter / die Vermieterin** = o senhorio / a senhoria: a pessoa que *te* aluga a casa. *der Mieter* = o inquilino (tu). Para reparações contacta-se o senhorio ou a *Hausverwaltung* (administração do prédio)."
+      },
+      "translation": {
+        "en": "The heating is broken. I have to call the landlord straight away.",
+        "es": "La calefacción está rota. Tengo que llamar enseguida al casero.",
+        "it": "Il riscaldamento è rotto. Devo chiamare subito il padrone di casa.",
+        "fr": "Le chauffage est en panne. Je dois appeler le propriétaire tout de suite.",
+        "pt": "O aquecimento está avariado. Tenho de ligar já ao senhorio."
       }
     },
     {
@@ -3941,6 +5665,13 @@ window.EXERCISE_DB = {
         "it": "**umziehen** = traslocare (sostantivo: *der Umzug*). Collegati: **einziehen** = andare ad abitare in un posto nuovo, **ausziehen** = lasciare la casa. Sono tutti e tre separabili, quindi il prefisso va alla fine: *Wir ziehen am Samstag **um**.*",
         "fr": "**umziehen** = déménager (nom : *der Umzug*). Voir aussi : **einziehen** = emménager, **ausziehen** = quitter un logement. Les trois sont séparables, donc la particule va à la fin : *Wir ziehen am Samstag **um**.*",
         "pt": "**umziehen** = mudar de casa (substantivo: *der Umzug*). Relacionados: **einziehen** = ir morar para uma casa, **ausziehen** = sair de casa. Os três são separáveis, por isso o prefixo vai para o fim: *Wir ziehen am Samstag **um**.*"
+      },
+      "translation": {
+        "en": "We're moving house on Saturday. Can you help us with the carrying?",
+        "es": "El sábado nos mudamos. ¿Nos ayudas a llevar cosas?",
+        "it": "Sabato traslochiamo. Ci aiuti a portare le cose?",
+        "fr": "Nous déménageons samedi. Tu peux nous aider à porter ?",
+        "pt": "No sábado mudamos de casa. Ajudas-nos a carregar as coisas?"
       }
     },
     {
@@ -3956,6 +5687,13 @@ window.EXERCISE_DB = {
         "it": "**die Nebenkosten** (plurale) = spese accessorie, spese condominiali (riscaldamento, acqua, rifiuti…). *kalt* = affitto senza queste spese; *warm* = affitto con le spese incluse: *800 Euro kalt, 950 Euro warm*.",
         "fr": "**die Nebenkosten** (pluriel) = charges (chauffage, eau, ordures…). *kalt* = loyer hors charges ; *warm* = loyer charges comprises : *800 Euro kalt, 950 Euro warm*.",
         "pt": "**die Nebenkosten** (plural) = despesas adicionais, condomínio (aquecimento, água, lixo…). *kalt* = renda sem essas despesas; *warm* = renda com elas incluídas: *800 Euro kalt, 950 Euro warm*."
+      },
+      "translation": {
+        "en": "The flat costs 800 euros without bills, plus 150 euros for heating and water.",
+        "es": "El piso cuesta 800 euros sin gastos, más 150 euros de gastos de calefacción y agua.",
+        "it": "L'appartamento costa 800 euro, più 150 euro di spese per riscaldamento e acqua.",
+        "fr": "L'appartement coûte 800 euros hors charges, plus 150 euros de charges pour le chauffage et l'eau.",
+        "pt": "O apartamento custa 800 euros, mais 150 euros de despesas de aquecimento e água."
       }
     },
     {
@@ -3972,6 +5710,13 @@ window.EXERCISE_DB = {
         "it": "**die Hausordnung** = regolamento condominiale (orari di silenzio, rifiuti, scale…). Collocazione: *sich an die Hausordnung **halten***. *die Hausaufgabe* = compito a casa.",
         "fr": "**die Hausordnung** = règlement intérieur d'un immeuble (heures de calme, poubelles, cage d'escalier…). Collocation : *sich an die Hausordnung **halten***. *die Hausaufgabe* = devoir (à la maison).",
         "pt": "**die Hausordnung** = regulamento do prédio (horas de silêncio, lixo, escadas…). Colocação: *sich an die Hausordnung **halten***. *die Hausaufgabe* = trabalho de casa."
+      },
+      "translation": {
+        "en": "You're not allowed to smoke in the stairwell. It's in the house rules.",
+        "es": "En la escalera no se puede fumar. Lo pone en las normas de la comunidad.",
+        "it": "Nelle scale non si può fumare. È scritto nel regolamento condominiale.",
+        "fr": "Il est interdit de fumer dans la cage d'escalier. C'est écrit dans le règlement de l'immeuble.",
+        "pt": "Na escada do prédio não se pode fumar. Está no regulamento do prédio."
       }
     },
     {
@@ -3987,6 +5732,13 @@ window.EXERCISE_DB = {
         "it": "**im vierten Stock** = al quarto piano (anche *in der vierten Etage*). Attenzione: *das Erdgeschoss* è il pianterreno, quindi *der erste Stock* è il piano subito sopra.",
         "fr": "**im vierten Stock** = au quatrième étage (aussi *in der vierten Etage*). Attention : *das Erdgeschoss* est le rez-de-chaussée, donc *der erste Stock* est l'étage juste au-dessus.",
         "pt": "**im vierten Stock** = no quarto andar (também *in der vierten Etage*). Atenção: *das Erdgeschoss* é o rés-do-chão / térreo, por isso *der erste Stock* é o andar logo acima."
+      },
+      "translation": {
+        "en": "The flat is on the fourth floor, but unfortunately there's no lift.",
+        "es": "El piso está en la cuarta planta, pero por desgracia no hay ascensor.",
+        "it": "L'appartamento è al quarto piano, ma purtroppo non c'è l'ascensore.",
+        "fr": "L'appartement est au quatrième étage, mais il n'y a malheureusement pas d'ascenseur.",
+        "pt": "O apartamento fica no quarto andar, mas infelizmente não há elevador."
       }
     },
     {
@@ -4003,6 +5755,13 @@ window.EXERCISE_DB = {
         "it": "**reparieren** = riparare qualcosa di rotto (una macchina, una bici). **renovieren** = ristrutturare/rinnovare una stanza o un appartamento (tinteggiare, pavimento nuovo). Non confonderli!",
         "fr": "**reparieren** = réparer quelque chose de cassé (une machine, un vélo). **renovieren** = rénover une pièce ou un logement (peinture, nouveau sol). Ne les confonds pas !",
         "pt": "**reparieren** = reparar algo avariado (uma máquina, uma bicicleta). **renovieren** = renovar/remodelar uma divisão ou uma casa (pintar, chão novo). Não os confundas!"
+      },
+      "translation": {
+        "en": "The washing machine is broken. A technician is coming tomorrow to repair it.",
+        "es": "La lavadora está estropeada. Mañana viene un técnico a repararla.",
+        "it": "La lavatrice è rotta. Domani viene un tecnico a ripararla.",
+        "fr": "La machine à laver est en panne. Un technicien vient la réparer demain.",
+        "pt": "A máquina de lavar está avariada. Amanhã vem um técnico repará-la."
       }
     },
     {
@@ -4018,6 +5777,13 @@ window.EXERCISE_DB = {
         "it": "**der Lärm** (colloquialmente anche **der Krach**) = rumore (fastidioso). Collocazioni: *Lärm **machen***, *sich über den Lärm **beschweren***. Aggettivo: *laut*; le ore di silenzio notturno sono *die Nachtruhe*.",
         "fr": "**der Lärm** (familièrement aussi **der Krach**) = bruit (gênant). Collocations : *Lärm **machen***, *sich über den Lärm **beschweren***. Adjectif : *laut* ; le calme imposé la nuit s'appelle *die Nachtruhe*.",
         "pt": "**der Lärm** (coloquialmente também **der Krach**) = barulho (incómodo). Colocações: *Lärm **machen***, *sich über den Lärm **beschweren***. Adjetivo: *laut*; o período de silêncio noturno é *die Nachtruhe*."
+      },
+      "translation": {
+        "en": "The neighbours have a party every evening. The noise is so loud that I can't sleep.",
+        "es": "Los vecinos están de fiesta todas las noches. Hay tanto ruido que no puedo dormir.",
+        "it": "I vicini fanno festa ogni sera. Il rumore è così forte che non riesco a dormire.",
+        "fr": "Les voisins font la fête tous les soirs. Le bruit est si fort que je ne peux pas dormir.",
+        "pt": "Os vizinhos fazem festa todas as noites. O barulho é tanto que não consigo dormir."
       }
     },
     {
@@ -4034,6 +5800,13 @@ window.EXERCISE_DB = {
         "it": "**die Anzeige** = annuncio (sul giornale o online): *eine Anzeige **aufgeben*** (mettere) / *lesen*. *die Ansage* = annuncio (in stazione, al telefono); *die Auskunft* = informazione; *die Ausstellung* = mostra.",
         "fr": "**die Anzeige** = annonce (dans le journal ou en ligne) : *eine Anzeige **aufgeben*** (passer) / *lesen*. *die Ansage* = annonce orale (gare, téléphone) ; *die Auskunft* = renseignement ; *die Ausstellung* = exposition.",
         "pt": "**die Anzeige** = anúncio (no jornal ou na internet): *eine Anzeige **aufgeben*** (pôr) / *lesen*. *die Ansage* = aviso sonoro (estação, telefone); *die Auskunft* = informação; *die Ausstellung* = exposição."
+      },
+      "translation": {
+        "en": "We found our flat through an ad in the newspaper.",
+        "es": "Encontramos nuestro piso por un anuncio en el periódico.",
+        "it": "Abbiamo trovato il nostro appartamento tramite un annuncio sul giornale.",
+        "fr": "Nous avons trouvé notre appartement grâce à une annonce dans le journal.",
+        "pt": "Encontrámos o nosso apartamento através de um anúncio no jornal."
       }
     },
     {
@@ -4049,6 +5822,13 @@ window.EXERCISE_DB = {
         "it": "**die WG (Wohngemeinschaft)** = appartamento condiviso. *in einer WG wohnen*, *der Mitbewohner / die Mitbewohnerin* = coinquilino/a. *sich etwas leisten können* = potersi permettere qualcosa.",
         "fr": "**die WG (Wohngemeinschaft)** = colocation. *in einer WG wohnen*, *der Mitbewohner / die Mitbewohnerin* = colocataire. *sich etwas leisten können* = pouvoir se permettre quelque chose.",
         "pt": "**die WG (Wohngemeinschaft)** = casa partilhada. *in einer WG wohnen*, *der Mitbewohner / die Mitbewohnerin* = colega de casa. *sich etwas leisten können* = poder dar-se ao luxo de algo."
+      },
+      "translation": {
+        "en": "I can't afford a flat on my own, so I'm looking for a room in a shared flat.",
+        "es": "Solo no puedo permitirme un piso, por eso busco una habitación en un piso compartido.",
+        "it": "Da solo non posso permettermi un appartamento, perciò cerco una stanza in un appartamento condiviso.",
+        "fr": "Seul, je ne peux pas me payer un appartement, je cherche donc une chambre en colocation.",
+        "pt": "Sozinho não consigo pagar um apartamento, por isso procuro um quarto numa casa partilhada."
       }
     },
     {
@@ -4069,6 +5849,13 @@ window.EXERCISE_DB = {
         "it": "**sich gut mit jemandem verstehen** = andare d'accordo con qualcuno (*mit* + dativo: *meinen Nachbarn*, dativo plurale con **-n**). Il pronome riflessivo *mich* viene subito dopo il verbo, e *gut* può stare prima o dopo *mit meinen Nachbarn*.",
         "fr": "**sich gut mit jemandem verstehen** = bien s'entendre avec quelqu'un (*mit* + datif : *meinen Nachbarn*, datif pluriel avec **-n**). Le pronom réfléchi *mich* se place juste après le verbe, et *gut* peut venir avant ou après *mit meinen Nachbarn*.",
         "pt": "**sich gut mit jemandem verstehen** = dar-se bem com alguém (*mit* + dativo: *meinen Nachbarn*, dativo plural com **-n**). O pronome reflexo *mich* vem logo a seguir ao verbo, e *gut* pode ficar antes ou depois de *mit meinen Nachbarn*."
+      },
+      "translation": {
+        "en": "I get on well with my neighbours.",
+        "es": "Me llevo bien con mis vecinos.",
+        "it": "Vado d'accordo con i miei vicini.",
+        "fr": "Je m'entends bien avec mes voisins.",
+        "pt": "Dou-me bem com os meus vizinhos."
       }
     },
     {
@@ -4085,6 +5872,13 @@ window.EXERCISE_DB = {
         "it": "**sich erkälten** = raffreddarsi, prendere il raffreddore (sostantivo: *die Erkältung*). *sich erholen* = riprendersi/riposarsi; *sich beeilen* = sbrigarsi. Sono tutti riflessivi: *ich habe **mich** erkältet*.",
         "fr": "**sich erkälten** = attraper un rhume (nom : *die Erkältung*). *sich erholen* = se remettre / se reposer ; *sich beeilen* = se dépêcher. Tous sont pronominaux : *ich habe **mich** erkältet*.",
         "pt": "**sich erkälten** = constipar-se, apanhar um resfriado (substantivo: *die Erkältung*). *sich erholen* = recuperar/descansar; *sich beeilen* = despachar-se. Todos são reflexos: *ich habe **mich** erkältet*."
+      },
+      "translation": {
+        "en": "I have a temperature and a sore throat. I think I've caught a cold.",
+        "es": "Tengo fiebre y dolor de garganta. Creo que me he resfriado.",
+        "it": "Ho la febbre e mal di gola. Credo di essermi raffreddato.",
+        "fr": "J'ai de la fièvre et mal à la gorge. Je crois que j'ai pris froid.",
+        "pt": "Tenho febre e dor de garganta. Acho que me constipei."
       }
     },
     {
@@ -4101,6 +5895,13 @@ window.EXERCISE_DB = {
         "it": "**das Rezept** = ricetta medica (e anche ricetta di cucina!). Collocazioni: *ein Rezept **bekommen***, *der Arzt **verschreibt** ein Medikament*. *die Rezeption* = reception (dell'hotel); *das Zeugnis* = pagella, attestato di lavoro.",
         "fr": "**das Rezept** = ordonnance (et aussi recette de cuisine !). Collocations : *ein Rezept **bekommen***, *der Arzt **verschreibt** ein Medikament*. *die Rezeption* = réception (d'hôtel) ; *das Zeugnis* = bulletin scolaire ou certificat de travail.",
         "pt": "**das Rezept** = receita médica (e também receita de culinária!). Colocações: *ein Rezept **bekommen***, *der Arzt **verschreibt** ein Medikament*. *die Rezeption* = receção (de hotel); *das Zeugnis* = certificado escolar ou de trabalho."
+      },
+      "translation": {
+        "en": "The doctor gave me a prescription. I'll use it to get the medicine at the pharmacy.",
+        "es": "El médico me ha dado una receta. Con ella recojo el medicamento en la farmacia.",
+        "it": "Il medico mi ha dato una ricetta. Con quella prendo il medicinale in farmacia.",
+        "fr": "Le médecin m'a donné une ordonnance. Avec elle, je vais chercher le médicament à la pharmacie.",
+        "pt": "O médico deu-me uma receita. Com ela vou buscar o medicamento à farmácia."
       }
     },
     {
@@ -4116,6 +5917,13 @@ window.EXERCISE_DB = {
         "it": "**jemanden krankschreiben** = mettere qualcuno in malattia (certificato medico). *Ich bin krankgeschrieben* = sono in malattia. Il documento è *die Krankmeldung* o *die Arbeitsunfähigkeitsbescheinigung*, che si manda al datore di lavoro.",
         "fr": "**jemanden krankschreiben** = mettre quelqu'un en arrêt maladie. *Ich bin krankgeschrieben* = je suis en arrêt maladie. Le document s'appelle *die Krankmeldung* ou *die Arbeitsunfähigkeitsbescheinigung*, et on l'envoie à son employeur.",
         "pt": "**jemanden krankschreiben** = dar baixa médica a alguém. *Ich bin krankgeschrieben* = estou de baixa. O documento é *die Krankmeldung* ou *die Arbeitsunfähigkeitsbescheinigung*, que se envia à entidade patronal."
+      },
+      "translation": {
+        "en": "I've been ill since Monday. The doctor has signed me off work for a week.",
+        "es": "Estoy enfermo desde el lunes. El médico me ha dado la baja por una semana.",
+        "it": "Sono malato da lunedì. Il medico mi ha messo in malattia per una settimana.",
+        "fr": "Je suis malade depuis lundi. Le médecin m'a mis en arrêt maladie pour une semaine.",
+        "pt": "Estou doente desde segunda-feira. O médico deu-me baixa por uma semana."
       }
     },
     {
@@ -4132,6 +5940,13 @@ window.EXERCISE_DB = {
         "it": "**vor / nach dem Essen** = prima / dopo i pasti: la formula abituale nei foglietti illustrativi dei medicinali (*die Packungsbeilage*). *dreimal täglich* = tre volte al giorno. *nach* regge il dativo: *nach **dem** Essen*.",
         "fr": "**vor / nach dem Essen** = avant / après les repas : la formule habituelle des notices de médicaments (*die Packungsbeilage*). *dreimal täglich* = trois fois par jour. *nach* est suivi du datif : *nach **dem** Essen*.",
         "pt": "**vor / nach dem Essen** = antes / depois das refeições: a fórmula habitual nos folhetos dos medicamentos (*die Packungsbeilage*). *dreimal täglich* = três vezes por dia. *nach* rege o dativo: *nach **dem** Essen*."
+      },
+      "translation": {
+        "en": "Take the tablets three times a day after meals.",
+        "es": "Tome las pastillas tres veces al día después de comer.",
+        "it": "Prenda le compresse tre volte al giorno dopo i pasti.",
+        "fr": "Prenez les comprimés trois fois par jour après les repas.",
+        "pt": "Tome os comprimidos três vezes por dia depois das refeições."
       }
     },
     {
@@ -4147,6 +5962,13 @@ window.EXERCISE_DB = {
         "it": "**sich (Dat.) das Bein brechen** = rompersi la gamba: *Ich habe **mir** das Bein **gebrochen***. Con le parti del corpo il tedesco usa il riflessivo al dativo + l'articolo determinativo, non *mein Bein*.",
         "fr": "**sich (Dat.) das Bein brechen** = se casser la jambe : *Ich habe **mir** das Bein **gebrochen***. Pour les parties du corps, l'allemand emploie le réfléchi au datif + l'article défini, pas *mein Bein*.",
         "pt": "**sich (Dat.) das Bein brechen** = partir a perna: *Ich habe **mir** das Bein **gebrochen***. Com as partes do corpo, o alemão usa o reflexo no dativo + o artigo definido, não *mein Bein*."
+      },
+      "translation": {
+        "en": "I broke my leg playing football. Now I can't walk.",
+        "es": "Me he roto la pierna jugando al fútbol. Ahora no puedo andar.",
+        "it": "Mi sono rotto la gamba giocando a calcio. Adesso non posso camminare.",
+        "fr": "Je me suis cassé la jambe au foot. Maintenant, je ne peux pas marcher.",
+        "pt": "Parti a perna a jogar futebol. Agora não consigo andar."
       }
     },
     {
@@ -4163,6 +5985,13 @@ window.EXERCISE_DB = {
         "it": "La collocazione classica è **Sport treiben** = fare sport (colloquialmente anche *Sport machen*). *üben* = esercitarsi in qualcosa di specifico; *führen* = guidare, condurre.",
         "fr": "La collocation classique est **Sport treiben** = faire du sport (familièrement aussi *Sport machen*). *üben* = s'entraîner à quelque chose de précis ; *führen* = mener, diriger.",
         "pt": "A colocação clássica é **Sport treiben** = praticar desporto (coloquialmente também *Sport machen*). *üben* = praticar algo concreto; *führen* = dirigir, conduzir."
+      },
+      "translation": {
+        "en": "To stay healthy, you should do sport regularly.",
+        "es": "Para mantenerse sano, hay que hacer deporte con regularidad.",
+        "it": "Per restare in salute bisognerebbe fare sport regolarmente.",
+        "fr": "Pour rester en bonne santé, il faudrait faire du sport régulièrement.",
+        "pt": "Para se manter saudável, deve-se fazer desporto regularmente."
       }
     },
     {
@@ -4178,6 +6007,13 @@ window.EXERCISE_DB = {
         "it": "**ungesund** = poco sano; **schädlich für + Akk.** = dannoso per. *Rauchen ist schädlich für die Gesundheit.* In positivo: *gesund leben*, *sich gesund ernähren* (mangiare sano).",
         "fr": "**ungesund** = mauvais pour la santé ; **schädlich für + Akk.** = nocif pour. *Rauchen ist schädlich für die Gesundheit.* Au positif : *gesund leben*, *sich gesund ernähren* (manger sainement).",
         "pt": "**ungesund** = pouco saudável; **schädlich für + Akk.** = prejudicial para. *Rauchen ist schädlich für die Gesundheit.* No positivo: *gesund leben*, *sich gesund ernähren* (alimentar-se de forma saudável)."
+      },
+      "translation": {
+        "en": "Too much sugar is bad for your health.",
+        "es": "Demasiado azúcar es malo para la salud.",
+        "it": "Troppo zucchero fa male alla salute.",
+        "fr": "Trop de sucre est mauvais pour la santé.",
+        "pt": "Demasiado açúcar faz mal à saúde."
       }
     },
     {
@@ -4194,6 +6030,13 @@ window.EXERCISE_DB = {
         "it": "**Schmerzen haben** = avere dolore; *starke Schmerzen* = dolori forti. Composti con le parti del corpo: *Rückenschmerzen, Kopfschmerzen, Bauchschmerzen*. *Wo tut es weh?* = Dove fa male?",
         "fr": "**Schmerzen haben** = avoir mal ; *starke Schmerzen* = de fortes douleurs. Composés avec les parties du corps : *Rückenschmerzen, Kopfschmerzen, Bauchschmerzen*. *Wo tut es weh?* = Où avez-vous mal ?",
         "pt": "**Schmerzen haben** = ter dores; *starke Schmerzen* = dores fortes. Compostos com partes do corpo: *Rückenschmerzen, Kopfschmerzen, Bauchschmerzen*. *Wo tut es weh?* = Onde dói?"
+      },
+      "translation": {
+        "en": "I've had severe back pain for days.",
+        "es": "Desde hace días tengo fuertes dolores de espalda.",
+        "it": "Da giorni ho forti dolori alla schiena.",
+        "fr": "J'ai de fortes douleurs au dos depuis des jours.",
+        "pt": "Há dias que tenho dores fortes nas costas."
       }
     },
     {
@@ -4209,6 +6052,13 @@ window.EXERCISE_DB = {
         "it": "**der Notfall** = emergenza. *im Notfall* = in caso di emergenza. Collegati: *der Notarzt* (medico d'urgenza), *die Notaufnahme* (pronto soccorso), *der ärztliche Bereitschaftsdienst (116 117)* per i casi urgenti ma non in pericolo di vita.",
         "fr": "**der Notfall** = urgence. *im Notfall* = en cas d'urgence. Voir aussi : *der Notarzt* (médecin urgentiste), *die Notaufnahme* (les urgences de l'hôpital), *der ärztliche Bereitschaftsdienst (116 117)* pour les cas urgents sans danger vital.",
         "pt": "**der Notfall** = emergência. *im Notfall* = em caso de emergência. Relacionados: *der Notarzt* (médico de urgência), *die Notaufnahme* (urgências do hospital), *der ärztliche Bereitschaftsdienst (116 117)* para casos urgentes que não põem a vida em risco."
+      },
+      "translation": {
+        "en": "The surgery is closed at the weekend. In an emergency, please call 112.",
+        "es": "El fin de semana la consulta está cerrada. En caso de emergencia, llame al 112.",
+        "it": "Nel fine settimana lo studio medico è chiuso. In caso di emergenza chiami il 112.",
+        "fr": "Le cabinet est fermé le week-end. En cas d'urgence, appelez le 112.",
+        "pt": "Ao fim de semana o consultório está fechado. Em caso de emergência, ligue para o 112."
       }
     },
     {
@@ -4225,6 +6075,13 @@ window.EXERCISE_DB = {
         "it": "**sich ausruhen** = riposarsi. I consigli usano **sollte(n)** (Konjunktiv II di *sollen*). Il modale è in posizione 2 e l'infinito *ausruhen* va alla fine; *sich* resta vicino all'inizio.",
         "fr": "**sich ausruhen** = se reposer. Les conseils emploient **sollte(n)** (Konjunktiv II de *sollen*). Le modal est en position 2 et l'infinitif *ausruhen* va à la fin ; *sich* reste vers le début.",
         "pt": "**sich ausruhen** = descansar. Os conselhos usam **sollte(n)** (Konjunktiv II de *sollen*). O modal fica na posição 2 e o infinitivo *ausruhen* no fim; *sich* fica perto do início."
+      },
+      "translation": {
+        "en": "You should rest for a few days.",
+        "es": "Debería descansar unos días.",
+        "it": "Dovrebbe riposarsi qualche giorno.",
+        "fr": "Vous devriez vous reposer quelques jours.",
+        "pt": "Devia descansar uns dias."
       }
     },
     {
@@ -4241,6 +6098,13 @@ window.EXERCISE_DB = {
         "it": "**Verspätung haben** = essere in ritardo: *Der Zug hat 20 Minuten Verspätung.* Aggettivo: *verspätet*. *die Abfahrt* = partenza, *die Ankunft* = arrivo.",
         "fr": "**Verspätung haben** = avoir du retard : *Der Zug hat 20 Minuten Verspätung.* Adjectif : *verspätet*. *die Abfahrt* = départ, *die Ankunft* = arrivée.",
         "pt": "**Verspätung haben** = estar atrasado: *Der Zug hat 20 Minuten Verspätung.* Adjetivo: *verspätet*. *die Abfahrt* = partida, *die Ankunft* = chegada."
+      },
+      "translation": {
+        "en": "The train is 20 minutes late. I'll be late for work.",
+        "es": "El tren lleva 20 minutos de retraso. Voy a llegar tarde al trabajo.",
+        "it": "Il treno ha 20 minuti di ritardo. Arriverò tardi al lavoro.",
+        "fr": "Le train a 20 minutes de retard. Je vais arriver en retard au travail.",
+        "pt": "O comboio tem 20 minutos de atraso. Vou chegar tarde ao trabalho."
       }
     },
     {
@@ -4256,6 +6120,13 @@ window.EXERCISE_DB = {
         "it": "**der Anschluss** (o *der Anschlusszug*) = coincidenza (treno/autobus). Collocazioni: *den Anschluss **verpassen*** (perdere) / *erreichen* (prendere). Lo sentirai negli annunci in stazione: *Anschlusszüge*.",
         "fr": "**der Anschluss** (ou *der Anschlusszug*) = correspondance (train/bus). Collocations : *den Anschluss **verpassen*** (rater) / *erreichen* (attraper). Tu l'entendras dans les annonces en gare : *Anschlusszüge*.",
         "pt": "**der Anschluss** (ou *der Anschlusszug*) = ligação, correspondência (comboio/autocarro). Colocações: *den Anschluss **verpassen*** (perder) / *erreichen* (apanhar). Vais ouvi-lo nos avisos das estações: *Anschlusszüge*."
+      },
+      "translation": {
+        "en": "The first train was late, so I missed my connection in Hanover.",
+        "es": "El primer tren llegó tarde, por eso perdí mi enlace en Hannover.",
+        "it": "Il primo treno era in ritardo, perciò ho perso la coincidenza ad Hannover.",
+        "fr": "Le premier train était en retard, j'ai donc raté ma correspondance à Hanovre.",
+        "pt": "O primeiro comboio atrasou-se, por isso perdi a ligação em Hanôver."
       }
     },
     {
@@ -4272,6 +6143,13 @@ window.EXERCISE_DB = {
         "it": "**umsteigen** = cambiare (treno, autobus). *einsteigen* = salire, *aussteigen* = scendere. Nel parlato: *Wir steigen in Frankfurt **um**.*",
         "fr": "**umsteigen** = changer (de train, de bus). *einsteigen* = monter, *aussteigen* = descendre. À l'oral : *Wir steigen in Frankfurt **um**.*",
         "pt": "**umsteigen** = mudar de comboio/autocarro, fazer transbordo. *einsteigen* = entrar, *aussteigen* = sair. Na fala: *Wir steigen in Frankfurt **um**.*"
+      },
+      "translation": {
+        "en": "We're not going direct: in Frankfurt we have to change to the ICE to Berlin.",
+        "es": "No vamos directos: en Fráncfort tenemos que hacer transbordo al ICE a Berlín.",
+        "it": "Non andiamo diretti: a Francoforte dobbiamo cambiare e prendere l'ICE per Berlino.",
+        "fr": "Nous n'y allons pas directement : à Francfort, nous devons changer et prendre l'ICE pour Berlin.",
+        "pt": "Não vamos diretos: em Frankfurt temos de mudar para o ICE para Berlim."
       }
     },
     {
@@ -4288,6 +6166,13 @@ window.EXERCISE_DB = {
         "it": "**ein Zimmer reservieren / buchen** = prenotare una camera. *übernachten* (pernottare) non ha complemento oggetto: *Wir übernachten im Hotel.* *vermieten* = dare in affitto (lo fa il proprietario).",
         "fr": "**ein Zimmer reservieren / buchen** = réserver une chambre. *übernachten* (passer la nuit) n'a pas de complément : *Wir übernachten im Hotel.* *vermieten* = louer à quelqu'un (ce que fait le propriétaire).",
         "pt": "**ein Zimmer reservieren / buchen** = reservar um quarto. *übernachten* (pernoitar) não tem complemento: *Wir übernachten im Hotel.* *vermieten* = arrendar a alguém (o que faz o proprietário)."
+      },
+      "translation": {
+        "en": "I'd like to book a double room for two nights.",
+        "es": "Quisiera reservar una habitación doble para dos noches.",
+        "it": "Vorrei prenotare una camera doppia per due notti.",
+        "fr": "Je voudrais réserver une chambre double pour deux nuits.",
+        "pt": "Gostaria de reservar um quarto duplo para duas noites."
       }
     },
     {
@@ -4303,6 +6188,13 @@ window.EXERCISE_DB = {
         "it": "**das Gepäck** = bagaglio (non numerabile, sempre singolare). Collocazioni: *das Gepäck **aufgeben*** (imbarcare) / *abholen*; *das Handgepäck* = bagaglio a mano. Un singolo pezzo: *ein Koffer, ein Gepäckstück*.",
         "fr": "**das Gepäck** = les bagages (indénombrable, toujours au singulier). Collocations : *das Gepäck **aufgeben*** (enregistrer) / *abholen* ; *das Handgepäck* = bagage à main. Un seul élément : *ein Koffer, ein Gepäckstück*.",
         "pt": "**das Gepäck** = bagagem (incontável, sempre no singular). Colocações: *das Gepäck **aufgeben*** (despachar) / *abholen*; *das Handgepäck* = bagagem de mão. Um volume: *ein Koffer, ein Gepäckstück*."
+      },
+      "translation": {
+        "en": "At the counter we have to check in our luggage: two suitcases and a big bag.",
+        "es": "En el mostrador tenemos que facturar el equipaje: dos maletas y una bolsa grande.",
+        "it": "Allo sportello dobbiamo consegnare i bagagli: due valigie e una borsa grande.",
+        "fr": "Au guichet, nous devons enregistrer nos bagages : deux valises et un grand sac.",
+        "pt": "No balcão temos de despachar a bagagem: duas malas e um saco grande."
       }
     },
     {
@@ -4318,6 +6210,13 @@ window.EXERCISE_DB = {
         "it": "**ausfallen** = essere cancellato, saltare (voli, treni, lezioni): *Der Flug fällt aus.* Sostantivo: *der Ausfall*. Una persona annulla qualcosa con *absagen*; i mezzi di trasporto vengono cancellati con *ausfallen*.",
         "fr": "**ausfallen** = être annulé (vols, trains, cours) : *Der Flug fällt aus.* Nom : *der Ausfall*. Une personne annule quelque chose avec *absagen* ; un transport est annulé avec *ausfallen*.",
         "pt": "**ausfallen** = ser cancelado (voos, comboios, aulas): *Der Flug fällt aus.* Substantivo: *der Ausfall*. Uma pessoa cancela algo com *absagen*; os transportes são cancelados com *ausfallen*."
+      },
+      "translation": {
+        "en": "Because of the storm, the flight to Madrid is cancelled today.",
+        "es": "Por la tormenta, el vuelo a Madrid de hoy se ha cancelado.",
+        "it": "A causa della tempesta oggi il volo per Madrid è cancellato.",
+        "fr": "À cause de la tempête, le vol pour Madrid est annulé aujourd'hui.",
+        "pt": "Por causa da tempestade, o voo de hoje para Madrid foi cancelado."
       }
     },
     {
@@ -4334,6 +6233,13 @@ window.EXERCISE_DB = {
         "it": "**einchecken** = fare il check-in (aeroporto, hotel), separabile: *Ich checke online **ein**.* Il contrario in hotel è *auschecken*. *einziehen* = andare ad abitare in un appartamento.",
         "fr": "**einchecken** = s'enregistrer, faire le check-in (aéroport, hôtel), séparable : *Ich checke online **ein**.* Le contraire à l'hôtel est *auschecken*. *einziehen* = emménager dans un logement.",
         "pt": "**einchecken** = fazer o check-in (aeroporto, hotel), separável: *Ich checke online **ein**.* O contrário num hotel é *auschecken*. *einziehen* = ir morar para uma casa."
+      },
+      "translation": {
+        "en": "At the airport I first have to check in and then go to security.",
+        "es": "En el aeropuerto primero tengo que facturar y después pasar el control de seguridad.",
+        "it": "All'aeroporto devo prima fare il check-in e poi andare al controllo di sicurezza.",
+        "fr": "À l'aéroport, je dois d'abord m'enregistrer, puis passer le contrôle de sécurité.",
+        "pt": "No aeroporto tenho primeiro de fazer o check-in e depois ir ao controlo de segurança."
       }
     },
     {
@@ -4350,6 +6256,13 @@ window.EXERCISE_DB = {
         "it": "**die Fahrkarte** (anche *das Ticket, der Fahrschein*) = biglietto dei mezzi pubblici. *die Eintrittskarte* = biglietto d'ingresso (museo, concerto); *die Speisekarte* = menù; *die Landkarte* = carta geografica.",
         "fr": "**die Fahrkarte** (aussi *das Ticket, der Fahrschein*) = titre de transport, billet. *die Eintrittskarte* = billet d'entrée (musée, concert) ; *die Speisekarte* = carte du restaurant ; *die Landkarte* = carte géographique.",
         "pt": "**die Fahrkarte** (também *das Ticket, der Fahrschein*) = bilhete de transporte público. *die Eintrittskarte* = bilhete de entrada (museu, concerto); *die Speisekarte* = ementa; *die Landkarte* = mapa."
+      },
+      "translation": {
+        "en": "You can buy a ticket for the bus and underground at the machine.",
+        "es": "En la máquina se puede comprar un billete de autobús y metro.",
+        "it": "Alla macchinetta si può comprare un biglietto per autobus e metropolitana.",
+        "fr": "Au distributeur, on peut acheter un ticket de bus et de métro.",
+        "pt": "Na máquina pode-se comprar um bilhete de autocarro e metro."
       }
     },
     {
@@ -4365,6 +6278,13 @@ window.EXERCISE_DB = {
         "it": "**Hin- und Rückfahrt** = andata e ritorno. *Einfach oder hin und zurück?* (Solo andata o andata e ritorno?) è la domanda classica allo sportello. Per i voli: *Hin- und Rückflug*.",
         "fr": "**Hin- und Rückfahrt** = aller-retour. *Einfach oder hin und zurück?* (Aller simple ou aller-retour ?) est la question classique au guichet. Pour les vols : *Hin- und Rückflug*.",
         "pt": "**Hin- und Rückfahrt** = ida e volta. *Einfach oder hin und zurück?* (Só ida ou ida e volta?) é a pergunta clássica na bilheteira. Para voos: *Hin- und Rückflug*."
+      },
+      "translation": {
+        "en": "I need a return ticket to Cologne.",
+        "es": "Necesito un billete de ida y vuelta a Colonia.",
+        "it": "Mi serve un biglietto di andata e ritorno per Colonia.",
+        "fr": "J'ai besoin d'un billet aller-retour pour Cologne.",
+        "pt": "Preciso de um bilhete de ida e volta para Colónia."
       }
     },
     {
@@ -4381,6 +6301,13 @@ window.EXERCISE_DB = {
         "it": "**abfahren von + Dat.** = partire da: *von **Gleis** sieben* (binario sette). *abfahren* è separabile, quindi *ab* va alla fine. Per l'arrivo: *Der Zug kommt auf Gleis 3 **an**.*",
         "fr": "**abfahren von + Dat.** = partir de : *von **Gleis** sieben* (voie sept). *abfahren* est séparable, donc *ab* va à la fin. Pour l'arrivée : *Der Zug kommt auf Gleis 3 **an**.*",
         "pt": "**abfahren von + Dat.** = partir de: *von **Gleis** sieben* (linha/plataforma sete). *abfahren* é separável, por isso *ab* vai para o fim. Para a chegada: *Der Zug kommt auf Gleis 3 **an**.*"
+      },
+      "translation": {
+        "en": "The train leaves from platform seven.",
+        "es": "El tren sale de la vía siete.",
+        "it": "Il treno parte dal binario sette.",
+        "fr": "Le train part de la voie sept.",
+        "pt": "O comboio parte da linha sete."
       }
     },
     {
@@ -4396,6 +6323,13 @@ window.EXERCISE_DB = {
         "it": "**den Müll trennen** = fare la raccolta differenziata. Collegati: *die Mülltonne* (bidone), *recyceln*, *der Biomüll* (umido), *das Altpapier* (carta da riciclare).",
         "fr": "**den Müll trennen** = trier les déchets. Voir aussi : *die Mülltonne* (poubelle, conteneur), *recyceln*, *der Biomüll* (déchets organiques), *das Altpapier* (vieux papiers).",
         "pt": "**den Müll trennen** = separar o lixo. Relacionados: *die Mülltonne* (caixote/contentor), *recyceln*, *der Biomüll* (resíduos orgânicos), *das Altpapier* (papel usado)."
+      },
+      "translation": {
+        "en": "In Germany you have to separate rubbish: paper, glass and plastic go in different bins.",
+        "es": "En Alemania hay que separar la basura: papel, vidrio y plástico van en contenedores distintos.",
+        "it": "In Germania bisogna fare la raccolta differenziata: carta, vetro e plastica vanno in bidoni diversi.",
+        "fr": "En Allemagne, il faut trier les déchets : le papier, le verre et le plastique vont dans des poubelles différentes.",
+        "pt": "Na Alemanha é preciso separar o lixo: papel, vidro e plástico vão para contentores diferentes."
       }
     },
     {
@@ -4412,6 +6346,13 @@ window.EXERCISE_DB = {
         "it": "**Energie / Strom / Wasser sparen** = risparmiare energia/elettricità/acqua. Il contrario è **verbrauchen** (consumare). *speichern* = salvare o memorizzare dati (*eine Datei speichern*).",
         "fr": "**Energie / Strom / Wasser sparen** = économiser l'énergie/l'électricité/l'eau. Le contraire est **verbrauchen** (consommer). *speichern* = enregistrer ou stocker des données (*eine Datei speichern*).",
         "pt": "**Energie / Strom / Wasser sparen** = poupar energia/eletricidade/água. O contrário é **verbrauchen** (consumir). *speichern* = guardar ou armazenar dados (*eine Datei speichern*)."
+      },
+      "translation": {
+        "en": "To save energy, I always turn off the light when I leave the room.",
+        "es": "Para ahorrar energía, siempre apago la luz cuando salgo de la habitación.",
+        "it": "Per risparmiare energia spengo sempre la luce quando esco dalla stanza.",
+        "fr": "Pour économiser l'énergie, j'éteins toujours la lumière quand je quitte la pièce.",
+        "pt": "Para poupar energia, apago sempre a luz quando saio do quarto."
       }
     },
     {
@@ -4428,6 +6369,13 @@ window.EXERCISE_DB = {
         "it": "**die Verpackung** = confezione, imballaggio. *unverpackt* = sfuso, senza imballaggio; *Plastikverpackungen vermeiden* = evitare gli imballaggi di plastica. *Lebensmittel* sono alimenti, non qualcosa fatto *aus Plastik*.",
         "fr": "**die Verpackung** = emballage. *unverpackt* = en vrac, sans emballage ; *Plastikverpackungen vermeiden* = éviter les emballages en plastique. *Lebensmittel* désigne des aliments, pas quelque chose fait *aus Plastik*.",
         "pt": "**die Verpackung** = embalagem. *unverpackt* = a granel, sem embalagem; *Plastikverpackungen vermeiden* = evitar embalagens de plástico. *Lebensmittel* são alimentos, não algo feito *aus Plastik*."
+      },
+      "translation": {
+        "en": "I prefer to buy fruit at the market because there is less plastic packaging there.",
+        "es": "Prefiero comprar la fruta en el mercado porque allí hay menos envases de plástico.",
+        "it": "Preferisco comprare la frutta al mercato perché lì ci sono meno imballaggi di plastica.",
+        "fr": "Je préfère acheter les fruits au marché parce qu'il y a moins d'emballages en plastique.",
+        "pt": "Prefiro comprar fruta no mercado porque lá há menos embalagens de plástico."
       }
     },
     {
@@ -4443,6 +6391,13 @@ window.EXERCISE_DB = {
         "it": "**die Umwelt** = l'ambiente. Collocazioni: *die Umwelt **schützen*** (proteggere), *umweltfreundlich* (ecologico), *der Umweltschutz* (tutela dell'ambiente).",
         "fr": "**die Umwelt** = l'environnement. Collocations : *die Umwelt **schützen*** (protéger), *umweltfreundlich* (écologique), *der Umweltschutz* (protection de l'environnement).",
         "pt": "**die Umwelt** = o ambiente. Colocações: *die Umwelt **schützen*** (proteger), *umweltfreundlich* (ecológico), *der Umweltschutz* (proteção do ambiente)."
+      },
+      "translation": {
+        "en": "For short distances I take the bike. That's better for the environment.",
+        "es": "Para trayectos cortos uso la bicicleta. Es mejor para el medio ambiente.",
+        "it": "Per i tragitti brevi prendo la bicicletta. È meglio per l'ambiente.",
+        "fr": "Pour les petits trajets, je prends le vélo. C'est mieux pour l'environnement.",
+        "pt": "Para distâncias curtas uso a bicicleta. É melhor para o ambiente."
       }
     },
     {
@@ -4459,6 +6414,13 @@ window.EXERCISE_DB = {
         "it": "**den Akku / das Handy (auf)laden** = caricare la batteria/il cellulare. *einladen* = invitare; *ausmachen* = spegnere. Il caricabatterie è *das Ladegerät*.",
         "fr": "**den Akku / das Handy (auf)laden** = charger la batterie/le portable. *einladen* = inviter ; *ausmachen* = éteindre. Le chargeur se dit *das Ladegerät*.",
         "pt": "**den Akku / das Handy (auf)laden** = carregar a bateria/o telemóvel. *einladen* = convidar; *ausmachen* = desligar. O carregador é *das Ladegerät*."
+      },
+      "translation": {
+        "en": "My phone is almost dead. I have to charge the battery.",
+        "es": "Mi móvil está casi sin batería. Tengo que cargarla.",
+        "it": "Il mio cellulare è quasi scarico. Devo ricaricare la batteria.",
+        "fr": "Mon portable est presque déchargé. Je dois recharger la batterie.",
+        "pt": "O meu telemóvel está quase sem bateria. Tenho de a carregar."
       }
     },
     {
@@ -4474,6 +6436,13 @@ window.EXERCISE_DB = {
         "it": "**herunterladen** = scaricare (separabile: *herunter* + *laden*), quindi il **-ge-** va in mezzo: *herunter**ge**laden*. Colloquialmente anche *runterladen*. Il contrario: *hochladen* (caricare online).",
         "fr": "**herunterladen** = télécharger (séparable : *herunter* + *laden*), donc le **-ge-** se place au milieu : *herunter**ge**laden*. Familièrement aussi *runterladen*. Le contraire : *hochladen* (mettre en ligne).",
         "pt": "**herunterladen** = descarregar, fazer download (separável: *herunter* + *laden*), por isso o **-ge-** fica no meio: *herunter**ge**laden*. Coloquialmente também *runterladen*. O contrário: *hochladen* (carregar, fazer upload)."
+      },
+      "translation": {
+        "en": "I downloaded the app from the internet, but it doesn't work.",
+        "es": "Me he descargado la aplicación de internet, pero no funciona.",
+        "it": "Ho scaricato l'app da internet, ma non funziona.",
+        "fr": "J'ai téléchargé l'application sur Internet, mais elle ne fonctionne pas.",
+        "pt": "Descarreguei a aplicação da internet, mas não funciona."
       }
     },
     {
@@ -4490,6 +6459,13 @@ window.EXERCISE_DB = {
         "it": "**die Sendung** = programma televisivo o radiofonico. **der Sender** = canale/emittente. *die Zeitschrift* = rivista; *die Fernbedienung* = telecomando. *eine Sendung **sehen / aufnehmen*** (guardare / registrare).",
         "fr": "**die Sendung** = émission de télévision ou de radio. **der Sender** = chaîne/station. *die Zeitschrift* = magazine ; *die Fernbedienung* = télécommande. *eine Sendung **sehen / aufnehmen*** (regarder / enregistrer).",
         "pt": "**die Sendung** = programa de televisão ou rádio. **der Sender** = canal/emissora. *die Zeitschrift* = revista; *die Fernbedienung* = comando. *eine Sendung **sehen / aufnehmen*** (ver / gravar)."
+      },
+      "translation": {
+        "en": "Yesterday I watched an interesting programme about climate change on TV.",
+        "es": "Ayer vi en la televisión un programa interesante sobre el cambio climático.",
+        "it": "Ieri ho visto in TV una trasmissione interessante sul cambiamento climatico.",
+        "fr": "Hier, j'ai vu à la télévision une émission intéressante sur le changement climatique.",
+        "pt": "Ontem vi na televisão um programa interessante sobre as alterações climáticas."
       }
     },
     {
@@ -4505,6 +6481,13 @@ window.EXERCISE_DB = {
         "it": "**etwas zurückschicken** = rispedire qualcosa, fare un reso (acquisti online). Separabile: *zurück**ge**schickt*. Collegati: *etwas umtauschen* (cambiare qualcosa in negozio), *das Geld zurückbekommen*.",
         "fr": "**etwas zurückschicken** = renvoyer quelque chose (achats en ligne). Séparable : *zurück**ge**schickt*. Voir aussi : *etwas umtauschen* (échanger en magasin), *das Geld zurückbekommen*.",
         "pt": "**etwas zurückschicken** = devolver algo pelo correio (compras online). Separável: *zurück**ge**schickt*. Relacionados: *etwas umtauschen* (trocar algo numa loja), *das Geld zurückbekommen*."
+      },
+      "translation": {
+        "en": "I order a lot online. Yesterday I sent a parcel back because the shoes were too small.",
+        "es": "Pido muchas cosas por internet. Ayer devolví un paquete porque los zapatos me quedaban pequeños.",
+        "it": "Ordino molto online. Ieri ho rispedito un pacco perché le scarpe erano troppo piccole.",
+        "fr": "Je commande beaucoup en ligne. Hier, j'ai renvoyé un colis parce que les chaussures étaient trop petites.",
+        "pt": "Encomendo muita coisa online. Ontem devolvi uma encomenda porque os sapatos eram pequenos demais."
       }
     },
     {
@@ -4521,6 +6504,13 @@ window.EXERCISE_DB = {
         "it": "**das Passwort** = password. Collocazioni: *ein Passwort **eingeben*** (inserire), *das Passwort **vergessen** / **ändern***. *das Postfach* = casella di posta.",
         "fr": "**das Passwort** = mot de passe. Collocations : *ein Passwort **eingeben*** (saisir), *das Passwort **vergessen** / **ändern***. *das Postfach* = boîte de réception.",
         "pt": "**das Passwort** = palavra-passe / senha. Colocações: *ein Passwort **eingeben*** (introduzir), *das Passwort **vergessen** / **ändern***. *das Postfach* = caixa de correio / caixa de entrada."
+      },
+      "translation": {
+        "en": "You need a secure password for your customer account in the online shop.",
+        "es": "Para tu cuenta de cliente en la tienda online necesitas una contraseña segura.",
+        "it": "Per il tuo account cliente nel negozio online ti serve una password sicura.",
+        "fr": "Pour ton compte client dans la boutique en ligne, il te faut un mot de passe sûr.",
+        "pt": "Para a tua conta de cliente na loja online precisas de uma palavra-passe segura."
       }
     },
     {
@@ -4537,6 +6527,13 @@ window.EXERCISE_DB = {
         "it": "**weniger Plastik benutzen** = usare meno plastica (*Plastik* qui è senza articolo: non è numerabile). *im Alltag* = nella vita di tutti i giorni. Consiglio con **sollten** + infinito alla fine.",
         "fr": "**weniger Plastik benutzen** = utiliser moins de plastique (*Plastik* sans article : indénombrable). *im Alltag* = au quotidien. Conseil avec **sollten** + infinitif à la fin.",
         "pt": "**weniger Plastik benutzen** = usar menos plástico (*Plastik* sem artigo: é incontável). *im Alltag* = no dia a dia. Conselho com **sollten** + infinitivo no fim."
+      },
+      "translation": {
+        "en": "We should use less plastic in everyday life.",
+        "es": "Deberíamos usar menos plástico en el día a día.",
+        "it": "Dovremmo usare meno plastica nella vita quotidiana.",
+        "fr": "Nous devrions utiliser moins de plastique au quotidien.",
+        "pt": "Devíamos usar menos plástico no dia a dia."
       }
     },
     {
@@ -4552,6 +6549,13 @@ window.EXERCISE_DB = {
         "it": "**weil** (o **da**, un po' più formale) introduce una causa e manda il verbo alla fine: *…, weil ich erkältet **bin**.*",
         "fr": "**weil** (ou **da**, un peu plus soutenu) donne une raison et envoie le verbe à la fin : *…, weil ich erkältet **bin**.*",
         "pt": "**weil** (ou **da**, um pouco mais formal) dá uma razão e manda o verbo para o fim: *…, weil ich erkältet **bin**.*"
+      },
+      "translation": {
+        "en": "I'm not going to training today because I have a cold.",
+        "es": "Hoy no voy a entrenar porque estoy resfriado.",
+        "it": "Oggi non vado all'allenamento perché sono raffreddato.",
+        "fr": "Je ne vais pas à l'entraînement aujourd'hui parce que je suis enrhumé.",
+        "pt": "Hoje não vou ao treino porque estou constipado."
       }
     },
     {
@@ -4568,6 +6572,13 @@ window.EXERCISE_DB = {
         "it": "**sobald** = appena: la telefonata arriva subito dopo l'arrivo. *obwohl* (contrasto), *damit* (scopo) e *ob* (se) non hanno senso qui.",
         "fr": "**sobald** = dès que : l'appel vient juste après l'arrivée. *obwohl* (opposition), *damit* (but) et *ob* (si) ne conviennent pas.",
         "pt": "**sobald** = assim que: a chamada vem logo depois da chegada. *obwohl* (contraste), *damit* (finalidade) e *ob* (se) não encaixam."
+      },
+      "translation": {
+        "en": "Please call me as soon as you've arrived in Berlin.",
+        "es": "Llámame en cuanto hayas llegado a Berlín, por favor.",
+        "it": "Chiamami appena sei arrivato a Berlino, per favore.",
+        "fr": "Appelle-moi dès que tu es arrivé à Berlin, s'il te plaît.",
+        "pt": "Liga-me assim que chegares a Berlim, por favor."
       }
     },
     {
@@ -4584,6 +6595,13 @@ window.EXERCISE_DB = {
         "it": "Una domanda sì/no diventa indiretta con **ob**; il verbo va alla fine: *…, ob der Supermarkt heute geöffnet **hat**?* Sempre la virgola prima di *ob*.",
         "fr": "Une question fermée devient indirecte avec **ob** ; le verbe va à la fin : *…, ob der Supermarkt heute geöffnet **hat**?* Toujours une virgule avant *ob*.",
         "pt": "Uma pergunta de sim/não torna-se indireta com **ob**; o verbo vai para o fim: *…, ob der Supermarkt heute geöffnet **hat**?* Sempre vírgula antes de *ob*."
+      },
+      "translation": {
+        "en": "Do you know if the supermarket is open today?",
+        "es": "¿Sabes si el supermercado está abierto hoy?",
+        "it": "Sai se il supermercato oggi è aperto?",
+        "fr": "Tu sais si le supermarché est ouvert aujourd'hui ?",
+        "pt": "Sabes se o supermercado está aberto hoje?"
       }
     },
     {
@@ -4600,6 +6618,13 @@ window.EXERCISE_DB = {
         "it": "Superare l'esame *anche se* ha studiato pochissimo è una sorpresa → **obwohl** (concessiva). *weil* vorrebbe dire che l'ha superato perché ha studiato poco.",
         "fr": "Réussir *bien qu'il* ait à peine étudié est une surprise → **obwohl** (concession). *weil* voudrait dire qu'il a réussi parce qu'il a peu étudié.",
         "pt": "Passar *embora* quase não tenha estudado é uma surpresa → **obwohl** (concessão). *weil* quereria dizer que passou porque estudou pouco."
+      },
+      "translation": {
+        "en": "He passed the exam although he hardly studied.",
+        "es": "Ha aprobado el examen aunque apenas ha estudiado.",
+        "it": "Ha superato l'esame anche se ha studiato pochissimo.",
+        "fr": "Il a réussi l'examen bien qu'il ait à peine étudié.",
+        "pt": "Ele passou no exame embora quase não tenha estudado."
       }
     },
     {
@@ -4615,6 +6640,13 @@ window.EXERCISE_DB = {
         "it": "**damit** = affinché, così che (scopo con un soggetto proprio): *…, damit wir den Zug nicht **verpassen**.* La frase ha il suo soggetto, *wir*.",
         "fr": "**damit** = pour que (but, avec son propre sujet) : *…, damit wir den Zug nicht **verpassen**.* La subordonnée a son propre sujet, *wir*.",
         "pt": "**damit** = para que (finalidade com sujeito próprio): *…, damit wir den Zug nicht **verpassen**.* A oração tem o seu próprio sujeito, *wir*."
+      },
+      "translation": {
+        "en": "We have to hurry so that we don't miss the train.",
+        "es": "Tenemos que darnos prisa para no perder el tren.",
+        "it": "Dobbiamo sbrigarci per non perdere il treno.",
+        "fr": "Nous devons nous dépêcher pour ne pas rater le train.",
+        "pt": "Temos de nos despachar para não perdermos o comboio."
       }
     },
     {
@@ -4634,6 +6666,13 @@ window.EXERCISE_DB = {
         "it": "**seitdem** (= da quando) introduce una secondaria: verbo alla fine (*wohnt*). Se viene prima, la principale comincia con il verbo: *Seitdem …, **fährt** er …*",
         "fr": "**seitdem** (= depuis que) introduit une subordonnée : verbe à la fin (*wohnt*). Si elle vient en premier, la principale commence par le verbe : *Seitdem …, **fährt** er …*",
         "pt": "**seitdem** (= desde que) introduz uma subordinada: verbo no fim (*wohnt*). Se vier primeiro, a principal começa pelo verbo: *Seitdem …, **fährt** er …*"
+      },
+      "translation": {
+        "en": "Since he has lived in Hamburg, he only goes by bike.",
+        "es": "Desde que vive en Hamburgo, solo va en bicicleta.",
+        "it": "Da quando abita ad Amburgo, va solo in bicicletta.",
+        "fr": "Depuis qu'il habite à Hambourg, il ne se déplace plus qu'à vélo.",
+        "pt": "Desde que mora em Hamburgo, ele só anda de bicicleta."
       }
     },
     {
@@ -4649,6 +6688,13 @@ window.EXERCISE_DB = {
         "it": "*in* + dove? → dativo. *das Haus* è neutro: *in einem* (dativo) → l'aggettivo prende **-en**: *in einem **alten** Haus*.",
         "fr": "*in* + où ? → datif. *das Haus* est neutre : *in einem* (datif) → l'adjectif prend **-en** : *in einem **alten** Haus*.",
         "pt": "*in* + onde? → dativo. *das Haus* é neutro: *in einem* (dativo) → o adjetivo leva **-en**: *in einem **alten** Haus*."
+      },
+      "translation": {
+        "en": "We live in an old house.",
+        "es": "Vivimos en una casa antigua.",
+        "it": "Abitiamo in una vecchia casa.",
+        "fr": "Nous habitons dans une vieille maison.",
+        "pt": "Moramos numa casa antiga."
       }
     },
     {
@@ -4664,6 +6710,13 @@ window.EXERCISE_DB = {
         "it": "*die Jacke* è femminile, all'accusativo (oggetto di *tragen*): *eine* + aggettivo + **-e** → *eine **rote** Jacke*. Al femminile nominativo e accusativo coincidono.",
         "fr": "*die Jacke* est féminin, à l'accusatif (COD de *tragen*) : *eine* + adjectif + **-e** → *eine **rote** Jacke*. Au féminin, nominatif et accusatif sont identiques.",
         "pt": "*die Jacke* é feminino, no acusativo (objeto de *tragen*): *eine* + adjetivo + **-e** → *eine **rote** Jacke*. No feminino, nominativo e acusativo são iguais."
+      },
+      "translation": {
+        "en": "She's wearing a red jacket today.",
+        "es": "Hoy lleva una chaqueta roja.",
+        "it": "Oggi indossa una giacca rossa.",
+        "fr": "Aujourd'hui, elle porte une veste rouge.",
+        "pt": "Hoje ela traz um casaco vermelho."
       }
     },
     {
@@ -4679,6 +6732,13 @@ window.EXERCISE_DB = {
         "it": "Genitivo (di chi è il cane?): *meines … Nachbarn*. Dopo un articolo al genitivo l'aggettivo finisce sempre in **-en**: *meines **neuen** Nachbarn*.",
         "fr": "Génitif (le chien de qui ?) : *meines … Nachbarn*. Après un article au génitif, l'adjectif se termine toujours en **-en** : *meines **neuen** Nachbarn*.",
         "pt": "Genitivo (o cão de quem?): *meines … Nachbarn*. Depois de um artigo no genitivo, o adjetivo termina sempre em **-en**: *meines **neuen** Nachbarn*."
+      },
+      "translation": {
+        "en": "That's my new neighbour's dog.",
+        "es": "Ese es el perro de mi nuevo vecino.",
+        "it": "Quello è il cane del mio nuovo vicino.",
+        "fr": "C'est le chien de mon nouveau voisin.",
+        "pt": "É o cão do meu novo vizinho."
       }
     },
     {
@@ -4694,6 +6754,13 @@ window.EXERCISE_DB = {
         "it": "Plurale **senza articolo** → l'aggettivo mostra il caso: nominativo plurale **-e**: *kleine Kinder*. (Con *die* sarebbe *die klein**en** Kinder*.)",
         "fr": "Pluriel **sans article** → l'adjectif marque le cas : nominatif pluriel **-e** : *kleine Kinder*. (Avec *die*, ce serait *die klein**en** Kinder*.)",
         "pt": "Plural **sem artigo** → o adjetivo marca o caso: nominativo plural **-e**: *kleine Kinder*. (Com *die* seria *die klein**en** Kinder*.)"
+      },
+      "translation": {
+        "en": "In this swimming pool small children aren't allowed in the water alone.",
+        "es": "En esta piscina los niños pequeños no pueden meterse solos en el agua.",
+        "it": "In questa piscina i bambini piccoli non possono entrare in acqua da soli.",
+        "fr": "Dans cette piscine, les petits enfants n'ont pas le droit d'aller seuls dans l'eau.",
+        "pt": "Nesta piscina as crianças pequenas não podem ir sozinhas para a água."
       }
     },
     {
@@ -4710,6 +6777,13 @@ window.EXERCISE_DB = {
         "it": "*das Fahrrad* (neutro), accusativo dopo *kaufen*. *ein* non ha desinenza, quindi la mostra l'aggettivo: *ein **neues** Fahrrad*.",
         "fr": "*das Fahrrad* (neutre), accusatif après *kaufen*. *ein* n'a pas de terminaison, c'est donc l'adjectif qui la porte : *ein **neues** Fahrrad*.",
         "pt": "*das Fahrrad* (neutro), acusativo depois de *kaufen*. *ein* não tem terminação, por isso é o adjetivo que a mostra: *ein **neues** Fahrrad*."
+      },
+      "translation": {
+        "en": "I bought myself a new bike.",
+        "es": "Me he comprado una bicicleta nueva.",
+        "it": "Mi sono comprato una bicicletta nuova.",
+        "fr": "Je me suis acheté un nouveau vélo.",
+        "pt": "Comprei uma bicicleta nova."
       }
     },
     {
@@ -4725,6 +6799,13 @@ window.EXERCISE_DB = {
         "it": "Senza articolo (solo *viele*) → desinenza forte plurale. Accusativo plurale (*ich schicke … Grüße*) → **-e**: *viele **herzliche** Grüße*.",
         "fr": "Sans article (seulement *viele*) → terminaison forte du pluriel. Accusatif pluriel (*ich schicke … Grüße*) → **-e** : *viele **herzliche** Grüße*.",
         "pt": "Sem artigo (só *viele*) → terminação forte do plural. Acusativo plural (*ich schicke … Grüße*) → **-e**: *viele **herzliche** Grüße*."
+      },
+      "translation": {
+        "en": "Warmest regards to your family!",
+        "es": "¡Muchos recuerdos a tu familia!",
+        "it": "Tanti cari saluti alla tua famiglia!",
+        "fr": "Toutes mes amitiés à ta famille !",
+        "pt": "Muitos cumprimentos à tua família!"
       }
     },
     {
@@ -4741,6 +6822,13 @@ window.EXERCISE_DB = {
         "it": "*gehen* = movimento (dove? verso dove) → *in* + accusativo: *in das* → **ins** Konzert. *im* (= in dem) risponde a *Wo?* (stato in luogo).",
         "fr": "*gehen* = déplacement (Wohin ?) → *in* + accusatif : *in das* → **ins** Konzert. *im* (= in dem) répond à *Wo ?*",
         "pt": "*gehen* = movimento (para onde?) → *in* + acusativo: *in das* → **ins** Konzert. *im* (= in dem) responde a *onde?*"
+      },
+      "translation": {
+        "en": "We're going to a concert this evening.",
+        "es": "Esta noche vamos a un concierto.",
+        "it": "Stasera andiamo a un concerto.",
+        "fr": "Ce soir, nous allons au concert.",
+        "pt": "Hoje à noite vamos a um concerto."
       }
     },
     {
@@ -4757,6 +6845,13 @@ window.EXERCISE_DB = {
         "it": "Andare **da una persona** → **zu** + dativo: *zu dem* → **zum** Zahnarzt (maschile). *beim* = dal dentista (stato in luogo), *nach* è per città e paesi.",
         "fr": "Aller **chez quelqu'un** → **zu** + datif : *zu dem* → **zum** Zahnarzt (masculin). *beim* = chez le dentiste (Wo ?), *nach* s'emploie pour les villes et les pays.",
         "pt": "Ir **a uma pessoa** → **zu** + dativo: *zu dem* → **zum** Zahnarzt (masculino). *beim* = no dentista (onde?), *nach* é para cidades e países."
+      },
+      "translation": {
+        "en": "I have toothache. I'm going to the dentist tomorrow.",
+        "es": "Me duelen las muelas. Mañana voy al dentista.",
+        "it": "Ho mal di denti. Domani vado dal dentista.",
+        "fr": "J'ai mal aux dents. Demain, je vais chez le dentiste.",
+        "pt": "Doem-me os dentes. Amanhã vou ao dentista."
       }
     },
     {
@@ -4772,6 +6867,13 @@ window.EXERCISE_DB = {
         "it": "Direzione (**dove, moto a luogo?**) verso una zona → *in* + accusativo. *die Berge* è plurale → **in die** Berge.",
         "fr": "Direction (**où, destination ?**) vers une région → *in* + accusatif. *die Berge* est au pluriel → **in die** Berge.",
         "pt": "Direção (**para onde?**) para uma zona → *in* + acusativo. *die Berge* está no plural → **in die** Berge."
+      },
+      "translation": {
+        "en": "We're going to the mountains at the weekend.",
+        "es": "El fin de semana vamos a la montaña.",
+        "it": "Nel fine settimana andiamo in montagna.",
+        "fr": "Ce week-end, nous allons à la montagne.",
+        "pt": "No fim de semana vamos para a montanha."
       }
     },
     {
@@ -4787,6 +6889,13 @@ window.EXERCISE_DB = {
         "it": "Posizione (**dove, stato?**) → *in* + dativo. *der Garten* → *in dem* → contratto **im** Garten.",
         "fr": "Position (**où, lieu ?**) → *in* + datif. *der Garten* → *in dem* → contracté **im** Garten.",
         "pt": "Posição (**onde?**) → *in* + dativo. *der Garten* → *in dem* → contraído **im** Garten."
+      },
+      "translation": {
+        "en": "The children are playing in the garden.",
+        "es": "Los niños juegan en el jardín.",
+        "it": "I bambini giocano in giardino.",
+        "fr": "Les enfants jouent dans le jardin.",
+        "pt": "As crianças brincam no jardim."
       }
     },
     {
@@ -4803,6 +6912,13 @@ window.EXERCISE_DB = {
         "it": "La destinazione è una **persona** → **zu** + dativo: *zu meiner Schwester*. *bei meiner Schwester* vorrebbe dire che sei già lì (Wo?).",
         "fr": "La destination est une **personne** → **zu** + datif : *zu meiner Schwester*. *bei meiner Schwester* voudrait dire que vous y êtes déjà (Wo ?).",
         "pt": "O destino é uma **pessoa** → **zu** + dativo: *zu meiner Schwester*. *bei meiner Schwester* quereria dizer que já estás lá (onde?)."
+      },
+      "translation": {
+        "en": "This afternoon I'm going to my sister's. It's her birthday.",
+        "es": "Esta tarde voy a casa de mi hermana. Es su cumpleaños.",
+        "it": "Oggi pomeriggio vado da mia sorella. È il suo compleanno.",
+        "fr": "Cet après-midi, je vais chez ma sœur. C'est son anniversaire.",
+        "pt": "Hoje à tarde vou a casa da minha irmã. Ela faz anos."
       }
     },
     {
@@ -4818,6 +6934,13 @@ window.EXERCISE_DB = {
         "it": "La maggior parte dei paesi vuole *nach* (*nach Spanien*), ma i paesi **con articolo** vogliono **in** + accusativo: *in **die** Schweiz*, *in die Türkei*, *in die USA*.",
         "fr": "La plupart des pays prennent *nach* (*nach Spanien*), mais les pays **avec article** prennent **in** + accusatif : *in **die** Schweiz*, *in die Türkei*, *in die USA*.",
         "pt": "A maioria dos países leva *nach* (*nach Spanien*), mas os países **com artigo** levam **in** + acusativo: *in **die** Schweiz*, *in die Türkei*, *in die USA*."
+      },
+      "translation": {
+        "en": "In summer we're going to Switzerland by train.",
+        "es": "En verano vamos a Suiza en tren.",
+        "it": "In estate andiamo in Svizzera in treno.",
+        "fr": "Cet été, nous allons en Suisse en train.",
+        "pt": "No verão vamos à Suíça de comboio."
       }
     },
     {
@@ -4833,6 +6956,13 @@ window.EXERCISE_DB = {
         "it": "*schlafen* forma il Perfekt con **haben**: *ich **habe** … geschlafen*. In posizione 2 dopo *Gestern*.",
         "fr": "*schlafen* forme le Perfekt avec **haben** : *ich **habe** … geschlafen*. En position 2 après *Gestern*.",
         "pt": "*schlafen* forma o Perfekt com **haben**: *ich **habe** … geschlafen*. Na posição 2 depois de *Gestern*."
+      },
+      "translation": {
+        "en": "I slept for a long time yesterday.",
+        "es": "Ayer dormí mucho.",
+        "it": "Ieri ho dormito a lungo.",
+        "fr": "Hier, j'ai dormi longtemps.",
+        "pt": "Ontem dormi muito."
       }
     },
     {
@@ -4848,6 +6978,13 @@ window.EXERCISE_DB = {
         "it": "I verbi di movimento da A a B (*fahren, gehen, fliegen*) usano **sein** nel Perfekt: *wir **sind** … gefahren*.",
         "fr": "Les verbes de déplacement d'un point A à un point B (*fahren, gehen, fliegen*) prennent **sein** au Perfekt : *wir **sind** … gefahren*.",
         "pt": "Os verbos de movimento de A para B (*fahren, gehen, fliegen*) usam **sein** no Perfekt: *wir **sind** … gefahren*."
+      },
+      "translation": {
+        "en": "Last summer we went to Italy.",
+        "es": "El verano pasado fuimos a Italia.",
+        "it": "L'estate scorsa siamo andati in Italia.",
+        "fr": "L'été dernier, nous sommes allés en Italie.",
+        "pt": "No verão passado fomos a Itália."
       }
     },
     {
@@ -4864,6 +7001,13 @@ window.EXERCISE_DB = {
         "it": "*sein* si usa di solito al **Präteritum**, anche nel parlato: *du **warst***. *wart* è per *ihr*; *wärst* è Konjunktiv II (saresti).",
         "fr": "*sein* s'emploie normalement au **Präteritum**, même à l'oral : *du **warst***. *wart* est pour *ihr* ; *wärst* est le Konjunktiv II (tu serais).",
         "pt": "*sein* usa-se normalmente no **Präteritum**, também na fala: *du **warst***. *wart* é para *ihr*; *wärst* é Konjunktiv II (serias)."
+      },
+      "translation": {
+        "en": "Where were you yesterday evening? I looked for you everywhere.",
+        "es": "¿Dónde estabas anoche? Te busqué por todas partes.",
+        "it": "Dov'eri ieri sera? Ti ho cercato dappertutto.",
+        "fr": "Où étais-tu hier soir ? Je t'ai cherché partout.",
+        "pt": "Onde estavas ontem à noite? Procurei-te por todo o lado."
       }
     },
     {
@@ -4879,6 +7023,13 @@ window.EXERCISE_DB = {
         "it": "*backen* al Präteritum oggi è di solito **backte** (la forma antica *buk* è corretta ma rara). Il Präteritum è tipico dei racconti scritti.",
         "fr": "Au Präteritum, *backen* donne aujourd'hui surtout **backte** (l'ancienne forme *buk* est correcte mais rare). Le Präteritum est typique du récit écrit.",
         "pt": "*backen* no Präteritum hoje é normalmente **backte** (a forma antiga *buk* está correta mas é rara). O Präteritum é típico das narrativas escritas."
+      },
+      "translation": {
+        "en": "In the past my grandma baked a cake every Sunday.",
+        "es": "Antes mi abuela hacía un pastel todos los domingos.",
+        "it": "Una volta mia nonna faceva una torta ogni domenica.",
+        "fr": "Autrefois, ma grand-mère faisait un gâteau tous les dimanches.",
+        "pt": "Antigamente a minha avó fazia um bolo todos os domingos."
       }
     },
     {
@@ -4899,6 +7050,13 @@ window.EXERCISE_DB = {
         "it": "*umziehen* (traslocare) = cambio di luogo → **sein**. Prefisso separabile + *ge*: *um**ge**zogen*, alla fine. *sind* resta in posizione 2.",
         "fr": "*umziehen* (déménager) = changement de lieu → **sein**. Préfixe séparable + *ge* : *um**ge**zogen*, à la fin. *sind* reste en position 2.",
         "pt": "*umziehen* (mudar de casa) = mudança de lugar → **sein**. Prefixo separável + *ge*: *um**ge**zogen*, no fim. *sind* fica na posição 2."
+      },
+      "translation": {
+        "en": "We moved to Cologne last year.",
+        "es": "El año pasado nos mudamos a Colonia.",
+        "it": "L'anno scorso ci siamo trasferiti a Colonia.",
+        "fr": "Nous avons déménagé à Cologne l'année dernière.",
+        "pt": "No ano passado mudámo-nos para Colónia."
       }
     },
     {
@@ -4914,6 +7072,13 @@ window.EXERCISE_DB = {
         "it": "Konjunktiv II di *dürfen* = **dürfte**: un modo molto cortese di chiedere il permesso. Anche *Darf ich …?* è corretto, ma meno cortese.",
         "fr": "Konjunktiv II de *dürfen* = **dürfte** : une façon très polie de demander la permission. *Darf ich …?* est correct aussi, mais moins poli.",
         "pt": "Konjunktiv II de *dürfen* = **dürfte**: uma forma muito educada de pedir licença. *Darf ich …?* também está certo, mas é menos cortês."
+      },
+      "translation": {
+        "en": "May I open the window, please? It's very warm in here.",
+        "es": "¿Podría abrir la ventana, por favor? Aquí dentro hace mucho calor.",
+        "it": "Potrei aprire la finestra, per favore? Qui dentro fa molto caldo.",
+        "fr": "Pourrais-je ouvrir la fenêtre, s'il vous plaît ? Il fait très chaud ici.",
+        "pt": "Poderia abrir a janela, por favor? Está muito calor aqui dentro."
       }
     },
     {
@@ -4930,6 +7095,13 @@ window.EXERCISE_DB = {
         "it": "Situazione irreale (*non* siamo ancora a casa) → Konjunktiv II di *sein*: **wären**. *waren* è il passato reale; *würden* e *hätten* richiedono un altro verbo.",
         "fr": "Situation irréelle (nous ne sommes *pas* encore à la maison) → Konjunktiv II de *sein* : **wären**. *waren* est le passé réel ; *würden* et *hätten* demandent un autre verbe.",
         "pt": "Situação irreal (ainda *não* estamos em casa) → Konjunktiv II de *sein*: **wären**. *waren* é o passado real; *würden* e *hätten* precisam de outro verbo."
+      },
+      "translation": {
+        "en": "What a pity we took the bus. By car we'd already be home by now.",
+        "es": "Qué pena que hayamos cogido el autobús. En coche ya estaríamos en casa.",
+        "it": "Peccato aver preso l'autobus. In macchina saremmo già a casa.",
+        "fr": "Dommage que nous ayons pris le bus. En voiture, nous serions déjà à la maison.",
+        "pt": "Que pena termos vindo de autocarro. De carro já estaríamos em casa."
       }
     },
     {
@@ -4945,6 +7117,13 @@ window.EXERCISE_DB = {
         "it": "**würde** + infinito per qualcosa che faresti ma non puoi: *Ich **würde** dir gern helfen, aber …* L'infinito *helfen* resta alla fine.",
         "fr": "**würde** + infinitif pour une chose que vous feriez mais ne pouvez pas faire : *Ich **würde** dir gern helfen, aber …* L'infinitif *helfen* reste à la fin.",
         "pt": "**würde** + infinitivo para algo que farias mas não podes: *Ich **würde** dir gern helfen, aber …* O infinitivo *helfen* fica no fim."
+      },
+      "translation": {
+        "en": "I'd really like to help you, but unfortunately I have no time today.",
+        "es": "De verdad que me gustaría ayudarte, pero por desgracia hoy no tengo tiempo.",
+        "it": "Ti aiuterei davvero volentieri, ma purtroppo oggi non ho tempo.",
+        "fr": "J'aimerais vraiment t'aider, mais je n'ai malheureusement pas le temps aujourd'hui.",
+        "pt": "Gostava mesmo de te ajudar, mas infelizmente hoje não tenho tempo."
       }
     },
     {
@@ -4964,6 +7143,13 @@ window.EXERCISE_DB = {
         "it": "Konjunktiv II di *müssen* = **müsste** (alla fine della frase con wenn). La principale usa **würde** + infinito e comincia con il verbo dopo la frase con wenn.",
         "fr": "Konjunktiv II de *müssen* = **müsste** (à la fin de la proposition en wenn). La principale utilise **würde** + infinitif et commence par le verbe après la proposition en wenn.",
         "pt": "Konjunktiv II de *müssen* = **müsste** (no fim da oração com wenn). A principal usa **würde** + infinitivo e começa pelo verbo depois da oração com wenn."
+      },
+      "translation": {
+        "en": "If I didn't have to work, I'd go swimming every day.",
+        "es": "Si no tuviera que trabajar, iría a nadar todos los días.",
+        "it": "Se non dovessi lavorare, andrei a nuotare ogni giorno.",
+        "fr": "Si je ne devais pas travailler, j'irais nager tous les jours.",
+        "pt": "Se não tivesse de trabalhar, ia nadar todos os dias."
       }
     },
     {
@@ -4980,6 +7166,13 @@ window.EXERCISE_DB = {
         "it": "Passato irreale: Konjunktiv II dell'ausiliare + participio. *losfahren* forma il Perfekt con *sein*, quindi: *wenn ich früher losgefahren **wäre***.",
         "fr": "Passé irréel : Konjunktiv II de l'auxiliaire + participe. *losfahren* forme son Perfekt avec *sein*, donc : *wenn ich früher losgefahren **wäre***.",
         "pt": "Passado irreal: Konjunktiv II do auxiliar + particípio. *losfahren* forma o Perfekt com *sein*, por isso: *wenn ich früher losgefahren **wäre***."
+      },
+      "translation": {
+        "en": "If I had left earlier, I wouldn't have missed the train.",
+        "es": "Si hubiera salido antes, no habría perdido el tren.",
+        "it": "Se fossi partito prima, non avrei perso il treno.",
+        "fr": "Si j'étais parti plus tôt, je n'aurais pas raté le train.",
+        "pt": "Se tivesse saído mais cedo, não teria perdido o comboio."
       }
     },
     {
@@ -4995,6 +7188,13 @@ window.EXERCISE_DB = {
         "it": "*die Tasche* è femminile ed è il **soggetto** della relativa (era lì) → nominativo **die**. Il verbo *lag* va alla fine.",
         "fr": "*die Tasche* est féminin et **sujet** de la relative (il était posé là) → nominatif **die**. Le verbe *lag* va à la fin.",
         "pt": "*die Tasche* é feminino e é o **sujeito** da relativa (estava ali) → nominativo **die**. O verbo *lag* vai para o fim."
+      },
+      "translation": {
+        "en": "Where's the bag that was still here on the chair yesterday?",
+        "es": "¿Dónde está el bolso que ayer todavía estaba aquí en la silla?",
+        "it": "Dov'è la borsa che ieri era ancora qui sulla sedia?",
+        "fr": "Où est le sac qui était encore ici sur la chaise hier ?",
+        "pt": "Onde está a mala que ontem ainda estava aqui na cadeira?"
       }
     },
     {
@@ -5010,6 +7210,13 @@ window.EXERCISE_DB = {
         "it": "La preposizione viene prima: *für* + **accusativo**. *die Firma* è femminile → *für **die***. Il verbo *arbeitet* va alla fine.",
         "fr": "La préposition vient en premier : *für* + **accusatif**. *die Firma* est féminin → *für **die***. Le verbe *arbeitet* va à la fin.",
         "pt": "A preposição vem primeiro: *für* + **acusativo**. *die Firma* é feminino → *für **die***. O verbo *arbeitet* vai para o fim."
+      },
+      "translation": {
+        "en": "That's the company my father has worked for for twenty years.",
+        "es": "Esa es la empresa para la que mi padre trabaja desde hace veinte años.",
+        "it": "Quella è l'azienda per cui mio padre lavora da vent'anni.",
+        "fr": "C'est l'entreprise pour laquelle mon père travaille depuis vingt ans.",
+        "pt": "É a empresa para a qual o meu pai trabalha há vinte anos."
       }
     },
     {
@@ -5026,6 +7233,13 @@ window.EXERCISE_DB = {
         "it": "Possesso (*il cui* cane) → pronome relativo al genitivo. *die Nachbarn* è plurale → **deren**. *dessen* è per maschile o neutro.",
         "fr": "Possession (*dont* le chien) → pronom relatif au génitif. *die Nachbarn* est au pluriel → **deren**. *dessen* s'emploie pour le masculin ou le neutre.",
         "pt": "Posse (*cujo* cão) → pronome relativo no genitivo. *die Nachbarn* é plural → **deren**. *dessen* é para masculino ou neutro."
+      },
+      "translation": {
+        "en": "The neighbours whose dog was always so noisy at night have finally moved out.",
+        "es": "Los vecinos cuyo perro hacía siempre tanto ruido por la noche por fin se han mudado.",
+        "it": "I vicini il cui cane di notte era sempre così rumoroso si sono finalmente trasferiti.",
+        "fr": "Les voisins dont le chien était toujours si bruyant la nuit ont enfin déménagé.",
+        "pt": "Os vizinhos cujo cão fazia sempre tanto barulho à noite finalmente mudaram-se."
       }
     },
     {
@@ -5042,6 +7256,13 @@ window.EXERCISE_DB = {
         "it": "Possesso (*la cui* auto) → pronome relativo al genitivo. Con un nome maschile (*mein Freund*) è **dessen**; *deren* è per femminile o plurale.",
         "fr": "Possession (*dont* la voiture) → pronom relatif au génitif. Pour un nom masculin (*mein Freund*), c'est **dessen** ; *deren* s'emploie pour le féminin ou le pluriel.",
         "pt": "Posse (*cujo* carro) → pronome relativo no genitivo. Com um nome masculino (*mein Freund*) é **dessen**; *deren* é para feminino ou plural."
+      },
+      "translation": {
+        "en": "My friend, whose car is in the garage at the moment, is taking the bus this week.",
+        "es": "Mi amigo, que tiene el coche en el taller, va esta semana en autobús.",
+        "it": "Il mio amico, la cui macchina è in officina, questa settimana va in autobus.",
+        "fr": "Mon ami, dont la voiture est au garage, prend le bus cette semaine.",
+        "pt": "O meu amigo, cujo carro está na oficina, esta semana anda de autocarro."
       }
     },
     {
@@ -5058,6 +7279,13 @@ window.EXERCISE_DB = {
         "it": "La relativa segue subito il nome ed è chiusa tra **due virgole**. *das* è accusativo (ho comprato *il telefono*); *habe* va alla fine della relativa, poi la principale continua con *war*.",
         "fr": "La relative suit directement le nom, entre **deux virgules**. *das* est à l'accusatif (j'ai acheté *le portable*) ; *habe* va à la fin de la relative, puis la principale reprend avec *war*.",
         "pt": "A relativa vem logo a seguir ao nome, entre **duas vírgulas**. *das* é acusativo (comprei *o telemóvel*); *habe* vai para o fim da relativa e a principal continua com *war*."
+      },
+      "translation": {
+        "en": "The mobile phone I bought last week was quite expensive.",
+        "es": "El móvil que compré la semana pasada fue bastante caro.",
+        "it": "Il cellulare che ho comprato la settimana scorsa era piuttosto caro.",
+        "fr": "Le portable que j'ai acheté la semaine dernière était assez cher.",
+        "pt": "O telemóvel que comprei na semana passada foi bastante caro."
       }
     },
     {
@@ -5073,6 +7301,13 @@ window.EXERCISE_DB = {
         "it": "*Es ist verboten / erlaubt / wichtig, …* è seguito da **zu** + infinito alla fine: *…, vor der Einfahrt **zu parken**.*",
         "fr": "*Es ist verboten / erlaubt / wichtig, …* est suivi de **zu** + infinitif à la fin : *…, vor der Einfahrt **zu parken**.*",
         "pt": "*Es ist verboten / erlaubt / wichtig, …* é seguido de **zu** + infinitivo no fim: *…, vor der Einfahrt **zu parken**.*"
+      },
+      "translation": {
+        "en": "It is forbidden to park in front of the entrance.",
+        "es": "Está prohibido aparcar delante de la entrada.",
+        "it": "È vietato parcheggiare davanti al passo carraio.",
+        "fr": "Il est interdit de se garer devant l'entrée.",
+        "pt": "É proibido estacionar em frente à entrada."
       }
     },
     {
@@ -5088,6 +7323,13 @@ window.EXERCISE_DB = {
         "it": "*keine Zeit haben* + infinito con **zu**. In un verbo separabile *zu* va tra prefisso e verbo, in una sola parola: **einzukaufen**.",
         "fr": "*keine Zeit haben* + infinitif avec **zu**. Avec un verbe séparable, *zu* se place entre la particule et le verbe, en un seul mot : **einzukaufen**.",
         "pt": "*keine Zeit haben* + infinitivo com **zu**. Num verbo separável, *zu* fica entre o prefixo e o verbo, numa só palavra: **einzukaufen**."
+      },
+      "translation": {
+        "en": "Unfortunately I have no time to go shopping today.",
+        "es": "Por desgracia, hoy no tengo tiempo de ir a comprar.",
+        "it": "Purtroppo oggi non ho tempo di fare la spesa.",
+        "fr": "Je n'ai malheureusement pas le temps de faire les courses aujourd'hui.",
+        "pt": "Infelizmente hoje não tenho tempo para ir às compras."
       }
     },
     {
@@ -5103,6 +7345,13 @@ window.EXERCISE_DB = {
         "it": "*Es macht (mir) Spaß, …* + **zu** + infinito alla fine: *…, mit Freunden **zu kochen**.*",
         "fr": "*Es macht (mir) Spaß, …* + **zu** + infinitif à la fin : *…, mit Freunden **zu kochen**.*",
         "pt": "*Es macht (mir) Spaß, …* + **zu** + infinitivo no fim: *…, mit Freunden **zu kochen**.*"
+      },
+      "translation": {
+        "en": "I really enjoy cooking with friends.",
+        "es": "Me gusta mucho cocinar con amigos.",
+        "it": "Mi diverte molto cucinare con gli amici.",
+        "fr": "J'aime beaucoup cuisiner avec des amis.",
+        "pt": "Gosto muito de cozinhar com amigos."
       }
     },
     {
@@ -5119,6 +7368,13 @@ window.EXERCISE_DB = {
         "it": "*anfangen* (come *aufhören*, *versuchen*, *vergessen*) è seguito da **zu** + infinito: *Es fängt an **zu regnen**.* Solo i modali (e pochi altri verbi come *gehen*, *lassen*) vogliono l'infinito senza *zu*.",
         "fr": "*anfangen* (comme *aufhören*, *versuchen*, *vergessen*) est suivi de **zu** + infinitif : *Es fängt an **zu regnen**.* Seuls les verbes de modalité (et quelques autres comme *gehen*, *lassen*) prennent l'infinitif sans *zu*.",
         "pt": "*anfangen* (como *aufhören*, *versuchen*, *vergessen*) é seguido de **zu** + infinitivo: *Es fängt an **zu regnen**.* Só os modais (e alguns verbos como *gehen*, *lassen*) levam infinitivo sem *zu*."
+      },
+      "translation": {
+        "en": "Look out of the window! It's just starting to rain.",
+        "es": "¡Mira por la ventana! Está empezando a llover.",
+        "it": "Guarda fuori dalla finestra! Sta cominciando a piovere.",
+        "fr": "Regarde par la fenêtre ! Il commence à pleuvoir.",
+        "pt": "Olha pela janela! Está a começar a chover."
       }
     },
     {
@@ -5135,6 +7391,13 @@ window.EXERCISE_DB = {
         "it": "La principale al Perfekt (*habe … beschlossen*) si chiude prima; poi vengono una **virgola** e la frase infinitiva con **zu machen** proprio alla fine.",
         "fr": "La principale au Perfekt (*habe … beschlossen*) se ferme d'abord ; puis viennent une **virgule** et la proposition infinitive avec **zu machen** tout à la fin.",
         "pt": "A principal no Perfekt (*habe … beschlossen*) fecha primeiro; depois vêm uma **vírgula** e a oração infinitiva com **zu machen** mesmo no fim."
+      },
+      "translation": {
+        "en": "I've decided to do a language course in Leipzig in the summer.",
+        "es": "He decidido hacer un curso de idiomas en Leipzig en verano.",
+        "it": "Ho deciso di fare un corso di lingua a Lipsia in estate.",
+        "fr": "J'ai décidé de suivre un cours de langue à Leipzig cet été.",
+        "pt": "Decidi fazer um curso de línguas em Leipzig no verão."
       }
     },
     {
@@ -5150,6 +7413,13 @@ window.EXERCISE_DB = {
         "it": "Passivo presente = *werden* + **participio** alla fine: *Das Sofa wird am Montag **geliefert**.* (*liefern* → *geliefert*)",
         "fr": "Passif présent = *werden* + **participe passé** à la fin : *Das Sofa wird am Montag **geliefert**.* (*liefern* → *geliefert*)",
         "pt": "Passiva no presente = *werden* + **particípio** no fim: *Das Sofa wird am Montag **geliefert**.* (*liefern* → *geliefert*)"
+      },
+      "translation": {
+        "en": "The new sofa will be delivered on Monday.",
+        "es": "El sofá nuevo lo traen el lunes.",
+        "it": "Il nuovo divano viene consegnato lunedì.",
+        "fr": "Le nouveau canapé sera livré lundi.",
+        "pt": "O sofá novo vai ser entregue na segunda-feira."
       }
     },
     {
@@ -5166,6 +7436,13 @@ window.EXERCISE_DB = {
         "it": "Perfekt passivo = *sein* + participio + **worden** (non *geworden*): *Mein Fahrrad ist gestohlen **worden**.* *geworden* si usa solo quando *werden* significa *diventare*.",
         "fr": "Perfekt passif = *sein* + participe + **worden** (pas *geworden*) : *Mein Fahrrad ist gestohlen **worden**.* *geworden* ne s'emploie que lorsque *werden* signifie *devenir*.",
         "pt": "Perfekt passivo = *sein* + particípio + **worden** (não *geworden*): *Mein Fahrrad ist gestohlen **worden**.* *geworden* só se usa quando *werden* significa *tornar-se*."
+      },
+      "translation": {
+        "en": "My bike was stolen in front of the station yesterday.",
+        "es": "Ayer me robaron la bicicleta delante de la estación.",
+        "it": "Ieri mi è stata rubata la bicicletta davanti alla stazione.",
+        "fr": "Mon vélo a été volé hier devant la gare.",
+        "pt": "A minha bicicleta foi roubada ontem em frente à estação."
       }
     },
     {
@@ -5181,6 +7458,13 @@ window.EXERCISE_DB = {
         "it": "Il soggetto è *vier Sprachen* (plurale) → **werden** + participio: *In der Schweiz **werden** vier Sprachen gesprochen.*",
         "fr": "Le sujet est *vier Sprachen* (pluriel) → **werden** + participe : *In der Schweiz **werden** vier Sprachen gesprochen.*",
         "pt": "O sujeito é *vier Sprachen* (plural) → **werden** + particípio: *In der Schweiz **werden** vier Sprachen gesprochen.*"
+      },
+      "translation": {
+        "en": "Four languages are spoken in Switzerland.",
+        "es": "En Suiza se hablan cuatro idiomas.",
+        "it": "In Svizzera si parlano quattro lingue.",
+        "fr": "En Suisse, on parle quatre langues.",
+        "pt": "Na Suíça falam-se quatro línguas."
       }
     },
     {
@@ -5197,6 +7481,13 @@ window.EXERCISE_DB = {
         "it": "*geputzt werden* alla fine è un infinito passivo, quindi in posizione 2 serve un **verbo modale**: *Die Fenster **müssen** … geputzt werden.* *sind / haben / wurden* non si combinano con *geputzt werden*.",
         "fr": "*geputzt werden* à la fin est un infinitif passif : en position 2, il faut donc un **verbe de modalité** : *Die Fenster **müssen** … geputzt werden.* *sind / haben / wurden* ne se combinent pas avec *geputzt werden*.",
         "pt": "*geputzt werden* no fim é um infinitivo passivo, por isso na posição 2 é preciso um **verbo modal**: *Die Fenster **müssen** … geputzt werden.* *sind / haben / wurden* não se combinam com *geputzt werden*."
+      },
+      "translation": {
+        "en": "The windows still have to be cleaned before moving out.",
+        "es": "Las ventanas todavía tienen que limpiarse antes de la mudanza.",
+        "it": "Le finestre devono ancora essere pulite prima del trasloco.",
+        "fr": "Les fenêtres doivent encore être nettoyées avant le départ.",
+        "pt": "As janelas ainda têm de ser limpas antes da saída."
       }
     },
     {
@@ -5216,6 +7507,13 @@ window.EXERCISE_DB = {
         "it": "Modale in posizione 2 (*darf*), **participio + werden** alla fine (*genommen werden*). *nicht dürfen* = non si deve.",
         "fr": "Modal en position 2 (*darf*), **participe + werden** à la fin (*genommen werden*). *nicht dürfen* = ne pas avoir le droit / il ne faut pas.",
         "pt": "Modal na posição 2 (*darf*), **particípio + werden** no fim (*genommen werden*). *nicht dürfen* = não se deve / é proibido."
+      },
+      "translation": {
+        "en": "The medicine must not be taken with alcohol.",
+        "es": "El medicamento no se debe tomar con alcohol.",
+        "it": "Il medicinale non va preso con l'alcol.",
+        "fr": "Le médicament ne doit pas être pris avec de l'alcool.",
+        "pt": "O medicamento não pode ser tomado com álcool."
       }
     },
     {
@@ -5231,6 +7529,13 @@ window.EXERCISE_DB = {
         "it": "**trotz** + genitivo. *der Regen* è maschile → **des** Regens (il nome prende **-s**).",
         "fr": "**trotz** + génitif. *der Regen* est masculin → **des** Regens (le nom prend **-s**).",
         "pt": "**trotz** + genitivo. *der Regen* é masculino → **des** Regens (o nome leva **-s**)."
+      },
+      "translation": {
+        "en": "Despite the rain, we went for a walk.",
+        "es": "A pesar de la lluvia, salimos a pasear.",
+        "it": "Nonostante la pioggia, siamo andati a passeggiare.",
+        "fr": "Malgré la pluie, nous sommes allés nous promener.",
+        "pt": "Apesar da chuva, fomos passear."
       }
     },
     {
@@ -5246,6 +7551,13 @@ window.EXERCISE_DB = {
         "it": "**innerhalb** (= entro) regge il genitivo. *die Woche* è femminile → **einer** Woche.",
         "fr": "**innerhalb** (= dans un délai de) se construit avec le génitif. *die Woche* est féminin → **einer** Woche.",
         "pt": "**innerhalb** (= dentro de) pede genitivo. *die Woche* é feminino → **einer** Woche."
+      },
+      "translation": {
+        "en": "You will receive an answer from us within a week.",
+        "es": "Recibirá una respuesta nuestra en el plazo de una semana.",
+        "it": "Riceverà una nostra risposta entro una settimana.",
+        "fr": "Vous recevrez une réponse de notre part dans un délai d'une semaine.",
+        "pt": "Receberá uma resposta nossa no prazo de uma semana."
       }
     },
     {
@@ -5261,6 +7573,13 @@ window.EXERCISE_DB = {
         "it": "**statt** (= invece di) + genitivo. *das Auto* è neutro → **des** Autos (con **-s**).",
         "fr": "**statt** (= au lieu de) + génitif. *das Auto* est neutre → **des** Autos (avec **-s**).",
         "pt": "**statt** (= em vez de) + genitivo. *das Auto* é neutro → **des** Autos (com **-s**)."
+      },
+      "translation": {
+        "en": "Today I'm taking the bike instead of the car.",
+        "es": "Hoy cojo la bicicleta en vez del coche.",
+        "it": "Oggi prendo la bicicletta invece della macchina.",
+        "fr": "Aujourd'hui, je prends le vélo au lieu de la voiture.",
+        "pt": "Hoje vou de bicicleta em vez de carro."
       }
     },
     {
@@ -5276,6 +7595,13 @@ window.EXERCISE_DB = {
         "it": "Genitivo plurale: il possessivo prende **-er**: *der Garten **unserer** Nachbarn* (= dei nostri vicini). I nomi al plurale non aggiungono *-s*.",
         "fr": "Génitif pluriel : le possessif prend **-er** : *der Garten **unserer** Nachbarn* (= de nos voisins). Les noms au pluriel ne prennent pas de *-s*.",
         "pt": "Genitivo plural: o possessivo leva **-er**: *der Garten **unserer** Nachbarn* (= dos nossos vizinhos). Os nomes no plural não levam *-s*."
+      },
+      "translation": {
+        "en": "Our neighbours' garden is beautiful in summer.",
+        "es": "El jardín de nuestros vecinos es precioso en verano.",
+        "it": "Il giardino dei nostri vicini in estate è bellissimo.",
+        "fr": "Le jardin de nos voisins est magnifique en été.",
+        "pt": "O jardim dos nossos vizinhos é lindíssimo no verão."
       }
     },
     {
@@ -5292,6 +7618,13 @@ window.EXERCISE_DB = {
         "it": "**außerhalb** (= fuori da) regge il genitivo. *die Stadt* è femminile → genitivo **der** Stadt.",
         "fr": "**außerhalb** (= en dehors de) se construit avec le génitif. *die Stadt* est féminin → génitif **der** Stadt.",
         "pt": "**außerhalb** (= fora de) pede genitivo. *die Stadt* é feminino → genitivo **der** Stadt."
+      },
+      "translation": {
+        "en": "There are many lovely cycle paths outside the city.",
+        "es": "Fuera de la ciudad hay muchos carriles bici bonitos.",
+        "it": "Fuori città ci sono molte belle piste ciclabili.",
+        "fr": "En dehors de la ville, il y a beaucoup de belles pistes cyclables.",
+        "pt": "Fora da cidade há muitas ciclovias bonitas."
       }
     },
     {
@@ -5307,6 +7640,13 @@ window.EXERCISE_DB = {
         "it": "**sowohl … als auch** = sia … sia: *sowohl Gitarre **als auch** Klavier*.",
         "fr": "**sowohl … als auch** = aussi bien … que / à la fois … et : *sowohl Gitarre **als auch** Klavier*.",
         "pt": "**sowohl … als auch** = tanto … como: *sowohl Gitarre **als auch** Klavier*."
+      },
+      "translation": {
+        "en": "I play both the guitar and the piano.",
+        "es": "Toco tanto la guitarra como el piano.",
+        "it": "Suono sia la chitarra che il pianoforte.",
+        "fr": "Je joue aussi bien de la guitare que du piano.",
+        "pt": "Toco tanto guitarra como piano."
       }
     },
     {
@@ -5322,6 +7662,13 @@ window.EXERCISE_DB = {
         "it": "**weder … noch** = né … né (due negazioni): *weder kochen **noch** backen*. Non aggiungere *nicht*.",
         "fr": "**weder … noch** = ni … ni (double négation) : *weder kochen **noch** backen*. N'ajoutez pas *nicht*.",
         "pt": "**weder … noch** = nem … nem (dupla negação): *weder kochen **noch** backen*. Não acrescentes *nicht*."
+      },
+      "translation": {
+        "en": "My flatmate can neither cook nor bake.",
+        "es": "Mi compañero de piso no sabe ni cocinar ni hacer repostería.",
+        "it": "Il mio coinquilino non sa né cucinare né fare dolci.",
+        "fr": "Mon colocataire ne sait ni cuisiner ni faire de la pâtisserie.",
+        "pt": "O meu colega de casa não sabe nem cozinhar nem fazer bolos."
       }
     },
     {
@@ -5338,6 +7685,13 @@ window.EXERCISE_DB = {
         "it": "**zwar … aber** = è vero che … ma: si ammette uno svantaggio e poi si dà un aspetto positivo. *weder* va con *noch*, *sowohl* con *als auch*, *entweder* con *oder*.",
         "fr": "**zwar … aber** = certes … mais : on admet un inconvénient puis on donne un point positif. *weder* va avec *noch*, *sowohl* avec *als auch*, *entweder* avec *oder*.",
         "pt": "**zwar … aber** = é verdade que … mas: admite-se uma desvantagem e depois um ponto positivo. *weder* vai com *noch*, *sowohl* com *als auch*, *entweder* com *oder*."
+      },
+      "translation": {
+        "en": "The course is quite expensive, but the teacher is really good.",
+        "es": "El curso es bastante caro, pero la profesora es muy buena.",
+        "it": "Il corso è piuttosto caro, sì, ma l'insegnante è davvero brava.",
+        "fr": "Le cours est certes assez cher, mais la professeure est vraiment bonne.",
+        "pt": "O curso é bastante caro, mas a professora é mesmo boa."
       }
     },
     {
@@ -5354,6 +7708,13 @@ window.EXERCISE_DB = {
         "it": "**je … desto** + comparativo = più … più. La prima parte comincia con **Je** e ha il verbo alla fine (*warte*); dopo *desto* vengono il comparativo e il verbo (*werde*).",
         "fr": "**je … desto** + comparatif = plus … plus. La première partie commence par **Je** et a le verbe à la fin (*warte*) ; après *desto* viennent le comparatif puis le verbe (*werde*).",
         "pt": "**je … desto** + comparativo = quanto mais … mais. A primeira parte começa com **Je** e tem o verbo no fim (*warte*); depois de *desto* vêm o comparativo e o verbo (*werde*)."
+      },
+      "translation": {
+        "en": "The longer I wait for the answer, the more nervous I get.",
+        "es": "Cuanto más tiempo espero la respuesta, más nervioso me pongo.",
+        "it": "Più a lungo aspetto la risposta, più divento nervoso.",
+        "fr": "Plus j'attends la réponse, plus je deviens nerveux.",
+        "pt": "Quanto mais tempo espero pela resposta, mais nervoso fico."
       }
     },
     {
@@ -5370,6 +7731,13 @@ window.EXERCISE_DB = {
         "it": "**nicht nur … sondern auch** = non solo … ma anche. Metti sempre la **virgola** prima di *sondern*.",
         "fr": "**nicht nur … sondern auch** = non seulement … mais aussi. Toujours une **virgule** avant *sondern*.",
         "pt": "**nicht nur … sondern auch** = não só … mas também. Põe sempre **vírgula** antes de *sondern*."
+      },
+      "translation": {
+        "en": "The hotel was not only cheap but also very clean.",
+        "es": "El hotel no solo era barato, sino también muy limpio.",
+        "it": "L'hotel era non solo economico, ma anche molto pulito.",
+        "fr": "L'hôtel était non seulement bon marché, mais aussi très propre.",
+        "pt": "O hotel era não só barato, mas também muito limpo."
       }
     },
     {
@@ -5385,6 +7753,13 @@ window.EXERCISE_DB = {
         "it": "Plusquamperfekt = *hatte / war* + **participio**: *ich hatte meinen Schlüssel **verloren*** (è successo prima di *ich kam nicht in die Wohnung*).",
         "fr": "Plusquamperfekt = *hatte / war* + **participe** : *ich hatte meinen Schlüssel **verloren*** (cela s'est passé avant *ich kam nicht in die Wohnung*).",
         "pt": "Plusquamperfekt = *hatte / war* + **particípio**: *ich hatte meinen Schlüssel **verloren*** (aconteceu antes de *ich kam nicht in die Wohnung*)."
+      },
+      "translation": {
+        "en": "I couldn't get into the flat because I had lost my key.",
+        "es": "No pude entrar en el piso porque había perdido la llave.",
+        "it": "Non sono riuscito a entrare in casa perché avevo perso la chiave.",
+        "fr": "Je n'ai pas pu entrer dans l'appartement parce que j'avais perdu ma clé.",
+        "pt": "Não consegui entrar em casa porque tinha perdido a chave."
       }
     },
     {
@@ -5400,6 +7775,13 @@ window.EXERCISE_DB = {
         "it": "*weglaufen* è un verbo di movimento → Perfekt con *sein*, quindi il Plusquamperfekt usa **war**: *der Dieb **war** schon weggelaufen*.",
         "fr": "*weglaufen* est un verbe de mouvement → Perfekt avec *sein*, le Plusquamperfekt utilise donc **war** : *der Dieb **war** schon weggelaufen*.",
         "pt": "*weglaufen* é um verbo de movimento → Perfekt com *sein*, por isso o Plusquamperfekt usa **war**: *der Dieb **war** schon weggelaufen*."
+      },
+      "translation": {
+        "en": "When the police came, the thief had already run away.",
+        "es": "Cuando llegó la policía, el ladrón ya se había escapado.",
+        "it": "Quando è arrivata la polizia, il ladro era già scappato.",
+        "fr": "Quand la police est arrivée, le voleur s'était déjà enfui.",
+        "pt": "Quando a polícia chegou, o ladrão já tinha fugido."
       }
     },
     {
@@ -5416,6 +7798,13 @@ window.EXERCISE_DB = {
         "it": "La principale è al passato (*war*), quindi l'azione precedente dopo **nachdem** va al Plusquamperfekt: *nachdem sie … **gearbeitet hatte***. *arbeiten* lo forma con *haben*.",
         "fr": "La principale est au passé (*war*) : l'action antérieure après **nachdem** se met donc au Plusquamperfekt : *nachdem sie … **gearbeitet hatte***. *arbeiten* le forme avec *haben*.",
         "pt": "A principal está no passado (*war*), por isso a ação anterior depois de **nachdem** vai para o Plusquamperfekt: *nachdem sie … **gearbeitet hatte***. *arbeiten* forma-o com *haben*."
+      },
+      "translation": {
+        "en": "After she had worked all day, she was very tired.",
+        "es": "Después de haber trabajado todo el día, estaba muy cansada.",
+        "it": "Dopo aver lavorato tutto il giorno, era molto stanca.",
+        "fr": "Après avoir travaillé toute la journée, elle était très fatiguée.",
+        "pt": "Depois de ter trabalhado o dia todo, ela estava muito cansada."
       }
     },
     {
@@ -5432,6 +7821,13 @@ window.EXERCISE_DB = {
         "it": "Imparare il tedesco è successo **prima** di venire in Germania → Plusquamperfekt con *haben*: **hatte** … gelernt. *hätte* è Konjunktiv II (avrei) e cambia il senso.",
         "fr": "Apprendre l'allemand s'est passé **avant** l'arrivée en Allemagne → Plusquamperfekt avec *haben* : **hatte** … gelernt. *hätte* est le Konjunktiv II (j'aurais) et change le sens.",
         "pt": "Aprender alemão aconteceu **antes** de vir para a Alemanha → Plusquamperfekt com *haben*: **hatte** … gelernt. *hätte* é Konjunktiv II (teria) e muda o sentido."
+      },
+      "translation": {
+        "en": "Before I came to Germany, I had already learned German for two years.",
+        "es": "Antes de venir a Alemania, ya había estudiado alemán dos años.",
+        "it": "Prima di venire in Germania avevo già studiato tedesco per due anni.",
+        "fr": "Avant de venir en Allemagne, j'avais déjà appris l'allemand pendant deux ans.",
+        "pt": "Antes de vir para a Alemanha, já tinha aprendido alemão durante dois anos."
       }
     },
     {
@@ -5451,6 +7847,13 @@ window.EXERCISE_DB = {
         "it": "La frase con *nachdem* (Plusquamperfekt) finisce con *hatte*; dopo la virgola la principale comincia con il verbo **rief** (Präteritum di *zurückrufen*) e il prefisso *zurück* va alla fine.",
         "fr": "La proposition en *nachdem* (Plusquamperfekt) se termine par *hatte* ; après la virgule, la principale commence par le verbe **rief** (Präteritum de *zurückrufen*) et la particule *zurück* va à la fin.",
         "pt": "A oração com *nachdem* (Plusquamperfekt) termina em *hatte*; depois da vírgula, a principal começa pelo verbo **rief** (Präteritum de *zurückrufen*) e o prefixo *zurück* vai para o fim."
+      },
+      "translation": {
+        "en": "After he had read the email, he called back immediately.",
+        "es": "Después de leer el correo, devolvió la llamada enseguida.",
+        "it": "Dopo aver letto l'e-mail, richiamò subito.",
+        "fr": "Après avoir lu l'e-mail, il a rappelé tout de suite.",
+        "pt": "Depois de ler o e-mail, ele ligou logo de volta."
       }
     },
     {
@@ -5466,6 +7869,13 @@ window.EXERCISE_DB = {
         "it": "**sich bedanken für** + accusativo: *Ich bedanke mich **für** Ihre Antwort.* (la persona che ringrazi: *bei* + dativo)",
         "fr": "**sich bedanken für** + accusatif : *Ich bedanke mich **für** Ihre Antwort.* (la personne remerciée : *bei* + datif)",
         "pt": "**sich bedanken für** + acusativo: *Ich bedanke mich **für** Ihre Antwort.* (a pessoa a quem agradeces: *bei* + dativo)"
+      },
+      "translation": {
+        "en": "Thank you very much! I appreciate your quick reply.",
+        "es": "¡Muchas gracias! Le agradezco su rápida respuesta.",
+        "it": "Grazie mille! La ringrazio per la Sua rapida risposta.",
+        "fr": "Merci beaucoup ! Je vous remercie de votre réponse rapide.",
+        "pt": "Muito obrigado! Agradeço a sua resposta rápida."
       }
     },
     {
@@ -5481,6 +7891,13 @@ window.EXERCISE_DB = {
         "it": "**warten auf** + accusativo: *Ich warte **auf** eine Antwort.*",
         "fr": "**warten auf** + accusatif : *Ich warte **auf** eine Antwort.*",
         "pt": "**warten auf** + acusativo: *Ich warte **auf** eine Antwort.*"
+      },
+      "translation": {
+        "en": "I've been waiting for an answer from the company for three weeks.",
+        "es": "Llevo tres semanas esperando una respuesta de la empresa.",
+        "it": "Aspetto una risposta dall'azienda già da tre settimane.",
+        "fr": "J'attends une réponse de l'entreprise depuis trois semaines.",
+        "pt": "Estou à espera de uma resposta da empresa há três semanas."
       }
     },
     {
@@ -5497,6 +7914,13 @@ window.EXERCISE_DB = {
         "it": "*Angst haben **vor*** + dativo. Per chiedere di una cosa si usa **wo(r)** + preposizione: **Wovor** hast du Angst?",
         "fr": "*Angst haben **vor*** + datif. Pour poser une question sur une chose, on utilise **wo(r)** + préposition : **Wovor** hast du Angst ?",
         "pt": "*Angst haben **vor*** + dativo. Para perguntar por uma coisa usa-se **wo(r)** + preposição: **Wovor** hast du Angst?"
+      },
+      "translation": {
+        "en": "What are you afraid of? – Of big dogs.",
+        "es": "¿A qué tienes miedo? – A los perros grandes.",
+        "it": "Di che cosa hai paura? – Dei cani grandi.",
+        "fr": "De quoi as-tu peur ? – Des gros chiens.",
+        "pt": "De que é que tens medo? – De cães grandes."
       }
     },
     {
@@ -5512,6 +7936,13 @@ window.EXERCISE_DB = {
         "it": "**jemanden erinnern an** + accusativo = ricordare qualcosa a qualcuno: *Kannst du mich **an** den Termin erinnern?*",
         "fr": "**jemanden erinnern an** + accusatif = rappeler quelque chose à quelqu'un : *Kannst du mich **an** den Termin erinnern?*",
         "pt": "**jemanden erinnern an** + acusativo = lembrar alguém de algo: *Kannst du mich **an** den Termin erinnern?*"
+      },
+      "translation": {
+        "en": "Can you please remind me about the dentist's appointment tomorrow?",
+        "es": "¿Puedes recordarme mañana la cita con el dentista, por favor?",
+        "it": "Domani puoi ricordarmi l'appuntamento dal dentista, per favore?",
+        "fr": "Peux-tu me rappeler demain le rendez-vous chez le dentiste, s'il te plaît ?",
+        "pt": "Podes lembrar-me amanhã da consulta no dentista, por favor?"
       }
     },
     {
@@ -5527,6 +7958,13 @@ window.EXERCISE_DB = {
         "it": "**sich beschweren über** + accusativo (il problema) e *bei* + dativo (la persona): *Er hat sich **bei** dem Kellner **über** das kalte Essen beschwert.*",
         "fr": "**sich beschweren über** + accusatif (le problème) et *bei* + datif (la personne) : *Er hat sich **bei** dem Kellner **über** das kalte Essen beschwert.*",
         "pt": "**sich beschweren über** + acusativo (o problema) e *bei* + dativo (a pessoa): *Er hat sich **bei** dem Kellner **über** das kalte Essen beschwert.*"
+      },
+      "translation": {
+        "en": "The guest complained to the waiter about the cold food.",
+        "es": "El cliente se quejó al camarero de la comida fría.",
+        "it": "Il cliente si è lamentato con il cameriere del cibo freddo.",
+        "fr": "Le client s'est plaint au serveur du repas froid.",
+        "pt": "O cliente queixou-se ao empregado da comida fria."
       }
     },
     {
@@ -5542,6 +7980,13 @@ window.EXERCISE_DB = {
         "it": "**der Müll** (anche *der Abfall*) = la spazzatura. *den Müll runterbringen / rausbringen* = portare giù / fuori la spazzatura.",
         "fr": "**der Müll** (aussi *der Abfall*) = les ordures. *den Müll runterbringen / rausbringen* = descendre / sortir la poubelle.",
         "pt": "**der Müll** (também *der Abfall*) = o lixo. *den Müll runterbringen / rausbringen* = levar o lixo para baixo / para fora."
+      },
+      "translation": {
+        "en": "The bucket in the kitchen is full. Can you take the rubbish down, please?",
+        "es": "El cubo de la cocina está lleno. ¿Puedes bajar la basura, por favor?",
+        "it": "Il secchio in cucina è pieno. Puoi portare giù la spazzatura, per favore?",
+        "fr": "La poubelle de la cuisine est pleine. Tu peux descendre les ordures, s'il te plaît ?",
+        "pt": "O balde da cozinha está cheio. Podes levar o lixo lá para baixo, por favor?"
       }
     },
     {
@@ -5558,6 +8003,13 @@ window.EXERCISE_DB = {
         "it": "**satt** = sazio. *hungrig* = affamato, *durstig* = assetato, *wach* = sveglio.",
         "fr": "**satt** = rassasié. *hungrig* = affamé, *durstig* = assoiffé, *wach* = réveillé.",
         "pt": "**satt** = cheio, satisfeito (depois de comer). *hungrig* = com fome, *durstig* = com sede, *wach* = acordado."
+      },
+      "translation": {
+        "en": "No thanks, I don't want any dessert. I'm full.",
+        "es": "No, gracias, no quiero postre. Ya estoy lleno.",
+        "it": "No grazie, non voglio il dolce. Sono già sazio.",
+        "fr": "Non merci, je ne veux plus de dessert. Je n'ai plus faim.",
+        "pt": "Não, obrigado, já não quero sobremesa. Estou cheio."
       }
     },
     {
@@ -5573,6 +8025,13 @@ window.EXERCISE_DB = {
         "it": "**verpassen** = perdere (un autobus, un treno, un appuntamento). Participio senza *ge-*: **verpasst**.",
         "fr": "**verpassen** = rater (un bus, un train, un rendez-vous). Participe sans *ge-* : **verpasst**.",
         "pt": "**verpassen** = perder (um autocarro, um comboio, uma marcação). Particípio sem *ge-*: **verpasst**."
+      },
+      "translation": {
+        "en": "I was late because I missed the bus.",
+        "es": "He llegado tarde porque he perdido el autobús.",
+        "it": "Sono arrivato in ritardo perché ho perso l'autobus.",
+        "fr": "Je suis arrivé en retard parce que j'ai raté le bus.",
+        "pt": "Cheguei tarde porque perdi o autocarro."
       }
     },
     {
@@ -5588,6 +8047,13 @@ window.EXERCISE_DB = {
         "it": "*den Wecker **stellen*** = puntare la sveglia: *Ich **stelle** mir den Wecker auf 4:45 Uhr.*",
         "fr": "*den Wecker **stellen*** = mettre le réveil : *Ich **stelle** mir den Wecker auf 4:45 Uhr.*",
         "pt": "*den Wecker **stellen*** = pôr o despertador: *Ich **stelle** mir den Wecker auf 4:45 Uhr.*"
+      },
+      "translation": {
+        "en": "I have to get up at five tomorrow. I'll set my alarm for 4:45.",
+        "es": "Mañana tengo que levantarme a las cinco. Me pongo el despertador a las 4:45.",
+        "it": "Domani devo alzarmi alle cinque. Metto la sveglia alle 4:45.",
+        "fr": "Demain, je dois me lever à cinq heures. Je mets mon réveil à 4 h 45.",
+        "pt": "Amanhã tenho de me levantar às cinco. Ponho o despertador para as 4:45."
       }
     },
     {
@@ -5604,6 +8070,13 @@ window.EXERCISE_DB = {
         "it": "**jemandem etwas leihen** = prestare qualcosa a qualcuno (gratis). *mieten* = affittare/noleggiare (pagando), *verdienen* = guadagnare.",
         "fr": "**jemandem etwas leihen** = prêter quelque chose à quelqu'un (gratuitement). *mieten* = louer (en payant), *verdienen* = gagner (de l'argent).",
         "pt": "**jemandem etwas leihen** = emprestar algo a alguém (de graça). *mieten* = alugar (a pagar), *verdienen* = ganhar dinheiro."
+      },
+      "translation": {
+        "en": "My bike is broken. Can you lend me yours for two days?",
+        "es": "Mi bicicleta está rota. ¿Me prestas la tuya dos días?",
+        "it": "La mia bicicletta è rotta. Mi presti la tua per due giorni?",
+        "fr": "Mon vélo est cassé. Tu peux me prêter le tien pour deux jours ?",
+        "pt": "A minha bicicleta está avariada. Emprestas-me a tua por dois dias?"
       }
     },
     {
@@ -5624,6 +8097,13 @@ window.EXERCISE_DB = {
         "it": "**einen Termin absagen** = disdire un appuntamento. Modale *muss* in posizione 2, infinito *absagen* alla fine.",
         "fr": "**einen Termin absagen** = annuler un rendez-vous. Modal *muss* en position 2, infinitif *absagen* à la fin.",
         "pt": "**einen Termin absagen** = desmarcar uma consulta / um compromisso. Modal *muss* na posição 2, infinitivo *absagen* no fim."
+      },
+      "translation": {
+        "en": "Unfortunately I have to cancel the appointment on Monday.",
+        "es": "Por desgracia, tengo que cancelar la cita del lunes.",
+        "it": "Purtroppo devo annullare l'appuntamento di lunedì.",
+        "fr": "Je dois malheureusement annuler le rendez-vous de lundi.",
+        "pt": "Infelizmente tenho de cancelar o compromisso de segunda-feira."
       }
     },
     {
@@ -5640,6 +8120,13 @@ window.EXERCISE_DB = {
         "it": "**die Besprechung** = riunione (di lavoro). *Bewerbung* = candidatura, *Bestellung* = ordine, *Beratung* = consulenza.",
         "fr": "**die Besprechung** = réunion (de travail). *Bewerbung* = candidature, *Bestellung* = commande, *Beratung* = conseil.",
         "pt": "**die Besprechung** = reunião (de trabalho). *Bewerbung* = candidatura, *Bestellung* = encomenda, *Beratung* = aconselhamento."
+      },
+      "translation": {
+        "en": "The meeting with the whole team starts at 2 p.m. today in room 3.",
+        "es": "La reunión con todo el equipo empieza hoy a las 14:00 en la sala 3.",
+        "it": "La riunione con tutto il team comincia oggi alle 14 nella sala 3.",
+        "fr": "La réunion avec toute l'équipe commence aujourd'hui à 14 heures dans la salle 3.",
+        "pt": "A reunião com toda a equipa começa hoje às 14 horas na sala 3."
       }
     },
     {
@@ -5655,6 +8142,13 @@ window.EXERCISE_DB = {
         "it": "**die Schicht** = turno (orario che cambia, p. es. in ospedale o in fabbrica): *Frühschicht*, *Spätschicht*, *Nachtschicht*.",
         "fr": "**die Schicht** = poste / équipe (horaires qui changent, p. ex. à l'hôpital ou à l'usine) : *Frühschicht*, *Spätschicht*, *Nachtschicht*.",
         "pt": "**die Schicht** = turno (horário que muda, p. ex. em hospitais ou fábricas): *Frühschicht*, *Spätschicht*, *Nachtschicht*."
+      },
+      "translation": {
+        "en": "I'm on the early shift this week. My shift already starts at six o'clock.",
+        "es": "Esta semana trabajo temprano. Mi turno empieza ya a las seis.",
+        "it": "Questa settimana lavoro presto. Il mio turno comincia già alle sei.",
+        "fr": "Cette semaine, je travaille tôt. Mon service commence déjà à six heures.",
+        "pt": "Esta semana trabalho cedo. O meu turno começa já às seis horas."
       }
     },
     {
@@ -5671,6 +8165,13 @@ window.EXERCISE_DB = {
         "it": "Solo il capo (**der Chef**) può permetterti di lavorare da casa. *Kunde* = cliente, *Gast* = ospite, *Bewerber* = candidato.",
         "fr": "Seul votre chef (**der Chef**) peut vous permettre de travailler de chez vous. *Kunde* = client, *Gast* = invité, *Bewerber* = candidat.",
         "pt": "Só o teu chefe (**der Chef**) te pode deixar trabalhar a partir de casa. *Kunde* = cliente, *Gast* = convidado, *Bewerber* = candidato."
+      },
+      "translation": {
+        "en": "My boss is very nice. He lets me work from home on Fridays.",
+        "es": "Mi jefe es muy amable. Me permite trabajar desde casa los viernes.",
+        "it": "Il mio capo è molto gentile. Mi permette di lavorare da casa il venerdì.",
+        "fr": "Mon chef est très sympa. Il me permet de travailler à la maison le vendredi.",
+        "pt": "O meu chefe é muito simpático. Deixa-me trabalhar em casa às sextas-feiras."
       }
     },
     {
@@ -5686,6 +8187,13 @@ window.EXERCISE_DB = {
         "it": "*von **Beruf*** = di professione: *Ich bin Krankenpflegerin von Beruf.* Attenzione: niente articolo davanti alla professione.",
         "fr": "*von **Beruf*** = de profession : *Ich bin Krankenpflegerin von Beruf.* Attention : pas d'article devant le métier.",
         "pt": "*von **Beruf*** = de profissão: *Ich bin Krankenpflegerin von Beruf.* Atenção: sem artigo antes da profissão."
+      },
+      "translation": {
+        "en": "What do you do for a living? – I'm a nurse by profession.",
+        "es": "¿A qué te dedicas? – Soy enfermera de profesión.",
+        "it": "Che lavoro fai? – Di professione sono infermiera.",
+        "fr": "Que fais-tu dans la vie ? – Je suis infirmière de profession.",
+        "pt": "O que fazes profissionalmente? – Sou enfermeira de profissão."
       }
     },
     {
@@ -5702,6 +8210,13 @@ window.EXERCISE_DB = {
         "it": "*im Homeoffice arbeiten* = lavorare da casa. *seit* + dativo (*seit zwei Jahr**en***) con il presente per qualcosa che continua ancora.",
         "fr": "*im Homeoffice arbeiten* = télétravailler. *seit* + datif (*seit zwei Jahr**en***) avec le présent pour une chose qui dure encore.",
         "pt": "*im Homeoffice arbeiten* = trabalhar a partir de casa. *seit* + dativo (*seit zwei Jahr**en***) com o presente para algo que ainda continua."
+      },
+      "translation": {
+        "en": "I've been working from home for two years.",
+        "es": "Llevo dos años teletrabajando.",
+        "it": "Lavoro da casa da due anni.",
+        "fr": "Je suis en télétravail depuis deux ans.",
+        "pt": "Estou em teletrabalho há dois anos."
       }
     },
     {
@@ -5717,6 +8232,13 @@ window.EXERCISE_DB = {
         "it": "Affitti in Germania: **kalt** = senza spese, **warm** = con riscaldamento e altre *Nebenkosten*.",
         "fr": "Loyers en Allemagne : **kalt** = sans charges, **warm** = chauffage et autres *Nebenkosten* compris.",
         "pt": "Rendas na Alemanha: **kalt** = sem despesas, **warm** = com aquecimento e outras *Nebenkosten*."
+      },
+      "translation": {
+        "en": "The room in the shared flat costs 420 euros all in, including heating and other charges.",
+        "es": "La habitación en el piso compartido cuesta 420 euros con todo, es decir, calefacción y gastos incluidos.",
+        "it": "La stanza nell'appartamento condiviso costa 420 euro tutto compreso, cioè con riscaldamento e spese.",
+        "fr": "La chambre en colocation coûte 420 euros charges comprises, donc chauffage et charges inclus.",
+        "pt": "O quarto na casa partilhada custa 420 euros com tudo, ou seja, com aquecimento e despesas incluídos."
       }
     },
     {
@@ -5732,6 +8254,13 @@ window.EXERCISE_DB = {
         "it": "**der Mietvertrag** = contratto d'affitto, firmato da inquilino e proprietario.",
         "fr": "**der Mietvertrag** = contrat de location / bail, signé par le locataire et le propriétaire.",
         "pt": "**der Mietvertrag** = contrato de arrendamento, assinado pelo inquilino e pelo senhorio."
+      },
+      "translation": {
+        "en": "Before we move in, we still have to sign the tenancy agreement at the landlord's.",
+        "es": "Antes de entrar en el piso, todavía tenemos que firmar el contrato de alquiler con el casero.",
+        "it": "Prima di entrare in casa dobbiamo ancora firmare il contratto d'affitto dal padrone di casa.",
+        "fr": "Avant d'emménager, nous devons encore signer le bail chez le propriétaire.",
+        "pt": "Antes de nos mudarmos para lá, ainda temos de assinar o contrato de arrendamento com o senhorio."
       }
     },
     {
@@ -5748,6 +8277,13 @@ window.EXERCISE_DB = {
         "it": "Qualcosa che puoi avere al posto di un balcone, *dietro la casa* → **der Garten** (giardino). *Keller* = cantina, *Flur* = corridoio, *Aufzug* = ascensore.",
         "fr": "Quelque chose qu'on peut avoir à la place d'un balcon, *derrière la maison* → **der Garten** (jardin). *Keller* = cave, *Flur* = couloir, *Aufzug* = ascenseur.",
         "pt": "Algo que podes ter em vez de uma varanda, *atrás da casa* → **der Garten** (jardim). *Keller* = cave, *Flur* = corredor, *Aufzug* = elevador."
+      },
+      "translation": {
+        "en": "The flat has no balcony, but there's a small garden behind the house.",
+        "es": "El piso no tiene balcón, pero detrás de la casa hay un pequeño jardín.",
+        "it": "L'appartamento non ha il balcone, ma dietro la casa c'è un piccolo giardino.",
+        "fr": "L'appartement n'a pas de balcon, mais il y a un petit jardin derrière la maison.",
+        "pt": "O apartamento não tem varanda, mas atrás da casa há um pequeno jardim."
       }
     },
     {
@@ -5764,6 +8300,13 @@ window.EXERCISE_DB = {
         "it": "**streichen** = imbiancare / dipingere (pareti). Attenzione alle parole simili: *schreiben* = scrivere, *streiten* = litigare, *stricken* = lavorare a maglia.",
         "fr": "**streichen** = peindre (des murs). Attention aux mots proches : *schreiben* = écrire, *streiten* = se disputer, *stricken* = tricoter.",
         "pt": "**streichen** = pintar (paredes). Cuidado com palavras parecidas: *schreiben* = escrever, *streiten* = discutir, *stricken* = tricotar."
+      },
+      "translation": {
+        "en": "Before we move out, we still have to paint the living room walls white.",
+        "es": "Antes de dejar el piso, todavía tenemos que pintar de blanco las paredes del salón.",
+        "it": "Prima di lasciare la casa dobbiamo ancora dipingere di bianco le pareti del soggiorno.",
+        "fr": "Avant de déménager, nous devons encore peindre en blanc les murs du salon.",
+        "pt": "Antes de sairmos da casa, ainda temos de pintar de branco as paredes da sala."
       }
     },
     {
@@ -5779,6 +8322,13 @@ window.EXERCISE_DB = {
         "it": "**möbliert** = ammobiliato. Qui serve la desinenza: *ein möbliert**es** Zimmer* (neutro, accusativo dopo *ein*).",
         "fr": "**möbliert** = meublé. Il faut ici une terminaison : *ein möbliert**es** Zimmer* (neutre, accusatif après *ein*).",
         "pt": "**möbliert** = mobilado. Aqui precisa de terminação: *ein möbliert**es** Zimmer* (neutro, acusativo depois de *ein*)."
+      },
+      "translation": {
+        "en": "I don't have any furniture yet, so I'm looking for a furnished room.",
+        "es": "Todavía no tengo muebles, por eso busco una habitación amueblada.",
+        "it": "Non ho ancora mobili, perciò cerco una stanza ammobiliata.",
+        "fr": "Je n'ai pas encore de meubles, je cherche donc une chambre meublée.",
+        "pt": "Ainda não tenho móveis, por isso procuro um quarto mobilado."
       }
     },
     {
@@ -5794,6 +8344,13 @@ window.EXERCISE_DB = {
         "it": "Parte del corpo + **-schmerzen** (plurale): *Bauchschmerzen*, *Kopfschmerzen*, *Zahnschmerzen*. *Mein Bauch tut weh* vuol dire la stessa cosa.",
         "fr": "Partie du corps + **-schmerzen** (pluriel) : *Bauchschmerzen*, *Kopfschmerzen*, *Zahnschmerzen*. *Mein Bauch tut weh* veut dire la même chose.",
         "pt": "Parte do corpo + **-schmerzen** (plural): *Bauchschmerzen*, *Kopfschmerzen*, *Zahnschmerzen*. *Mein Bauch tut weh* quer dizer o mesmo."
+      },
+      "translation": {
+        "en": "I feel sick and my stomach hurts. I have bad stomach ache.",
+        "es": "Me encuentro mal y me duele la tripa. Tengo un dolor de barriga muy fuerte.",
+        "it": "Ho la nausea e mi fa male la pancia. Ho un forte mal di pancia.",
+        "fr": "J'ai la nausée et mal au ventre. J'ai de forts maux de ventre.",
+        "pt": "Estou enjoado e dói-me a barriga. Tenho dores de barriga fortes."
       }
     },
     {
@@ -5810,6 +8367,13 @@ window.EXERCISE_DB = {
         "it": "**der Facharzt** = medico specialista. Il *Hausarzt* (medico di base) ti manda da lui.",
         "fr": "**der Facharzt** = médecin spécialiste. Votre *Hausarzt* (généraliste) vous y envoie.",
         "pt": "**der Facharzt** = médico especialista. O teu *Hausarzt* (médico de família) envia-te para lá."
+      },
+      "translation": {
+        "en": "My GP referred me to a specialist because of my back problems.",
+        "es": "Mi médica de cabecera me ha enviado a un especialista por mis problemas de espalda.",
+        "it": "Il mio medico di base mi ha mandato da uno specialista per i miei problemi alla schiena.",
+        "fr": "Mon médecin traitant m'a envoyé chez un spécialiste à cause de mes problèmes de dos.",
+        "pt": "A minha médica de família mandou-me a um especialista por causa dos meus problemas de costas."
       }
     },
     {
@@ -5825,6 +8389,13 @@ window.EXERCISE_DB = {
         "it": "**allergisch gegen** + accusativo = allergico a: *Ich bin allergisch gegen Katzen.* (*die Allergie* = allergia)",
         "fr": "**allergisch gegen** + accusatif = allergique à : *Ich bin allergisch gegen Katzen.* (*die Allergie* = allergie)",
         "pt": "**allergisch gegen** + acusativo = alérgico a: *Ich bin allergisch gegen Katzen.* (*die Allergie* = alergia)"
+      },
+      "translation": {
+        "en": "I'm allergic to cats. When there's a cat in the room, my eyes go red.",
+        "es": "Soy alérgico a los gatos. Cuando hay un gato en la habitación, se me ponen los ojos rojos.",
+        "it": "Sono allergico ai gatti. Quando c'è un gatto nella stanza, mi vengono gli occhi rossi.",
+        "fr": "Je suis allergique aux chats. Quand il y a un chat dans la pièce, j'ai les yeux rouges.",
+        "pt": "Sou alérgico a gatos. Quando há um gato na sala, fico com os olhos vermelhos."
       }
     },
     {
@@ -5840,6 +8411,13 @@ window.EXERCISE_DB = {
         "it": "**sich erholen** = riprendersi, recuperare le forze: *um dich zu **erholen***. (*die Erholung* = riposo)",
         "fr": "**sich erholen** = se rétablir, récupérer : *um dich zu **erholen***. (*die Erholung* = repos)",
         "pt": "**sich erholen** = recuperar: *um dich zu **erholen***. (*die Erholung* = descanso, recuperação)"
+      },
+      "translation": {
+        "en": "After the flu you need a few quiet days to recover properly.",
+        "es": "Después de la gripe necesitas unos días tranquilos para recuperarte bien.",
+        "it": "Dopo l'influenza hai bisogno di qualche giorno tranquillo per riprenderti bene.",
+        "fr": "Après la grippe, tu as besoin de quelques jours de calme pour bien te remettre.",
+        "pt": "Depois da gripe precisas de uns dias calmos para recuperares bem."
       }
     },
     {
@@ -5856,6 +8434,13 @@ window.EXERCISE_DB = {
         "it": "Prima la parola interrogativa (*Seit wann*), poi il verbo (*haben*), poi il soggetto (*Sie*). Domanda tipica dal medico.",
         "fr": "D'abord le mot interrogatif (*Seit wann*), puis le verbe (*haben*), puis le sujet (*Sie*). Question typique chez le médecin.",
         "pt": "Primeiro a palavra interrogativa (*Seit wann*), depois o verbo (*haben*), depois o sujeito (*Sie*). Pergunta típica no médico."
+      },
+      "translation": {
+        "en": "How long have you had this pain?",
+        "es": "¿Desde cuándo tiene estos dolores?",
+        "it": "Da quando ha questi dolori?",
+        "fr": "Depuis quand avez-vous ces douleurs ?",
+        "pt": "Desde quando tem estas dores?"
       }
     },
     {
@@ -5872,6 +8457,13 @@ window.EXERCISE_DB = {
         "it": "**der Reisepass** = passaporto. *gültig* = valido. *Fahrplan* = orario, *Stadtplan* = pianta della città.",
         "fr": "**der Reisepass** = passeport. *gültig* = valide. *Fahrplan* = horaires, *Stadtplan* = plan de ville.",
         "pt": "**der Reisepass** = passaporte. *gültig* = válido. *Fahrplan* = horário, *Stadtplan* = mapa da cidade."
+      },
+      "translation": {
+        "en": "I need a valid passport for the trip to Canada.",
+        "es": "Para el viaje a Canadá necesito un pasaporte en vigor.",
+        "it": "Per il viaggio in Canada mi serve un passaporto valido.",
+        "fr": "Pour le voyage au Canada, il me faut un passeport en cours de validité.",
+        "pt": "Para a viagem ao Canadá preciso de um passaporte válido."
       }
     },
     {
@@ -5887,6 +8479,13 @@ window.EXERCISE_DB = {
         "it": "**der Blick auf** + accusativo = vista su: *einen tollen Blick auf das Meer*. (*die Aussicht* è un sinonimo.)",
         "fr": "**der Blick auf** + accusatif = vue sur : *einen tollen Blick auf das Meer*. (*die Aussicht* est un synonyme.)",
         "pt": "**der Blick auf** + acusativo = vista para: *einen tollen Blick auf das Meer*. (*die Aussicht* é sinónimo.)"
+      },
+      "translation": {
+        "en": "Our hotel room was small, but we had a great view of the sea.",
+        "es": "Nuestra habitación de hotel era pequeña, pero teníamos unas vistas estupendas al mar.",
+        "it": "La nostra camera d'albergo era piccola, ma avevamo una splendida vista sul mare.",
+        "fr": "Notre chambre d'hôtel était petite, mais nous avions une superbe vue sur la mer.",
+        "pt": "O nosso quarto de hotel era pequeno, mas tínhamos uma vista fantástica para o mar."
       }
     },
     {
@@ -5903,6 +8502,13 @@ window.EXERCISE_DB = {
         "it": "**mieten** = noleggiare (paghi per usarlo). *vermieten* = dare in affitto (sei il proprietario). *verkaufen* = vendere.",
         "fr": "**mieten** = louer (on paie pour l'utiliser). *vermieten* = donner en location (on est propriétaire). *verkaufen* = vendre.",
         "pt": "**mieten** = alugar (pagas para usar). *vermieten* = arrendar a outros (és o dono). *verkaufen* = vender."
+      },
+      "translation": {
+        "en": "We rented a small car for our trip through Portugal.",
+        "es": "Para nuestro viaje por Portugal alquilamos un coche pequeño.",
+        "it": "Per il nostro viaggio in Portogallo abbiamo noleggiato una piccola auto.",
+        "fr": "Pour notre voyage au Portugal, nous avons loué une petite voiture.",
+        "pt": "Para a nossa viagem por Portugal alugámos um carro pequeno."
       }
     },
     {
@@ -5918,6 +8524,13 @@ window.EXERCISE_DB = {
         "it": "**der Ausflug** = gita: *einen Ausflug machen*. Un *Reise* (viaggio) o un *Urlaub* (vacanza) dura di più.",
         "fr": "**der Ausflug** = excursion, sortie : *einen Ausflug machen*. Une *Reise* (voyage) ou des *Urlaub* (vacances) durent plus longtemps.",
         "pt": "**der Ausflug** = passeio, excursão: *einen Ausflug machen*. Uma *Reise* (viagem) ou *Urlaub* (férias) dura mais tempo."
+      },
+      "translation": {
+        "en": "On Sunday we're going on a trip to the lake: we go in the morning and come back in the evening.",
+        "es": "El domingo hacemos una excursión al lago: vamos por la mañana y volvemos por la noche.",
+        "it": "Domenica facciamo una gita al lago: andiamo la mattina e torniamo la sera.",
+        "fr": "Dimanche, nous faisons une excursion au lac : nous partons le matin et rentrons le soir.",
+        "pt": "No domingo fazemos um passeio ao lago: vamos de manhã e voltamos à noite."
       }
     },
     {
@@ -5934,6 +8547,13 @@ window.EXERCISE_DB = {
         "it": "**übernachten** = pernottare. *die Pension* = pensione piccola e semplice. *in* + dativo (Wo?) → *in einer kleinen Pension*.",
         "fr": "**übernachten** = passer la nuit. *die Pension* = petite pension simple. *in* + datif (Wo ?) → *in einer kleinen Pension*.",
         "pt": "**übernachten** = pernoitar. *die Pension* = pensão pequena e simples. *in* + dativo (onde?) → *in einer kleinen Pension*."
+      },
+      "translation": {
+        "en": "We're staying the night in a small guest house by the lake.",
+        "es": "Pasamos la noche en una pequeña pensión junto al lago.",
+        "it": "Pernottiamo in una piccola pensione sul lago.",
+        "fr": "Nous passons la nuit dans une petite pension au bord du lac.",
+        "pt": "Passamos a noite numa pequena pensão junto ao lago."
       }
     },
     {
@@ -5950,6 +8570,13 @@ window.EXERCISE_DB = {
         "it": "**der Glascontainer** = campana del vetro: lì si riciclano le bottiglie vuote (spesso per colore).",
         "fr": "**der Glascontainer** = conteneur à verre : on y recycle les bouteilles vides (souvent par couleur).",
         "pt": "**der Glascontainer** = vidrão: aí reciclam-se as garrafas vazias (muitas vezes por cor)."
+      },
+      "translation": {
+        "en": "I always take empty wine bottles to the bottle bank on the corner.",
+        "es": "Las botellas de vino vacías siempre las llevo al contenedor de vidrio de la esquina.",
+        "it": "Porto sempre le bottiglie di vino vuote alla campana del vetro all'angolo.",
+        "fr": "J'apporte toujours les bouteilles de vin vides au conteneur à verre du coin.",
+        "pt": "Levo sempre as garrafas de vinho vazias ao vidrão da esquina."
       }
     },
     {
@@ -5965,6 +8592,13 @@ window.EXERCISE_DB = {
         "it": "**der Strom** = corrente elettrica. *Strom sparen* = risparmiare elettricità; *Es gibt keinen Strom* = manca la corrente.",
         "fr": "**der Strom** = électricité, courant. *Strom sparen* = économiser l'électricité ; *Es gibt keinen Strom* = il y a une coupure de courant.",
         "pt": "**der Strom** = eletricidade, luz. *Strom sparen* = poupar eletricidade; *Es gibt keinen Strom* = não há luz."
+      },
+      "translation": {
+        "en": "Yesterday there was no electricity for two hours: no light, no fridge, no Wi-Fi.",
+        "es": "Ayer no hubo electricidad durante dos horas: ni luz, ni frigorífico, ni wifi.",
+        "it": "Ieri è mancata la corrente per due ore: niente luce, niente frigorifero, niente Wi-Fi.",
+        "fr": "Hier, il n'y a pas eu d'électricité pendant deux heures : pas de lumière, pas de frigo, pas de wifi.",
+        "pt": "Ontem não houve eletricidade durante duas horas: nem luz, nem frigorífico, nem Wi-Fi."
       }
     },
     {
@@ -5981,6 +8615,13 @@ window.EXERCISE_DB = {
         "it": "**die App** = app (del telefono). *Taste* = tasto, *Steckdose* = presa di corrente, *Batterie* = batteria / pila.",
         "fr": "**die App** = application (du téléphone). *Taste* = touche, *Steckdose* = prise électrique, *Batterie* = pile / batterie.",
         "pt": "**die App** = aplicação (do telemóvel). *Taste* = tecla, *Steckdose* = tomada, *Batterie* = pilha / bateria."
+      },
+      "translation": {
+        "en": "I usually read the news in an app on my phone.",
+        "es": "Las noticias las leo casi siempre en una aplicación del móvil.",
+        "it": "Leggo le notizie di solito in un'app sul cellulare.",
+        "fr": "Je lis généralement les nouvelles dans une application sur mon portable.",
+        "pt": "Leio as notícias quase sempre numa aplicação no telemóvel."
       }
     },
     {
@@ -5996,6 +8637,13 @@ window.EXERCISE_DB = {
         "it": "**kaputtgehen** = rompersi, guastarsi. Forma il Perfekt con *sein*: *Mein Laptop ist **kaputtgegangen**.*",
         "fr": "**kaputtgehen** = tomber en panne, se casser. Il forme le Perfekt avec *sein* : *Mein Laptop ist **kaputtgegangen**.*",
         "pt": "**kaputtgehen** = avariar, estragar-se. Forma o Perfekt com *sein*: *Mein Laptop ist **kaputtgegangen**.*"
+      },
+      "translation": {
+        "en": "My laptop broke yesterday. Now I have to get it repaired.",
+        "es": "Ayer se me estropeó el portátil. Ahora tengo que llevarlo a reparar.",
+        "it": "Ieri si è rotto il mio portatile. Adesso devo farlo riparare.",
+        "fr": "Mon ordinateur portable est tombé en panne hier. Maintenant, je dois le faire réparer.",
+        "pt": "O meu portátil avariou-se ontem. Agora tenho de o mandar reparar."
       }
     },
     {
@@ -6016,6 +8664,13 @@ window.EXERCISE_DB = {
         "it": "**sich etwas anschauen** (separabile): *schaue* in posizione 2, il prefisso **an** proprio alla fine. *die Nachrichten* = il telegiornale / le notizie.",
         "fr": "**sich etwas anschauen** (séparable) : *schaue* en position 2, la particule **an** tout à la fin. *die Nachrichten* = les informations.",
         "pt": "**sich etwas anschauen** (separável): *schaue* na posição 2, o prefixo **an** mesmo no fim. *die Nachrichten* = as notícias."
+      },
+      "translation": {
+        "en": "I usually watch the news in the evening.",
+        "es": "Normalmente veo las noticias por la noche.",
+        "it": "Di solito guardo il telegiornale la sera.",
+        "fr": "Je regarde généralement les informations le soir.",
+        "pt": "Vejo as notícias quase sempre à noite."
       }
     },
     {
@@ -6031,6 +8686,13 @@ window.EXERCISE_DB = {
         "it": "**wenn** (o **sobald** = appena) per un momento futuro; il verbo va alla fine: *…, wenn ich zu Hause **bin**.*",
         "fr": "**wenn** (ou **sobald** = dès que) pour un moment futur ; le verbe va à la fin : *…, wenn ich zu Hause **bin**.*",
         "pt": "**wenn** (ou **sobald** = assim que) para um momento futuro; o verbo vai para o fim: *…, wenn ich zu Hause **bin**.*"
+      },
+      "translation": {
+        "en": "I'll call you when I'm home.",
+        "es": "Te llamo cuando esté en casa.",
+        "it": "Ti chiamo quando sono a casa.",
+        "fr": "Je t'appelle quand je serai à la maison.",
+        "pt": "Ligo-te quando estiver em casa."
       }
     },
     {
@@ -6047,6 +8709,13 @@ window.EXERCISE_DB = {
         "it": "*sich fragen* introduce una domanda sì/no → **ob** (= se). *dass* afferma un fatto, quindi non va dopo *ich frage mich*.",
         "fr": "*sich fragen* introduit une question fermée → **ob** (= si). *dass* affirme un fait : il ne convient pas après *ich frage mich*.",
         "pt": "*sich fragen* introduz uma pergunta de sim/não → **ob** (= se). *dass* afirma um facto, por isso não encaixa depois de *ich frage mich*."
+      },
+      "translation": {
+        "en": "I wonder whether I made the right decision.",
+        "es": "Me pregunto si he tomado la decisión correcta.",
+        "it": "Mi chiedo se ho preso la decisione giusta.",
+        "fr": "Je me demande si j'ai pris la bonne décision.",
+        "pt": "Pergunto-me se tomei a decisão certa."
       }
     },
     {
@@ -6062,6 +8731,13 @@ window.EXERCISE_DB = {
         "it": "Un unico evento nel passato → **Als** (non *wenn*). Verbo alla fine: *Als ich … nach Hause **kam**, **war** …*",
         "fr": "Un seul événement dans le passé → **Als** (pas *wenn*). Verbe à la fin : *Als ich … nach Hause **kam**, **war** …*",
         "pt": "Um único acontecimento no passado → **Als** (não *wenn*). Verbo no fim: *Als ich … nach Hause **kam**, **war** …*"
+      },
+      "translation": {
+        "en": "When I got home yesterday evening, nobody was awake any more.",
+        "es": "Cuando llegué a casa anoche, ya no había nadie despierto.",
+        "it": "Quando sono tornato a casa ieri sera, nessuno era più sveglio.",
+        "fr": "Quand je suis rentré hier soir, plus personne n'était réveillé.",
+        "pt": "Quando cheguei a casa ontem à noite, já não estava ninguém acordado."
       }
     },
     {
@@ -6077,6 +8753,13 @@ window.EXERCISE_DB = {
         "it": "**sodass** (anche *so dass*) = cosicché: introduce una **conseguenza** e manda il verbo alla fine (*sind*).",
         "fr": "**sodass** (aussi *so dass*) = si bien que : introduit une **conséquence** et envoie le verbe à la fin (*sind*).",
         "pt": "**sodass** (também *so dass*) = de modo que: introduz uma **consequência** e manda o verbo para o fim (*sind*)."
+      },
+      "translation": {
+        "en": "It snowed heavily all night, so the schools are closed today.",
+        "es": "Ha nevado mucho toda la noche, así que hoy los colegios están cerrados.",
+        "it": "Ha nevicato forte tutta la notte, quindi oggi le scuole sono chiuse.",
+        "fr": "Il a beaucoup neigé toute la nuit, si bien que les écoles sont fermées aujourd'hui.",
+        "pt": "Nevou muito a noite toda, de modo que hoje as escolas estão fechadas."
       }
     },
     {
@@ -6096,6 +8779,13 @@ window.EXERCISE_DB = {
         "it": "**falls** (= nel caso in cui / se) funziona come *wenn*: verbo alla fine (*brauchst*). Dopo, la principale comincia con il verbo (*kannst*).",
         "fr": "**falls** (= au cas où / si) fonctionne comme *wenn* : verbe à la fin (*brauchst*). Ensuite, la principale commence par le verbe (*kannst*).",
         "pt": "**falls** (= caso / se) funciona como *wenn*: verbo no fim (*brauchst*). Depois, a principal começa pelo verbo (*kannst*)."
+      },
+      "translation": {
+        "en": "If you need help, you can call me at any time.",
+        "es": "Si necesitas ayuda, puedes llamarme en cualquier momento.",
+        "it": "Se hai bisogno di aiuto, puoi chiamarmi in qualsiasi momento.",
+        "fr": "Si tu as besoin d'aide, tu peux m'appeler à tout moment.",
+        "pt": "Se precisares de ajuda, podes ligar-me a qualquer hora."
       }
     },
     {
@@ -6112,6 +8802,13 @@ window.EXERCISE_DB = {
         "it": "Nella domanda indiretta la parola interrogativa (*wann*) funziona come una congiunzione: virgola prima e verbo alla fine. Il verbo separabile resta unito: *anfängt*.",
         "fr": "Dans une question indirecte, le mot interrogatif (*wann*) fonctionne comme une conjonction : virgule avant et verbe à la fin. Le verbe séparable reste soudé : *anfängt*.",
         "pt": "Na pergunta indireta, a palavra interrogativa (*wann*) funciona como conjunção: vírgula antes e verbo no fim. O verbo separável fica junto: *anfängt*."
+      },
+      "translation": {
+        "en": "Can you tell me when the course starts?",
+        "es": "¿Puedes decirme cuándo empieza el curso?",
+        "it": "Puoi dirmi quando comincia il corso?",
+        "fr": "Peux-tu me dire quand commence le cours ?",
+        "pt": "Podes dizer-me quando começa o curso?"
       }
     },
     {
@@ -6127,6 +8824,13 @@ window.EXERCISE_DB = {
         "it": "*der Kaffee*, accusativo dopo *einen* → **-en**: *einen **großen** Kaffee*.",
         "fr": "*der Kaffee*, accusatif après *einen* → **-en** : *einen **großen** Kaffee*.",
         "pt": "*der Kaffee*, acusativo depois de *einen* → **-en**: *einen **großen** Kaffee*."
+      },
+      "translation": {
+        "en": "I'd like a large coffee with milk.",
+        "es": "Quisiera un café grande con leche.",
+        "it": "Vorrei un caffè grande con latte.",
+        "fr": "Je voudrais un grand café au lait.",
+        "pt": "Queria um café grande com leite."
       }
     },
     {
@@ -6142,6 +8846,13 @@ window.EXERCISE_DB = {
         "it": "*es gibt* + accusativo; *das Café* è neutro e *ein* non ha desinenza, quindi la mostra l'aggettivo: *ein **gemütliches** Café*.",
         "fr": "*es gibt* + accusatif ; *das Café* est neutre et *ein* n'a pas de terminaison, c'est donc l'adjectif qui la porte : *ein **gemütliches** Café*.",
         "pt": "*es gibt* + acusativo; *das Café* é neutro e *ein* não tem terminação, por isso é o adjetivo que a mostra: *ein **gemütliches** Café*."
+      },
+      "translation": {
+        "en": "There's a cosy café next to the station.",
+        "es": "Al lado de la estación hay una cafetería acogedora.",
+        "it": "Accanto alla stazione c'è un bar accogliente.",
+        "fr": "À côté de la gare, il y a un café chaleureux.",
+        "pt": "Ao lado da estação há um café acolhedor."
       }
     },
     {
@@ -6158,6 +8869,13 @@ window.EXERCISE_DB = {
         "it": "Plurale, accusativo, **senza articolo** → l'aggettivo prende **-e**: *elegante Schuhe*.",
         "fr": "Pluriel, accusatif, **sans article** → l'adjectif prend **-e** : *elegante Schuhe*.",
         "pt": "Plural, acusativo, **sem artigo** → o adjetivo leva **-e**: *elegante Schuhe*."
+      },
+      "translation": {
+        "en": "I'm still looking for elegant shoes for the wedding.",
+        "es": "Para la boda todavía busco unos zapatos elegantes.",
+        "it": "Per il matrimonio cerco ancora delle scarpe eleganti.",
+        "fr": "Pour le mariage, je cherche encore des chaussures élégantes.",
+        "pt": "Para o casamento ainda procuro uns sapatos elegantes."
       }
     },
     {
@@ -6173,6 +8891,13 @@ window.EXERCISE_DB = {
         "it": "La chiusura tipica di una lettera: *mit* + dativo plurale, senza articolo → **-en**: *Mit **freundlichen** Grüßen*.",
         "fr": "La formule finale habituelle d'une lettre : *mit* + datif pluriel, sans article → **-en** : *Mit **freundlichen** Grüßen*.",
         "pt": "A despedida habitual de uma carta: *mit* + dativo plural, sem artigo → **-en**: *Mit **freundlichen** Grüßen*."
+      },
+      "translation": {
+        "en": "Kind regards, Anna Müller",
+        "es": "Un cordial saludo, Anna Müller",
+        "it": "Cordiali saluti, Anna Müller",
+        "fr": "Cordialement, Anna Müller",
+        "pt": "Com os melhores cumprimentos, Anna Müller"
       }
     },
     {
@@ -6188,6 +8913,13 @@ window.EXERCISE_DB = {
         "it": "Dopo l'articolo determinativo al nominativo singolare l'aggettivo prende **-e**: *die **letzte** Woche*.",
         "fr": "Après l'article défini au nominatif singulier, l'adjectif prend **-e** : *die **letzte** Woche*.",
         "pt": "Depois do artigo definido no nominativo singular, o adjetivo leva **-e**: *die **letzte** Woche*."
+      },
+      "translation": {
+        "en": "Last week was very tiring.",
+        "es": "La última semana ha sido muy dura.",
+        "it": "La settimana scorsa è stata molto faticosa.",
+        "fr": "La semaine dernière a été très fatigante.",
+        "pt": "A última semana foi muito cansativa."
       }
     },
     {
@@ -6204,6 +8936,13 @@ window.EXERCISE_DB = {
         "it": "*bei* + dativo; *die Sonne* è femminile; **senza articolo** → l'aggettivo prende la desinenza dell'articolo: *bei **starker** Sonne* (come *der*).",
         "fr": "*bei* + datif ; *die Sonne* est féminin ; **sans article** → l'adjectif prend la terminaison de l'article : *bei **starker** Sonne* (comme *der*).",
         "pt": "*bei* + dativo; *die Sonne* é feminino; **sem artigo** → o adjetivo leva a terminação do artigo: *bei **starker** Sonne* (como *der*)."
+      },
+      "translation": {
+        "en": "In strong sunshine you should always wear sunglasses.",
+        "es": "Con sol fuerte siempre hay que llevar gafas de sol.",
+        "it": "Con il sole forte bisognerebbe sempre portare gli occhiali da sole.",
+        "fr": "En plein soleil, il faudrait toujours porter des lunettes de soleil.",
+        "pt": "Com sol forte deve-se usar sempre óculos de sol."
       }
     },
     {
@@ -6220,6 +8959,13 @@ window.EXERCISE_DB = {
         "it": "**bei** + dativo = a casa di qualcuno: *Ich wohne **bei** meinen Eltern.* *zu* è per andarci (verso dove?).",
         "fr": "**bei** + datif = chez quelqu'un : *Ich wohne **bei** meinen Eltern.* *zu* s'emploie pour y aller (Wohin ?).",
         "pt": "**bei** + dativo = em casa de alguém: *Ich wohne **bei** meinen Eltern.* *zu* é para ir lá (para onde?)."
+      },
+      "translation": {
+        "en": "I'm 25 and still live with my parents.",
+        "es": "Tengo 25 años y todavía vivo con mis padres.",
+        "it": "Ho 25 anni e abito ancora con i miei genitori.",
+        "fr": "J'ai 25 ans et j'habite encore chez mes parents.",
+        "pt": "Tenho 25 anos e ainda moro com os meus pais."
       }
     },
     {
@@ -6235,6 +8981,13 @@ window.EXERCISE_DB = {
         "it": "*um die Ecke* = dietro l'angolo. **um** regge sempre l'accusativo.",
         "fr": "*um die Ecke* = juste au coin de la rue. **um** est toujours suivi de l'accusatif.",
         "pt": "*um die Ecke* = ao virar da esquina. **um** pede sempre acusativo."
+      },
+      "translation": {
+        "en": "The bakery is just round the corner.",
+        "es": "La panadería está justo a la vuelta de la esquina.",
+        "it": "La panetteria è proprio dietro l'angolo.",
+        "fr": "La boulangerie est juste au coin de la rue.",
+        "pt": "A padaria fica logo ao virar da esquina."
       }
     },
     {
@@ -6250,6 +9003,13 @@ window.EXERCISE_DB = {
         "it": "*an der Ampel* = al semaforo. *an* + dativo (Wo?): *an **der** Ampel*.",
         "fr": "*an der Ampel* = au feu. *an* + datif (Wo ?) : *an **der** Ampel*.",
         "pt": "*an der Ampel* = no semáforo. *an* + dativo (onde?): *an **der** Ampel*."
+      },
+      "translation": {
+        "en": "Drive to the junction and turn left at the traffic lights.",
+        "es": "Vaya hasta el cruce y gire a la izquierda en el semáforo.",
+        "it": "Vada fino all'incrocio e al semaforo giri a sinistra.",
+        "fr": "Allez jusqu'au carrefour et tournez à gauche au feu.",
+        "pt": "Siga até ao cruzamento e vire à esquerda no semáforo."
       }
     },
     {
@@ -6265,6 +9025,13 @@ window.EXERCISE_DB = {
         "it": "Dove l'hai lasciata? → *in* + dativo: *in dem* → **im** Bus.",
         "fr": "Où l'avez-vous oubliée ? → *in* + datif : *in dem* → **im** Bus.",
         "pt": "Onde a deixaste? → *in* + dativo: *in dem* → **im** Bus."
+      },
+      "translation": {
+        "en": "Oh no! I left my jacket on the bus.",
+        "es": "¡Oh, no! Me he dejado la chaqueta en el autobús.",
+        "it": "Oh no! Ho dimenticato la giacca sull'autobus.",
+        "fr": "Oh non ! J'ai oublié ma veste dans le bus.",
+        "pt": "Oh, não! Esqueci-me do casaco no autocarro."
       }
     },
     {
@@ -6281,6 +9048,13 @@ window.EXERCISE_DB = {
         "it": "**gegenüber** + dativo = di fronte a: *gegenüber dem Rathaus* (può anche stare dopo: *dem Rathaus gegenüber*). *zwischen* richiede due luoghi; *durch* regge l'accusativo.",
         "fr": "**gegenüber** + datif = en face de : *gegenüber dem Rathaus* (peut aussi se placer après : *dem Rathaus gegenüber*). *zwischen* demande deux lieux ; *durch* se construit avec l'accusatif.",
         "pt": "**gegenüber** + dativo = em frente de: *gegenüber dem Rathaus* (também pode vir depois: *dem Rathaus gegenüber*). *zwischen* precisa de dois lugares; *durch* pede acusativo."
+      },
+      "translation": {
+        "en": "The café is directly opposite the town hall, on the other side of the street.",
+        "es": "La cafetería está justo enfrente del ayuntamiento, al otro lado de la calle.",
+        "it": "Il bar è proprio di fronte al municipio, dall'altra parte della strada.",
+        "fr": "Le café est juste en face de la mairie, de l'autre côté de la rue.",
+        "pt": "O café fica mesmo em frente à câmara municipal, do outro lado da rua."
       }
     },
     {
@@ -6296,6 +9070,13 @@ window.EXERCISE_DB = {
         "it": "**durch** regge sempre l'**accusativo**: *durch **den** Park* (maschile).",
         "fr": "**durch** est toujours suivi de l'**accusatif** : *durch **den** Park* (masculin).",
         "pt": "**durch** pede sempre **acusativo**: *durch **den** Park* (masculino)."
+      },
+      "translation": {
+        "en": "On Sunday we walked through the park for two hours.",
+        "es": "El domingo caminamos dos horas por el parque.",
+        "it": "Domenica abbiamo camminato due ore nel parco.",
+        "fr": "Dimanche, nous avons marché deux heures dans le parc.",
+        "pt": "No domingo andámos duas horas pelo parque."
       }
     },
     {
@@ -6311,6 +9092,13 @@ window.EXERCISE_DB = {
         "it": "*haben* si usa di solito al Präteritum: *wir **hatten***.",
         "fr": "*haben* s'emploie généralement au Präteritum : *wir **hatten***.",
         "pt": "*haben* usa-se normalmente no Präteritum: *wir **hatten***."
+      },
+      "translation": {
+        "en": "On Saturday we had a lovely evening with friends.",
+        "es": "El sábado pasamos una tarde agradable con amigos.",
+        "it": "Sabato abbiamo passato una bella serata con gli amici.",
+        "fr": "Samedi, nous avons passé une belle soirée avec des amis.",
+        "pt": "No sábado tivemos uma noite agradável com amigos."
       }
     },
     {
@@ -6326,6 +9114,13 @@ window.EXERCISE_DB = {
         "it": "*schreiben* è irregolare: participio **geschrieben** (Perfekt con *haben*).",
         "fr": "*schreiben* est irrégulier : participe **geschrieben** (Perfekt avec *haben*).",
         "pt": "*schreiben* é irregular: particípio **geschrieben** (Perfekt com *haben*)."
+      },
+      "translation": {
+        "en": "I wrote you a long message this morning.",
+        "es": "Esta mañana te he escrito un mensaje largo.",
+        "it": "Stamattina ti ho scritto un lungo messaggio.",
+        "fr": "Ce matin, je t'ai écrit un long message.",
+        "pt": "Hoje de manhã escrevi-te uma mensagem longa."
       }
     },
     {
@@ -6342,6 +9137,13 @@ window.EXERCISE_DB = {
         "it": "*fahren* (movimento) forma il Perfekt con *sein*; per *ihr* è **seid**. *wart* è Präteritum e non va con *gefahren*.",
         "fr": "*fahren* (déplacement) forme son Perfekt avec *sein* ; pour *ihr*, c'est **seid**. *wart* est au Präteritum et ne va pas avec *gefahren*.",
         "pt": "*fahren* (movimento) forma o Perfekt com *sein*; para *ihr* é **seid**. *wart* é Präteritum e não combina com *gefahren*."
+      },
+      "translation": {
+        "en": "Where did you go in the summer holidays?",
+        "es": "¿Adónde fuisteis en las vacaciones de verano?",
+        "it": "Dove siete andati nelle vacanze estive?",
+        "fr": "Où êtes-vous allés pendant les vacances d'été ?",
+        "pt": "Onde foram nas férias de verão?"
       }
     },
     {
@@ -6357,6 +9159,13 @@ window.EXERCISE_DB = {
         "it": "Präteritum di *gehen* (irregolare): **ging**. Comune nei racconti e con *als*.",
         "fr": "Präteritum de *gehen* (irrégulier) : **ging**. Fréquent dans les récits et avec *als*.",
         "pt": "Präteritum de *gehen* (irregular): **ging**. Comum em relatos e com *als*."
+      },
+      "translation": {
+        "en": "When I was young, I went to the cinema every Friday.",
+        "es": "Cuando era joven, iba al cine todos los viernes.",
+        "it": "Quando ero giovane, andavo al cinema ogni venerdì.",
+        "fr": "Quand j'étais jeune, j'allais au cinéma tous les vendredis.",
+        "pt": "Quando era novo, ia ao cinema todas as sextas-feiras."
       }
     },
     {
@@ -6373,6 +9182,13 @@ window.EXERCISE_DB = {
         "it": "Perfekt: *habe* in posizione 2, participio *gekauft* alla fine. *mir* (dativo) = per me.",
         "fr": "Perfekt : *habe* en position 2, participe *gekauft* à la fin. *mir* (datif) = pour moi.",
         "pt": "Perfekt: *habe* na posição 2, particípio *gekauft* no fim. *mir* (dativo) = para mim."
+      },
+      "translation": {
+        "en": "I bought myself a new laptop yesterday.",
+        "es": "Ayer me compré un portátil nuevo.",
+        "it": "Ieri mi sono comprato un nuovo portatile.",
+        "fr": "Hier, je me suis acheté un nouvel ordinateur portable.",
+        "pt": "Ontem comprei um portátil novo."
       }
     },
     {
@@ -6388,6 +9204,13 @@ window.EXERCISE_DB = {
         "it": "Konjunktiv II di *haben* per *du*: **hättest**, alla fine della frase con wenn.",
         "fr": "Konjunktiv II de *haben* pour *du* : **hättest**, à la fin de la proposition en wenn.",
         "pt": "Konjunktiv II de *haben* para *du*: **hättest**, no fim da oração com wenn."
+      },
+      "translation": {
+        "en": "It would be great if you had time tomorrow evening.",
+        "es": "Sería genial que tuvieras tiempo mañana por la noche.",
+        "it": "Sarebbe bello se domani sera avessi tempo.",
+        "fr": "Ce serait super si tu avais le temps demain soir.",
+        "pt": "Era ótimo se tivesses tempo amanhã à noite."
       }
     },
     {
@@ -6404,6 +9227,13 @@ window.EXERCISE_DB = {
         "it": "**sollte** (Konjunktiv II di *sollen*) dà un consiglio generale. Con *man* il verbo è alla 3ª persona singolare: *man **sollte***.",
         "fr": "**sollte** (Konjunktiv II de *sollen*) donne un conseil général. Avec *man*, le verbe est à la 3e personne du singulier : *man **sollte***.",
         "pt": "**sollte** (Konjunktiv II de *sollen*) dá um conselho geral. Com *man* o verbo vai na 3.ª pessoa do singular: *man **sollte***."
+      },
+      "translation": {
+        "en": "You shouldn't use your phone while driving.",
+        "es": "No se debería hablar por el móvil al conducir.",
+        "it": "Non bisognerebbe parlare al cellulare mentre si guida.",
+        "fr": "On ne devrait pas téléphoner au volant.",
+        "pt": "Não se devia falar ao telemóvel a conduzir."
       }
     },
     {
@@ -6419,6 +9249,13 @@ window.EXERCISE_DB = {
         "it": "Richiesta cortese a un amico: Konjunktiv II di *können* per *du* = **Könntest** du …?",
         "fr": "Demande polie à un ami : Konjunktiv II de *können* pour *du* = **Könntest** du …?",
         "pt": "Pedido educado a um amigo: Konjunktiv II de *können* para *du* = **Könntest** du …?"
+      },
+      "translation": {
+        "en": "Could you please lend me your phone for a moment? My battery is dead.",
+        "es": "¿Podrías prestarme un momento el móvil, por favor? Me he quedado sin batería.",
+        "it": "Potresti prestarmi un attimo il cellulare, per favore? La mia batteria è scarica.",
+        "fr": "Tu pourrais me prêter ton portable un instant, s'il te plaît ? Je n'ai plus de batterie.",
+        "pt": "Podias emprestar-me o telemóvel um instante, por favor? Estou sem bateria."
       }
     },
     {
@@ -6438,6 +9275,13 @@ window.EXERCISE_DB = {
         "it": "*wäre* nella principale; nella frase con wenn il modale **könnten** va per ultimo, dopo l'infinito *wiedersehen*.",
         "fr": "*wäre* dans la principale ; dans la proposition en wenn, le modal **könnten** vient en dernier, après l'infinitif *wiedersehen*.",
         "pt": "*wäre* na principal; na oração com wenn o modal **könnten** fica no fim, depois do infinitivo *wiedersehen*."
+      },
+      "translation": {
+        "en": "It would be nice if we could see each other again soon.",
+        "es": "Estaría bien que pudiéramos volver a vernos pronto.",
+        "it": "Sarebbe bello se potessimo rivederci presto.",
+        "fr": "Ce serait bien si nous pouvions nous revoir bientôt.",
+        "pt": "Era bom que nos pudéssemos voltar a ver em breve."
       }
     },
     {
@@ -6454,6 +9298,13 @@ window.EXERCISE_DB = {
         "it": "Passato irreale: *fragen* forma il Perfekt con *haben* → Konjunktiv II **hättest** + participio: *wenn du mich gefragt **hättest***.",
         "fr": "Passé irréel : *fragen* forme son Perfekt avec *haben* → Konjunktiv II **hättest** + participe : *wenn du mich gefragt **hättest***.",
         "pt": "Passado irreal: *fragen* forma o Perfekt com *haben* → Konjunktiv II **hättest** + particípio: *wenn du mich gefragt **hättest***."
+      },
+      "translation": {
+        "en": "If you had asked me, I would gladly have helped you.",
+        "es": "Si me lo hubieras pedido, te habría ayudado con gusto.",
+        "it": "Se me l'avessi chiesto, ti avrei aiutato volentieri.",
+        "fr": "Si tu me l'avais demandé, je t'aurais aidé avec plaisir.",
+        "pt": "Se me tivesses pedido, ter-te-ia ajudado com gosto."
       }
     },
     {
@@ -6469,6 +9320,13 @@ window.EXERCISE_DB = {
         "it": "*das Fahrrad* (neutro) è l'oggetto di *bekommen* → accusativo **das**.",
         "fr": "*das Fahrrad* (neutre) est le complément de *bekommen* → accusatif **das**.",
         "pt": "*das Fahrrad* (neutro) é o complemento de *bekommen* → acusativo **das**."
+      },
+      "translation": {
+        "en": "That's the bike I got for my birthday.",
+        "es": "Esa es la bicicleta que me regalaron por mi cumpleaños.",
+        "it": "Quella è la bicicletta che ho ricevuto per il compleanno.",
+        "fr": "C'est le vélo que j'ai reçu pour mon anniversaire.",
+        "pt": "É a bicicleta que recebi nos meus anos."
       }
     },
     {
@@ -6485,6 +9343,13 @@ window.EXERCISE_DB = {
         "it": "*sitzen auf* = Wo? → **dativo**. *der Stuhl* è maschile → *auf **dem***.",
         "fr": "*sitzen auf* = Wo ? → **datif**. *der Stuhl* est masculin → *auf **dem***.",
         "pt": "*sitzen auf* = onde? → **dativo**. *der Stuhl* é masculino → *auf **dem***."
+      },
+      "translation": {
+        "en": "Watch out! The chair you're sitting on is broken.",
+        "es": "¡Cuidado! La silla en la que estás sentado está rota.",
+        "it": "Attento! La sedia su cui sei seduto è rotta.",
+        "fr": "Attention ! La chaise sur laquelle tu es assis est cassée.",
+        "pt": "Cuidado! A cadeira em que estás sentado está partida."
       }
     },
     {
@@ -6500,6 +9365,13 @@ window.EXERCISE_DB = {
         "it": "Plurale, accusativo (*le* ho comprate) → pronome relativo **die**.",
         "fr": "Pluriel, accusatif (je *les* ai achetées) → pronom relatif **die**.",
         "pt": "Plural, acusativo (comprei-*os*) → pronome relativo **die**."
+      },
+      "translation": {
+        "en": "Those are the shoes I bought yesterday.",
+        "es": "Esos son los zapatos que me compré ayer.",
+        "it": "Queste sono le scarpe che mi sono comprato ieri.",
+        "fr": "Ce sont les chaussures que je me suis achetées hier.",
+        "pt": "São os sapatos que comprei ontem."
       }
     },
     {
@@ -6516,6 +9388,13 @@ window.EXERCISE_DB = {
         "it": "Per un **luogo** si può usare **wo** come relativo (= *in der*): *eine Stadt, **wo** es viele Museen gibt*.",
         "fr": "Pour un **lieu**, on peut employer **wo** comme relatif (= *in der*) : *eine Stadt, **wo** es viele Museen gibt*.",
         "pt": "Para um **lugar** pode usar-se **wo** como relativo (= *in der*): *eine Stadt, **wo** es viele Museen gibt*."
+      },
+      "translation": {
+        "en": "Berlin is a city where there are lots of museums.",
+        "es": "Berlín es una ciudad donde hay muchísimos museos.",
+        "it": "Berlino è una città dove ci sono moltissimi musei.",
+        "fr": "Berlin est une ville où il y a énormément de musées.",
+        "pt": "Berlim é uma cidade onde há muitos museus."
       }
     },
     {
@@ -6532,6 +9411,13 @@ window.EXERCISE_DB = {
         "it": "*mit* + dativo, *die Freundin* è femminile → *mit **der***. La relativa sta tra virgole; *fahre* alla fine, poi *heißt*.",
         "fr": "*mit* + datif, *die Freundin* est féminin → *mit **der***. La relative est entre virgules ; *fahre* à la fin, puis *heißt*.",
         "pt": "*mit* + dativo, *die Freundin* é feminino → *mit **der***. A relativa fica entre vírgulas; *fahre* no fim, depois *heißt*."
+      },
+      "translation": {
+        "en": "The friend I'm going on holiday with is called Lena.",
+        "es": "La amiga con la que me voy de vacaciones se llama Lena.",
+        "it": "L'amica con cui vado in vacanza si chiama Lena.",
+        "fr": "L'amie avec qui je pars en vacances s'appelle Lena.",
+        "pt": "A amiga com quem vou de férias chama-se Lena."
       }
     },
     {
@@ -6547,6 +9433,13 @@ window.EXERCISE_DB = {
         "it": "*vergessen* + **zu** + infinito alla fine: *…, Brot **zu kaufen***.",
         "fr": "*vergessen* + **zu** + infinitif à la fin : *…, Brot **zu kaufen***.",
         "pt": "*vergessen* + **zu** + infinitivo no fim: *…, Brot **zu kaufen***."
+      },
+      "translation": {
+        "en": "Damn, I forgot to buy bread!",
+        "es": "¡Vaya, se me ha olvidado comprar pan!",
+        "it": "Accidenti, ho dimenticato di comprare il pane!",
+        "fr": "Zut, j'ai oublié d'acheter du pain !",
+        "pt": "Bolas, esqueci-me de comprar pão!"
       }
     },
     {
@@ -6563,6 +9456,13 @@ window.EXERCISE_DB = {
         "it": "*versprechen* + **zu** + infinito: *…, mir beim Umzug **zu helfen***.",
         "fr": "*versprechen* + **zu** + infinitif : *…, mir beim Umzug **zu helfen***.",
         "pt": "*versprechen* + **zu** + infinitivo: *…, mir beim Umzug **zu helfen***."
+      },
+      "translation": {
+        "en": "My brother has promised to help me with the move.",
+        "es": "Mi hermano ha prometido ayudarme con la mudanza.",
+        "it": "Mio fratello ha promesso di aiutarmi con il trasloco.",
+        "fr": "Mon frère a promis de m'aider pour le déménagement.",
+        "pt": "O meu irmão prometeu ajudar-me na mudança."
       }
     },
     {
@@ -6578,6 +9478,13 @@ window.EXERCISE_DB = {
         "it": "*Es ist (nicht) leicht / schwer, …* + **zu** + infinito: *…, eine Wohnung **zu finden***.",
         "fr": "*Es ist (nicht) leicht / schwer, …* + **zu** + infinitif : *…, eine Wohnung **zu finden***.",
         "pt": "*Es ist (nicht) leicht / schwer, …* + **zu** + infinitivo: *…, eine Wohnung **zu finden***."
+      },
+      "translation": {
+        "en": "In big cities it's not easy to find a cheap flat.",
+        "es": "En las grandes ciudades no es fácil encontrar un piso barato.",
+        "it": "Nelle grandi città non è facile trovare un appartamento economico.",
+        "fr": "Dans les grandes villes, il n'est pas facile de trouver un appartement bon marché.",
+        "pt": "Nas grandes cidades não é fácil encontrar um apartamento barato."
       }
     },
     {
@@ -6594,6 +9501,13 @@ window.EXERCISE_DB = {
         "it": "Dopo un **verbo modale** (*muss*) l'infinito è **senza zu**: *Ich muss nicht früh **aufstehen**.* (Con *brauchen*: *Ich brauche nicht früh aufzustehen.*)",
         "fr": "Après un **verbe de modalité** (*muss*), l'infinitif est **sans zu** : *Ich muss nicht früh **aufstehen**.* (Avec *brauchen* : *Ich brauche nicht früh aufzustehen.*)",
         "pt": "Depois de um **verbo modal** (*muss*) o infinitivo vai **sem zu**: *Ich muss nicht früh **aufstehen**.* (Com *brauchen*: *Ich brauche nicht früh aufzustehen.*)"
+      },
+      "translation": {
+        "en": "Tomorrow is Sunday. I don't have to get up early.",
+        "es": "Mañana es domingo. No tengo que levantarme temprano.",
+        "it": "Domani è domenica. Non devo alzarmi presto.",
+        "fr": "Demain, c'est dimanche. Je ne suis pas obligé de me lever tôt.",
+        "pt": "Amanhã é domingo. Não tenho de me levantar cedo."
       }
     },
     {
@@ -6613,6 +9527,13 @@ window.EXERCISE_DB = {
         "it": "**statt … zu** = invece di. *fernsehen* è separabile → **fernzusehen**. Se la parte con statt viene prima, la principale comincia con il verbo (*solltest*).",
         "fr": "**statt … zu** = au lieu de. *fernsehen* est séparable → **fernzusehen**. Si la partie en statt vient en premier, la principale commence par le verbe (*solltest*).",
         "pt": "**statt … zu** = em vez de. *fernsehen* é separável → **fernzusehen**. Se a parte com statt vier primeiro, a principal começa pelo verbo (*solltest*)."
+      },
+      "translation": {
+        "en": "Instead of watching TV all day, you should go for a walk.",
+        "es": "En vez de ver la tele todo el día, deberías salir a pasear.",
+        "it": "Invece di guardare la TV tutto il giorno, dovresti andare a fare una passeggiata.",
+        "fr": "Au lieu de regarder la télé toute la journée, tu ferais mieux d'aller te promener.",
+        "pt": "Em vez de veres televisão o dia todo, devias antes ir passear."
       }
     },
     {
@@ -6628,6 +9549,13 @@ window.EXERCISE_DB = {
         "it": "Soggetto singolare (*ein neues Krankenhaus*) → **wird** + participio *gebaut*.",
         "fr": "Sujet au singulier (*ein neues Krankenhaus*) → **wird** + participe *gebaut*.",
         "pt": "Sujeito no singular (*ein neues Krankenhaus*) → **wird** + particípio *gebaut*."
+      },
+      "translation": {
+        "en": "A new hospital is being built in our neighbourhood.",
+        "es": "En nuestro barrio se está construyendo un nuevo hospital.",
+        "it": "Nel nostro quartiere si sta costruendo un nuovo ospedale.",
+        "fr": "Dans notre quartier, on construit actuellement un nouvel hôpital.",
+        "pt": "No nosso bairro está a ser construído um novo hospital."
       }
     },
     {
@@ -6643,6 +9571,13 @@ window.EXERCISE_DB = {
         "it": "Passivo al Präteritum: *wurde* + participio. Verbo separabile: *ab-ge-holt* → **abgeholt**.",
         "fr": "Passif au Präteritum : *wurde* + participe. Verbe séparable : *ab-ge-holt* → **abgeholt**.",
         "pt": "Passiva no Präteritum: *wurde* + particípio. Verbo separável: *ab-ge-holt* → **abgeholt**."
+      },
+      "translation": {
+        "en": "The parcel was collected by my neighbour yesterday.",
+        "es": "Ayer mi vecina recogió el paquete.",
+        "it": "Il pacco è stato ritirato ieri dalla mia vicina.",
+        "fr": "Le colis a été récupéré hier par ma voisine.",
+        "pt": "A encomenda foi levantada ontem pela minha vizinha."
       }
     },
     {
@@ -6659,6 +9594,13 @@ window.EXERCISE_DB = {
         "it": "Modale + passivo: **participio** + *werden* alla fine: *können … **gekauft** werden*.",
         "fr": "Modal + passif : **participe** + *werden* à la fin : *können … **gekauft** werden*.",
         "pt": "Modal + passiva: **particípio** + *werden* no fim: *können … **gekauft** werden*."
+      },
+      "translation": {
+        "en": "The tickets for the concert can only be bought online.",
+        "es": "Las entradas para el concierto solo se pueden comprar por internet.",
+        "it": "I biglietti per il concerto si possono comprare solo online.",
+        "fr": "Les billets pour le concert ne peuvent être achetés qu'en ligne.",
+        "pt": "Os bilhetes para o concerto só podem ser comprados online."
       }
     },
     {
@@ -6675,6 +9617,13 @@ window.EXERCISE_DB = {
         "it": "Azione conclusa nel passato (*letztes Jahr*) → passivo al Präteritum **wurde** + participio. *ist renoviert* richiederebbe *worden*.",
         "fr": "Action terminée dans le passé (*letztes Jahr*) → passif au Präteritum **wurde** + participe. *ist renoviert* demanderait *worden*.",
         "pt": "Ação terminada no passado (*letztes Jahr*) → passiva no Präteritum **wurde** + particípio. *ist renoviert* precisaria de *worden*."
+      },
+      "translation": {
+        "en": "The old museum was completely renovated last year.",
+        "es": "El antiguo museo fue renovado por completo el año pasado.",
+        "it": "Il vecchio museo è stato completamente ristrutturato l'anno scorso.",
+        "fr": "L'ancien musée a été entièrement rénové l'année dernière.",
+        "pt": "O museu antigo foi completamente renovado no ano passado."
       }
     },
     {
@@ -6691,6 +9640,13 @@ window.EXERCISE_DB = {
         "it": "*wird* in posizione 2, participio *gesprochen* alla fine. Chi parla non è importante, quindi si usa il passivo.",
         "fr": "*wird* en position 2, participe *gesprochen* à la fin. Qui parle n'a pas d'importance : on utilise le passif.",
         "pt": "*wird* na posição 2, particípio *gesprochen* no fim. Quem fala não importa, por isso usa-se a passiva."
+      },
+      "translation": {
+        "en": "Only German is spoken in the course.",
+        "es": "En el curso solo se habla alemán.",
+        "it": "Al corso si parla solo tedesco.",
+        "fr": "En cours, on ne parle qu'allemand.",
+        "pt": "No curso só se fala alemão."
       }
     },
     {
@@ -6706,6 +9662,13 @@ window.EXERCISE_DB = {
         "it": "Genitivo femminile: *meine* → **meiner**: *die Wohnung **meiner** Freundin*.",
         "fr": "Génitif féminin : *meine* → **meiner** : *die Wohnung **meiner** Freundin*.",
         "pt": "Genitivo feminino: *meine* → **meiner**: *die Wohnung **meiner** Freundin*."
+      },
+      "translation": {
+        "en": "My friend's flat is very bright.",
+        "es": "El piso de mi amiga es muy luminoso.",
+        "it": "L'appartamento della mia amica è molto luminoso.",
+        "fr": "L'appartement de mon amie est très lumineux.",
+        "pt": "O apartamento da minha amiga é muito luminoso."
       }
     },
     {
@@ -6722,6 +9685,13 @@ window.EXERCISE_DB = {
         "it": "Possesso → genitivo. Maschile: *mein* → **meines**, e il nome prende **-s**: *meines Bruders*.",
         "fr": "Possession → génitif. Masculin : *mein* → **meines**, et le nom prend **-s** : *meines Bruders*.",
         "pt": "Posse → genitivo. Masculino: *mein* → **meines**, e o nome leva **-s**: *meines Bruders*."
+      },
+      "translation": {
+        "en": "My brother's bike is brand new.",
+        "es": "La bicicleta de mi hermano es muy nueva.",
+        "it": "La bicicletta di mio fratello è nuovissima.",
+        "fr": "Le vélo de mon frère est tout neuf.",
+        "pt": "A bicicleta do meu irmão é novinha em folha."
       }
     },
     {
@@ -6737,6 +9707,13 @@ window.EXERCISE_DB = {
         "it": "*wegen* + genitivo; *die Hitze* (femminile) → **der** Hitze.",
         "fr": "*wegen* + génitif ; *die Hitze* (féminin) → **der** Hitze.",
         "pt": "*wegen* + genitivo; *die Hitze* (feminino) → **der** Hitze."
+      },
+      "translation": {
+        "en": "Because of the heat we'd rather stay inside today.",
+        "es": "Por el calor, hoy preferimos quedarnos dentro.",
+        "it": "A causa del caldo oggi preferiamo restare dentro.",
+        "fr": "À cause de la chaleur, nous préférons rester à l'intérieur aujourd'hui.",
+        "pt": "Por causa do calor, hoje preferimos ficar dentro de casa."
       }
     },
     {
@@ -6753,6 +9730,13 @@ window.EXERCISE_DB = {
         "it": "*das Ende* + genitivo: *der Film* → **des Films** (articolo *des* + **-s** sul nome).",
         "fr": "*das Ende* + génitif : *der Film* → **des Films** (article *des* + **-s** sur le nom).",
         "pt": "*das Ende* + genitivo: *der Film* → **des Films** (artigo *des* + **-s** no nome)."
+      },
+      "translation": {
+        "en": "The end of the film was unfortunately very sad.",
+        "es": "El final de la película fue, por desgracia, muy triste.",
+        "it": "La fine del film purtroppo era molto triste.",
+        "fr": "La fin du film était malheureusement très triste.",
+        "pt": "O fim do filme foi infelizmente muito triste."
       }
     },
     {
@@ -6769,6 +9753,13 @@ window.EXERCISE_DB = {
         "it": "Qui **während** è una preposizione + genitivo (*der Fahrt*), non una congiunzione, quindi il verbo resta in posizione 2 (*hat*).",
         "fr": "Ici, **während** est une préposition + génitif (*der Fahrt*), pas une conjonction : le verbe reste en position 2 (*hat*).",
         "pt": "Aqui **während** é preposição + genitivo (*der Fahrt*), não conjunção, por isso o verbo fica na posição 2 (*hat*)."
+      },
+      "translation": {
+        "en": "She read a book during the journey.",
+        "es": "Durante el viaje leyó un libro.",
+        "it": "Durante il viaggio ha letto un libro.",
+        "fr": "Pendant le trajet, elle a lu un livre.",
+        "pt": "Durante a viagem ela leu um livro."
       }
     },
     {
@@ -6784,6 +9775,13 @@ window.EXERCISE_DB = {
         "it": "*nicht …, **sondern*** = non …, ma (correzione). Virgola prima di *sondern*.",
         "fr": "*nicht …, **sondern*** = pas …, mais (correction). Virgule avant *sondern*.",
         "pt": "*nicht …, **sondern*** = não …, mas sim (correção). Vírgula antes de *sondern*."
+      },
+      "translation": {
+        "en": "That's not my phone, it's yours.",
+        "es": "Ese no es mi móvil, sino el tuyo.",
+        "it": "Questo non è il mio cellulare, ma il tuo.",
+        "fr": "Ce n'est pas mon portable, mais le tien.",
+        "pt": "Este não é o meu telemóvel, mas sim o teu."
       }
     },
     {
@@ -6799,6 +9797,13 @@ window.EXERCISE_DB = {
         "it": "**sowohl … als auch** = sia … sia. Può anche unire due espressioni di tempo all'inizio della frase.",
         "fr": "**sowohl … als auch** = aussi bien … que. Peut aussi relier deux compléments de temps en début de phrase.",
         "pt": "**sowohl … als auch** = tanto … como. Também pode ligar duas expressões de tempo no início da frase."
+      },
+      "translation": {
+        "en": "Lots of tourists come to our town in both summer and winter.",
+        "es": "Tanto en verano como en invierno vienen muchos turistas a nuestra ciudad.",
+        "it": "Sia in estate che in inverno vengono molti turisti nella nostra città.",
+        "fr": "Beaucoup de touristes viennent dans notre ville, en été comme en hiver.",
+        "pt": "Tanto no verão como no inverno vêm muitos turistas à nossa cidade."
       }
     },
     {
@@ -6815,6 +9820,13 @@ window.EXERCISE_DB = {
         "it": "*noch* nella seconda parte → **weder … noch** = né … né.",
         "fr": "*noch* dans la deuxième partie → **weder … noch** = ni … ni.",
         "pt": "*noch* na segunda parte → **weder … noch** = nem … nem."
+      },
+      "translation": {
+        "en": "Unfortunately the flat has neither a balcony nor a garden.",
+        "es": "Por desgracia, el piso no tiene ni balcón ni jardín.",
+        "it": "Purtroppo l'appartamento non ha né balcone né giardino.",
+        "fr": "Malheureusement, l'appartement n'a ni balcon ni jardin.",
+        "pt": "Infelizmente o apartamento não tem nem varanda nem jardim."
       }
     },
     {
@@ -6830,6 +9842,13 @@ window.EXERCISE_DB = {
         "it": "**je + comparativo …, desto / umso + comparativo** + verbo: *…, **desto** billiger **ist** sie*.",
         "fr": "**je + comparatif …, desto / umso + comparatif** + verbe : *…, **desto** billiger **ist** sie*.",
         "pt": "**je + comparativo …, desto / umso + comparativo** + verbo: *…, **desto** billiger **ist** sie*."
+      },
+      "translation": {
+        "en": "The earlier you book the ticket, the cheaper it is.",
+        "es": "Cuanto antes reserves el billete, más barato es.",
+        "it": "Prima prenoti il biglietto, meno costa.",
+        "fr": "Plus tu réserves le billet tôt, moins il est cher.",
+        "pt": "Quanto mais cedo reservares o bilhete, mais barato é."
       }
     },
     {
@@ -6849,6 +9868,13 @@ window.EXERCISE_DB = {
         "it": "Dopo *Entweder* vanno bene entrambi gli ordini (*du rufst* / *rufst du*). *oder* è in posizione 0, quindi segue l'ordine normale: *oder du schreibst*. Niente virgola prima di *oder*.",
         "fr": "Après *Entweder*, les deux ordres sont possibles (*du rufst* / *rufst du*). *oder* est en position 0, l'ordre normal suit : *oder du schreibst*. Pas de virgule avant *oder*.",
         "pt": "Depois de *Entweder* as duas ordens são possíveis (*du rufst* / *rufst du*). *oder* está na posição 0, por isso segue a ordem normal: *oder du schreibst*. Sem vírgula antes de *oder*."
+      },
+      "translation": {
+        "en": "Either you call her or you write her a message.",
+        "es": "O la llamas o le escribes un mensaje.",
+        "it": "O la chiami o le scrivi un messaggio.",
+        "fr": "Soit tu l'appelles, soit tu lui écris un message.",
+        "pt": "Ou lhe ligas ou lhe escreves uma mensagem."
       }
     },
     {
@@ -6864,6 +9890,13 @@ window.EXERCISE_DB = {
         "it": "Azione precedente dopo *nachdem* → Plusquamperfekt: *wir **hatten** gegessen*.",
         "fr": "Action antérieure après *nachdem* → Plusquamperfekt : *wir **hatten** gegessen*.",
         "pt": "Ação anterior depois de *nachdem* → Plusquamperfekt: *wir **hatten** gegessen*."
+      },
+      "translation": {
+        "en": "After we had eaten, we went for a walk.",
+        "es": "Después de comer, dimos un paseo.",
+        "it": "Dopo aver mangiato, abbiamo fatto una passeggiata.",
+        "fr": "Après avoir mangé, nous avons fait une promenade.",
+        "pt": "Depois de comermos, demos um passeio."
       }
     },
     {
@@ -6879,6 +9912,13 @@ window.EXERCISE_DB = {
         "it": "Plusquamperfekt = *hatte* + participio: *lesen* → **gelesen**.",
         "fr": "Plusquamperfekt = *hatte* + participe : *lesen* → **gelesen**.",
         "pt": "Plusquamperfekt = *hatte* + particípio: *lesen* → **gelesen**."
+      },
+      "translation": {
+        "en": "I had already read the book twice, but I wanted to read it again.",
+        "es": "Ya había leído el libro dos veces, pero quería leerlo otra vez.",
+        "it": "Avevo già letto il libro due volte, ma volevo leggerlo ancora.",
+        "fr": "J'avais déjà lu le livre deux fois, mais je voulais le lire encore une fois.",
+        "pt": "Já tinha lido o livro duas vezes, mas queria lê-lo outra vez."
       }
     },
     {
@@ -6895,6 +9935,13 @@ window.EXERCISE_DB = {
         "it": "*gehen* forma i tempi composti con *sein*; plurale *Gäste* → **gegangen waren**.",
         "fr": "*gehen* forme ses temps composés avec *sein* ; pluriel *Gäste* → **gegangen waren**.",
         "pt": "*gehen* forma os tempos compostos com *sein*; plural *Gäste* → **gegangen waren**."
+      },
+      "translation": {
+        "en": "After all the guests had left, we tidied up the kitchen.",
+        "es": "Cuando se fueron todos los invitados, recogimos la cocina.",
+        "it": "Dopo che tutti gli ospiti se n'erano andati, abbiamo riordinato la cucina.",
+        "fr": "Une fois tous les invités partis, nous avons rangé la cuisine.",
+        "pt": "Depois de todos os convidados se irem embora, arrumámos a cozinha."
       }
     },
     {
@@ -6911,6 +9958,13 @@ window.EXERCISE_DB = {
         "it": "Participio di *lassen* (irregolare): **gelassen**. *etwas zu Hause lassen* = lasciare qualcosa a casa.",
         "fr": "Participe de *lassen* (irrégulier) : **gelassen**. *etwas zu Hause lassen* = laisser quelque chose à la maison.",
         "pt": "Particípio de *lassen* (irregular): **gelassen**. *etwas zu Hause lassen* = deixar algo em casa."
+      },
+      "translation": {
+        "en": "I had left my umbrella at home, so I got soaking wet.",
+        "es": "Me había dejado el paraguas en casa, por eso me mojé entero.",
+        "it": "Avevo lasciato l'ombrello a casa, perciò mi sono bagnato tutto.",
+        "fr": "J'avais laissé mon parapluie à la maison, c'est pourquoi j'ai été tout mouillé.",
+        "pt": "Tinha deixado o guarda-chuva em casa, por isso fiquei todo molhado."
       }
     },
     {
@@ -6930,6 +9984,13 @@ window.EXERCISE_DB = {
         "it": "*ankommen* → Plusquamperfekt con *sein*: *angekommen **war*** (alla fine). Principale al Präteritum: *suchte*.",
         "fr": "*ankommen* → Plusquamperfekt avec *sein* : *angekommen **war*** (à la fin). Principale au Präteritum : *suchte*.",
         "pt": "*ankommen* → Plusquamperfekt com *sein*: *angekommen **war*** (no fim). Principal no Präteritum: *suchte*."
+      },
+      "translation": {
+        "en": "After she had arrived in Vienna, she immediately looked for a hotel.",
+        "es": "Después de llegar a Viena, buscó enseguida un hotel.",
+        "it": "Dopo essere arrivata a Vienna, cercò subito un hotel.",
+        "fr": "Après être arrivée à Vienne, elle a tout de suite cherché un hôtel.",
+        "pt": "Depois de chegar a Viena, ela procurou logo um hotel."
       }
     },
     {
@@ -6945,6 +10006,13 @@ window.EXERCISE_DB = {
         "it": "**aufpassen auf** + accusativo = badare a: *auf meine Katze aufpassen*.",
         "fr": "**aufpassen auf** + accusatif = surveiller, garder : *auf meine Katze aufpassen*.",
         "pt": "**aufpassen auf** + acusativo = tomar conta de: *auf meine Katze aufpassen*."
+      },
+      "translation": {
+        "en": "I'm away at the weekend. Can you please look after my cat?",
+        "es": "El fin de semana estoy fuera. ¿Puedes cuidar de mi gato, por favor?",
+        "it": "Nel fine settimana sono via. Puoi badare al mio gatto, per favore?",
+        "fr": "Je suis absent ce week-end. Tu peux garder mon chat, s'il te plaît ?",
+        "pt": "No fim de semana estou fora. Podes tomar conta do meu gato, por favor?"
       }
     },
     {
@@ -6961,6 +10029,13 @@ window.EXERCISE_DB = {
         "it": "**diskutieren über** + accusativo (l'argomento). *mit* sarebbe per le persone con cui discuti.",
         "fr": "**diskutieren über** + accusatif (le sujet). *mit* s'emploierait pour les personnes avec qui l'on discute.",
         "pt": "**diskutieren über** + acusativo (o tema). *mit* seria para as pessoas com quem discutes."
+      },
+      "translation": {
+        "en": "In the meeting we discussed the new plan for a long time.",
+        "es": "En la reunión hablamos mucho rato sobre el nuevo plan.",
+        "it": "Nella riunione abbiamo discusso a lungo del nuovo piano.",
+        "fr": "Pendant la réunion, nous avons longuement discuté du nouveau plan.",
+        "pt": "Na reunião discutimos durante muito tempo o novo plano."
       }
     },
     {
@@ -6976,6 +10051,13 @@ window.EXERCISE_DB = {
         "it": "**gratulieren zu** + dativo: *zu dem* → **zum** Geburtstag.",
         "fr": "**gratulieren zu** + datif : *zu dem* → **zum** Geburtstag.",
         "pt": "**gratulieren zu** + dativo: *zu dem* → **zum** Geburtstag."
+      },
+      "translation": {
+        "en": "All the best! Happy birthday to you!",
+        "es": "¡Todo lo mejor! ¡Te felicito de corazón por tu cumpleaños!",
+        "it": "Tanti auguri! Ti faccio di cuore gli auguri di buon compleanno!",
+        "fr": "Meilleurs vœux ! Je te souhaite un très joyeux anniversaire !",
+        "pt": "Tudo de bom! Dou-te os meus sinceros parabéns pelo teu aniversário!"
       }
     },
     {
@@ -6992,6 +10074,13 @@ window.EXERCISE_DB = {
         "it": "**antworten auf** + accusativo; per una cosa si usa **da(r)** + preposizione → **darauf**.",
         "fr": "**antworten auf** + accusatif ; pour une chose, on emploie **da(r)** + préposition → **darauf**.",
         "pt": "**antworten auf** + acusativo; para uma coisa usa-se **da(r)** + preposição → **darauf**."
+      },
+      "translation": {
+        "en": "Did you get Lisa's email? – Yes, but I haven't replied to it yet.",
+        "es": "¿Has recibido el correo de Lisa? – Sí, pero todavía no lo he contestado.",
+        "it": "Hai ricevuto l'e-mail di Lisa? – Sì, ma non ho ancora risposto.",
+        "fr": "Tu as reçu l'e-mail de Lisa ? – Oui, mais je n'y ai pas encore répondu.",
+        "pt": "Recebeste o e-mail da Lisa? – Sim, mas ainda não respondi."
       }
     },
     {
@@ -7007,6 +10096,13 @@ window.EXERCISE_DB = {
         "it": "*sprechen über* → domanda su una cosa: **wo(r)** + preposizione = **Worüber**.",
         "fr": "*sprechen über* → question sur une chose : **wo(r)** + préposition = **Worüber**.",
         "pt": "*sprechen über* → pergunta sobre uma coisa: **wo(r)** + preposição = **Worüber**."
+      },
+      "translation": {
+        "en": "What are you talking about? – About our next holiday.",
+        "es": "¿De qué estáis hablando? – De nuestras próximas vacaciones.",
+        "it": "Di che cosa state parlando? – Della nostra prossima vacanza.",
+        "fr": "De quoi parlez-vous ? – De nos prochaines vacances.",
+        "pt": "De que estão a falar? – Das nossas próximas férias."
       }
     },
     {
@@ -7023,6 +10119,13 @@ window.EXERCISE_DB = {
         "it": "*mit Karte bezahlen* = pagare con la carta (*bar bezahlen* = in contanti). *Rechnung* = conto, *Quittung* = ricevuta, *Kasse* = cassa.",
         "fr": "*mit Karte bezahlen* = payer par carte (*bar bezahlen* = en espèces). *Rechnung* = facture, *Quittung* = reçu, *Kasse* = caisse.",
         "pt": "*mit Karte bezahlen* = pagar com cartão (*bar bezahlen* = em dinheiro). *Rechnung* = conta, *Quittung* = recibo, *Kasse* = caixa."
+      },
+      "translation": {
+        "en": "I'm afraid I have no cash on me. Can I pay by card?",
+        "es": "Lo siento, no llevo dinero en efectivo. ¿Puedo pagar con tarjeta?",
+        "it": "Purtroppo non ho contanti con me. Posso pagare con la carta?",
+        "fr": "Je n'ai malheureusement pas d'argent liquide sur moi. Je peux payer par carte ?",
+        "pt": "Infelizmente não tenho dinheiro comigo. Posso pagar com cartão?"
       }
     },
     {
@@ -7038,6 +10141,13 @@ window.EXERCISE_DB = {
         "it": "**geschlossen** (colloquiale: *zu*) = chiuso. Il contrario è *geöffnet* / *offen* / *auf*.",
         "fr": "**geschlossen** (familier : *zu*) = fermé. Le contraire est *geöffnet* / *offen* / *auf*.",
         "pt": "**geschlossen** (coloquial: *zu*) = fechado. O contrário é *geöffnet* / *offen* / *auf*."
+      },
+      "translation": {
+        "en": "Most shops in Germany are closed on Sundays.",
+        "es": "Los domingos la mayoría de las tiendas en Alemania están cerradas.",
+        "it": "La domenica la maggior parte dei negozi in Germania è chiusa.",
+        "fr": "Le dimanche, la plupart des magasins sont fermés en Allemagne.",
+        "pt": "Ao domingo a maioria das lojas na Alemanha está fechada."
       }
     },
     {
@@ -7054,6 +10164,13 @@ window.EXERCISE_DB = {
         "it": "*den Wecker nicht hören* = non sentire la sveglia. *hören* → participio **gehört**.",
         "fr": "*den Wecker nicht hören* = ne pas entendre le réveil. *hören* → participe **gehört**.",
         "pt": "*den Wecker nicht hören* = não ouvir o despertador. *hören* → particípio **gehört**."
+      },
+      "translation": {
+        "en": "Sorry I'm late. I didn't hear the alarm this morning.",
+        "es": "Perdón por llegar tarde. Esta mañana no he oído el despertador.",
+        "it": "Scusate il ritardo. Stamattina non ho sentito la sveglia.",
+        "fr": "Excusez-moi d'être en retard. Je n'ai pas entendu le réveil ce matin.",
+        "pt": "Desculpe o atraso. Hoje de manhã não ouvi o despertador."
       }
     },
     {
@@ -7069,6 +10186,13 @@ window.EXERCISE_DB = {
         "it": "*das Geschirr **spülen*** (o *abwaschen*) = lavare i piatti. *die Spülmaschine* = lavastoviglie.",
         "fr": "*das Geschirr **spülen*** (ou *abwaschen*) = faire la vaisselle. *die Spülmaschine* = lave-vaisselle.",
         "pt": "*das Geschirr **spülen*** (ou *abwaschen*) = lavar a loiça. *die Spülmaschine* = máquina de lavar loiça."
+      },
+      "translation": {
+        "en": "After the meal somebody still has to wash the dishes.",
+        "es": "Después de comer, alguien tiene que fregar los platos.",
+        "it": "Dopo mangiato qualcuno deve ancora lavare i piatti.",
+        "fr": "Après le repas, quelqu'un doit encore faire la vaisselle.",
+        "pt": "Depois da refeição ainda alguém tem de lavar a loiça."
       }
     },
     {
@@ -7084,6 +10208,13 @@ window.EXERCISE_DB = {
         "it": "*aufräumen* = mettere in ordine. Verbo separabile → participio **aufgeräumt**.",
         "fr": "*aufräumen* = ranger. Verbe séparable → participe **aufgeräumt**.",
         "pt": "*aufräumen* = arrumar. Verbo separável → particípio **aufgeräumt**."
+      },
+      "translation": {
+        "en": "I finally tidied my room at the weekend. Now everything is neat.",
+        "es": "El fin de semana por fin ordené mi habitación. Ahora todo está en orden.",
+        "it": "Nel fine settimana ho finalmente riordinato la mia stanza. Adesso è tutto in ordine.",
+        "fr": "Ce week-end, j'ai enfin rangé ma chambre. Maintenant, tout est en ordre.",
+        "pt": "No fim de semana arrumei finalmente o meu quarto. Agora está tudo em ordem."
       }
     },
     {
@@ -7100,6 +10231,13 @@ window.EXERCISE_DB = {
         "it": "*zum Bäcker gehen* (*zu* + persona/negozio). Dopo **und** la seconda parte ha l'ordine normale con il verbo (*hole*); *ich* non si ripete.",
         "fr": "*zum Bäcker gehen* (*zu* + personne/magasin). Après **und**, la seconde partie garde l'ordre normal avec le verbe (*hole*) ; *ich* n'est pas répété.",
         "pt": "*zum Bäcker gehen* (*zu* + pessoa/loja). Depois de **und** a segunda parte mantém a ordem normal com o verbo (*hole*); *ich* não se repete."
+      },
+      "translation": {
+        "en": "I'm just popping to the baker's to get some fresh rolls.",
+        "es": "Voy un momento a la panadería a por panecillos recién hechos.",
+        "it": "Vado un attimo dal panettiere a prendere dei panini freschi.",
+        "fr": "Je vais vite chez le boulanger chercher des petits pains frais.",
+        "pt": "Vou num instante à padaria buscar pãezinhos frescos."
       }
     },
     {
@@ -7116,6 +10254,13 @@ window.EXERCISE_DB = {
         "it": "**der Feierabend** = la fine della giornata di lavoro: *Ich habe Feierabend.* *Urlaub* = ferie.",
         "fr": "**der Feierabend** = la fin de la journée de travail : *Ich habe Feierabend.* *Urlaub* = congés.",
         "pt": "**der Feierabend** = o fim do dia de trabalho: *Ich habe Feierabend.* *Urlaub* = férias."
+      },
+      "translation": {
+        "en": "I finish work at 5 p.m. and go home.",
+        "es": "A las 17:00 termino de trabajar y me voy a casa.",
+        "it": "Alle 17 finisco di lavorare e torno a casa.",
+        "fr": "À 17 heures, je finis le travail et je rentre chez moi.",
+        "pt": "Às 17 horas saio do trabalho e vou para casa."
       }
     },
     {
@@ -7131,6 +10276,13 @@ window.EXERCISE_DB = {
         "it": "**die Stelle** = posto di lavoro: *eine Stelle suchen / finden / bekommen*.",
         "fr": "**die Stelle** = poste, emploi : *eine Stelle suchen / finden / bekommen*.",
         "pt": "**die Stelle** = posto de trabalho: *eine Stelle suchen / finden / bekommen*."
+      },
+      "translation": {
+        "en": "My contract ends in June. I'm looking for a new job as a cook.",
+        "es": "Mi contrato termina en junio. Busco un nuevo puesto de cocinera.",
+        "it": "Il mio contratto finisce a giugno. Cerco un nuovo posto come cuoca.",
+        "fr": "Mon contrat se termine en juin. Je cherche un nouveau poste de cuisinière.",
+        "pt": "O meu contrato acaba em junho. Procuro um novo emprego como cozinheira."
       }
     },
     {
@@ -7147,6 +10299,13 @@ window.EXERCISE_DB = {
         "it": "**die Kenntnisse** (plurale) = conoscenze: *gute Englischkenntnisse*.",
         "fr": "**die Kenntnisse** (pluriel) = connaissances : *gute Englischkenntnisse*.",
         "pt": "**die Kenntnisse** (plural) = conhecimentos: *gute Englischkenntnisse*."
+      },
+      "translation": {
+        "en": "For this job you need good English and computer skills.",
+        "es": "Para este puesto se necesitan buenos conocimientos de inglés e informática.",
+        "it": "Per questo posto servono buone conoscenze di inglese e informatica.",
+        "fr": "Pour ce poste, il faut de bonnes connaissances en anglais et en informatique.",
+        "pt": "Para este emprego são precisos bons conhecimentos de inglês e de informática."
       }
     },
     {
@@ -7162,6 +10321,13 @@ window.EXERCISE_DB = {
         "it": "**die Stellenanzeige** = annuncio di lavoro. Si risponde con una *Bewerbung*.",
         "fr": "**die Stellenanzeige** = offre d'emploi. On y répond par une *Bewerbung*.",
         "pt": "**die Stellenanzeige** = anúncio de emprego. Responde-se com uma *Bewerbung*."
+      },
+      "translation": {
+        "en": "The company is looking for new staff. I saw the job advert on the internet yesterday.",
+        "es": "La empresa busca nuevos empleados. Ayer vi la oferta de empleo en internet.",
+        "it": "L'azienda cerca nuovi dipendenti. Ieri ho visto l'annuncio di lavoro su internet.",
+        "fr": "L'entreprise cherche de nouveaux employés. J'ai vu l'offre d'emploi hier sur Internet.",
+        "pt": "A empresa procura novos colaboradores. Ontem vi o anúncio de emprego na internet."
       }
     },
     {
@@ -7178,6 +10344,13 @@ window.EXERCISE_DB = {
         "it": "*eine Ausbildung machen als* + professione = fare una formazione professionale come … (senza articolo).",
         "fr": "*eine Ausbildung machen als* + métier = faire une formation professionnelle de … (sans article).",
         "pt": "*eine Ausbildung machen als* + profissão = fazer uma formação profissional de … (sem artigo)."
+      },
+      "translation": {
+        "en": "I'm currently training as an electrician.",
+        "es": "Estoy haciendo una formación profesional de electricista.",
+        "it": "Sto facendo una formazione professionale come elettricista.",
+        "fr": "Je suis actuellement une formation d'électricien.",
+        "pt": "Estou a tirar um curso profissional de eletricista."
       }
     },
     {
@@ -7194,6 +10367,13 @@ window.EXERCISE_DB = {
         "it": "**das Zimmer** (plurale *die Zimmer*) = stanza. *eine Dreizimmerwohnung* = un trilocale.",
         "fr": "**das Zimmer** (pluriel *die Zimmer*) = pièce. *eine Dreizimmerwohnung* = un trois-pièces.",
         "pt": "**das Zimmer** (plural *die Zimmer*) = divisão / quarto. *eine Dreizimmerwohnung* = um T2/T3 de três divisões."
+      },
+      "translation": {
+        "en": "Our flat has three rooms: a living room and two bedrooms.",
+        "es": "Nuestro piso tiene tres habitaciones: un salón y dos dormitorios.",
+        "it": "Il nostro appartamento ha tre stanze: un soggiorno e due camere da letto.",
+        "fr": "Notre appartement a trois pièces : un salon et deux chambres.",
+        "pt": "O nosso apartamento tem três divisões: uma sala e dois quartos."
       }
     },
     {
@@ -7209,6 +10389,13 @@ window.EXERCISE_DB = {
         "it": "**der Hausmeister / die Hausmeisterin** = custode, portinaio: ripara piccole cose e si occupa dell'edificio.",
         "fr": "**der Hausmeister / die Hausmeisterin** = gardien, concierge : répare les petites choses et s'occupe de l'immeuble.",
         "pt": "**der Hausmeister / die Hausmeisterin** = porteiro, zelador: repara pequenas coisas e cuida do prédio."
+      },
+      "translation": {
+        "en": "The light in the stairwell is broken again. I'll call the caretaker right away.",
+        "es": "La lámpara de la escalera se ha vuelto a estropear. Ahora mismo llamo al conserje.",
+        "it": "La lampada nelle scale è di nuovo rotta. Chiamo subito il custode.",
+        "fr": "La lampe de la cage d'escalier est encore cassée. J'appelle tout de suite le gardien.",
+        "pt": "A lâmpada da escada está outra vez avariada. Vou já ligar ao porteiro."
       }
     },
     {
@@ -7225,6 +10412,13 @@ window.EXERCISE_DB = {
         "it": "Stanza fredda → **die Heizung** (riscaldamento). *Klingel* = campanello, *Dusche* = doccia, *Lampe* = lampada.",
         "fr": "Pièce froide → **die Heizung** (chauffage). *Klingel* = sonnette, *Dusche* = douche, *Lampe* = lampe.",
         "pt": "Quarto frio → **die Heizung** (aquecimento). *Klingel* = campainha, *Dusche* = duche, *Lampe* = candeeiro."
+      },
+      "translation": {
+        "en": "In winter it's always cold in my room because the heating doesn't work properly.",
+        "es": "En invierno siempre hace frío en mi habitación porque la calefacción no funciona bien.",
+        "it": "In inverno nella mia stanza fa sempre freddo perché il riscaldamento non funziona bene.",
+        "fr": "En hiver, il fait toujours froid dans ma chambre parce que le chauffage ne marche pas bien.",
+        "pt": "No inverno está sempre frio no meu quarto porque o aquecimento não funciona bem."
       }
     },
     {
@@ -7240,6 +10434,13 @@ window.EXERCISE_DB = {
         "it": "**am Stadtrand** = in periferia.",
         "fr": "**am Stadtrand** = en périphérie de la ville.",
         "pt": "**am Stadtrand** = nos arredores da cidade."
+      },
+      "translation": {
+        "en": "I don't like living in the centre; I prefer the quiet outskirts of town.",
+        "es": "No me gusta vivir en el centro, prefiero la tranquilidad de las afueras.",
+        "it": "Non mi piace abitare in centro, preferisco la tranquillità della periferia.",
+        "fr": "Je n'aime pas habiter au centre, je préfère le calme de la périphérie.",
+        "pt": "Não gosto de morar no centro, prefiro o sossego dos arredores da cidade."
       }
     },
     {
@@ -7256,6 +10457,13 @@ window.EXERCISE_DB = {
         "it": "*hell* = luminoso. *mit Balkon* senza articolo è il modo solito di elencare caratteristiche.",
         "fr": "*hell* = lumineux. *mit Balkon* sans article est la façon habituelle d'énumérer les caractéristiques.",
         "pt": "*hell* = luminoso. *mit Balkon* sem artigo é a forma habitual de indicar características."
+      },
+      "translation": {
+        "en": "We're looking for a bright flat with a balcony.",
+        "es": "Buscamos un piso luminoso con balcón.",
+        "it": "Cerchiamo un appartamento luminoso con balcone.",
+        "fr": "Nous cherchons un appartement lumineux avec balcon.",
+        "pt": "Procuramos um apartamento luminoso com varanda."
       }
     },
     {
@@ -7271,6 +10479,13 @@ window.EXERCISE_DB = {
         "it": "**der Schnupfen** = raffreddore: *Ich habe Schnupfen.*",
         "fr": "**der Schnupfen** = rhume, nez qui coule : *Ich habe Schnupfen.*",
         "pt": "**der Schnupfen** = constipação, nariz a pingar: *Ich habe Schnupfen.*"
+      },
+      "translation": {
+        "en": "I have a cough and a cold. My nose is running all the time.",
+        "es": "Tengo tos y estoy resfriado. No para de gotearme la nariz.",
+        "it": "Ho la tosse e il raffreddore. Mi cola il naso tutto il tempo.",
+        "fr": "J'ai la toux et un rhume. Mon nez coule tout le temps.",
+        "pt": "Tenho tosse e estou constipado. Tenho o nariz sempre a pingar."
       }
     },
     {
@@ -7287,6 +10502,13 @@ window.EXERCISE_DB = {
         "it": "*im Bett bleiben* = restare a letto.",
         "fr": "*im Bett bleiben* = rester au lit.",
         "pt": "*im Bett bleiben* = ficar na cama."
+      },
+      "translation": {
+        "en": "If you have a temperature, you'd better stay in bed.",
+        "es": "Si tienes fiebre, es mejor que te quedes en la cama.",
+        "it": "Se hai la febbre, è meglio che resti a letto.",
+        "fr": "Si tu as de la fièvre, tu ferais mieux de rester au lit.",
+        "pt": "Se tens febre, é melhor ficares na cama."
       }
     },
     {
@@ -7302,6 +10524,13 @@ window.EXERCISE_DB = {
         "it": "**das Wartezimmer** = sala d'attesa (dal medico).",
         "fr": "**das Wartezimmer** = salle d'attente (chez le médecin).",
         "pt": "**das Wartezimmer** = sala de espera (no médico)."
+      },
+      "translation": {
+        "en": "Please take a seat in the waiting room for a moment. The doctor will call you shortly.",
+        "es": "Siéntese un momento en la sala de espera, por favor. La médica lo llamará enseguida.",
+        "it": "Si accomodi ancora un attimo in sala d'attesa, per favore. La dottoressa La chiama subito.",
+        "fr": "Veuillez patienter un instant dans la salle d'attente. La médecin va vous appeler tout de suite.",
+        "pt": "Sente-se um momento na sala de espera, por favor. A médica já o chama."
       }
     },
     {
@@ -7318,6 +10547,13 @@ window.EXERCISE_DB = {
         "it": "*sich (den Fuß) verletzen* = farsi male (al piede). *die Verletzung* = ferita, lesione.",
         "fr": "*sich (den Fuß) verletzen* = se blesser (au pied). *die Verletzung* = blessure.",
         "pt": "*sich (den Fuß) verletzen* = magoar-se (no pé). *die Verletzung* = lesão."
+      },
+      "translation": {
+        "en": "I fell while jogging and hurt my foot.",
+        "es": "Me caí haciendo footing y me lesioné el pie.",
+        "it": "Sono caduto facendo jogging e mi sono fatto male al piede.",
+        "fr": "Je suis tombé en faisant du jogging et je me suis blessé au pied.",
+        "pt": "Caí a fazer jogging e magoei o pé."
       }
     },
     {
@@ -7334,6 +10570,13 @@ window.EXERCISE_DB = {
         "it": "*Tabletten nehmen* = prendere le pastiglie. Modale *müssen* in posizione 2, *nehmen* alla fine.",
         "fr": "*Tabletten nehmen* = prendre des comprimés. Modal *müssen* en position 2, *nehmen* à la fin.",
         "pt": "*Tabletten nehmen* = tomar comprimidos. Modal *müssen* na posição 2, *nehmen* no fim."
+      },
+      "translation": {
+        "en": "You have to take the tablets twice a day.",
+        "es": "Tiene que tomar las pastillas dos veces al día.",
+        "it": "Deve prendere le compresse due volte al giorno.",
+        "fr": "Vous devez prendre les comprimés deux fois par jour.",
+        "pt": "Tem de tomar os comprimidos duas vezes por dia."
       }
     },
     {
@@ -7350,6 +10593,13 @@ window.EXERCISE_DB = {
         "it": "**die Haltestelle** = fermata (dell'autobus/del tram). *Tankstelle* = distributore di benzina.",
         "fr": "**die Haltestelle** = arrêt (de bus/tram). *Tankstelle* = station-service.",
         "pt": "**die Haltestelle** = paragem (de autocarro/elétrico). *Tankstelle* = bomba de gasolina."
+      },
+      "translation": {
+        "en": "I'd like to take the bus to the old town. Do you know where the nearest stop is?",
+        "es": "Quiero ir en autobús al casco antiguo. ¿Sabe dónde está la parada más cercana?",
+        "it": "Vorrei andare in autobus nel centro storico. Sa dov'è la fermata più vicina?",
+        "fr": "Je voudrais aller en bus dans la vieille ville. Savez-vous où est l'arrêt le plus proche ?",
+        "pt": "Quero ir de autocarro ao centro histórico. Sabe onde fica a paragem mais próxima?"
       }
     },
     {
@@ -7365,6 +10615,13 @@ window.EXERCISE_DB = {
         "it": "*öffentliche Verkehrsmittel* = mezzi pubblici. Dopo *mit* (dativo plurale) → **Verkehrsmitteln** (con **-n**).",
         "fr": "*öffentliche Verkehrsmittel* = transports en commun. Après *mit* (datif pluriel) → **Verkehrsmitteln** (avec **-n**).",
         "pt": "*öffentliche Verkehrsmittel* = transportes públicos. Depois de *mit* (dativo plural) → **Verkehrsmitteln** (com **-n**)."
+      },
+      "translation": {
+        "en": "I don't have a car. I get to work by public transport every day.",
+        "es": "No tengo coche. Voy al trabajo todos los días en transporte público.",
+        "it": "Non ho la macchina. Vado al lavoro ogni giorno con i mezzi pubblici.",
+        "fr": "Je n'ai pas de voiture. Je vais au travail tous les jours en transports en commun.",
+        "pt": "Não tenho carro. Vou para o trabalho todos os dias de transportes públicos."
       }
     },
     {
@@ -7381,6 +10638,13 @@ window.EXERCISE_DB = {
         "it": "Peso → **schwer** (pesante). Il contrario è *leicht*.",
         "fr": "Poids → **schwer** (lourd). Le contraire est *leicht*.",
         "pt": "Peso → **schwer** (pesado). O contrário é *leicht*."
+      },
+      "translation": {
+        "en": "My suitcase weighs 28 kilos. It's too heavy for the flight.",
+        "es": "Mi maleta pesa 28 kilos. Es demasiado pesada para el vuelo.",
+        "it": "La mia valigia pesa 28 chili. È troppo pesante per il volo.",
+        "fr": "Ma valise pèse 28 kilos. Elle est trop lourde pour le vol.",
+        "pt": "A minha mala pesa 28 quilos. É demasiado pesada para o voo."
       }
     },
     {
@@ -7396,6 +10660,13 @@ window.EXERCISE_DB = {
         "it": "**das Fundbüro** = ufficio oggetti smarriti (*finden* → *der Fund*).",
         "fr": "**das Fundbüro** = bureau des objets trouvés (*finden* → *der Fund*).",
         "pt": "**das Fundbüro** = secção de perdidos e achados (*finden* → *der Fund*)."
+      },
+      "translation": {
+        "en": "I left my bag on the train. Maybe it's at the lost property office.",
+        "es": "Me he dejado el bolso en el tren. Quizá esté en la oficina de objetos perdidos.",
+        "it": "Ho lasciato la borsa sul treno. Forse è all'ufficio oggetti smarriti.",
+        "fr": "J'ai oublié mon sac dans le train. Il est peut-être au bureau des objets trouvés.",
+        "pt": "Deixei a minha mala no comboio. Talvez esteja nos perdidos e achados."
       }
     },
     {
@@ -7412,6 +10683,13 @@ window.EXERCISE_DB = {
         "it": "*ankommen* è separabile: *kommt* dopo la parola interrogativa, il prefisso **an** alla fine.",
         "fr": "*ankommen* est séparable : *kommt* après le mot interrogatif, la particule **an** à la fin.",
         "pt": "*ankommen* é separável: *kommt* depois da palavra interrogativa, o prefixo **an** no fim."
+      },
+      "translation": {
+        "en": "When does our train arrive in Munich?",
+        "es": "¿Cuándo llega nuestro tren a Múnich?",
+        "it": "Quando arriva a Monaco il nostro treno?",
+        "fr": "Quand notre train arrive-t-il à Munich ?",
+        "pt": "Quando chega o nosso comboio a Munique?"
       }
     },
     {
@@ -7427,6 +10705,13 @@ window.EXERCISE_DB = {
         "it": "**die Zeitung** = giornale (anche *die Nachrichten* = le notizie).",
         "fr": "**die Zeitung** = journal (aussi *die Nachrichten* = les informations).",
         "pt": "**die Zeitung** = jornal (também *die Nachrichten* = as notícias)."
+      },
+      "translation": {
+        "en": "I read the newspaper every morning so that I know what is happening in the world.",
+        "es": "Leo el periódico todas las mañanas para saber qué pasa en el mundo.",
+        "it": "Leggo il giornale ogni mattina per sapere che cosa succede nel mondo.",
+        "fr": "Je lis le journal tous les matins pour savoir ce qui se passe dans le monde.",
+        "pt": "Leio o jornal todas as manhãs para saber o que acontece no mundo."
       }
     },
     {
@@ -7443,6 +10728,13 @@ window.EXERCISE_DB = {
         "it": "*etwas per E-Mail **schicken*** = mandare qualcosa per e-mail.",
         "fr": "*etwas per E-Mail **schicken*** = envoyer quelque chose par e-mail.",
         "pt": "*etwas per E-Mail **schicken*** = enviar algo por e-mail."
+      },
+      "translation": {
+        "en": "The photo is great! Can you send it to me by email?",
+        "es": "¡La foto es genial! ¿Me la puedes mandar por correo electrónico?",
+        "it": "La foto è bellissima! Me la puoi mandare per e-mail?",
+        "fr": "La photo est super ! Tu peux me l'envoyer par e-mail ?",
+        "pt": "A fotografia está ótima! Podes mandar-ma por e-mail?"
       }
     },
     {
@@ -7458,6 +10750,13 @@ window.EXERCISE_DB = {
         "it": "**duschen** = fare la doccia (*baden* = fare il bagno).",
         "fr": "**duschen** = se doucher (*baden* = prendre un bain).",
         "pt": "**duschen** = tomar duche (*baden* = tomar banho de imersão)."
+      },
+      "translation": {
+        "en": "To save water, we take short showers instead of having a bath.",
+        "es": "Para ahorrar agua, preferimos ducharnos rápido en vez de bañarnos.",
+        "it": "Per risparmiare acqua preferiamo fare una doccia veloce invece del bagno.",
+        "fr": "Pour économiser l'eau, nous préférons prendre une douche rapide plutôt qu'un bain.",
+        "pt": "Para poupar água, preferimos tomar um duche rápido em vez de um banho de imersão."
       }
     },
     {
@@ -7474,6 +10773,13 @@ window.EXERCISE_DB = {
         "it": "**die Stofftasche** = borsa di stoffa, riutilizzabile al posto dei sacchetti di plastica.",
         "fr": "**die Stofftasche** = sac en tissu, réutilisable à la place des sacs en plastique.",
         "pt": "**die Stofftasche** = saco de pano, reutilizável em vez dos sacos de plástico."
+      },
+      "translation": {
+        "en": "Plastic bags are bad for the environment. That's why I always take a cloth bag when I go shopping.",
+        "es": "Las bolsas de plástico son malas para el medio ambiente. Por eso siempre llevo una bolsa de tela a la compra.",
+        "it": "I sacchetti di plastica fanno male all'ambiente. Perciò per la spesa porto sempre una borsa di stoffa.",
+        "fr": "Les sacs en plastique sont mauvais pour l'environnement. C'est pourquoi j'emporte toujours un sac en tissu pour faire les courses.",
+        "pt": "Os sacos de plástico fazem mal ao ambiente. Por isso levo sempre um saco de pano para as compras."
       }
     },
     {
@@ -7493,6 +10799,13 @@ window.EXERCISE_DB = {
         "it": "*die Umwelt schützen* = proteggere l'ambiente. *um … zu* esprime lo scopo; virgola prima di *um*.",
         "fr": "*die Umwelt schützen* = protéger l'environnement. *um … zu* exprime le but ; virgule avant *um*.",
         "pt": "*die Umwelt schützen* = proteger o ambiente. *um … zu* exprime a finalidade; vírgula antes de *um*."
+      },
+      "translation": {
+        "en": "We cycle more often to protect the environment.",
+        "es": "Vamos más a menudo en bicicleta para proteger el medio ambiente.",
+        "it": "Andiamo più spesso in bicicletta per proteggere l'ambiente.",
+        "fr": "Nous prenons plus souvent le vélo pour protéger l'environnement.",
+        "pt": "Andamos mais vezes de bicicleta para proteger o ambiente."
       }
     },
     {
@@ -7508,6 +10821,13 @@ window.EXERCISE_DB = {
         "it": "Sentimenti + **dass**: *Ich bin froh, dass …* Il verbo va alla fine (*bist*).",
         "fr": "Sentiments + **dass** : *Ich bin froh, dass …* Le verbe va à la fin (*bist*).",
         "pt": "Sentimentos + **dass**: *Ich bin froh, dass …* O verbo vai para o fim (*bist*)."
+      },
+      "translation": {
+        "en": "I'm so glad that you're well again!",
+        "es": "¡Me alegro tanto de que ya estés bien!",
+        "it": "Sono così contento che tu stia di nuovo bene!",
+        "fr": "Je suis si content que tu sois guéri !",
+        "pt": "Estou tão contente por já estares bem!"
       }
     },
     {
@@ -7524,6 +10844,13 @@ window.EXERCISE_DB = {
         "it": "Una condizione → **Falls** (= se / nel caso in cui). La principale comincia con il verbo: *Falls …, **kannst** du …*",
         "fr": "Une condition → **Falls** (= si / au cas où). La principale commence par le verbe : *Falls …, **kannst** du …*",
         "pt": "Uma condição → **Falls** (= se / caso). A principal começa pelo verbo: *Falls …, **kannst** du …*"
+      },
+      "translation": {
+        "en": "If you have time tomorrow, you're welcome to come for a meal.",
+        "es": "Si mañana tienes tiempo, puedes venir a comer.",
+        "it": "Se domani hai tempo, puoi venire volentieri a mangiare da noi.",
+        "fr": "Si tu as le temps demain, tu peux venir manger avec plaisir.",
+        "pt": "Se tiveres tempo amanhã, podes vir cá comer."
       }
     },
     {
@@ -7539,6 +10866,13 @@ window.EXERCISE_DB = {
         "it": "**bis** (= finché) come congiunzione: verbo alla fine: *…, bis der Regen aufgehört **hat**.*",
         "fr": "**bis** (= jusqu'à ce que) comme conjonction : verbe à la fin : *…, bis der Regen aufgehört **hat**.*",
         "pt": "**bis** (= até que) como conjunção: verbo no fim: *…, bis der Regen aufgehört **hat**.*"
+      },
+      "translation": {
+        "en": "We waited in the café until the rain stopped.",
+        "es": "Esperamos en la cafetería hasta que dejó de llover.",
+        "it": "Abbiamo aspettato al bar finché la pioggia non è finita.",
+        "fr": "Nous avons attendu au café jusqu'à ce que la pluie s'arrête.",
+        "pt": "Esperámos no café até a chuva parar."
       }
     },
     {
@@ -7555,6 +10889,13 @@ window.EXERCISE_DB = {
         "it": "**als ob** = come se (qualcosa che non è vero). Verbo alla fine, spesso con il Konjunktiv II: *…, als ob er mich nicht kennen **würde**.*",
         "fr": "**als ob** = comme si (quelque chose de faux). Verbe à la fin, souvent au Konjunktiv II : *…, als ob er mich nicht kennen **würde**.*",
         "pt": "**als ob** = como se (algo que não é verdade). Verbo no fim, muitas vezes com Konjunktiv II: *…, als ob er mich nicht kennen **würde**.*"
+      },
+      "translation": {
+        "en": "He's acting as if he didn't know me.",
+        "es": "Hace como si no me conociera.",
+        "it": "Fa finta di non conoscermi.",
+        "fr": "Il fait comme s'il ne me connaissait pas.",
+        "pt": "Ele faz de conta que não me conhece."
       }
     },
     {
@@ -7571,6 +10912,13 @@ window.EXERCISE_DB = {
         "it": "Domanda indiretta: virgola + *warum* + verbo alla fine (*hat*). *schlechte Laune haben* = essere di cattivo umore.",
         "fr": "Question indirecte : virgule + *warum* + verbe à la fin (*hat*). *schlechte Laune haben* = être de mauvaise humeur.",
         "pt": "Pergunta indireta: vírgula + *warum* + verbo no fim (*hat*). *schlechte Laune haben* = estar de mau humor."
+      },
+      "translation": {
+        "en": "I don't know why he's in such a bad mood today.",
+        "es": "No sé por qué está hoy de tan mal humor.",
+        "it": "Non so perché oggi è così di cattivo umore.",
+        "fr": "Je ne sais pas pourquoi il est de si mauvaise humeur aujourd'hui.",
+        "pt": "Não sei porque é que ele hoje está tão mal-disposto."
       }
     },
     {
@@ -7590,6 +10938,13 @@ window.EXERCISE_DB = {
         "it": "*wenn du willst* (verbo alla fine). Poi la principale comincia con il modale *können* e *kochen* va proprio alla fine.",
         "fr": "*wenn du willst* (verbe à la fin). Ensuite la principale commence par le modal *können* et *kochen* va tout à la fin.",
         "pt": "*wenn du willst* (verbo no fim). Depois a principal começa pelo modal *können* e *kochen* vai mesmo para o fim."
+      },
+      "translation": {
+        "en": "If you like, we can cook together this evening.",
+        "es": "Si quieres, podemos cocinar juntos esta noche.",
+        "it": "Se vuoi, stasera possiamo cucinare insieme.",
+        "fr": "Si tu veux, nous pouvons cuisiner ensemble ce soir.",
+        "pt": "Se quiseres, podemos cozinhar juntos hoje à noite."
       }
     },
     {
@@ -7605,6 +10960,13 @@ window.EXERCISE_DB = {
         "it": "*das Wochenende*, accusativo dopo *ein* → **-es**: *ein **schönes** Wochenende*.",
         "fr": "*das Wochenende*, accusatif après *ein* → **-es** : *ein **schönes** Wochenende*.",
         "pt": "*das Wochenende*, acusativo depois de *ein* → **-es**: *ein **schönes** Wochenende*."
+      },
+      "translation": {
+        "en": "Have a lovely weekend!",
+        "es": "¡Te deseo un buen fin de semana!",
+        "it": "Ti auguro un buon fine settimana!",
+        "fr": "Je te souhaite un bon week-end !",
+        "pt": "Desejo-te um bom fim de semana!"
       }
     },
     {
@@ -7620,6 +10982,13 @@ window.EXERCISE_DB = {
         "it": "*in* + dativo (Wo?), *einem* → **-en**: *in einem **italienischen** Restaurant*. Gli aggettivi di nazionalità si scrivono minuscoli.",
         "fr": "*in* + datif (Wo ?), *einem* → **-en** : *in einem **italienischen** Restaurant*. Les adjectifs de nationalité s'écrivent en minuscules.",
         "pt": "*in* + dativo (onde?), *einem* → **-en**: *in einem **italienischen** Restaurant*. Os adjetivos de nacionalidade escrevem-se com minúscula."
+      },
+      "translation": {
+        "en": "Yesterday we ate in an Italian restaurant.",
+        "es": "Ayer comimos en un restaurante italiano.",
+        "it": "Ieri abbiamo mangiato in un ristorante italiano.",
+        "fr": "Hier, nous avons mangé dans un restaurant italien.",
+        "pt": "Ontem comemos num restaurante italiano."
       }
     },
     {
@@ -7636,6 +11005,13 @@ window.EXERCISE_DB = {
         "it": "Accusativo femminile dopo *die* → **-e** (l'accusativo femminile è uguale al nominativo): *die **junge** Frau*.",
         "fr": "Accusatif féminin après *die* → **-e** (l'accusatif féminin est identique au nominatif) : *die **junge** Frau*.",
         "pt": "Acusativo feminino depois de *die* → **-e** (o acusativo feminino é igual ao nominativo): *die **junge** Frau*."
+      },
+      "translation": {
+        "en": "Do you know the young woman there by the window?",
+        "es": "¿Conoces a la joven que está junto a la ventana?",
+        "it": "Conosci la giovane donna là alla finestra?",
+        "fr": "Tu connais la jeune femme là-bas à la fenêtre ?",
+        "pt": "Conheces a jovem ali à janela?"
       }
     },
     {
@@ -7651,6 +11027,13 @@ window.EXERCISE_DB = {
         "it": "*mit* + dativo plurale, **senza articolo** → **-en**: *mit **leeren** Händen* (= a mani vuote).",
         "fr": "*mit* + datif pluriel, **sans article** → **-en** : *mit **leeren** Händen* (= les mains vides).",
         "pt": "*mit* + dativo plural, **sem artigo** → **-en**: *mit **leeren** Händen* (= de mãos vazias)."
+      },
+      "translation": {
+        "en": "After shopping he came home empty-handed: he had forgotten his money.",
+        "es": "Volvió de la compra con las manos vacías: se había olvidado el dinero.",
+        "it": "Dopo la spesa è tornato a casa a mani vuote: aveva dimenticato i soldi.",
+        "fr": "Après les courses, il est rentré les mains vides : il avait oublié son argent.",
+        "pt": "Voltou das compras de mãos vazias: tinha-se esquecido do dinheiro."
       }
     },
     {
@@ -7666,6 +11049,13 @@ window.EXERCISE_DB = {
         "it": "*das Fahrrad*, nominativo dopo *mein* (senza desinenza) → **-es**: *mein **altes** Fahrrad*.",
         "fr": "*das Fahrrad*, nominatif après *mein* (sans terminaison) → **-es** : *mein **altes** Fahrrad*.",
         "pt": "*das Fahrrad*, nominativo depois de *mein* (sem terminação) → **-es**: *mein **altes** Fahrrad*."
+      },
+      "translation": {
+        "en": "This is my old bike. I've been riding it for ten years.",
+        "es": "Esta es mi vieja bicicleta. La uso desde hace diez años.",
+        "it": "Questa è la mia vecchia bicicletta. La uso già da dieci anni.",
+        "fr": "C'est mon vieux vélo. Je l'utilise depuis dix ans.",
+        "pt": "Esta é a minha bicicleta velha. Ando nela há dez anos."
       }
     },
     {
@@ -7682,6 +11072,13 @@ window.EXERCISE_DB = {
         "it": "*nach* + dativo; *der Arbeitstag*; dopo *einem* l'articolo mostra già il caso → **-en**: *nach einem **langen** Arbeitstag*.",
         "fr": "*nach* + datif ; *der Arbeitstag* ; après *einem*, l'article montre déjà le cas → **-en** : *nach einem **langen** Arbeitstag*.",
         "pt": "*nach* + dativo; *der Arbeitstag*; depois de *einem* o artigo já mostra o caso → **-en**: *nach einem **langen** Arbeitstag*."
+      },
+      "translation": {
+        "en": "After a long day at work I just want to lie on the sofa.",
+        "es": "Después de un largo día de trabajo solo quiero tumbarme en el sofá.",
+        "it": "Dopo una lunga giornata di lavoro voglio solo stare sdraiato sul divano.",
+        "fr": "Après une longue journée de travail, je veux juste m'allonger sur le canapé.",
+        "pt": "Depois de um longo dia de trabalho só quero estar deitado no sofá."
       }
     },
     {
@@ -7698,6 +11095,13 @@ window.EXERCISE_DB = {
         "it": "Ora precisa → **um**: *um 18 Uhr*. (*am* per i giorni, *im* per mesi/stagioni.)",
         "fr": "Heure précise → **um** : *um 18 Uhr*. (*am* pour les jours, *im* pour les mois/saisons.)",
         "pt": "Hora do relógio → **um**: *um 18 Uhr*. (*am* para dias, *im* para meses/estações.)"
+      },
+      "translation": {
+        "en": "We're meeting at 6 p.m. in front of the cinema.",
+        "es": "Quedamos a las 18:00 delante del cine.",
+        "it": "Ci incontriamo alle 18 davanti al cinema.",
+        "fr": "Nous nous retrouvons à 18 heures devant le cinéma.",
+        "pt": "Encontramo-nos às 18 horas em frente ao cinema."
       }
     },
     {
@@ -7713,6 +11117,13 @@ window.EXERCISE_DB = {
         "it": "Paesi e città senza articolo → **nach**: *nach Griechenland*.",
         "fr": "Pays et villes sans article → **nach** : *nach Griechenland*.",
         "pt": "Países e cidades sem artigo → **nach**: *nach Griechenland*."
+      },
+      "translation": {
+        "en": "In July we're flying to Greece for two weeks.",
+        "es": "En julio volamos a Grecia dos semanas.",
+        "it": "A luglio andiamo in Grecia in aereo per due settimane.",
+        "fr": "En juillet, nous partons deux semaines en Grèce en avion.",
+        "pt": "Em julho vamos de avião para a Grécia durante duas semanas."
       }
     },
     {
@@ -7729,6 +11140,13 @@ window.EXERCISE_DB = {
         "it": "Tornare da una **persona** → **von** + dativo: *von dem Arzt* (= *vom Arzt*). *aus* è per edifici/paesi (*aus der Praxis*).",
         "fr": "Revenir de chez une **personne** → **von** + datif : *von dem Arzt* (= *vom Arzt*). *aus* s'emploie pour les bâtiments/pays (*aus der Praxis*).",
         "pt": "Voltar de estar com uma **pessoa** → **von** + dativo: *von dem Arzt* (= *vom Arzt*). *aus* é para edifícios/países (*aus der Praxis*)."
+      },
+      "translation": {
+        "en": "I've just come from the doctor's. He said I'm healthy.",
+        "es": "Vengo ahora mismo del médico. Ha dicho que estoy sano.",
+        "it": "Vengo adesso dal medico. Ha detto che sono sano.",
+        "fr": "Je reviens de chez le médecin. Il a dit que je suis en bonne santé.",
+        "pt": "Venho agora do médico. Ele disse que estou saudável."
       }
     },
     {
@@ -7744,6 +11162,13 @@ window.EXERCISE_DB = {
         "it": "*stellen* = movimento (verso dove?) → *in* + **accusativo**: *in **den** Keller*.",
         "fr": "*stellen* = déplacement (Wohin ?) → *in* + **accusatif** : *in **den** Keller*.",
         "pt": "*stellen* = movimento (para onde?) → *in* + **acusativo**: *in **den** Keller*."
+      },
+      "translation": {
+        "en": "Please put the empty bottles in the cellar.",
+        "es": "Pon las botellas vacías en el sótano, por favor.",
+        "it": "Metti le bottiglie vuote in cantina, per favore.",
+        "fr": "Mets les bouteilles vides à la cave, s'il te plaît.",
+        "pt": "Põe as garrafas vazias na cave, por favor."
       }
     },
     {
@@ -7760,6 +11185,13 @@ window.EXERCISE_DB = {
         "it": "**außer** + dativo = tranne: *alle außer **mir***. *ohne*, *gegen* reggono l'accusativo (*ohne mich*); *statt* il genitivo.",
         "fr": "**außer** + datif = sauf : *alle außer **mir***. *ohne*, *gegen* se construisent avec l'accusatif (*ohne mich*) ; *statt* avec le génitif.",
         "pt": "**außer** + dativo = exceto: *alle außer **mir***. *ohne*, *gegen* pedem acusativo (*ohne mich*); *statt* pede genitivo."
+      },
+      "translation": {
+        "en": "Everyone except me was already there; only I was late.",
+        "es": "Todos menos yo estaban ya allí, solo yo llegué tarde.",
+        "it": "Tutti tranne me erano già lì, solo io sono arrivato in ritardo.",
+        "fr": "Tout le monde sauf moi était déjà là, moi seul suis arrivé en retard.",
+        "pt": "Todos menos eu já lá estavam, só eu cheguei atrasado."
       }
     },
     {
@@ -7775,6 +11207,13 @@ window.EXERCISE_DB = {
         "it": "**bis** = fino a: *bis Frankfurt*. Con l'articolo: *bis zum / bis zur* (*bis zum Bahnhof*).",
         "fr": "**bis** = jusqu'à : *bis Frankfurt*. Avec article : *bis zum / bis zur* (*bis zum Bahnhof*).",
         "pt": "**bis** = até: *bis Frankfurt*. Com artigo: *bis zum / bis zur* (*bis zum Bahnhof*)."
+      },
+      "translation": {
+        "en": "This train only goes as far as Frankfurt. We have to change there.",
+        "es": "Este tren solo llega hasta Fráncfort. Allí tenemos que hacer transbordo.",
+        "it": "Questo treno va solo fino a Francoforte. Lì dobbiamo cambiare.",
+        "fr": "Ce train va seulement jusqu'à Francfort. Là, nous devons changer.",
+        "pt": "Este comboio só vai até Frankfurt. Lá temos de mudar."
       }
     },
     {
@@ -7790,6 +11229,13 @@ window.EXERCISE_DB = {
         "it": "Verbo regolare: *ge-* + radice + *-t* → **gespielt**.",
         "fr": "Verbe régulier : *ge-* + radical + *-t* → **gespielt**.",
         "pt": "Verbo regular: *ge-* + radical + *-t* → **gespielt**."
+      },
+      "translation": {
+        "en": "We played cards for a long time yesterday evening.",
+        "es": "Anoche estuvimos mucho rato jugando a las cartas.",
+        "it": "Ieri sera abbiamo giocato a lungo a carte.",
+        "fr": "Hier soir, nous avons longtemps joué aux cartes.",
+        "pt": "Ontem à noite jogámos às cartas durante muito tempo."
       }
     },
     {
@@ -7805,6 +11251,13 @@ window.EXERCISE_DB = {
         "it": "Präteritum di *beginnen* (irregolare): **begann**.",
         "fr": "Präteritum de *beginnen* (irrégulier) : **begann**.",
         "pt": "Präteritum de *beginnen* (irregular): **begann**."
+      },
+      "translation": {
+        "en": "The film didn't start until half past eight.",
+        "es": "La película no empezó hasta las ocho y media.",
+        "it": "Il film è cominciato solo alle otto e mezza.",
+        "fr": "Le film n'a commencé qu'à huit heures et demie.",
+        "pt": "O filme só começou às oito e meia."
       }
     },
     {
@@ -7821,6 +11274,13 @@ window.EXERCISE_DB = {
         "it": "*verlieren* ha un oggetto e non indica movimento → Perfekt con **haben**: *ich **habe** … verloren*.",
         "fr": "*verlieren* a un complément et n'exprime pas de déplacement → Perfekt avec **haben** : *ich **habe** … verloren*.",
         "pt": "*verlieren* tem complemento e não indica movimento → Perfekt com **haben**: *ich **habe** … verloren*."
+      },
+      "translation": {
+        "en": "I lost my wallet yesterday.",
+        "es": "Ayer perdí la cartera.",
+        "it": "Ieri ho perso il portafoglio.",
+        "fr": "J'ai perdu mon portefeuille hier.",
+        "pt": "Ontem perdi a minha carteira."
       }
     },
     {
@@ -7836,6 +11296,13 @@ window.EXERCISE_DB = {
         "it": "Präteritum di *fahren* (irregolare, a → u): *wir **fuhren***.",
         "fr": "Präteritum de *fahren* (irrégulier, a → u) : *wir **fuhren***.",
         "pt": "Präteritum de *fahren* (irregular, a → u): *wir **fuhren***."
+      },
+      "translation": {
+        "en": "We used to go to the Baltic Sea every summer.",
+        "es": "Antes íbamos todos los veranos al mar Báltico.",
+        "it": "Una volta andavamo ogni estate sul Mar Baltico.",
+        "fr": "Autrefois, nous allions chaque été à la mer Baltique.",
+        "pt": "Antigamente íamos todos os verões ao mar Báltico."
       }
     },
     {
@@ -7852,6 +11319,13 @@ window.EXERCISE_DB = {
         "it": "*kommen* → Perfekt con *sein*: *ist … gekommen*. Ordine al centro: tempo (*gestern Abend*) – modo (*sehr spät*) – luogo (*nach Hause*).",
         "fr": "*kommen* → Perfekt avec *sein* : *ist … gekommen*. Ordre au milieu : temps (*gestern Abend*) – manière (*sehr spät*) – lieu (*nach Hause*).",
         "pt": "*kommen* → Perfekt com *sein*: *ist … gekommen*. Ordem no meio: tempo (*gestern Abend*) – modo (*sehr spät*) – lugar (*nach Hause*)."
+      },
+      "translation": {
+        "en": "She came home very late yesterday evening.",
+        "es": "Anoche llegó a casa muy tarde.",
+        "it": "Ieri sera è tornata a casa molto tardi.",
+        "fr": "Elle est rentrée très tard hier soir.",
+        "pt": "Ontem à noite ela chegou a casa muito tarde."
       }
     },
     {
@@ -7867,6 +11341,13 @@ window.EXERCISE_DB = {
         "it": "Consiglio: Konjunktiv II di *sollen* per *du* = **solltest**.",
         "fr": "Conseil : Konjunktiv II de *sollen* pour *du* = **solltest**.",
         "pt": "Conselho: Konjunktiv II de *sollen* para *du* = **solltest**."
+      },
+      "translation": {
+        "en": "You should eat more fruit. It's healthy.",
+        "es": "Deberías comer más fruta. Es sana.",
+        "it": "Dovresti mangiare più frutta. Fa bene.",
+        "fr": "Tu devrais manger plus de fruits. C'est bon pour la santé.",
+        "pt": "Devias comer mais fruta. É saudável."
       }
     },
     {
@@ -7883,6 +11364,13 @@ window.EXERCISE_DB = {
         "it": "*Wie wäre es mit …?* = Che ne dici di …? Espressione fissa per fare proposte con **wäre**.",
         "fr": "*Wie wäre es mit …?* = Et si on … ? / Que dirais-tu de … ? Formule fixe pour proposer, avec **wäre**.",
         "pt": "*Wie wäre es mit …?* = Que tal …? Expressão fixa para propor algo com **wäre**."
+      },
+      "translation": {
+        "en": "How about a picnic on Saturday?",
+        "es": "¿Qué tal un pícnic el sábado?",
+        "it": "Che ne dici di un picnic sabato?",
+        "fr": "Que dirais-tu d'un pique-nique samedi ?",
+        "pt": "Que tal um piquenique no sábado?"
       }
     },
     {
@@ -7898,6 +11386,13 @@ window.EXERCISE_DB = {
         "it": "Konjunktiv II di *wissen* = **wüsste** (con Umlaut). *Ich wüsste gern, …* è un modo cortese di chiedere informazioni.",
         "fr": "Konjunktiv II de *wissen* = **wüsste** (avec Umlaut). *Ich wüsste gern, …* est une façon polie de demander une information.",
         "pt": "Konjunktiv II de *wissen* = **wüsste** (com trema). *Ich wüsste gern, …* é uma forma educada de pedir informações."
+      },
+      "translation": {
+        "en": "I'd like to know when the next bus leaves.",
+        "es": "Me gustaría saber cuándo sale el próximo autobús.",
+        "it": "Vorrei sapere quando parte il prossimo autobus.",
+        "fr": "J'aimerais savoir quand part le prochain bus.",
+        "pt": "Gostava de saber quando sai o próximo autocarro."
       }
     },
     {
@@ -7914,6 +11409,13 @@ window.EXERCISE_DB = {
         "it": "Richiesta cortese: *Könntest du …* + infinito *erklären*; poi domanda indiretta con *wie* e verbo alla fine.",
         "fr": "Demande polie : *Könntest du …* + infinitif *erklären* ; puis question indirecte avec *wie* et le verbe à la fin.",
         "pt": "Pedido educado: *Könntest du …* + infinitivo *erklären*; depois pergunta indireta com *wie* e o verbo no fim."
+      },
+      "translation": {
+        "en": "Could you please explain to me how this works?",
+        "es": "¿Podrías explicarme cómo funciona esto, por favor?",
+        "it": "Potresti spiegarmi come funziona, per favore?",
+        "fr": "Pourrais-tu m'expliquer comment ça marche, s'il te plaît ?",
+        "pt": "Podias explicar-me como isto funciona, por favor?"
       }
     },
     {
@@ -7930,6 +11432,13 @@ window.EXERCISE_DB = {
         "it": "Passato irreale: *kommen* vuole *sein* nel Perfekt → Konjunktiv II **wäre** + *gekommen*.",
         "fr": "Passé irréel : *kommen* se construit avec *sein* au Perfekt → Konjunktiv II **wäre** + *gekommen*.",
         "pt": "Passado irreal: *kommen* leva *sein* no Perfekt → Konjunktiv II **wäre** + *gekommen*."
+      },
+      "translation": {
+        "en": "I would have liked to come earlier, but my train was delayed.",
+        "es": "Me habría gustado venir antes, pero mi tren llevaba retraso.",
+        "it": "Sarei venuto volentieri prima, ma il mio treno era in ritardo.",
+        "fr": "J'aurais aimé venir plus tôt, mais mon train avait du retard.",
+        "pt": "Gostava de ter vindo mais cedo, mas o meu comboio atrasou-se."
       }
     },
     {
@@ -7945,6 +11454,13 @@ window.EXERCISE_DB = {
         "it": "*der Film* è il soggetto della relativa → nominativo maschile **der**.",
         "fr": "*der Film* est sujet de la relative → nominatif masculin **der**.",
         "pt": "*der Film* é o sujeito da relativa → nominativo masculino **der**."
+      },
+      "translation": {
+        "en": "What's the name of the film that's on TV tonight?",
+        "es": "¿Cómo se llama la película que ponen esta noche en la tele?",
+        "it": "Come si chiama il film che danno stasera in TV?",
+        "fr": "Comment s'appelle le film qui passe ce soir à la télé ?",
+        "pt": "Como se chama o filme que dá hoje à noite na televisão?"
       }
     },
     {
@@ -7961,6 +11477,13 @@ window.EXERCISE_DB = {
         "it": "*lernen von* + dativo: *von der Lehrerin* → relativa *…, **von der** ich … gelernt habe*.",
         "fr": "*lernen von* + datif : *von der Lehrerin* → relative *…, **von der** ich … gelernt habe*.",
         "pt": "*lernen von* + dativo: *von der Lehrerin* → relativa *…, **von der** ich … gelernt habe*."
+      },
+      "translation": {
+        "en": "Ms Kaiser is the teacher I've learned the most from.",
+        "es": "La señora Kaiser es la profesora de la que más he aprendido.",
+        "it": "La signora Kaiser è l'insegnante da cui ho imparato di più.",
+        "fr": "Madame Kaiser est la professeure qui m'a le plus appris.",
+        "pt": "A senhora Kaiser é a professora com quem mais aprendi."
       }
     },
     {
@@ -7976,6 +11499,13 @@ window.EXERCISE_DB = {
         "it": "*mit* + dativo **plurale** → pronome relativo **denen** (non *den*).",
         "fr": "*mit* + datif **pluriel** → pronom relatif **denen** (pas *den*).",
         "pt": "*mit* + dativo **plural** → pronome relativo **denen** (não *den*)."
+      },
+      "translation": {
+        "en": "Those are the neighbours we often have barbecues with in summer.",
+        "es": "Esos son los vecinos con los que solemos hacer barbacoas en verano.",
+        "it": "Quelli sono i vicini con cui in estate facciamo spesso la grigliata.",
+        "fr": "Ce sont les voisins avec qui nous faisons souvent des barbecues en été.",
+        "pt": "São os vizinhos com quem fazemos muitas vezes churrascos no verão."
       }
     },
     {
@@ -7992,6 +11522,13 @@ window.EXERCISE_DB = {
         "it": "Dopo *alles*, *nichts*, *etwas*, *vieles* il pronome relativo è **was**.",
         "fr": "Après *alles*, *nichts*, *etwas*, *vieles*, le pronom relatif est **was**.",
         "pt": "Depois de *alles*, *nichts*, *etwas*, *vieles* o pronome relativo é **was**."
+      },
+      "translation": {
+        "en": "Everything you said is true.",
+        "es": "Todo lo que has dicho es verdad.",
+        "it": "Tutto quello che hai detto è vero.",
+        "fr": "Tout ce que tu as dit est vrai.",
+        "pt": "Tudo o que disseste é verdade."
       }
     },
     {
@@ -8008,6 +11545,13 @@ window.EXERCISE_DB = {
         "it": "*in* + dativo (Wo?), *die Wohnung* → *in **der***. La relativa tra virgole finisce con *wohnen*.",
         "fr": "*in* + datif (Wo ?), *die Wohnung* → *in **der***. La relative entre virgules se termine par *wohnen*.",
         "pt": "*in* + dativo (onde?), *die Wohnung* → *in **der***. A relativa entre vírgulas termina em *wohnen*."
+      },
+      "translation": {
+        "en": "The flat we live in now is much bigger.",
+        "es": "El piso en el que vivimos ahora es mucho más grande.",
+        "it": "L'appartamento in cui abitiamo adesso è molto più grande.",
+        "fr": "L'appartement où nous habitons maintenant est beaucoup plus grand.",
+        "pt": "O apartamento em que moramos agora é muito maior."
       }
     },
     {
@@ -8023,6 +11567,13 @@ window.EXERCISE_DB = {
         "it": "*Es ist schön, …* (qui abbreviato: *Wie schön, …*) + **zu** + infinito: *dich **zu sehen***.",
         "fr": "*Es ist schön, …* (ici abrégé en *Wie schön, …*) + **zu** + infinitif : *dich **zu sehen***.",
         "pt": "*Es ist schön, …* (aqui abreviado: *Wie schön, …*) + **zu** + infinitivo: *dich **zu sehen***."
+      },
+      "translation": {
+        "en": "How nice to see you! How are you?",
+        "es": "¡Qué alegría verte! ¿Cómo estás?",
+        "it": "Che bello vederti! Come stai?",
+        "fr": "Quel plaisir de te voir ! Comment vas-tu ?",
+        "pt": "Que bom ver-te! Como estás?"
       }
     },
     {
@@ -8038,6 +11589,13 @@ window.EXERCISE_DB = {
         "it": "*hoffen* + infinito con **zu**. *wiedersehen* è separabile → **wiederzusehen** (una sola parola).",
         "fr": "*hoffen* + infinitif avec **zu**. *wiedersehen* est séparable → **wiederzusehen** (un seul mot).",
         "pt": "*hoffen* + infinitivo com **zu**. *wiedersehen* é separável → **wiederzusehen** (uma só palavra)."
+      },
+      "translation": {
+        "en": "Bye! I hope to see you again soon.",
+        "es": "¡Adiós! Espero volver a verte pronto.",
+        "it": "Ciao! Spero di rivederti presto.",
+        "fr": "Salut ! J'espère te revoir bientôt.",
+        "pt": "Adeus! Espero voltar a ver-te em breve."
       }
     },
     {
@@ -8054,6 +11612,13 @@ window.EXERCISE_DB = {
         "it": "La seconda parte ha **un altro soggetto** (*unsere Kinder*) e un verbo coniugato (*können*) → **damit**. *um … zu* funziona solo con lo stesso soggetto e senza verbo coniugato.",
         "fr": "La deuxième partie a **un autre sujet** (*unsere Kinder*) et un verbe conjugué (*können*) → **damit**. *um … zu* ne fonctionne qu'avec le même sujet et sans verbe conjugué.",
         "pt": "A segunda parte tem **outro sujeito** (*unsere Kinder*) e verbo conjugado (*können*) → **damit**. *um … zu* só funciona com o mesmo sujeito e sem verbo conjugado."
+      },
+      "translation": {
+        "en": "We save money every month so that our children can go to university later.",
+        "es": "Ahorramos dinero todos los meses para que nuestros hijos puedan estudiar en la universidad más adelante.",
+        "it": "Risparmiamo soldi ogni mese perché i nostri figli possano studiare all'università in futuro.",
+        "fr": "Nous économisons chaque mois pour que nos enfants puissent faire des études plus tard.",
+        "pt": "Poupamos dinheiro todos os meses para que os nossos filhos possam estudar na universidade mais tarde."
       }
     },
     {
@@ -8069,6 +11634,13 @@ window.EXERCISE_DB = {
         "it": "*nicht brauchen* + **zu** + infinito = non dover (= *nicht müssen*): *Ich brauche nicht **zu** arbeiten.*",
         "fr": "*nicht brauchen* + **zu** + infinitif = ne pas avoir besoin de (= *nicht müssen*) : *Ich brauche nicht **zu** arbeiten.*",
         "pt": "*nicht brauchen* + **zu** + infinitivo = não precisar de (= *nicht müssen*): *Ich brauche nicht **zu** arbeiten.*"
+      },
+      "translation": {
+        "en": "Monday is a public holiday. I don't need to work then.",
+        "es": "El lunes es festivo. Ese día no tengo que trabajar.",
+        "it": "Lunedì è festa. Quel giorno non devo lavorare.",
+        "fr": "Lundi est un jour férié. Je n'ai pas besoin de travailler.",
+        "pt": "Segunda-feira é feriado. Nesse dia não preciso de trabalhar."
       }
     },
     {
@@ -8085,6 +11657,13 @@ window.EXERCISE_DB = {
         "it": "*Es ist mir wichtig* + virgola + frase infinitiva con **zu kommen** alla fine.",
         "fr": "*Es ist mir wichtig* + virgule + proposition infinitive avec **zu kommen** à la fin.",
         "pt": "*Es ist mir wichtig* + vírgula + oração infinitiva com **zu kommen** no fim."
+      },
+      "translation": {
+        "en": "It's important to me to get to work on time.",
+        "es": "Para mí es importante llegar puntual al trabajo.",
+        "it": "Per me è importante arrivare puntuale al lavoro.",
+        "fr": "C'est important pour moi d'arriver à l'heure au travail.",
+        "pt": "Para mim é importante chegar a horas ao trabalho."
       }
     },
     {
@@ -8100,6 +11679,13 @@ window.EXERCISE_DB = {
         "it": "Soggetto plurale (*die Kinder*) → **werden** + participio (*abgeholt*).",
         "fr": "Sujet au pluriel (*die Kinder*) → **werden** + participe (*abgeholt*).",
         "pt": "Sujeito plural (*die Kinder*) → **werden** + particípio (*abgeholt*)."
+      },
+      "translation": {
+        "en": "The children are picked up from kindergarten at 4 p.m. every day.",
+        "es": "A los niños los recogen de la guardería todos los días a las 16:00.",
+        "it": "I bambini vengono presi all'asilo ogni giorno alle 16.",
+        "fr": "On vient chercher les enfants à la maternelle tous les jours à 16 heures.",
+        "pt": "As crianças são recolhidas no jardim de infância todos os dias às 16 horas."
       }
     },
     {
@@ -8115,6 +11701,13 @@ window.EXERCISE_DB = {
         "it": "*verschicken* ha il prefisso *ver-*, quindi il participio è **senza ge-**: **verschickt**.",
         "fr": "*verschicken* a le préfixe *ver-* : le participe n'a **pas de ge-** : **verschickt**.",
         "pt": "*verschicken* tem o prefixo *ver-*, por isso o particípio **não leva ge-**: **verschickt**."
+      },
+      "translation": {
+        "en": "The invitations were already sent out last week.",
+        "es": "Las invitaciones ya se enviaron la semana pasada.",
+        "it": "Gli inviti sono già stati spediti la settimana scorsa.",
+        "fr": "Les invitations ont déjà été envoyées la semaine dernière.",
+        "pt": "Os convites já foram enviados na semana passada."
       }
     },
     {
@@ -8131,6 +11724,13 @@ window.EXERCISE_DB = {
         "it": "*von wem* + participio → passivo. Passato → **wurde** + *gemalt*.",
         "fr": "*von wem* + participe → passif. Passé → **wurde** + *gemalt*.",
         "pt": "*von wem* + particípio → passiva. Passado → **wurde** + *gemalt*."
+      },
+      "translation": {
+        "en": "Who was this picture painted by?",
+        "es": "¿Quién pintó este cuadro?",
+        "it": "Da chi è stato dipinto questo quadro?",
+        "fr": "Par qui ce tableau a-t-il été peint ?",
+        "pt": "Por quem foi pintado este quadro?"
       }
     },
     {
@@ -8147,6 +11747,13 @@ window.EXERCISE_DB = {
         "it": "Passivo senza soggetto (regole, cartelli): *Hier darf nicht **geraucht** werden.* = Qui non si può fumare.",
         "fr": "Passif sans sujet (règles, panneaux) : *Hier darf nicht **geraucht** werden.* = Il est interdit de fumer ici.",
         "pt": "Passiva sem sujeito (regras, avisos): *Hier darf nicht **geraucht** werden.* = Aqui não se pode fumar."
+      },
+      "translation": {
+        "en": "Smoking is not allowed anywhere in the station.",
+        "es": "Está prohibido fumar en toda la estación.",
+        "it": "In tutta la stazione è vietato fumare.",
+        "fr": "Il est interdit de fumer dans toute la gare.",
+        "pt": "É proibido fumar em toda a estação."
       }
     },
     {
@@ -8163,6 +11770,13 @@ window.EXERCISE_DB = {
         "it": "Modale in posizione 2 (*muss*), **participio + werden** alla fine (*repariert werden*).",
         "fr": "Modal en position 2 (*muss*), **participe + werden** à la fin (*repariert werden*).",
         "pt": "Modal na posição 2 (*muss*), **particípio + werden** no fim (*repariert werden*)."
+      },
+      "translation": {
+        "en": "The car urgently needs to be repaired.",
+        "es": "Hay que reparar el coche urgentemente.",
+        "it": "La macchina deve essere riparata con urgenza.",
+        "fr": "La voiture doit être réparée d'urgence.",
+        "pt": "O carro tem de ser reparado com urgência."
       }
     },
     {
@@ -8178,6 +11792,13 @@ window.EXERCISE_DB = {
         "it": "Genitivo neutro: *unser* → **unseres**, e il nome prende **-s**: *unseres Hotels*.",
         "fr": "Génitif neutre : *unser* → **unseres**, et le nom prend **-s** : *unseres Hotels*.",
         "pt": "Genitivo neutro: *unser* → **unseres**, e o nome leva **-s**: *unseres Hotels*."
+      },
+      "translation": {
+        "en": "The rooms in our hotel are all very modern.",
+        "es": "Las habitaciones de nuestro hotel son todas muy modernas.",
+        "it": "Le camere del nostro hotel sono tutte molto moderne.",
+        "fr": "Les chambres de notre hôtel sont toutes très modernes.",
+        "pt": "Os quartos do nosso hotel são todos muito modernos."
       }
     },
     {
@@ -8194,6 +11815,13 @@ window.EXERCISE_DB = {
         "it": "*trotz* + genitivo; *die Verspätung* è femminile → **der**.",
         "fr": "*trotz* + génitif ; *die Verspätung* est féminin → **der**.",
         "pt": "*trotz* + genitivo; *die Verspätung* é feminino → **der**."
+      },
+      "translation": {
+        "en": "Despite the delay, we got to the concert on time.",
+        "es": "A pesar del retraso, llegamos puntuales al concierto.",
+        "it": "Nonostante il ritardo, siamo arrivati puntuali al concerto.",
+        "fr": "Malgré le retard, nous sommes arrivés à l'heure au concert.",
+        "pt": "Apesar do atraso, chegámos a horas ao concerto."
       }
     },
     {
@@ -8209,6 +11837,13 @@ window.EXERCISE_DB = {
         "it": "Articolo al genitivo plurale = **der**: *die Kinder **der** Nachbarn*.",
         "fr": "Article au génitif pluriel = **der** : *die Kinder **der** Nachbarn*.",
         "pt": "Artigo no genitivo plural = **der**: *die Kinder **der** Nachbarn*."
+      },
+      "translation": {
+        "en": "The neighbours' children often play in our garden.",
+        "es": "Los hijos de los vecinos juegan a menudo en nuestro jardín.",
+        "it": "I figli dei vicini giocano spesso nel nostro giardino.",
+        "fr": "Les enfants des voisins jouent souvent dans notre jardin.",
+        "pt": "Os filhos dos vizinhos brincam muitas vezes no nosso jardim."
       }
     },
     {
@@ -8225,6 +11860,13 @@ window.EXERCISE_DB = {
         "it": "Per chiedere del **proprietario** → **Wessen** (interrogativo al genitivo) + nome senza articolo: *Wessen Auto …?*",
         "fr": "Pour demander le **propriétaire** → **Wessen** (interrogatif au génitif) + nom sans article : *Wessen Auto …?*",
         "pt": "Para perguntar pelo **dono** → **Wessen** (interrogativo no genitivo) + nome sem artigo: *Wessen Auto …?*"
+      },
+      "translation": {
+        "en": "Whose car is in front of our garage? – It's Mr Schulz's car.",
+        "es": "¿De quién es el coche que está delante de nuestro garaje? – Es el coche del señor Schulz.",
+        "it": "Di chi è la macchina davanti al nostro garage? – È la macchina del signor Schulz.",
+        "fr": "À qui est la voiture devant notre garage ? – C'est la voiture de monsieur Schulz.",
+        "pt": "De quem é o carro que está em frente à nossa garagem? – É o carro do senhor Schulz."
       }
     },
     {
@@ -8244,6 +11886,13 @@ window.EXERCISE_DB = {
         "it": "Il genitivo va **dopo** il nome a cui si riferisce: *der Bruder **meiner Mutter*** (= mio zio).",
         "fr": "Le génitif se place **après** le nom auquel il se rapporte : *der Bruder **meiner Mutter*** (= mon oncle).",
         "pt": "O genitivo vem **depois** do nome a que pertence: *der Bruder **meiner Mutter*** (= o meu tio)."
+      },
+      "translation": {
+        "en": "My mother's brother has lived in Canada for years.",
+        "es": "El hermano de mi madre vive en Canadá desde hace años.",
+        "it": "Il fratello di mia madre vive in Canada da anni.",
+        "fr": "Le frère de ma mère habite au Canada depuis des années.",
+        "pt": "O irmão da minha mãe vive no Canadá há anos."
       }
     },
     {
@@ -8259,6 +11908,13 @@ window.EXERCISE_DB = {
         "it": "**weder … noch** = né … né.",
         "fr": "**weder … noch** = ni … ni.",
         "pt": "**weder … noch** = nem … nem."
+      },
+      "translation": {
+        "en": "My son eats neither fish nor meat.",
+        "es": "Mi hijo no come ni pescado ni carne.",
+        "it": "Mio figlio non mangia né pesce né carne.",
+        "fr": "Mon fils ne mange ni poisson ni viande.",
+        "pt": "O meu filho não come nem peixe nem carne."
       }
     },
     {
@@ -8275,6 +11931,13 @@ window.EXERCISE_DB = {
         "it": "*aber* nella seconda parte → **zwar … aber** (è vero che … ma).",
         "fr": "*aber* dans la deuxième partie → **zwar … aber** (certes … mais).",
         "pt": "*aber* na segunda parte → **zwar … aber** (é verdade que … mas)."
+      },
+      "translation": {
+        "en": "My phone is old, but it still works well.",
+        "es": "Mi móvil es viejo, pero todavía funciona bien.",
+        "it": "Il mio cellulare è vecchio, sì, ma funziona ancora bene.",
+        "fr": "Mon portable est certes vieux, mais il marche encore bien.",
+        "pt": "O meu telemóvel é velho, mas ainda funciona bem."
       }
     },
     {
@@ -8290,6 +11953,13 @@ window.EXERCISE_DB = {
         "it": "**sowohl … als auch** unisce due soggetti; il verbo è al plurale (*haben*).",
         "fr": "**sowohl … als auch** relie deux sujets ; le verbe est au pluriel (*haben*).",
         "pt": "**sowohl … als auch** liga dois sujeitos; o verbo fica no plural (*haben*)."
+      },
+      "translation": {
+        "en": "Both children and adults have a lot of fun with this game.",
+        "es": "Tanto los niños como los adultos se divierten mucho con este juego.",
+        "it": "Sia i bambini che gli adulti si divertono molto con questo gioco.",
+        "fr": "Les enfants comme les adultes s'amusent beaucoup avec ce jeu.",
+        "pt": "Tanto as crianças como os adultos se divertem muito com este jogo."
       }
     },
     {
@@ -8306,6 +11976,13 @@ window.EXERCISE_DB = {
         "it": "Dopo **je** serve un **comparativo**: *je schöner …, desto mehr …*",
         "fr": "Après **je**, il faut un **comparatif** : *je schöner …, desto mehr …*",
         "pt": "Depois de **je** é preciso um **comparativo**: *je schöner …, desto mehr …*"
+      },
+      "translation": {
+        "en": "The nicer the weather is, the more people sit in the park.",
+        "es": "Cuanto mejor tiempo hace, más gente se sienta en el parque.",
+        "it": "Più il tempo è bello, più gente c'è seduta al parco.",
+        "fr": "Plus il fait beau, plus il y a de gens assis dans le parc.",
+        "pt": "Quanto melhor está o tempo, mais pessoas se sentam no parque."
       }
     },
     {
@@ -8322,6 +11999,13 @@ window.EXERCISE_DB = {
         "it": "**entweder … oder** può unire due complementi (*mit dem Zug / mit dem Bus*). Se *Entweder* apre la frase, il verbo di solito segue.",
         "fr": "**entweder … oder** peut relier deux compléments (*mit dem Zug / mit dem Bus*). Si *Entweder* ouvre la phrase, le verbe suit en général.",
         "pt": "**entweder … oder** pode ligar dois complementos (*mit dem Zug / mit dem Bus*). Se *Entweder* abrir a frase, o verbo costuma vir a seguir."
+      },
+      "translation": {
+        "en": "We're going either by train or by bus.",
+        "es": "Vamos o en tren o en autobús.",
+        "it": "Andiamo o in treno o in autobus.",
+        "fr": "Nous y allons soit en train, soit en bus.",
+        "pt": "Vamos ou de comboio ou de autocarro."
       }
     },
     {
@@ -8337,6 +12021,13 @@ window.EXERCISE_DB = {
         "it": "*gehen* → Plusquamperfekt con *sein*; plurale → **waren** … gegangen.",
         "fr": "*gehen* → Plusquamperfekt avec *sein* ; pluriel → **waren** … gegangen.",
         "pt": "*gehen* → Plusquamperfekt com *sein*; plural → **waren** … gegangen."
+      },
+      "translation": {
+        "en": "When I got to the office, my colleagues had already gone home.",
+        "es": "Cuando llegué a la oficina, mis compañeros ya se habían ido a casa.",
+        "it": "Quando sono arrivato in ufficio, i miei colleghi erano già andati a casa.",
+        "fr": "Quand je suis arrivé au bureau, mes collègues étaient déjà rentrés chez eux.",
+        "pt": "Quando cheguei ao escritório, os meus colegas já tinham ido para casa."
       }
     },
     {
@@ -8352,6 +12043,13 @@ window.EXERCISE_DB = {
         "it": "*hatte* + participio **gesehen** (irregolare).",
         "fr": "*hatte* + participe **gesehen** (irrégulier).",
         "pt": "*hatte* + particípio **gesehen** (irregular)."
+      },
+      "translation": {
+        "en": "He was sad because he hadn't seen his family for a long time.",
+        "es": "Estaba triste porque hacía mucho que no veía a su familia.",
+        "it": "Era triste perché non vedeva la sua famiglia da molto tempo.",
+        "fr": "Il était triste parce qu'il n'avait pas vu sa famille depuis longtemps.",
+        "pt": "Ele estava triste porque não via a família há muito tempo."
       }
     },
     {
@@ -8368,6 +12066,13 @@ window.EXERCISE_DB = {
         "it": "Principale al passato (*brachte*) → azione precedente dopo *nachdem* al Plusquamperfekt con *haben*: **geschrieben hatte**.",
         "fr": "Principale au passé (*brachte*) → action antérieure après *nachdem* au Plusquamperfekt avec *haben* : **geschrieben hatte**.",
         "pt": "Principal no passado (*brachte*) → ação anterior depois de *nachdem* no Plusquamperfekt com *haben*: **geschrieben hatte**."
+      },
+      "translation": {
+        "en": "After I had written the letter, I took it to the post office straight away.",
+        "es": "Después de escribir la carta, la llevé enseguida a Correos.",
+        "it": "Dopo aver scritto la lettera, la portai subito alla posta.",
+        "fr": "Après avoir écrit la lettre, je l'ai tout de suite portée à la poste.",
+        "pt": "Depois de escrever a carta, levei-a logo aos correios."
       }
     },
     {
@@ -8384,6 +12089,13 @@ window.EXERCISE_DB = {
         "it": "Vivere all'estero (mai) è **precedente** al trasloco → Plusquamperfekt con *haben*: **hatte** … gelebt.",
         "fr": "Vivre à l'étranger (jamais) est **antérieur** au déménagement → Plusquamperfekt avec *haben* : **hatte** … gelebt.",
         "pt": "Viver no estrangeiro (nunca) é **anterior** à mudança → Plusquamperfekt com *haben*: **hatte** … gelebt."
+      },
+      "translation": {
+        "en": "Before she moved to Spain, she had never lived abroad.",
+        "es": "Antes de mudarse a España, nunca había vivido en el extranjero.",
+        "it": "Prima di trasferirsi in Spagna, non aveva mai vissuto all'estero.",
+        "fr": "Avant de s'installer en Espagne, elle n'avait jamais vécu à l'étranger.",
+        "pt": "Antes de se mudar para Espanha, ela nunca tinha vivido no estrangeiro."
       }
     },
     {
@@ -8400,6 +12112,13 @@ window.EXERCISE_DB = {
         "it": "Plusquamperfekt per il fatto precedente (*hatte … gesehen*). *deshalb* occupa la posizione 1, quindi il verbo segue subito: *deshalb **bin** ich …*",
         "fr": "Plusquamperfekt pour le fait antérieur (*hatte … gesehen*). *deshalb* occupe la position 1 : le verbe suit directement : *deshalb **bin** ich …*",
         "pt": "Plusquamperfekt para o facto anterior (*hatte … gesehen*). *deshalb* ocupa a posição 1, por isso o verbo vem logo a seguir: *deshalb **bin** ich …*"
+      },
+      "translation": {
+        "en": "I had already seen the film, so I didn't come along.",
+        "es": "Ya había visto la película, por eso no fui con vosotros.",
+        "it": "Avevo già visto il film, perciò non sono venuto.",
+        "fr": "J'avais déjà vu le film, c'est pourquoi je ne suis pas venu.",
+        "pt": "Já tinha visto o filme, por isso não fui."
       }
     },
     {
@@ -8415,6 +12134,13 @@ window.EXERCISE_DB = {
         "it": "**erzählen von** + dativo = raccontare di.",
         "fr": "**erzählen von** + datif = raconter, parler de.",
         "pt": "**erzählen von** + dativo = contar sobre."
+      },
+      "translation": {
+        "en": "My grandma likes to talk about her childhood on the farm.",
+        "es": "A mi abuela le gusta hablar de su infancia en la granja.",
+        "it": "Mia nonna racconta volentieri della sua infanzia in fattoria.",
+        "fr": "Ma grand-mère aime parler de son enfance à la ferme.",
+        "pt": "A minha avó gosta de falar da sua infância na quinta."
       }
     },
     {
@@ -8431,6 +12157,13 @@ window.EXERCISE_DB = {
         "it": "*eine Antwort **auf*** + accusativo = una risposta a (come *antworten auf*).",
         "fr": "*eine Antwort **auf*** + accusatif = une réponse à (comme *antworten auf*).",
         "pt": "*eine Antwort **auf*** + acusativo = uma resposta a (como *antworten auf*)."
+      },
+      "translation": {
+        "en": "Unfortunately I haven't had an answer to my application yet.",
+        "es": "Por desgracia, todavía no he recibido respuesta a mi solicitud.",
+        "it": "Purtroppo non ho ancora ricevuto risposta alla mia candidatura.",
+        "fr": "Je n'ai malheureusement pas encore reçu de réponse à ma candidature.",
+        "pt": "Infelizmente ainda não recebi resposta à minha candidatura."
       }
     },
     {
@@ -8446,6 +12179,13 @@ window.EXERCISE_DB = {
         "it": "**sich entschuldigen für** + accusativo (il motivo); *bei* + dativo (la persona).",
         "fr": "**sich entschuldigen für** + accusatif (la raison) ; *bei* + datif (la personne).",
         "pt": "**sich entschuldigen für** + acusativo (o motivo); *bei* + dativo (a pessoa)."
+      },
+      "translation": {
+        "en": "I'd like to apologise for being late.",
+        "es": "Quisiera disculparme por mi retraso.",
+        "it": "Vorrei scusarmi per il mio ritardo.",
+        "fr": "Je voudrais m'excuser de mon retard.",
+        "pt": "Gostaria de pedir desculpa pelo meu atraso."
       }
     },
     {
@@ -8462,6 +12202,13 @@ window.EXERCISE_DB = {
         "it": "**sich kümmern um** → per una cosa si usa **da(r)** + preposizione → **darum**.",
         "fr": "**sich kümmern um** → pour une chose : **da(r)** + préposition → **darum**.",
         "pt": "**sich kümmern um** → para uma coisa usa-se **da(r)** + preposição → **darum**."
+      },
+      "translation": {
+        "en": "Have you sorted out the concert tickets yet? – No, I'll take care of it tomorrow.",
+        "es": "¿Ya te has encargado de las entradas del concierto? – No, me encargo mañana.",
+        "it": "Ti sei già occupato dei biglietti del concerto? – No, me ne occupo domani.",
+        "fr": "Tu t'es déjà occupé des billets de concert ? – Non, je m'en occupe demain.",
+        "pt": "Já trataste dos bilhetes para o concerto? – Não, trato disso amanhã."
       }
     },
     {
@@ -8477,6 +12224,13 @@ window.EXERCISE_DB = {
         "it": "Per chiedere di una **persona** → preposizione + interrogativo: **Auf wen** (accusativo). Per le cose: *Worauf*.",
         "fr": "Pour une **personne** → préposition + interrogatif : **Auf wen** (accusatif). Pour une chose : *Worauf*.",
         "pt": "Para perguntar por uma **pessoa** → preposição + interrogativo: **Auf wen** (acusativo). Para coisas: *Worauf*."
+      },
+      "translation": {
+        "en": "Who are you waiting for? – For my sister, she'll be here in a minute.",
+        "es": "¿A quién esperas? – A mi hermana, viene enseguida.",
+        "it": "Chi aspetti? – Mia sorella, arriva subito.",
+        "fr": "Qui attends-tu ? – Ma sœur, elle arrive tout de suite.",
+        "pt": "Por quem esperas? – Pela minha irmã, ela já vem."
       }
     },
     {
@@ -8493,6 +12247,13 @@ window.EXERCISE_DB = {
         "it": "**einkaufen** = fare la spesa. *aufräumen* = mettere in ordine, *umziehen* = traslocare, *anziehen* = vestirsi.",
         "fr": "**einkaufen** = faire les courses. *aufräumen* = ranger, *umziehen* = déménager, *anziehen* = s'habiller.",
         "pt": "**einkaufen** = fazer compras. *aufräumen* = arrumar, *umziehen* = mudar de casa, *anziehen* = vestir."
+      },
+      "translation": {
+        "en": "The fridge is almost empty. I still have to go shopping: milk, bread and eggs.",
+        "es": "La nevera está casi vacía. Todavía tengo que ir a comprar: leche, pan y huevos.",
+        "it": "Il frigorifero è quasi vuoto. Devo ancora fare la spesa: latte, pane e uova.",
+        "fr": "Le frigo est presque vide. Je dois encore faire les courses : du lait, du pain et des œufs.",
+        "pt": "O frigorífico está quase vazio. Ainda tenho de ir às compras: leite, pão e ovos."
       }
     },
     {
@@ -8508,6 +12269,13 @@ window.EXERCISE_DB = {
         "it": "**die Jacke** = giacca. *sich etwas anziehen* = mettersi qualcosa.",
         "fr": "**die Jacke** = veste. *sich etwas anziehen* = mettre (un vêtement).",
         "pt": "**die Jacke** = casaco. *sich etwas anziehen* = vestir algo."
+      },
+      "translation": {
+        "en": "It's only two degrees outside. Put on a warm jacket!",
+        "es": "Fuera solo hay dos grados. ¡Ponte una chaqueta de abrigo!",
+        "it": "Fuori ci sono solo due gradi. Mettiti una giacca calda!",
+        "fr": "Il ne fait que deux degrés dehors. Mets une veste chaude !",
+        "pt": "Lá fora estão só dois graus. Veste um casaco quente!"
       }
     },
     {
@@ -8524,6 +12292,13 @@ window.EXERCISE_DB = {
         "it": "*das Licht **anmachen*** = accendere la luce (il contrario: *ausmachen*).",
         "fr": "*das Licht **anmachen*** = allumer la lumière (le contraire : *ausmachen*).",
         "pt": "*das Licht **anmachen*** = acender a luz (o contrário: *ausmachen*)."
+      },
+      "translation": {
+        "en": "Can you turn on the light, please? It's so dark here.",
+        "es": "¿Puedes encender la luz, por favor? Está muy oscuro aquí.",
+        "it": "Puoi accendere la luce, per favore? Qui è così buio.",
+        "fr": "Tu peux allumer la lumière, s'il te plaît ? Il fait si sombre ici.",
+        "pt": "Podes acender a luz, por favor? Está tão escuro aqui."
       }
     },
     {
@@ -8539,6 +12314,13 @@ window.EXERCISE_DB = {
         "it": "*sich verabreden* = darsi appuntamento. Prefisso *ver-* → participio senza *ge-*: **verabredet**.",
         "fr": "*sich verabreden* = se donner rendez-vous. Préfixe *ver-* → participe sans *ge-* : **verabredet**.",
         "pt": "*sich verabreden* = combinar um encontro. Prefixo *ver-* → particípio sem *ge-*: **verabredet**."
+      },
+      "translation": {
+        "en": "We arranged to go for a meal with friends on Saturday.",
+        "es": "El sábado hemos quedado con unos amigos para comer.",
+        "it": "Sabato abbiamo appuntamento con amici per mangiare insieme.",
+        "fr": "Nous avons prévu de manger avec des amis samedi.",
+        "pt": "No sábado combinámos ir comer com amigos."
       }
     },
     {
@@ -8554,6 +12336,13 @@ window.EXERCISE_DB = {
         "it": "**verschieben** (auf + accusativo) = rimandare, spostare.",
         "fr": "**verschieben** (auf + accusatif) = reporter, décaler.",
         "pt": "**verschieben** (auf + acusativo) = adiar, mudar para outra data."
+      },
+      "translation": {
+        "en": "I don't have time today. Can we postpone our meeting until Thursday?",
+        "es": "Hoy no tengo tiempo. ¿Podemos aplazar nuestra cita al jueves?",
+        "it": "Oggi non ho tempo. Possiamo spostare il nostro incontro a giovedì?",
+        "fr": "Je n'ai pas le temps aujourd'hui. Pouvons-nous reporter notre rendez-vous à jeudi ?",
+        "pt": "Hoje não tenho tempo. Podemos adiar o nosso encontro para quinta-feira?"
       }
     },
     {
@@ -8573,6 +12362,13 @@ window.EXERCISE_DB = {
         "it": "*auf dem Land* = in campagna. Verbo in posizione 2 (*besuche*).",
         "fr": "*auf dem Land* = à la campagne. Verbe en position 2 (*besuche*).",
         "pt": "*auf dem Land* = no campo. Verbo na posição 2 (*besuche*)."
+      },
+      "translation": {
+        "en": "I'm visiting my grandparents in the country at the weekend.",
+        "es": "El fin de semana visito a mis abuelos en el campo.",
+        "it": "Nel fine settimana vado a trovare i miei nonni in campagna.",
+        "fr": "Ce week-end, je rends visite à mes grands-parents à la campagne.",
+        "pt": "No fim de semana visito os meus avós no campo."
       }
     },
     {
@@ -8589,6 +12385,13 @@ window.EXERCISE_DB = {
         "it": "**der Koch** = cuoco. *Kellner* = cameriere, *Friseur* = parrucchiere, *Verkäufer* = commesso.",
         "fr": "**der Koch** = cuisinier. *Kellner* = serveur, *Friseur* = coiffeur, *Verkäufer* = vendeur.",
         "pt": "**der Koch** = cozinheiro. *Kellner* = empregado de mesa, *Friseur* = cabeleireiro, *Verkäufer* = vendedor."
+      },
+      "translation": {
+        "en": "My brother cooks in a big restaurant every day. He's a cook by profession.",
+        "es": "Mi hermano cocina todos los días en un gran restaurante. Es cocinero de profesión.",
+        "it": "Mio fratello cucina ogni giorno in un grande ristorante. È cuoco di professione.",
+        "fr": "Mon frère cuisine tous les jours dans un grand restaurant. Il est cuisinier de métier.",
+        "pt": "O meu irmão cozinha todos os dias num grande restaurante. É cozinheiro de profissão."
       }
     },
     {
@@ -8604,6 +12407,13 @@ window.EXERCISE_DB = {
         "it": "*in **Rente** sein / gehen* = essere / andare in pensione (*der Rentner* = pensionato). In Austria spesso *Pension*.",
         "fr": "*in **Rente** sein / gehen* = être / partir à la retraite (*der Rentner* = retraité). En Autriche souvent *Pension*.",
         "pt": "*in **Rente** sein / gehen* = estar / ir para a reforma (*der Rentner* = reformado). Na Áustria muitas vezes *Pension*."
+      },
+      "translation": {
+        "en": "My grandpa is 67 and doesn't work any more. He's been retired for two years.",
+        "es": "Mi abuelo tiene 67 años y ya no trabaja. Está jubilado desde hace dos años.",
+        "it": "Mio nonno ha 67 anni e non lavora più. È in pensione da due anni.",
+        "fr": "Mon grand-père a 67 ans et ne travaille plus. Il est à la retraite depuis deux ans.",
+        "pt": "O meu avô tem 67 anos e já não trabalha. Está reformado há dois anos."
       }
     },
     {
@@ -8620,6 +12430,13 @@ window.EXERCISE_DB = {
         "it": "*eine **Nachricht** hinterlassen* = lasciare un messaggio.",
         "fr": "*eine **Nachricht** hinterlassen* = laisser un message.",
         "pt": "*eine **Nachricht** hinterlassen* = deixar uma mensagem / recado."
+      },
+      "translation": {
+        "en": "Mr Brandt isn't in the office at the moment. Would you like to leave him a message?",
+        "es": "El señor Brandt no está ahora en la oficina. ¿Quiere dejarle un mensaje?",
+        "it": "Il signor Brandt al momento non è in ufficio. Vuole lasciargli un messaggio?",
+        "fr": "Monsieur Brandt n'est pas au bureau en ce moment. Voulez-vous lui laisser un message ?",
+        "pt": "O senhor Brandt não está no escritório neste momento. Quer deixar-lhe uma mensagem?"
       }
     },
     {
@@ -8635,6 +12452,13 @@ window.EXERCISE_DB = {
         "it": "**die Mitarbeiter** (plurale) = dipendenti, personale. *der/die Angestellte* = impiegato/a.",
         "fr": "**die Mitarbeiter** (pluriel) = employés, personnel. *der/die Angestellte* = employé(e).",
         "pt": "**die Mitarbeiter** (plural) = funcionários, pessoal. *der/die Angestellte* = empregado/a."
+      },
+      "translation": {
+        "en": "Our company isn't very big. It only has 40 employees.",
+        "es": "Nuestra empresa no es muy grande. Solo tiene 40 empleados.",
+        "it": "La nostra azienda non è molto grande. Ha solo 40 dipendenti.",
+        "fr": "Notre entreprise n'est pas très grande. Elle n'a que 40 employés.",
+        "pt": "A nossa empresa não é muito grande. Só tem 40 colaboradores."
       }
     },
     {
@@ -8651,6 +12475,13 @@ window.EXERCISE_DB = {
         "it": "*von … bis …* = da … a …: *von Montag bis Freitag*. Il tempo va prima del luogo.",
         "fr": "*von … bis …* = du … au … : *von Montag bis Freitag*. Le temps avant le lieu.",
         "pt": "*von … bis …* = de … a …: *von Montag bis Freitag*. O tempo vem antes do lugar."
+      },
+      "translation": {
+        "en": "I work in the office from Monday to Friday.",
+        "es": "Trabajo en la oficina de lunes a viernes.",
+        "it": "Lavoro in ufficio dal lunedì al venerdì.",
+        "fr": "Je travaille au bureau du lundi au vendredi.",
+        "pt": "Trabalho no escritório de segunda a sexta-feira."
       }
     },
     {
@@ -8666,6 +12497,13 @@ window.EXERCISE_DB = {
         "it": "**der Aufzug** (anche *Fahrstuhl*, *Lift*) = ascensore.",
         "fr": "**der Aufzug** (aussi *Fahrstuhl*, *Lift*) = ascenseur.",
         "pt": "**der Aufzug** (também *Fahrstuhl*, *Lift*) = elevador."
+      },
+      "translation": {
+        "en": "We live on the fifth floor. Luckily the building has a lift.",
+        "es": "Vivimos en la quinta planta. Por suerte, el edificio tiene ascensor.",
+        "it": "Abitiamo al quinto piano. Per fortuna il palazzo ha l'ascensore.",
+        "fr": "Nous habitons au cinquième étage. Heureusement, l'immeuble a un ascenseur.",
+        "pt": "Moramos no quinto andar. Felizmente o prédio tem elevador."
       }
     },
     {
@@ -8682,6 +12520,13 @@ window.EXERCISE_DB = {
         "it": "**tragen** = portare (in braccio). *werfen* = lanciare.",
         "fr": "**tragen** = porter. *werfen* = jeter, lancer.",
         "pt": "**tragen** = carregar. *werfen* = atirar."
+      },
+      "translation": {
+        "en": "The new wardrobe is very heavy. Can you help me carry it into the bedroom?",
+        "es": "El armario nuevo pesa mucho. ¿Me ayudas a llevarlo al dormitorio?",
+        "it": "Il nuovo armadio è molto pesante. Mi aiuti a portarlo in camera da letto?",
+        "fr": "La nouvelle armoire est très lourde. Tu peux m'aider à la porter dans la chambre ?",
+        "pt": "O armário novo é muito pesado. Ajudas-me a levá-lo para o quarto?"
       }
     },
     {
@@ -8697,6 +12542,13 @@ window.EXERCISE_DB = {
         "it": "**der Mitbewohner / die Mitbewohnerin** = coinquilino/a.",
         "fr": "**der Mitbewohner / die Mitbewohnerin** = colocataire.",
         "pt": "**der Mitbewohner / die Mitbewohnerin** = colega de casa."
+      },
+      "translation": {
+        "en": "Four people live in our shared flat. My flatmates are all students.",
+        "es": "En nuestro piso compartido vivimos cuatro personas. Mis compañeros de piso son todos estudiantes.",
+        "it": "Nel nostro appartamento condiviso abitano quattro persone. I miei coinquilini sono tutti studenti.",
+        "fr": "Quatre personnes habitent dans notre colocation. Mes colocataires sont tous étudiants.",
+        "pt": "Na nossa casa partilhada moram quatro pessoas. Os meus colegas de casa são todos estudantes."
       }
     },
     {
@@ -8713,6 +12565,13 @@ window.EXERCISE_DB = {
         "it": "**überweisen** = fare un bonifico. *übersetzen* = tradurre, *überholen* = sorpassare, *übernachten* = pernottare.",
         "fr": "**überweisen** = virer (de l'argent). *übersetzen* = traduire, *überholen* = doubler, *übernachten* = passer la nuit.",
         "pt": "**überweisen** = transferir (dinheiro). *übersetzen* = traduzir, *überholen* = ultrapassar, *übernachten* = pernoitar."
+      },
+      "translation": {
+        "en": "I always have to transfer the rent to the landlord's account by the third of the month.",
+        "es": "Siempre tengo que transferir el alquiler a la cuenta del casero antes del día tres del mes.",
+        "it": "Devo sempre versare l'affitto sul conto del padrone di casa entro il tre del mese.",
+        "fr": "Je dois toujours virer le loyer sur le compte du propriétaire avant le trois du mois.",
+        "pt": "Tenho sempre de transferir a renda para a conta do senhorio até ao dia três do mês."
       }
     },
     {
@@ -8729,6 +12588,13 @@ window.EXERCISE_DB = {
         "it": "**aber** unisce due idee in contrasto; sempre la virgola prima di *aber*.",
         "fr": "**aber** relie deux idées opposées ; toujours une virgule avant *aber*.",
         "pt": "**aber** liga duas ideias opostas; sempre vírgula antes de *aber*."
+      },
+      "translation": {
+        "en": "Our kitchen is small but very practical.",
+        "es": "Nuestra cocina es pequeña, pero muy práctica.",
+        "it": "La nostra cucina è piccola, ma molto pratica.",
+        "fr": "Notre cuisine est petite, mais très pratique.",
+        "pt": "A nossa cozinha é pequena, mas muito prática."
       }
     },
     {
@@ -8745,6 +12611,13 @@ window.EXERCISE_DB = {
         "it": "**die Tablette** = compressa, pastiglia.",
         "fr": "**die Tablette** = comprimé.",
         "pt": "**die Tablette** = comprimido."
+      },
+      "translation": {
+        "en": "I have a headache. I'm going to take a tablet now.",
+        "es": "Me duele la cabeza. Ahora me tomo una pastilla.",
+        "it": "Ho mal di testa. Adesso prendo una compressa.",
+        "fr": "J'ai mal à la tête. Je vais prendre un comprimé.",
+        "pt": "Dói-me a cabeça. Vou tomar agora um comprimido."
       }
     },
     {
@@ -8760,6 +12633,13 @@ window.EXERCISE_DB = {
         "it": "*Mir ist **schlecht*** = ho la nausea / sto male. Attenzione al dativo *mir*.",
         "fr": "*Mir ist **schlecht*** = j'ai mal au cœur. Attention au datif *mir*.",
         "pt": "*Mir ist **schlecht*** = sinto-me mal (enjoado). Atenção ao dativo *mir*."
+      },
+      "translation": {
+        "en": "I have no appetite today; I feel a bit sick.",
+        "es": "Hoy no tengo apetito, me encuentro un poco mal.",
+        "it": "Oggi non ho appetito, ho un po' di nausea.",
+        "fr": "Je n'ai pas d'appétit aujourd'hui, j'ai un peu la nausée.",
+        "pt": "Hoje não tenho apetite, estou um pouco enjoado."
       }
     },
     {
@@ -8776,6 +12656,13 @@ window.EXERCISE_DB = {
         "it": "Per un appuntamento si **telefona** allo studio: *in der Praxis anrufen*.",
         "fr": "Pour un rendez-vous, on **téléphone** au cabinet : *in der Praxis anrufen*.",
         "pt": "Para marcar consulta **telefona-se** para o consultório: *in der Praxis anrufen*."
+      },
+      "translation": {
+        "en": "For an appointment with Dr Wolf you have to call the surgery beforehand.",
+        "es": "Para pedir cita con la doctora Wolf tiene que llamar antes a la consulta.",
+        "it": "Per un appuntamento con la dottoressa Wolf deve prima chiamare lo studio.",
+        "fr": "Pour un rendez-vous avec la docteure Wolf, vous devez d'abord appeler le cabinet.",
+        "pt": "Para uma consulta com a doutora Wolf tem de ligar antes para o consultório."
       }
     },
     {
@@ -8792,6 +12679,13 @@ window.EXERCISE_DB = {
         "it": "*sich schneiden* (irregolare) → participio **geschnitten**.",
         "fr": "*sich schneiden* (irrégulier) → participe **geschnitten**.",
         "pt": "*sich schneiden* (irregular) → particípio **geschnitten**."
+      },
+      "translation": {
+        "en": "Ouch! I cut my finger while cooking.",
+        "es": "¡Ay! Me he cortado en el dedo cocinando.",
+        "it": "Ahi! Mi sono tagliato un dito cucinando.",
+        "fr": "Aïe ! Je me suis coupé le doigt en cuisinant.",
+        "pt": "Ai! Cortei-me no dedo a cozinhar."
       }
     },
     {
@@ -8808,6 +12702,13 @@ window.EXERCISE_DB = {
         "it": "*zur Kontrolle* = per un controllo. *einmal im Jahr* = una volta all'anno.",
         "fr": "*zur Kontrolle* = pour un contrôle. *einmal im Jahr* = une fois par an.",
         "pt": "*zur Kontrolle* = para uma consulta de rotina. *einmal im Jahr* = uma vez por ano."
+      },
+      "translation": {
+        "en": "I go to the dentist for a check-up once a year.",
+        "es": "Voy una vez al año al dentista a una revisión.",
+        "it": "Vado una volta all'anno dal dentista per un controllo.",
+        "fr": "Je vais une fois par an chez le dentiste pour un contrôle.",
+        "pt": "Vou uma vez por ano ao dentista para uma consulta de rotina."
       }
     },
     {
@@ -8824,6 +12725,13 @@ window.EXERCISE_DB = {
         "it": "**tanken** = fare benzina (*die Tankstelle*).",
         "fr": "**tanken** = faire le plein (*die Tankstelle*).",
         "pt": "**tanken** = meter gasolina (*die Tankstelle*)."
+      },
+      "translation": {
+        "en": "We're going on holiday by car. Before that we still have to fill up.",
+        "es": "Nos vamos de vacaciones en coche. Antes tenemos que echar gasolina.",
+        "it": "Andiamo in vacanza in macchina. Prima dobbiamo ancora fare benzina.",
+        "fr": "Nous partons en vacances en voiture. Avant, nous devons encore faire le plein.",
+        "pt": "Vamos de férias de carro. Antes ainda temos de pôr gasolina."
       }
     },
     {
@@ -8839,6 +12747,13 @@ window.EXERCISE_DB = {
         "it": "**das Frühstück** = colazione: *ein Zimmer mit Frühstück*.",
         "fr": "**das Frühstück** = petit-déjeuner : *ein Zimmer mit Frühstück*.",
         "pt": "**das Frühstück** = pequeno-almoço: *ein Zimmer mit Frühstück*."
+      },
+      "translation": {
+        "en": "I'd like a single room with breakfast.",
+        "es": "Quisiera una habitación individual con desayuno.",
+        "it": "Vorrei una camera singola con colazione.",
+        "fr": "Je voudrais une chambre simple avec petit déjeuner.",
+        "pt": "Queria um quarto individual com pequeno-almoço."
       }
     },
     {
@@ -8855,6 +12770,13 @@ window.EXERCISE_DB = {
         "it": "*Ist der Platz noch **frei**?* = È libero questo posto? (contrario: *besetzt*).",
         "fr": "*Ist der Platz noch **frei** ?* = Cette place est-elle libre ? (contraire : *besetzt*).",
         "pt": "*Ist der Platz noch **frei**?* = Este lugar está livre? (contrário: *besetzt*)."
+      },
+      "translation": {
+        "en": "Excuse me, is this seat free? – Yes, please sit down.",
+        "es": "Disculpe, ¿está libre este asiento? – Sí, siéntese.",
+        "it": "Scusi, questo posto è libero? – Sì, si sieda pure.",
+        "fr": "Excusez-moi, cette place est-elle libre ? – Oui, asseyez-vous, je vous en prie.",
+        "pt": "Desculpe, este lugar está livre? – Sim, sente-se à vontade."
       }
     },
     {
@@ -8870,6 +12792,13 @@ window.EXERCISE_DB = {
         "it": "**das Visum** = visto.",
         "fr": "**das Visum** = visa.",
         "pt": "**das Visum** = visto."
+      },
+      "translation": {
+        "en": "You don't need a visa for this trip. A valid passport is enough.",
+        "es": "Para este viaje no necesita visado. Basta con un pasaporte en vigor.",
+        "it": "Per questo viaggio non Le serve il visto. Basta un passaporto valido.",
+        "fr": "Pour ce voyage, vous n'avez pas besoin de visa. Un passeport valide suffit.",
+        "pt": "Para esta viagem não precisa de visto. Basta um passaporte válido."
       }
     },
     {
@@ -8886,6 +12815,13 @@ window.EXERCISE_DB = {
         "it": "*fahren* → Perfekt con *sein*. *der Nachtzug* = treno notturno; il mezzo (*mit dem …*) prima della destinazione (*nach Wien*).",
         "fr": "*fahren* → Perfekt avec *sein*. *der Nachtzug* = train de nuit ; le moyen (*mit dem …*) avant la destination (*nach Wien*).",
         "pt": "*fahren* → Perfekt com *sein*. *der Nachtzug* = comboio noturno; o meio (*mit dem …*) antes do destino (*nach Wien*)."
+      },
+      "translation": {
+        "en": "We went to Vienna on the night train.",
+        "es": "Fuimos a Viena en el tren nocturno.",
+        "it": "Siamo andati a Vienna con il treno notturno.",
+        "fr": "Nous sommes allés à Vienne en train de nuit.",
+        "pt": "Fomos a Viena no comboio noturno."
       }
     },
     {
@@ -8901,6 +12837,13 @@ window.EXERCISE_DB = {
         "it": "*schicken* → participio **geschickt**: *eine SMS / E-Mail schicken*.",
         "fr": "*schicken* → participe **geschickt** : *eine SMS / E-Mail schicken*.",
         "pt": "*schicken* → particípio **geschickt**: *eine SMS / E-Mail schicken*."
+      },
+      "translation": {
+        "en": "I sent you a text an hour ago. Have you read it?",
+        "es": "Te he mandado un SMS hace una hora. ¿Lo has leído?",
+        "it": "Ti ho mandato un SMS un'ora fa. L'hai letto?",
+        "fr": "Je t'ai envoyé un SMS il y a une heure. Tu l'as lu ?",
+        "pt": "Mandei-te um SMS há uma hora. Leste-o?"
       }
     },
     {
@@ -8917,6 +12860,13 @@ window.EXERCISE_DB = {
         "it": "*das Passwort **vergessen*** = dimenticare la password.",
         "fr": "*das Passwort **vergessen*** = oublier le mot de passe.",
         "pt": "*das Passwort **vergessen*** = esquecer a palavra-passe."
+      },
+      "translation": {
+        "en": "I've forgotten my password and can't log in any more.",
+        "es": "He olvidado mi contraseña y ya no puedo iniciar sesión.",
+        "it": "Ho dimenticato la password e non riesco più ad accedere.",
+        "fr": "J'ai oublié mon mot de passe et je ne peux plus me connecter.",
+        "pt": "Esqueci-me da palavra-passe e já não consigo iniciar sessão."
       }
     },
     {
@@ -8932,6 +12882,13 @@ window.EXERCISE_DB = {
         "it": "*etwas **leiser** machen* = abbassare il volume (*leise* = piano).",
         "fr": "*etwas **leiser** machen* = baisser le son (*leise* = doucement).",
         "pt": "*etwas **leiser** machen* = baixar o volume (*leise* = baixo)."
+      },
+      "translation": {
+        "en": "The TV is far too loud. Can you turn it down, please?",
+        "es": "La tele está demasiado alta. ¿Puedes bajarla, por favor?",
+        "it": "La TV è troppo alta. Puoi abbassarla, per favore?",
+        "fr": "La télé est beaucoup trop forte. Tu peux baisser le son, s'il te plaît ?",
+        "pt": "A televisão está alta demais. Podes baixá-la, por favor?"
       }
     },
     {
@@ -8948,6 +12905,13 @@ window.EXERCISE_DB = {
         "it": "*aus der **Region*** = locale, a chilometro zero.",
         "fr": "*aus der **Region*** = local, de la région.",
         "pt": "*aus der **Region*** = da região, local."
+      },
+      "translation": {
+        "en": "I prefer to buy local fruit and vegetables, because then the transport distance is short.",
+        "es": "Prefiero comprar fruta y verdura de la región, porque así el transporte es corto.",
+        "it": "Preferisco comprare frutta e verdura della zona, perché così il trasporto è breve.",
+        "fr": "Je préfère acheter des fruits et légumes de la région, car le trajet de transport est court.",
+        "pt": "Prefiro comprar fruta e legumes da região, porque assim o transporte é curto."
       }
     },
     {
@@ -8964,6 +12928,13 @@ window.EXERCISE_DB = {
         "it": "Modale *dürfen* in posizione 2, infinito *fernsehen* (non separato) alla fine.",
         "fr": "Modal *dürfen* en position 2, infinitif *fernsehen* (non séparé) à la fin.",
         "pt": "Modal *dürfen* na posição 2, infinitivo *fernsehen* (não separado) no fim."
+      },
+      "translation": {
+        "en": "My children are only allowed to watch TV for one hour a day.",
+        "es": "Mis hijos solo pueden ver la tele una hora al día.",
+        "it": "I miei figli possono guardare la TV solo un'ora al giorno.",
+        "fr": "Mes enfants n'ont le droit de regarder la télé qu'une heure par jour.",
+        "pt": "Os meus filhos só podem ver televisão uma hora por dia."
       }
     },
     {
@@ -8980,6 +12951,13 @@ window.EXERCISE_DB = {
         "it": "Una causa → **weil**. Verbo alla fine; con un modale, il modale va per ultimo: *…, weil ich … aufstehen **muss**.*",
         "fr": "Une raison → **weil**. Verbe à la fin ; avec un modal, le modal vient en dernier : *…, weil ich … aufstehen **muss**.*",
         "pt": "Uma razão → **weil**. Verbo no fim; com modal, o modal fica em último: *…, weil ich … aufstehen **muss**.*"
+      },
+      "translation": {
+        "en": "I'm going to bed early tonight because I have to get up at six tomorrow.",
+        "es": "Hoy me acuesto temprano porque mañana tengo que levantarme a las seis.",
+        "it": "Oggi vado a letto presto perché domani devo alzarmi alle sei.",
+        "fr": "Je me couche tôt ce soir parce que je dois me lever à six heures demain.",
+        "pt": "Hoje deito-me cedo porque amanhã tenho de me levantar às seis horas."
       }
     },
     {
@@ -8995,6 +12973,13 @@ window.EXERCISE_DB = {
         "it": "*wissen, **dass** …* = sapere che … Verbo alla fine (*kannst*).",
         "fr": "*wissen, **dass** …* = savoir que … Verbe à la fin (*kannst*).",
         "pt": "*wissen, **dass** …* = saber que … Verbo no fim (*kannst*)."
+      },
+      "translation": {
+        "en": "I had no idea that you could sing so well.",
+        "es": "No sabía que cantaras tan bien.",
+        "it": "Non sapevo proprio che sapessi cantare così bene.",
+        "fr": "Je ne savais pas du tout que tu chantais si bien.",
+        "pt": "Não fazia ideia de que cantavas tão bem."
       }
     },
     {
@@ -9011,6 +12996,13 @@ window.EXERCISE_DB = {
         "it": "Da un momento del passato fino a ora → **Seitdem** (= da quando). Entrambe le frasi al presente perché la situazione continua.",
         "fr": "D'un moment du passé jusqu'à maintenant → **Seitdem** (= depuis que). Les deux propositions au présent car la situation dure.",
         "pt": "Desde um momento do passado até agora → **Seitdem** (= desde que). As duas orações no presente porque a situação continua."
+      },
+      "translation": {
+        "en": "Since I got my driving licence, I've driven to work every day.",
+        "es": "Desde que tengo el carné de conducir, voy todos los días al trabajo en coche.",
+        "it": "Da quando ho la patente, vado al lavoro in macchina ogni giorno.",
+        "fr": "Depuis que j'ai mon permis de conduire, je vais au travail en voiture tous les jours.",
+        "pt": "Desde que tenho carta de condução, vou todos os dias de carro para o trabalho."
       }
     },
     {
@@ -9026,6 +13018,13 @@ window.EXERCISE_DB = {
         "it": "**so + aggettivo …, dass** = così … che (conseguenza): *so leise, **dass** ihn niemand **versteht***.",
         "fr": "**so + adjectif …, dass** = si … que (conséquence) : *so leise, **dass** ihn niemand **versteht***.",
         "pt": "**so + adjetivo …, dass** = tão … que (consequência): *so leise, **dass** ihn niemand **versteht***."
+      },
+      "translation": {
+        "en": "He speaks so quietly that almost nobody understands him.",
+        "es": "Habla tan bajo que casi nadie lo entiende.",
+        "it": "Parla così piano che quasi nessuno lo capisce.",
+        "fr": "Il parle si doucement que presque personne ne le comprend.",
+        "pt": "Ele fala tão baixo que quase ninguém o entende."
       }
     },
     {
@@ -9042,6 +13041,13 @@ window.EXERCISE_DB = {
         "it": "*Ich glaube, dass …* + verbo alla fine (*schaffen*). *den Zug schaffen* = fare in tempo a prendere il treno.",
         "fr": "*Ich glaube, dass …* + verbe à la fin (*schaffen*). *den Zug schaffen* = arriver à temps pour le train.",
         "pt": "*Ich glaube, dass …* + verbo no fim (*schaffen*). *den Zug schaffen* = chegar a tempo ao comboio."
+      },
+      "translation": {
+        "en": "I think we'll still catch the train.",
+        "es": "Creo que todavía llegamos a coger el tren.",
+        "it": "Credo che riusciremo ancora a prendere il treno.",
+        "fr": "Je crois que nous aurons encore le train.",
+        "pt": "Acho que ainda conseguimos apanhar o comboio."
       }
     },
     {
@@ -9061,6 +13067,13 @@ window.EXERCISE_DB = {
         "it": "*obwohl* + verbo alla fine (*habe*). Se la frase con obwohl viene prima, la principale comincia con il verbo (*mache*).",
         "fr": "*obwohl* + verbe à la fin (*habe*). Si la proposition en obwohl vient en premier, la principale commence par le verbe (*mache*).",
         "pt": "*obwohl* + verbo no fim (*habe*). Se a oração com obwohl vier primeiro, a principal começa pelo verbo (*mache*)."
+      },
+      "translation": {
+        "en": "Although I have little time, I do sport every day.",
+        "es": "Aunque tengo poco tiempo, hago deporte todos los días.",
+        "it": "Anche se ho poco tempo, faccio sport ogni giorno.",
+        "fr": "Bien que j'aie peu de temps, je fais du sport tous les jours.",
+        "pt": "Embora tenha pouco tempo, faço desporto todos os dias."
       }
     },
     {
@@ -9076,6 +13089,13 @@ window.EXERCISE_DB = {
         "it": "*das Buch*, nominativo dopo *ein* → **-es**: *ein **spannendes** Buch*.",
         "fr": "*das Buch*, nominatif après *ein* → **-es** : *ein **spannendes** Buch*.",
         "pt": "*das Buch*, nominativo depois de *ein* → **-es**: *ein **spannendes** Buch*."
+      },
+      "translation": {
+        "en": "That's a really exciting book.",
+        "es": "Es un libro realmente apasionante.",
+        "it": "È un libro davvero avvincente.",
+        "fr": "C'est un livre vraiment captivant.",
+        "pt": "É um livro realmente empolgante."
       }
     },
     {
@@ -9091,6 +13111,13 @@ window.EXERCISE_DB = {
         "it": "*der Pullover*, accusativo dopo *einen* → **-en**: *einen **warmen** Pullover*.",
         "fr": "*der Pullover*, accusatif après *einen* → **-en** : *einen **warmen** Pullover*.",
         "pt": "*der Pullover*, acusativo depois de *einen* → **-en**: *einen **warmen** Pullover*."
+      },
+      "translation": {
+        "en": "I bought myself a warm jumper for the winter.",
+        "es": "Me he comprado un jersey de abrigo para el invierno.",
+        "it": "Per l'inverno mi sono comprato un maglione caldo.",
+        "fr": "Pour l'hiver, je me suis acheté un pull chaud.",
+        "pt": "Para o inverno comprei uma camisola quente."
       }
     },
     {
@@ -9107,6 +13134,13 @@ window.EXERCISE_DB = {
         "it": "Nominativo neutro dopo *das* → **-e**: *das **blaue** Auto*.",
         "fr": "Nominatif neutre après *das* → **-e** : *das **blaue** Auto*.",
         "pt": "Nominativo neutro depois de *das* → **-e**: *das **blaue** Auto*."
+      },
+      "translation": {
+        "en": "The blue car in front of the house belongs to my father.",
+        "es": "El coche azul de delante de la casa es de mi padre.",
+        "it": "La macchina blu davanti alla casa è di mio padre.",
+        "fr": "La voiture bleue devant la maison appartient à mon père.",
+        "pt": "O carro azul em frente à casa é do meu pai."
       }
     },
     {
@@ -9122,6 +13156,13 @@ window.EXERCISE_DB = {
         "it": "*aus* + dativo, *die Familie*, dopo *einer* → **-en**: *aus einer **großen** Familie*.",
         "fr": "*aus* + datif, *die Familie*, après *einer* → **-en** : *aus einer **großen** Familie*.",
         "pt": "*aus* + dativo, *die Familie*, depois de *einer* → **-en**: *aus einer **großen** Familie*."
+      },
+      "translation": {
+        "en": "My mother comes from a very big family: she has eight brothers and sisters.",
+        "es": "Mi madre viene de una familia muy grande: tiene ocho hermanos.",
+        "it": "Mia madre viene da una famiglia molto numerosa: ha otto fratelli e sorelle.",
+        "fr": "Ma mère vient d'une très grande famille : elle a huit frères et sœurs.",
+        "pt": "A minha mãe vem de uma família muito grande: tem oito irmãos."
       }
     },
     {
@@ -9137,6 +13178,13 @@ window.EXERCISE_DB = {
         "it": "Plurale dopo *die* → sempre **-en**: *die **neuen** Fotos*.",
         "fr": "Pluriel après *die* → toujours **-en** : *die **neuen** Fotos*.",
         "pt": "Plural depois de *die* → sempre **-en**: *die **neuen** Fotos*."
+      },
+      "translation": {
+        "en": "Have you seen the new photos from our trip yet?",
+        "es": "¿Ya has visto las fotos nuevas de nuestra excursión?",
+        "it": "Hai già visto le nuove foto della nostra gita?",
+        "fr": "Tu as déjà vu les nouvelles photos de notre excursion ?",
+        "pt": "Já viste as novas fotografias do nosso passeio?"
       }
     },
     {
@@ -9153,6 +13201,13 @@ window.EXERCISE_DB = {
         "it": "Possesso → genitivo: *meines* + aggettivo **-en**: *die Wohnung **meines besten** Freundes*.",
         "fr": "Possession → génitif : *meines* + adjectif en **-en** : *die Wohnung **meines besten** Freundes*.",
         "pt": "Posse → genitivo: *meines* + adjetivo **-en**: *die Wohnung **meines besten** Freundes*."
+      },
+      "translation": {
+        "en": "My best friend's flat is right in the centre.",
+        "es": "El piso de mi mejor amigo está en pleno centro.",
+        "it": "L'appartamento del mio migliore amico è proprio in centro.",
+        "fr": "L'appartement de mon meilleur ami est en plein centre.",
+        "pt": "O apartamento do meu melhor amigo fica mesmo no centro."
       }
     },
     {
@@ -9168,6 +13223,13 @@ window.EXERCISE_DB = {
         "it": "Provenienza → **aus**: *aus Spanien, aus Berlin*.",
         "fr": "Origine → **aus** : *aus Spanien, aus Berlin*.",
         "pt": "Origem → **aus**: *aus Spanien, aus Berlin*."
+      },
+      "translation": {
+        "en": "Where are you from? – I'm from Spain.",
+        "es": "¿De dónde eres? – Soy de España.",
+        "it": "Di dove sei? – Vengo dalla Spagna.",
+        "fr": "D'où viens-tu ? – Je viens d'Espagne.",
+        "pt": "De onde és? – Sou de Espanha."
       }
     },
     {
@@ -9184,6 +13246,13 @@ window.EXERCISE_DB = {
         "it": "Giorni della settimana → **am** (*an dem*): *am Montag*.",
         "fr": "Jours de la semaine → **am** (*an dem*) : *am Montag*.",
         "pt": "Dias da semana → **am** (*an dem*): *am Montag*."
+      },
+      "translation": {
+        "en": "The new German course starts on Monday.",
+        "es": "El nuevo curso de alemán empieza el lunes.",
+        "it": "Il nuovo corso di tedesco comincia lunedì.",
+        "fr": "Le nouveau cours d'allemand commence lundi.",
+        "pt": "O novo curso de alemão começa na segunda-feira."
       }
     },
     {
@@ -9199,6 +13268,13 @@ window.EXERCISE_DB = {
         "it": "*sitzen* = nessun movimento (Wo?) → *auf* + **dativo**: *auf **dem** Balkon*.",
         "fr": "*sitzen* = sans déplacement (Wo ?) → *auf* + **datif** : *auf **dem** Balkon*.",
         "pt": "*sitzen* = sem movimento (onde?) → *auf* + **dativo**: *auf **dem** Balkon*."
+      },
+      "translation": {
+        "en": "In summer we like sitting on the balcony in the evening.",
+        "es": "En verano nos gusta sentarnos en el balcón por la noche.",
+        "it": "In estate la sera ci piace stare seduti sul balcone.",
+        "fr": "En été, nous aimons nous asseoir sur le balcon le soir.",
+        "pt": "No verão gostamos de estar sentados na varanda à noite."
       }
     },
     {
@@ -9215,6 +13291,13 @@ window.EXERCISE_DB = {
         "it": "*stecken* + direzione (verso dove?) → *in* + accusativo: *in **die** Jackentasche*. *im* = in dem (dativo).",
         "fr": "*stecken* + direction (Wohin ?) → *in* + accusatif : *in **die** Jackentasche*. *im* = in dem (datif).",
         "pt": "*stecken* + direção (para onde?) → *in* + acusativo: *in **die** Jackentasche*. *im* = in dem (dativo)."
+      },
+      "translation": {
+        "en": "I put the key in my jacket pocket.",
+        "es": "He metido la llave en el bolsillo de la chaqueta.",
+        "it": "Ho messo la chiave nella tasca della giacca.",
+        "fr": "J'ai mis la clé dans la poche de ma veste.",
+        "pt": "Pus a chave no bolso do casaco."
       }
     },
     {
@@ -9231,6 +13314,13 @@ window.EXERCISE_DB = {
         "it": "**vor** + dativo = fa (azione conclusa): *vor einer Woche*. *seit* richiederebbe il presente.",
         "fr": "**vor** + datif = il y a (action terminée) : *vor einer Woche*. *seit* demanderait le présent.",
         "pt": "**vor** + dativo = há (ação terminada): *vor einer Woche*. *seit* precisaria do presente."
+      },
+      "translation": {
+        "en": "He went on holiday a week ago and is coming back on Friday.",
+        "es": "Se fue de vacaciones hace una semana y vuelve el viernes.",
+        "it": "È partito per le vacanze una settimana fa e torna venerdì.",
+        "fr": "Il est parti en vacances il y a une semaine et revient vendredi.",
+        "pt": "Ele foi de férias há uma semana e volta na sexta-feira."
       }
     },
     {
@@ -9246,6 +13336,13 @@ window.EXERCISE_DB = {
         "it": "*stellen* = movimento (verso dove?) → *zwischen* + **accusativo**: il plurale *die* resta *die*.",
         "fr": "*stellen* = déplacement (Wohin ?) → *zwischen* + **accusatif** : le pluriel *die* reste *die*.",
         "pt": "*stellen* = movimento (para onde?) → *zwischen* + **acusativo**: o plural *die* continua *die*."
+      },
+      "translation": {
+        "en": "She put the photo between the books on the shelf.",
+        "es": "Colocó la foto entre los libros de la estantería.",
+        "it": "Ha messo la foto tra i libri nello scaffale.",
+        "fr": "Elle a posé la photo entre les livres sur l'étagère.",
+        "pt": "Ela pôs a fotografia entre os livros na estante."
       }
     },
     {
@@ -9261,6 +13358,13 @@ window.EXERCISE_DB = {
         "it": "*telefonieren* → Perfekt con **haben**: *ich habe telefoniert* (senza *ge-* nei verbi in *-ieren*).",
         "fr": "*telefonieren* → Perfekt avec **haben** : *ich habe telefoniert* (pas de *ge-* pour les verbes en *-ieren*).",
         "pt": "*telefonieren* → Perfekt com **haben**: *ich habe telefoniert* (sem *ge-* nos verbos em *-ieren*)."
+      },
+      "translation": {
+        "en": "Yesterday evening I talked to my sister on the phone for a long time.",
+        "es": "Anoche hablé mucho rato por teléfono con mi hermana.",
+        "it": "Ieri sera ho parlato a lungo al telefono con mia sorella.",
+        "fr": "Hier soir, j'ai longtemps parlé au téléphone avec ma sœur.",
+        "pt": "Ontem à noite falei muito tempo ao telefone com a minha irmã."
       }
     },
     {
@@ -9276,6 +13380,13 @@ window.EXERCISE_DB = {
         "it": "*steigen* (movimento) → Perfekt con *sein*, participio irregolare **gestiegen**.",
         "fr": "*steigen* (déplacement) → Perfekt avec *sein*, participe irrégulier **gestiegen**.",
         "pt": "*steigen* (movimento) → Perfekt com *sein*, particípio irregular **gestiegen**."
+      },
+      "translation": {
+        "en": "On Sunday we climbed a high mountain.",
+        "es": "El domingo subimos a una montaña alta.",
+        "it": "Domenica siamo saliti su una montagna alta.",
+        "fr": "Dimanche, nous avons fait l'ascension d'une haute montagne.",
+        "pt": "No domingo subimos a uma montanha alta."
       }
     },
     {
@@ -9292,6 +13403,13 @@ window.EXERCISE_DB = {
         "it": "*sein* al passato → Präteritum **war** (più comune di *ist gewesen*).",
         "fr": "*sein* au passé → Präteritum **war** (plus courant que *ist gewesen*).",
         "pt": "*sein* no passado → Präteritum **war** (mais comum do que *ist gewesen*)."
+      },
+      "translation": {
+        "en": "It was very cold yesterday evening, so we stayed at home.",
+        "es": "Anoche hacía mucho frío, por eso nos quedamos en casa.",
+        "it": "Ieri sera faceva molto freddo, perciò siamo rimasti a casa.",
+        "fr": "Hier soir, il faisait très froid, nous sommes donc restés à la maison.",
+        "pt": "Ontem à noite estava muito frio, por isso ficámos em casa."
       }
     },
     {
@@ -9307,6 +13425,13 @@ window.EXERCISE_DB = {
         "it": "Präteritum di *laufen* (irregolare): **lief**. Tipico nei racconti.",
         "fr": "Präteritum de *laufen* (irrégulier) : **lief**. Typique des récits.",
         "pt": "Präteritum de *laufen* (irregular): **lief**. Típico em relatos."
+      },
+      "translation": {
+        "en": "Suddenly a child ran across the street. Luckily the driver was able to brake.",
+        "es": "De repente, un niño cruzó corriendo la calle. Por suerte, el conductor pudo frenar.",
+        "it": "All'improvviso un bambino attraversò la strada di corsa. Per fortuna l'autista riuscì a frenare.",
+        "fr": "Soudain, un enfant a traversé la rue en courant. Heureusement, le conducteur a pu freiner.",
+        "pt": "De repente uma criança atravessou a rua a correr. Felizmente o condutor conseguiu travar."
       }
     },
     {
@@ -9323,6 +13448,13 @@ window.EXERCISE_DB = {
         "it": "Domanda sì/no: *Hast* all'inizio, participio *gemacht* alla fine.",
         "fr": "Question fermée : *Hast* en premier, participe *gemacht* à la fin.",
         "pt": "Pergunta de sim/não: *Hast* primeiro, particípio *gemacht* no fim."
+      },
+      "translation": {
+        "en": "Have you done your homework yet?",
+        "es": "¿Ya has hecho los deberes?",
+        "it": "Hai già fatto i compiti?",
+        "fr": "Tu as déjà fait tes devoirs ?",
+        "pt": "Já fizeste os trabalhos de casa?"
       }
     },
     {
@@ -9339,6 +13471,13 @@ window.EXERCISE_DB = {
         "it": "Chiedere un consiglio: **würdest** + infinito (*machen*). *wirst* = futuro, *wurdest* = passato.",
         "fr": "Demander conseil : **würdest** + infinitif (*machen*). *wirst* = futur, *wurdest* = passé.",
         "pt": "Pedir conselho: **würdest** + infinitivo (*machen*). *wirst* = futuro, *wurdest* = passado."
+      },
+      "translation": {
+        "en": "What would you do in my place?",
+        "es": "¿Qué harías tú en mi lugar?",
+        "it": "Che cosa faresti al posto mio?",
+        "fr": "Que ferais-tu à ma place ?",
+        "pt": "O que farias no meu lugar?"
       }
     },
     {
@@ -9354,6 +13493,13 @@ window.EXERCISE_DB = {
         "it": "Condizione irreale: Konjunktiv II di *haben* = **hätte**.",
         "fr": "Condition irréelle : Konjunktiv II de *haben* = **hätte**.",
         "pt": "Condição irreal: Konjunktiv II de *haben* = **hätte**."
+      },
+      "translation": {
+        "en": "If I had a car, I wouldn't have to take the bus every day.",
+        "es": "Si tuviera coche, no tendría que coger el autobús todos los días.",
+        "it": "Se avessi una macchina, non dovrei prendere l'autobus ogni giorno.",
+        "fr": "Si j'avais une voiture, je n'aurais pas à prendre le bus tous les jours.",
+        "pt": "Se tivesse carro, não teria de apanhar o autocarro todos os dias."
       }
     },
     {
@@ -9370,6 +13516,13 @@ window.EXERCISE_DB = {
         "it": "Konjunktiv II di *können* (con Umlaut) per *wir*: **könnten**. *konnten* è il passato reale.",
         "fr": "Konjunktiv II de *können* (avec Umlaut) pour *wir* : **könnten**. *konnten* est le passé réel.",
         "pt": "Konjunktiv II de *können* (com trema) para *wir*: **könnten**. *konnten* é o passado real."
+      },
+      "translation": {
+        "en": "If we had more time, we could stay a few days longer.",
+        "es": "Si tuviéramos más tiempo, podríamos quedarnos unos días más.",
+        "it": "Se avessimo più tempo, potremmo restare ancora qualche giorno.",
+        "fr": "Si nous avions plus de temps, nous pourrions rester quelques jours de plus.",
+        "pt": "Se tivéssemos mais tempo, podíamos ficar mais uns dias."
       }
     },
     {
@@ -9389,6 +13542,13 @@ window.EXERCISE_DB = {
         "it": "Principale con *würde … reisen*; frase con wenn con **hätte** alla fine.",
         "fr": "Principale avec *würde … reisen* ; proposition en wenn avec **hätte** à la fin.",
         "pt": "Principal com *würde … reisen*; oração com wenn com **hätte** no fim."
+      },
+      "translation": {
+        "en": "I'd like to travel more if I had more holiday.",
+        "es": "Me gustaría viajar más si tuviera más vacaciones.",
+        "it": "Viaggerei volentieri di più se avessi più ferie.",
+        "fr": "Je voyagerais volontiers davantage si j'avais plus de vacances.",
+        "pt": "Gostava de viajar mais se tivesse mais férias."
       }
     },
     {
@@ -9405,6 +13565,13 @@ window.EXERCISE_DB = {
         "it": "Passato irreale: *wissen* forma il Perfekt con *haben* → **hätte** … gewusst.",
         "fr": "Passé irréel : *wissen* forme son Perfekt avec *haben* → **hätte** … gewusst.",
         "pt": "Passado irreal: *wissen* forma o Perfekt com *haben* → **hätte** … gewusst."
+      },
+      "translation": {
+        "en": "If I had known that earlier, I wouldn't have come.",
+        "es": "Si lo hubiera sabido antes, no habría venido.",
+        "it": "Se l'avessi saputo prima, non sarei venuto.",
+        "fr": "Si je l'avais su plus tôt, je ne serais pas venu.",
+        "pt": "Se tivesse sabido isso antes, não teria vindo."
       }
     },
     {
@@ -9420,6 +13587,13 @@ window.EXERCISE_DB = {
         "it": "Soggetto femminile → nominativo **die**.",
         "fr": "Sujet féminin → nominatif **die**.",
         "pt": "Sujeito feminino → nominativo **die**."
+      },
+      "translation": {
+        "en": "I have a sister who is studying medicine in Hamburg.",
+        "es": "Tengo una hermana que estudia Medicina en Hamburgo.",
+        "it": "Ho una sorella che studia medicina ad Amburgo.",
+        "fr": "J'ai une sœur qui étudie la médecine à Hambourg.",
+        "pt": "Tenho uma irmã que estuda Medicina em Hamburgo."
       }
     },
     {
@@ -9435,6 +13609,13 @@ window.EXERCISE_DB = {
         "it": "*der Pullover* è l'oggetto di *schenken* → accusativo maschile **den**.",
         "fr": "*der Pullover* est le complément de *schenken* → accusatif masculin **den**.",
         "pt": "*der Pullover* é o complemento de *schenken* → acusativo masculino **den**."
+      },
+      "translation": {
+        "en": "The jumper you gave me for my birthday is wonderfully warm.",
+        "es": "El jersey que me regalaste por mi cumpleaños abriga de maravilla.",
+        "it": "Il maglione che mi hai regalato per il compleanno è meravigliosamente caldo.",
+        "fr": "Le pull que tu m'as offert pour mon anniversaire est merveilleusement chaud.",
+        "pt": "A camisola que me ofereceste nos anos é maravilhosamente quente."
       }
     },
     {
@@ -9451,6 +13632,13 @@ window.EXERCISE_DB = {
         "it": "*helfen* + dativo; *das Mädchen* è neutro → dativo **dem**.",
         "fr": "*helfen* + datif ; *das Mädchen* est neutre → datif **dem**.",
         "pt": "*helfen* + dativo; *das Mädchen* é neutro → dativo **dem**."
+      },
+      "translation": {
+        "en": "What's the name of the girl you helped with her homework yesterday?",
+        "es": "¿Cómo se llama la niña a la que ayudaste ayer con los deberes?",
+        "it": "Come si chiama la ragazza che ieri hai aiutato con i compiti?",
+        "fr": "Comment s'appelle la fille que tu as aidée hier à faire ses devoirs ?",
+        "pt": "Como se chama a rapariga que ajudaste ontem nos trabalhos de casa?"
       }
     },
     {
@@ -9467,6 +13655,13 @@ window.EXERCISE_DB = {
         "it": "Dopo un superlativo sostantivato (*das Beste*) il pronome relativo è **was**.",
         "fr": "Après un superlatif substantivé (*das Beste*), le pronom relatif est **was**.",
         "pt": "Depois de um superlativo substantivado (*das Beste*) o pronome relativo é **was**."
+      },
+      "translation": {
+        "en": "The best thing you can do now is get a bit of sleep.",
+        "es": "Lo mejor que puedes hacer ahora es dormir un poco.",
+        "it": "La cosa migliore che puoi fare adesso è dormire un po'.",
+        "fr": "Le mieux que tu puisses faire maintenant, c'est de dormir un peu.",
+        "pt": "O melhor que podes fazer agora é dormir um pouco."
       }
     },
     {
@@ -9483,6 +13678,13 @@ window.EXERCISE_DB = {
         "it": "*jemand* si tratta come maschile → *der*. Virgola prima della relativa, verbo (*sucht*) alla fine.",
         "fr": "*jemand* est traité comme un masculin → *der*. Virgule avant la relative, verbe (*sucht*) à la fin.",
         "pt": "*jemand* trata-se como masculino → *der*. Vírgula antes da relativa, verbo (*sucht*) no fim."
+      },
+      "translation": {
+        "en": "Do you know anyone who is looking for a flat?",
+        "es": "¿Conoces a alguien que busque piso?",
+        "it": "Conosci qualcuno che cerca un appartamento?",
+        "fr": "Tu connais quelqu'un qui cherche un appartement ?",
+        "pt": "Conheces alguém que ande à procura de um apartamento?"
       }
     },
     {
@@ -9498,6 +13700,13 @@ window.EXERCISE_DB = {
         "it": "*Es ist (nicht) erlaubt, …* + **zu** + infinito: *…, Fotos **zu machen***.",
         "fr": "*Es ist (nicht) erlaubt, …* + **zu** + infinitif : *…, Fotos **zu machen***.",
         "pt": "*Es ist (nicht) erlaubt, …* + **zu** + infinitivo: *…, Fotos **zu machen***."
+      },
+      "translation": {
+        "en": "Taking photos is not allowed in the museum.",
+        "es": "En el museo no está permitido hacer fotos.",
+        "it": "Nel museo non è permesso fare foto.",
+        "fr": "Dans le musée, il n'est pas permis de prendre des photos.",
+        "pt": "No museu não é permitido tirar fotografias."
       }
     },
     {
@@ -9513,6 +13722,13 @@ window.EXERCISE_DB = {
         "it": "Verbo separabile: *zu* tra prefisso e verbo → **mitzunehmen**.",
         "fr": "Verbe séparable : *zu* entre la particule et le verbe → **mitzunehmen**.",
         "pt": "Verbo separável: *zu* entre o prefixo e o verbo → **mitzunehmen**."
+      },
+      "translation": {
+        "en": "It's supposed to rain. Don't forget to take your umbrella!",
+        "es": "Dicen que va a llover. ¡No te olvides de llevarte el paraguas!",
+        "it": "Dovrebbe piovere. Non dimenticare di prendere l'ombrello!",
+        "fr": "Il devrait pleuvoir. N'oublie pas de prendre ton parapluie !",
+        "pt": "Parece que vai chover. Não te esqueças de levar o guarda-chuva!"
       }
     },
     {
@@ -9529,6 +13745,13 @@ window.EXERCISE_DB = {
         "it": "*Es ist gesund, …* + **zu** + infinito alla fine.",
         "fr": "*Es ist gesund, …* + **zu** + infinitif à la fin.",
         "pt": "*Es ist gesund, …* + **zu** + infinitivo no fim."
+      },
+      "translation": {
+        "en": "It's healthy to drink a lot of water every day.",
+        "es": "Es sano beber mucha agua todos los días.",
+        "it": "È salutare bere molta acqua ogni giorno.",
+        "fr": "Il est sain de boire beaucoup d'eau tous les jours.",
+        "pt": "É saudável beber muita água todos os dias."
       }
     },
     {
@@ -9544,6 +13767,13 @@ window.EXERCISE_DB = {
         "it": "Verbo riflessivo + **zu**: il pronome sta prima (*mich*), *zu verabschieden* alla fine. *verabschieden* non è separabile, quindi *zu* è staccato.",
         "fr": "Verbe pronominal + **zu** : le pronom reste devant (*mich*), *zu verabschieden* à la fin. *verabschieden* n'est pas séparable : *zu* est un mot à part.",
         "pt": "Verbo reflexo + **zu**: o pronome fica antes (*mich*), *zu verabschieden* no fim. *verabschieden* não é separável, por isso *zu* fica separado."
+      },
+      "translation": {
+        "en": "Unfortunately I didn't have a chance to say goodbye to everyone.",
+        "es": "Por desgracia, no tuve ocasión de despedirme de todos.",
+        "it": "Purtroppo non ho avuto occasione di salutare tutti.",
+        "fr": "Je n'ai malheureusement pas eu l'occasion de dire au revoir à tout le monde.",
+        "pt": "Infelizmente não tive oportunidade de me despedir de todos."
       }
     },
     {
@@ -9560,6 +13790,13 @@ window.EXERCISE_DB = {
         "it": "La principale al Perfekt si chiude con *angefangen*; poi virgola + *Spanisch zu lernen*.",
         "fr": "La principale au Perfekt se ferme avec *angefangen* ; puis virgule + *Spanisch zu lernen*.",
         "pt": "A principal no Perfekt fecha com *angefangen*; depois vírgula + *Spanisch zu lernen*."
+      },
+      "translation": {
+        "en": "He started learning Spanish last year.",
+        "es": "El año pasado empezó a aprender español.",
+        "it": "L'anno scorso ha cominciato a imparare lo spagnolo.",
+        "fr": "Il a commencé à apprendre l'espagnol l'année dernière.",
+        "pt": "No ano passado ele começou a aprender espanhol."
       }
     },
     {
@@ -9576,6 +13813,13 @@ window.EXERCISE_DB = {
         "it": "Soggetto singolare (*das Essen*) → **wird** + participio *serviert*.",
         "fr": "Sujet au singulier (*das Essen*) → **wird** + participe *serviert*.",
         "pt": "Sujeito singular (*das Essen*) → **wird** + particípio *serviert*."
+      },
+      "translation": {
+        "en": "Please sit down, the food is being served now.",
+        "es": "Siéntese, por favor, ahora se sirve la comida.",
+        "it": "Si sieda, per favore, adesso viene servito il pasto.",
+        "fr": "Asseyez-vous, je vous prie, le repas est servi maintenant.",
+        "pt": "Sente-se, por favor, a comida vai ser servida agora."
       }
     },
     {
@@ -9591,6 +13835,13 @@ window.EXERCISE_DB = {
         "it": "*wurden* + participio **geputzt** (passivo al Präteritum).",
         "fr": "*wurden* + participe **geputzt** (passif au Präteritum).",
         "pt": "*wurden* + particípio **geputzt** (passiva no Präteritum)."
+      },
+      "translation": {
+        "en": "The windows at the school were all cleaned yesterday.",
+        "es": "Ayer se limpiaron todas las ventanas del colegio.",
+        "it": "Ieri sono state pulite tutte le finestre della scuola.",
+        "fr": "Les fenêtres de l'école ont toutes été nettoyées hier.",
+        "pt": "Ontem foram limpas todas as janelas da escola."
       }
     },
     {
@@ -9606,6 +13857,13 @@ window.EXERCISE_DB = {
         "it": "Il passivo presente può riferirsi al futuro: *Der Brief **wird** morgen abgeschickt.*",
         "fr": "Le passif présent peut exprimer le futur : *Der Brief **wird** morgen abgeschickt.*",
         "pt": "A passiva no presente pode falar do futuro: *Der Brief **wird** morgen abgeschickt.*"
+      },
+      "translation": {
+        "en": "Don't worry, your letter will be sent off tomorrow morning.",
+        "es": "No te preocupes, tu carta se envía mañana por la mañana.",
+        "it": "Non preoccuparti, la tua lettera viene spedita domattina.",
+        "fr": "Ne t'inquiète pas, ta lettre sera envoyée demain matin.",
+        "pt": "Não te preocupes, a tua carta é enviada amanhã de manhã."
       }
     },
     {
@@ -9622,6 +13880,13 @@ window.EXERCISE_DB = {
         "it": "Perfekt passivo = *ist* + **participio** + *worden*: *ist repariert worden*.",
         "fr": "Perfekt passif = *ist* + **participe** + *worden* : *ist repariert worden*.",
         "pt": "Perfekt passivo = *ist* + **particípio** + *worden*: *ist repariert worden*."
+      },
+      "translation": {
+        "en": "My phone has finally been repaired. Now it works again.",
+        "es": "Por fin me han reparado el móvil. Ahora vuelve a funcionar.",
+        "it": "Il mio cellulare è stato finalmente riparato. Adesso funziona di nuovo.",
+        "fr": "Mon portable a enfin été réparé. Maintenant, il remarche.",
+        "pt": "O meu telemóvel foi finalmente reparado. Agora já funciona outra vez."
       }
     },
     {
@@ -9638,6 +13903,13 @@ window.EXERCISE_DB = {
         "it": "*wurde* in posizione 2, participio *gebacken* alla fine; chi lo fa: *von* + dativo.",
         "fr": "*wurde* en position 2, participe *gebacken* à la fin ; l'agent : *von* + datif.",
         "pt": "*wurde* na posição 2, particípio *gebacken* no fim; quem faz: *von* + dativo."
+      },
+      "translation": {
+        "en": "The cake was baked by my grandma.",
+        "es": "La tarta la hizo mi abuela.",
+        "it": "La torta è stata fatta da mia nonna.",
+        "fr": "Le gâteau a été fait par ma grand-mère.",
+        "pt": "O bolo foi feito pela minha avó."
       }
     },
     {
@@ -9654,6 +13926,13 @@ window.EXERCISE_DB = {
         "it": "*das Kind* (neutro) al genitivo → **des** Kind**es**.",
         "fr": "*das Kind* (neutre) au génitif → **des** Kind**es**.",
         "pt": "*das Kind* (neutro) no genitivo → **des** Kind**es**."
+      },
+      "translation": {
+        "en": "The child's toys are lying all over the living room.",
+        "es": "Los juguetes del niño están por todo el salón.",
+        "it": "I giocattoli del bambino sono sparsi per tutto il soggiorno.",
+        "fr": "Les jouets de l'enfant traînent dans tout le salon.",
+        "pt": "Os brinquedos da criança estão espalhados por toda a sala."
       }
     },
     {
@@ -9669,6 +13948,13 @@ window.EXERCISE_DB = {
         "it": "*während* + genitivo; *die Pause* (femminile) → **der**.",
         "fr": "*während* + génitif ; *die Pause* (féminin) → **der**.",
         "pt": "*während* + genitivo; *die Pause* (feminino) → **der**."
+      },
+      "translation": {
+        "en": "During the break I always have a coffee with my colleagues.",
+        "es": "Durante la pausa siempre me tomo un café con los compañeros.",
+        "it": "Durante la pausa bevo sempre un caffè con i colleghi.",
+        "fr": "Pendant la pause, je bois toujours un café avec les collègues.",
+        "pt": "Durante o intervalo bebo sempre um café com os colegas."
       }
     },
     {
@@ -9684,6 +13970,13 @@ window.EXERCISE_DB = {
         "it": "*statt* + genitivo; *der Bus* → **des** Bus**ses** (doppia *s*).",
         "fr": "*statt* + génitif ; *der Bus* → **des** Bus**ses** (double *s*).",
         "pt": "*statt* + genitivo; *der Bus* → **des** Bus**ses** (duplo *s*)."
+      },
+      "translation": {
+        "en": "Instead of the bus we took a taxi.",
+        "es": "En vez del autobús, cogimos un taxi.",
+        "it": "Invece dell'autobus abbiamo preso un taxi.",
+        "fr": "Au lieu du bus, nous avons pris un taxi.",
+        "pt": "Em vez do autocarro, apanhámos um táxi."
       }
     },
     {
@@ -9700,6 +13993,13 @@ window.EXERCISE_DB = {
         "it": "Genitivo plurale: possessivo con **-er**: *meiner Kolleginnen*.",
         "fr": "Génitif pluriel : possessif en **-er** : *meiner Kolleginnen*.",
         "pt": "Genitivo plural: possessivo com **-er**: *meiner Kolleginnen*."
+      },
+      "translation": {
+        "en": "My colleagues' office is on the first floor.",
+        "es": "La oficina de mis compañeras está en la primera planta.",
+        "it": "L'ufficio delle mie colleghe è al primo piano.",
+        "fr": "Le bureau de mes collègues est au premier étage.",
+        "pt": "O escritório das minhas colegas fica no primeiro andar."
       }
     },
     {
@@ -9719,6 +14019,13 @@ window.EXERCISE_DB = {
         "it": "*wegen des Feiertags* (genitivo, *-s*) può aprire la frase; il verbo *sind* resta in posizione 2.",
         "fr": "*wegen des Feiertags* (génitif, *-s*) peut ouvrir la phrase ; le verbe *sind* reste en position 2.",
         "pt": "*wegen des Feiertags* (genitivo, *-s*) pode abrir a frase; o verbo *sind* fica na posição 2."
+      },
+      "translation": {
+        "en": "Because of the public holiday all the shops are closed today.",
+        "es": "Como es festivo, hoy están cerradas todas las tiendas.",
+        "it": "A causa della festività oggi tutti i negozi sono chiusi.",
+        "fr": "En raison du jour férié, tous les magasins sont fermés aujourd'hui.",
+        "pt": "Por causa do feriado, hoje todas as lojas estão fechadas."
       }
     },
     {
@@ -9734,6 +14041,13 @@ window.EXERCISE_DB = {
         "it": "**nicht nur … sondern auch** = non solo … ma anche.",
         "fr": "**nicht nur … sondern auch** = non seulement … mais aussi.",
         "pt": "**nicht nur … sondern auch** = não só … mas também."
+      },
+      "translation": {
+        "en": "I like not only dogs but also cats.",
+        "es": "No solo me gustan los perros, sino también los gatos.",
+        "it": "Non mi piacciono solo i cani, ma anche i gatti.",
+        "fr": "J'aime non seulement les chiens, mais aussi les chats.",
+        "pt": "Gosto não só de cães, mas também de gatos."
       }
     },
     {
@@ -9750,6 +14064,13 @@ window.EXERCISE_DB = {
         "it": "*oder* nella seconda parte → **Entweder … oder**.",
         "fr": "*oder* dans la deuxième partie → **Entweder … oder**.",
         "pt": "*oder* na segunda parte → **Entweder … oder**."
+      },
+      "translation": {
+        "en": "Either we go to the seaside this year or we simply stay at home.",
+        "es": "O vamos este año al mar o simplemente nos quedamos en casa.",
+        "it": "O quest'anno andiamo al mare o restiamo semplicemente a casa.",
+        "fr": "Soit nous allons à la mer cette année, soit nous restons simplement à la maison.",
+        "pt": "Ou vamos este ano para o mar ou ficamos simplesmente em casa."
       }
     },
     {
@@ -9765,6 +14086,13 @@ window.EXERCISE_DB = {
         "it": "**zwar … aber** = è vero che … ma.",
         "fr": "**zwar … aber** = certes … mais.",
         "pt": "**zwar … aber** = é verdade que … mas."
+      },
+      "translation": {
+        "en": "The restaurant is expensive, but the food is fantastic.",
+        "es": "El restaurante es caro, pero la comida es fantástica.",
+        "it": "Il ristorante è caro, sì, ma si mangia benissimo.",
+        "fr": "Le restaurant est certes cher, mais la cuisine est fantastique.",
+        "pt": "O restaurante é caro, mas a comida é fantástica."
       }
     },
     {
@@ -9781,6 +14109,13 @@ window.EXERCISE_DB = {
         "it": "*desto / umso* + **comparativo** (*gut → besser*), poi il verbo: *desto besser **gefällt** mir …*",
         "fr": "*desto / umso* + **comparatif** (*gut → besser*), puis le verbe : *desto besser **gefällt** mir …*",
         "pt": "*desto / umso* + **comparativo** (*gut → besser*), depois o verbo: *desto besser **gefällt** mir …*"
+      },
+      "translation": {
+        "en": "The longer I live in Berlin, the more I like the city.",
+        "es": "Cuanto más tiempo vivo en Berlín, más me gusta la ciudad.",
+        "it": "Più a lungo vivo a Berlino, più mi piace la città.",
+        "fr": "Plus je vis longtemps à Berlin, plus la ville me plaît.",
+        "pt": "Quanto mais tempo moro em Berlim, mais gosto da cidade."
       }
     },
     {
@@ -9797,6 +14132,13 @@ window.EXERCISE_DB = {
         "it": "*Weder … noch …* unisce due soggetti all'inizio; il verbo (*können*) segue in posizione 2.",
         "fr": "*Weder … noch …* relie deux sujets en début de phrase ; le verbe (*können*) suit en position 2.",
         "pt": "*Weder … noch …* liga dois sujeitos no início; o verbo (*können*) vem na posição 2."
+      },
+      "translation": {
+        "en": "Neither my husband nor I can cook well.",
+        "es": "Ni mi marido ni yo sabemos cocinar bien.",
+        "it": "Né mio marito né io sappiamo cucinare bene.",
+        "fr": "Ni mon mari ni moi ne savons bien cuisiner.",
+        "pt": "Nem o meu marido nem eu sabemos cozinhar bem."
       }
     },
     {
@@ -9812,6 +14154,13 @@ window.EXERCISE_DB = {
         "it": "Azione precedente → Plusquamperfekt: **hatte** … gefunden.",
         "fr": "Action antérieure → Plusquamperfekt : **hatte** … gefunden.",
         "pt": "Ação anterior → Plusquamperfekt: **hatte** … gefunden."
+      },
+      "translation": {
+        "en": "I had already found the key when you called.",
+        "es": "Ya había encontrado la llave cuando llamaste.",
+        "it": "Avevo già trovato la chiave quando hai chiamato.",
+        "fr": "J'avais déjà trouvé la clé quand tu as appelé.",
+        "pt": "Já tinha encontrado a chave quando ligaste."
       }
     },
     {
@@ -9827,6 +14176,13 @@ window.EXERCISE_DB = {
         "it": "Participio di *essen*: **gegessen** (con una *g* in più).",
         "fr": "Participe de *essen* : **gegessen** (avec un *g* en plus).",
         "pt": "Particípio de *essen*: **gegessen** (com um *g* extra)."
+      },
+      "translation": {
+        "en": "She had eaten so much at lunchtime that she wasn't hungry any more in the evening.",
+        "es": "Había comido tanto a mediodía que por la noche ya no tenía hambre.",
+        "it": "A pranzo aveva mangiato così tanto che la sera non aveva più fame.",
+        "fr": "Elle avait tellement mangé à midi qu'elle n'avait plus faim le soir.",
+        "pt": "Ela tinha comido tanto ao almoço que à noite já não tinha fome."
       }
     },
     {
@@ -9843,6 +14199,13 @@ window.EXERCISE_DB = {
         "it": "*untergehen* (cambiamento di stato) → *sein*: Plusquamperfekt **war** … untergegangen.",
         "fr": "*untergehen* (changement d'état) → *sein* : Plusquamperfekt **war** … untergegangen.",
         "pt": "*untergehen* (mudança de estado) → *sein*: Plusquamperfekt **war** … untergegangen."
+      },
+      "translation": {
+        "en": "When we finally got to the beach, the sun had already set.",
+        "es": "Cuando por fin llegamos a la playa, el sol ya se había puesto.",
+        "it": "Quando finalmente arrivammo in spiaggia, il sole era già tramontato.",
+        "fr": "Quand nous sommes enfin arrivés à la plage, le soleil s'était déjà couché.",
+        "pt": "Quando finalmente chegámos à praia, o sol já se tinha posto."
       }
     },
     {
@@ -9859,6 +14222,13 @@ window.EXERCISE_DB = {
         "it": "Participio di *trinken* (irregolare): **getrunken**.",
         "fr": "Participe de *trinken* (irrégulier) : **getrunken**.",
         "pt": "Particípio de *trinken* (irregular): **getrunken**."
+      },
+      "translation": {
+        "en": "He couldn't fall asleep because he had drunk too much coffee.",
+        "es": "No podía dormirse porque había bebido demasiado café.",
+        "it": "Non riusciva ad addormentarsi perché aveva bevuto troppo caffè.",
+        "fr": "Il n'arrivait pas à s'endormir parce qu'il avait bu trop de café.",
+        "pt": "Ele não conseguia adormecer porque tinha bebido demasiado café."
       }
     },
     {
@@ -9878,6 +14248,13 @@ window.EXERCISE_DB = {
         "it": "*nachdem* + Plusquamperfekt (*besichtigt hatten*), principale al Perfekt che comincia con *haben*.",
         "fr": "*nachdem* + Plusquamperfekt (*besichtigt hatten*), principale au Perfekt commençant par *haben*.",
         "pt": "*nachdem* + Plusquamperfekt (*besichtigt hatten*), principal no Perfekt a começar por *haben*."
+      },
+      "translation": {
+        "en": "After we had viewed the flat, we signed the contract.",
+        "es": "Después de visitar el piso, firmamos el contrato.",
+        "it": "Dopo aver visitato l'appartamento, abbiamo firmato il contratto.",
+        "fr": "Après avoir visité l'appartement, nous avons signé le contrat.",
+        "pt": "Depois de visitarmos o apartamento, assinámos o contrato."
       }
     },
     {
@@ -9893,6 +14270,13 @@ window.EXERCISE_DB = {
         "it": "**einladen zu** + dativo: *zu meiner Party*.",
         "fr": "**einladen zu** + datif : *zu meiner Party*.",
         "pt": "**einladen zu** + dativo: *zu meiner Party*."
+      },
+      "translation": {
+        "en": "I warmly invite you to my birthday party!",
+        "es": "¡Te invito de corazón a mi fiesta de cumpleaños!",
+        "it": "Ti invito con piacere alla mia festa di compleanno!",
+        "fr": "Je t'invite avec grand plaisir à ma fête d'anniversaire !",
+        "pt": "Convido-te com muito gosto para a minha festa de anos!"
       }
     },
     {
@@ -9908,6 +14292,13 @@ window.EXERCISE_DB = {
         "it": "**zufrieden mit** + dativo = soddisfatto di.",
         "fr": "**zufrieden mit** + datif = satisfait de.",
         "pt": "**zufrieden mit** + dativo = satisfeito com."
+      },
+      "translation": {
+        "en": "Are you happy with your new flat?",
+        "es": "¿Estás contento con tu nuevo piso?",
+        "it": "Sei contento del tuo nuovo appartamento?",
+        "fr": "Es-tu satisfait de ton nouvel appartement ?",
+        "pt": "Estás satisfeito com o teu novo apartamento?"
       }
     },
     {
@@ -9924,6 +14315,13 @@ window.EXERCISE_DB = {
         "it": "**jemanden bitten um** + accusativo = chiedere qualcosa a qualcuno.",
         "fr": "**jemanden bitten um** + accusatif = demander quelque chose à quelqu'un.",
         "pt": "**jemanden bitten um** + acusativo = pedir algo a alguém."
+      },
+      "translation": {
+        "en": "My neighbour asked me to help carry something.",
+        "es": "Mi vecino me ha pedido ayuda para llevar cosas.",
+        "it": "Il mio vicino mi ha chiesto aiuto per portare delle cose.",
+        "fr": "Mon voisin m'a demandé de l'aide pour porter des choses.",
+        "pt": "O meu vizinho pediu-me ajuda para carregar umas coisas."
       }
     },
     {
@@ -9940,6 +14338,13 @@ window.EXERCISE_DB = {
         "it": "**sich erinnern an** → per una cosa: **daran**.",
         "fr": "**sich erinnern an** → pour une chose : **daran**.",
         "pt": "**sich erinnern an** → para uma coisa: **daran**."
+      },
+      "translation": {
+        "en": "Do you still remember our first holiday? – Yes, I like to think back to it.",
+        "es": "¿Todavía te acuerdas de nuestras primeras vacaciones? – Sí, las recuerdo con cariño.",
+        "it": "Ti ricordi ancora della nostra prima vacanza? – Sì, la ricordo con piacere.",
+        "fr": "Tu te souviens encore de nos premières vacances ? – Oui, je m'en souviens avec plaisir.",
+        "pt": "Ainda te lembras das nossas primeiras férias? – Sim, lembro-me delas com gosto."
       }
     },
     {
@@ -9955,6 +14360,13 @@ window.EXERCISE_DB = {
         "it": "*denken an* + una **persona** → **An wen** (accusativo). Per una cosa sarebbe *Woran*.",
         "fr": "*denken an* + une **personne** → **An wen** (accusatif). Pour une chose, ce serait *Woran*.",
         "pt": "*denken an* + uma **pessoa** → **An wen** (acusativo). Para uma coisa seria *Woran*."
+      },
+      "translation": {
+        "en": "Who are you thinking of right now? – Of my family in Spain.",
+        "es": "¿En quién estás pensando? – En mi familia, que está en España.",
+        "it": "A chi stai pensando? – Alla mia famiglia in Spagna.",
+        "fr": "À qui penses-tu ? – À ma famille en Espagne.",
+        "pt": "Em quem estás a pensar? – Na minha família em Espanha."
       }
     },
     {
@@ -9971,6 +14383,13 @@ window.EXERCISE_DB = {
         "it": "*ein **Glas** Wasser* = un bicchiere d'acqua. *Teller* = piatto, *Messer* = coltello.",
         "fr": "*ein **Glas** Wasser* = un verre d'eau. *Teller* = assiette, *Messer* = couteau.",
         "pt": "*ein **Glas** Wasser* = um copo de água. *Teller* = prato, *Messer* = faca."
+      },
+      "translation": {
+        "en": "I'm thirsty. Can you bring me a glass of water, please?",
+        "es": "Tengo sed. ¿Me puedes traer un vaso de agua, por favor?",
+        "it": "Ho sete. Mi puoi portare un bicchiere d'acqua, per favore?",
+        "fr": "J'ai soif. Tu peux m'apporter un verre d'eau, s'il te plaît ?",
+        "pt": "Tenho sede. Podes trazer-me um copo de água, por favor?"
       }
     },
     {
@@ -9986,6 +14405,13 @@ window.EXERCISE_DB = {
         "it": "**der Regenschirm** (breve: *Schirm*) = ombrello.",
         "fr": "**der Regenschirm** (court : *Schirm*) = parapluie.",
         "pt": "**der Regenschirm** (curto: *Schirm*) = guarda-chuva."
+      },
+      "translation": {
+        "en": "It's raining hard outside. You'd better take an umbrella!",
+        "es": "Fuera llueve mucho. ¡Mejor llévate un paraguas!",
+        "it": "Fuori piove forte. È meglio se prendi un ombrello!",
+        "fr": "Il pleut fort dehors. Prends plutôt un parapluie !",
+        "pt": "Lá fora está a chover muito. É melhor levares um guarda-chuva!"
       }
     },
     {
@@ -10002,6 +14428,13 @@ window.EXERCISE_DB = {
         "it": "*Geld **abheben*** = prelevare soldi (al bancomat).",
         "fr": "*Geld **abheben*** = retirer de l'argent (au distributeur).",
         "pt": "*Geld **abheben*** = levantar dinheiro (no multibanco)."
+      },
+      "translation": {
+        "en": "I still have to go quickly to the cash machine to withdraw money.",
+        "es": "Tengo que ir un momento al cajero a sacar dinero.",
+        "it": "Devo ancora passare un attimo al bancomat a prelevare dei soldi.",
+        "fr": "Je dois encore passer vite au distributeur pour retirer de l'argent.",
+        "pt": "Ainda tenho de ir num instante à caixa automática levantar dinheiro."
       }
     },
     {
@@ -10017,6 +14450,13 @@ window.EXERCISE_DB = {
         "it": "*spazieren gehen* = andare a fare una passeggiata.",
         "fr": "*spazieren gehen* = aller se promener.",
         "pt": "*spazieren gehen* = ir passear."
+      },
+      "translation": {
+        "en": "After dinner I usually walk the dog for another half an hour.",
+        "es": "Después de cenar suelo pasear media hora con el perro.",
+        "it": "Dopo cena di solito faccio ancora una passeggiata di mezz'ora con il cane.",
+        "fr": "Après le dîner, je promène généralement encore le chien pendant une demi-heure.",
+        "pt": "Depois do jantar costumo ainda passear meia hora com o cão."
       }
     },
     {
@@ -10033,6 +14473,13 @@ window.EXERCISE_DB = {
         "it": "**das Angebot** = offerta. *im Angebot* = in offerta.",
         "fr": "**das Angebot** = promotion, offre. *im Angebot* = en promotion.",
         "pt": "**das Angebot** = promoção, oferta. *im Angebot* = em promoção."
+      },
+      "translation": {
+        "en": "The supermarket has a great offer this week: coffee is 30 per cent cheaper.",
+        "es": "Esta semana el supermercado tiene una oferta estupenda: el café cuesta un 30 por ciento menos.",
+        "it": "Questa settimana il supermercato ha un'ottima offerta: il caffè costa il 30 per cento in meno.",
+        "fr": "Cette semaine, le supermarché a une super promotion : le café coûte 30 pour cent de moins.",
+        "pt": "Esta semana o supermercado tem uma ótima promoção: o café custa menos 30 por cento."
       }
     },
     {
@@ -10049,6 +14496,13 @@ window.EXERCISE_DB = {
         "it": "*den Tisch decken* = apparecchiare la tavola.",
         "fr": "*den Tisch decken* = mettre la table.",
         "pt": "*den Tisch decken* = pôr a mesa."
+      },
+      "translation": {
+        "en": "Can you set the table, please?",
+        "es": "¿Puedes poner la mesa, por favor?",
+        "it": "Puoi apparecchiare la tavola, per favore?",
+        "fr": "Tu peux mettre la table, s'il te plaît ?",
+        "pt": "Podes pôr a mesa, por favor?"
       }
     },
     {
@@ -10064,6 +14518,13 @@ window.EXERCISE_DB = {
         "it": "*zur **Arbeit** gehen* = andare al lavoro.",
         "fr": "*zur **Arbeit** gehen* = aller au travail.",
         "pt": "*zur **Arbeit** gehen* = ir para o trabalho."
+      },
+      "translation": {
+        "en": "I'm ill today and unfortunately can't go to work.",
+        "es": "Hoy estoy enfermo y, por desgracia, no puedo ir a trabajar.",
+        "it": "Oggi sono malato e purtroppo non posso andare al lavoro.",
+        "fr": "Je suis malade aujourd'hui et je ne peux malheureusement pas aller travailler.",
+        "pt": "Hoje estou doente e infelizmente não posso ir trabalhar."
       }
     },
     {
@@ -10080,6 +14541,13 @@ window.EXERCISE_DB = {
         "it": "*die Kantine* = mensa aziendale → lì si **mangia**.",
         "fr": "*die Kantine* = cantine → on y **mange**.",
         "pt": "*die Kantine* = cantina → aí **come-se**."
+      },
+      "translation": {
+        "en": "In the lunch break I eat with my colleagues in the canteen.",
+        "es": "En la pausa de mediodía como con mis compañeros en el comedor de la empresa.",
+        "it": "Nella pausa pranzo mangio con i miei colleghi in mensa.",
+        "fr": "À la pause de midi, je mange avec mes collègues à la cantine.",
+        "pt": "Na pausa do almoço como com os meus colegas na cantina."
       }
     },
     {
@@ -10095,6 +14563,13 @@ window.EXERCISE_DB = {
         "it": "**der (Arbeits)vertrag** = contratto (di lavoro).",
         "fr": "**der (Arbeits)vertrag** = contrat (de travail).",
         "pt": "**der (Arbeits)vertrag** = contrato (de trabalho)."
+      },
+      "translation": {
+        "en": "I've signed the contract: from March I'll be working at the company for two years.",
+        "es": "He firmado el contrato: a partir de marzo trabajaré dos años en la empresa.",
+        "it": "Ho firmato il contratto: da marzo lavorerò due anni in quell'azienda.",
+        "fr": "J'ai signé le contrat : à partir de mars, je travaille deux ans dans l'entreprise.",
+        "pt": "Assinei o contrato: a partir de março trabalho dois anos na empresa."
       }
     },
     {
@@ -10111,6 +14586,13 @@ window.EXERCISE_DB = {
         "it": "**arbeitslos** = disoccupato. *berufstätig* = che lavora, *selbstständig* = lavoratore autonomo.",
         "fr": "**arbeitslos** = au chômage. *berufstätig* = qui travaille, *selbstständig* = indépendant.",
         "pt": "**arbeitslos** = desempregado. *berufstätig* = que trabalha, *selbstständig* = trabalhador independente."
+      },
+      "translation": {
+        "en": "He's been unemployed for six months and urgently needs a new job.",
+        "es": "Lleva seis meses en paro y busca urgentemente un nuevo empleo.",
+        "it": "È disoccupato da sei mesi e cerca con urgenza un nuovo posto.",
+        "fr": "Il est au chômage depuis six mois et cherche d'urgence un nouvel emploi.",
+        "pt": "Ele está desempregado há seis meses e procura urgentemente um novo emprego."
       }
     },
     {
@@ -10127,6 +14609,13 @@ window.EXERCISE_DB = {
         "it": "*telefonieren mit* + dativo. Il tempo (*jeden Tag*) prima del resto.",
         "fr": "*telefonieren mit* + datif. Le temps (*jeden Tag*) avant le reste.",
         "pt": "*telefonieren mit* + dativo. O tempo (*jeden Tag*) antes do resto."
+      },
+      "translation": {
+        "en": "I speak to customers from Spain on the phone every day.",
+        "es": "Hablo por teléfono todos los días con clientes de España.",
+        "it": "Parlo ogni giorno al telefono con clienti spagnoli.",
+        "fr": "Je téléphone tous les jours à des clients d'Espagne.",
+        "pt": "Falo todos os dias ao telefone com clientes de Espanha."
       }
     },
     {
@@ -10143,6 +14632,13 @@ window.EXERCISE_DB = {
         "it": "Sedersi comodi in soggiorno → **das Sofa**.",
         "fr": "S'asseoir confortablement au salon → **das Sofa**.",
         "pt": "Sentar-se confortavelmente na sala → **das Sofa**."
+      },
+      "translation": {
+        "en": "We've bought a new sofa for the living room. Now four people can sit comfortably.",
+        "es": "Hemos comprado un sofá nuevo para el salón. Ahora caben cuatro personas cómodamente.",
+        "it": "Abbiamo comprato un nuovo divano per il soggiorno. Adesso quattro persone possono sedersi comodamente.",
+        "fr": "Nous avons acheté un nouveau canapé pour le salon. Maintenant, quatre personnes peuvent s'asseoir confortablement.",
+        "pt": "Comprámos um sofá novo para a sala. Agora quatro pessoas podem sentar-se confortavelmente."
       }
     },
     {
@@ -10158,6 +14654,13 @@ window.EXERCISE_DB = {
         "it": "**der Keller** = cantina, seminterrato.",
         "fr": "**der Keller** = cave, sous-sol.",
         "pt": "**der Keller** = cave."
+      },
+      "translation": {
+        "en": "The washing machine isn't in the flat, it's down in the cellar.",
+        "es": "La lavadora no está en el piso, sino abajo, en el sótano.",
+        "it": "La lavatrice non è in casa, ma giù in cantina.",
+        "fr": "La machine à laver n'est pas dans l'appartement, mais en bas, à la cave.",
+        "pt": "A máquina de lavar não está no apartamento, mas lá em baixo na cave."
       }
     },
     {
@@ -10174,6 +14677,13 @@ window.EXERCISE_DB = {
         "it": "*Blumen **gießen*** = annaffiare i fiori.",
         "fr": "*Blumen **gießen*** = arroser les fleurs.",
         "pt": "*Blumen **gießen*** = regar as flores."
+      },
+      "translation": {
+        "en": "In summer I water the flowers on the balcony every evening.",
+        "es": "En verano riego todas las noches las flores del balcón.",
+        "it": "In estate annaffio ogni sera i fiori sul balcone.",
+        "fr": "En été, j'arrose tous les soirs les fleurs du balcon.",
+        "pt": "No verão rego todas as noites as flores da varanda."
       }
     },
     {
@@ -10189,6 +14699,13 @@ window.EXERCISE_DB = {
         "it": "**vermietet** = già affittata (*vermieten* = dare in affitto).",
         "fr": "**vermietet** = déjà louée (*vermieten* = donner en location).",
         "pt": "**vermietet** = já arrendada (*vermieten* = arrendar a outros)."
+      },
+      "translation": {
+        "en": "What a pity, the flat has already been let. Another applicant has signed the contract.",
+        "es": "Qué pena, el piso ya está alquilado. Otro interesado ha firmado el contrato.",
+        "it": "Peccato, l'appartamento purtroppo è già affittato. Un altro interessato ha firmato il contratto.",
+        "fr": "Dommage, l'appartement est malheureusement déjà loué. Une autre personne intéressée a signé le contrat.",
+        "pt": "Que pena, o apartamento já está arrendado. Outro interessado assinou o contrato."
       }
     },
     {
@@ -10205,6 +14722,13 @@ window.EXERCISE_DB = {
         "it": "*liegen* = trovarsi. *in einer ruhigen Straße* (dativo, *-en*).",
         "fr": "*liegen* = se trouver. *in einer ruhigen Straße* (datif, *-en*).",
         "pt": "*liegen* = ficar situado. *in einer ruhigen Straße* (dativo, *-en*)."
+      },
+      "translation": {
+        "en": "The flat is in a quiet street.",
+        "es": "El piso está en una calle tranquila.",
+        "it": "L'appartamento si trova in una strada tranquilla.",
+        "fr": "L'appartement se trouve dans une rue calme.",
+        "pt": "O apartamento fica numa rua sossegada."
       }
     },
     {
@@ -10220,6 +14744,13 @@ window.EXERCISE_DB = {
         "it": "**krank** = malato (contrario: *gesund*).",
         "fr": "**krank** = malade (contraire : *gesund*).",
         "pt": "**krank** = doente (contrário: *gesund*)."
+      },
+      "translation": {
+        "en": "I have a temperature and I'm staying in bed today because I'm ill.",
+        "es": "Tengo fiebre y hoy me quedo en la cama porque estoy enfermo.",
+        "it": "Ho la febbre e oggi resto a letto perché sono malato.",
+        "fr": "J'ai de la fièvre et je reste au lit aujourd'hui parce que je suis malade.",
+        "pt": "Tenho febre e hoje fico na cama porque estou doente."
       }
     },
     {
@@ -10236,6 +14767,13 @@ window.EXERCISE_DB = {
         "it": "**der Krankenwagen** = ambulanza.",
         "fr": "**der Krankenwagen** = ambulance.",
         "pt": "**der Krankenwagen** = ambulância."
+      },
+      "translation": {
+        "en": "After the accident on the road an ambulance came immediately.",
+        "es": "Después del accidente en la calle vino enseguida una ambulancia.",
+        "it": "Dopo l'incidente in strada è arrivata subito un'ambulanza.",
+        "fr": "Après l'accident dans la rue, une ambulance est arrivée tout de suite.",
+        "pt": "Depois do acidente na rua veio logo uma ambulância."
       }
     },
     {
@@ -10251,6 +14789,13 @@ window.EXERCISE_DB = {
         "it": "*Gute **Besserung**!* = Guarisci presto!",
         "fr": "*Gute **Besserung** !* = Bon rétablissement !",
         "pt": "*Gute **Besserung**!* = As melhoras!"
+      },
+      "translation": {
+        "en": "You're ill? Get well soon!",
+        "es": "¿Estás enfermo? ¡Que te mejores!",
+        "it": "Sei malato? Buona guarigione!",
+        "fr": "Tu es malade ? Bon rétablissement !",
+        "pt": "Estás doente? As melhoras!"
       }
     },
     {
@@ -10266,6 +14811,13 @@ window.EXERCISE_DB = {
         "it": "*sich gesund **ernähren*** = alimentarsi in modo sano (*die Ernährung* = alimentazione).",
         "fr": "*sich gesund **ernähren*** = se nourrir sainement (*die Ernährung* = alimentation).",
         "pt": "*sich gesund **ernähren*** = alimentar-se de forma saudável (*die Ernährung* = alimentação)."
+      },
+      "translation": {
+        "en": "I eat a lot of fruit and vegetables because I want to have a healthy diet.",
+        "es": "Como mucha fruta y verdura porque quiero alimentarme de forma sana.",
+        "it": "Mangio molta frutta e verdura perché voglio seguire un'alimentazione sana.",
+        "fr": "Je mange beaucoup de fruits et de légumes parce que je veux manger sainement.",
+        "pt": "Como muita fruta e legumes porque quero ter uma alimentação saudável."
       }
     },
     {
@@ -10282,6 +14834,13 @@ window.EXERCISE_DB = {
         "it": "*hohes Fieber* = febbre alta. *seit* + presente per qualcosa che è ancora vero.",
         "fr": "*hohes Fieber* = forte fièvre. *seit* + présent pour une chose encore vraie.",
         "pt": "*hohes Fieber* = febre alta. *seit* + presente para algo que ainda é verdade."
+      },
+      "translation": {
+        "en": "My son has had a high temperature since yesterday.",
+        "es": "Mi hijo tiene fiebre alta desde ayer.",
+        "it": "Mio figlio ha la febbre alta da ieri.",
+        "fr": "Mon fils a une forte fièvre depuis hier.",
+        "pt": "O meu filho tem febre alta desde ontem."
       }
     },
     {
@@ -10298,6 +14857,13 @@ window.EXERCISE_DB = {
         "it": "*fliegen* → **der Flug** (volo).",
         "fr": "*fliegen* → **der Flug** (vol).",
         "pt": "*fliegen* → **der Flug** (voo)."
+      },
+      "translation": {
+        "en": "I'm flying to Rome tomorrow. My flight is already at 7 a.m.",
+        "es": "Mañana vuelo a Roma. Mi vuelo sale ya a las 7.",
+        "it": "Domani vado a Roma in aereo. Il mio volo è già alle 7.",
+        "fr": "Je prends l'avion pour Rome demain. Mon vol part déjà à 7 heures.",
+        "pt": "Amanhã vou de avião para Roma. O meu voo é já às 7 horas."
       }
     },
     {
@@ -10313,6 +14879,13 @@ window.EXERCISE_DB = {
         "it": "*Urlaub machen* = andare in vacanza.",
         "fr": "*Urlaub machen* = partir en vacances.",
         "pt": "*Urlaub machen* = ir de férias."
+      },
+      "translation": {
+        "en": "Last summer we had a two-week holiday at the seaside.",
+        "es": "El verano pasado pasamos dos semanas de vacaciones en el mar.",
+        "it": "L'estate scorsa abbiamo fatto due settimane di vacanza al mare.",
+        "fr": "L'été dernier, nous avons passé deux semaines de vacances à la mer.",
+        "pt": "No verão passado passámos duas semanas de férias à beira-mar."
       }
     },
     {
@@ -10329,6 +14902,13 @@ window.EXERCISE_DB = {
         "it": "**geradeaus** = sempre dritto.",
         "fr": "**geradeaus** = tout droit.",
         "pt": "**geradeaus** = sempre em frente."
+      },
+      "translation": {
+        "en": "How do I get to the museum? – Go straight on here and then take the second street on the right.",
+        "es": "¿Cómo llego al museo? – Siga todo recto y luego la segunda calle a la derecha.",
+        "it": "Come arrivo al museo? – Vada dritto e poi prenda la seconda strada a destra.",
+        "fr": "Comment aller au musée ? – Allez tout droit, puis prenez la deuxième rue à droite.",
+        "pt": "Como chego ao museu? – Siga em frente e depois vire na segunda rua à direita."
       }
     },
     {
@@ -10344,6 +14924,13 @@ window.EXERCISE_DB = {
         "it": "**der Stau** = ingorgo, coda.",
         "fr": "**der Stau** = embouteillage.",
         "pt": "**der Stau** = engarrafamento."
+      },
+      "translation": {
+        "en": "There was a long traffic jam on the motorway. We were stuck for almost two hours.",
+        "es": "En la autopista había un atasco muy largo. Estuvimos parados casi dos horas.",
+        "it": "In autostrada c'era una lunga coda. Siamo rimasti fermi quasi due ore.",
+        "fr": "Il y avait un long embouteillage sur l'autoroute. Nous sommes restés bloqués presque deux heures.",
+        "pt": "Na autoestrada havia um grande engarrafamento. Estivemos parados quase duas horas."
       }
     },
     {
@@ -10360,6 +14947,13 @@ window.EXERCISE_DB = {
         "it": "*Verspätung haben* = essere in ritardo.",
         "fr": "*Verspätung haben* = avoir du retard.",
         "pt": "*Verspätung haben* = ter atraso."
+      },
+      "translation": {
+        "en": "The flight to Lisbon is two hours late.",
+        "es": "El vuelo a Lisboa lleva dos horas de retraso.",
+        "it": "Il volo per Lisbona ha due ore di ritardo.",
+        "fr": "Le vol pour Lisbonne a deux heures de retard.",
+        "pt": "O voo para Lisboa tem duas horas de atraso."
       }
     },
     {
@@ -10375,6 +14969,13 @@ window.EXERCISE_DB = {
         "it": "*Radio hören* = ascoltare la radio.",
         "fr": "*Radio hören* = écouter la radio.",
         "pt": "*Radio hören* = ouvir rádio."
+      },
+      "translation": {
+        "en": "When I'm driving I like listening to the radio: music and news.",
+        "es": "Cuando conduzco me gusta escuchar la radio: música y noticias.",
+        "it": "Quando guido ascolto volentieri la radio: musica e notizie.",
+        "fr": "En conduisant, j'aime écouter la radio : de la musique et les informations.",
+        "pt": "Quando conduzo gosto de ouvir rádio: música e notícias."
       }
     },
     {
@@ -10391,6 +14992,13 @@ window.EXERCISE_DB = {
         "it": "Si *legge* **einen Artikel** (articolo). *Fernseher* = televisore, *Lautsprecher* = altoparlante, *Drucker* = stampante.",
         "fr": "On *lit* **einen Artikel** (article). *Fernseher* = téléviseur, *Lautsprecher* = haut-parleur, *Drucker* = imprimante.",
         "pt": "*Lê-se* **einen Artikel** (artigo). *Fernseher* = televisor, *Lautsprecher* = altifalante, *Drucker* = impressora."
+      },
+      "translation": {
+        "en": "Yesterday I read an interesting article about penguins on the internet.",
+        "es": "Ayer leí en internet un artículo interesante sobre pingüinos.",
+        "it": "Ieri ho letto su internet un articolo interessante sui pinguini.",
+        "fr": "Hier, j'ai lu sur Internet un article intéressant sur les manchots.",
+        "pt": "Ontem li na internet um artigo interessante sobre pinguins."
       }
     },
     {
@@ -10406,6 +15014,13 @@ window.EXERCISE_DB = {
         "it": "**die Luft** = aria.",
         "fr": "**die Luft** = air.",
         "pt": "**die Luft** = ar."
+      },
+      "translation": {
+        "en": "We should drive less, because exhaust fumes are bad for the air.",
+        "es": "Deberíamos usar menos el coche, porque los gases de escape son malos para el aire.",
+        "it": "Dovremmo usare meno la macchina, perché i gas di scarico fanno male all'aria.",
+        "fr": "Nous devrions moins rouler en voiture, car les gaz d'échappement sont mauvais pour l'air.",
+        "pt": "Devíamos andar menos de carro, pois os gases de escape são maus para o ar."
       }
     },
     {
@@ -10422,6 +15037,13 @@ window.EXERCISE_DB = {
         "it": "*sich (online) **anmelden*** = registrarsi / accedere.",
         "fr": "*sich (en ligne) **anmelden*** = s'inscrire / se connecter.",
         "pt": "*sich (online) **anmelden*** = registar-se / iniciar sessão."
+      },
+      "translation": {
+        "en": "On this website you first have to register before you can order anything.",
+        "es": "En esta página web primero hay que registrarse antes de poder pedir algo.",
+        "it": "Su questo sito bisogna prima registrarsi per poter ordinare qualcosa.",
+        "fr": "Sur ce site, il faut d'abord s'inscrire avant de pouvoir commander quelque chose.",
+        "pt": "Neste site é preciso registar-se primeiro antes de poder encomendar alguma coisa."
       }
     },
     {
@@ -10438,6 +15060,13 @@ window.EXERCISE_DB = {
         "it": "Perfekt: *habe* in posizione 2, *gelesen* alla fine. *zu spät* = troppo tardi.",
         "fr": "Perfekt : *habe* en position 2, *gelesen* à la fin. *zu spät* = trop tard.",
         "pt": "Perfekt: *habe* na posição 2, *gelesen* no fim. *zu spät* = tarde demais."
+      },
+      "translation": {
+        "en": "Unfortunately I read your message too late.",
+        "es": "Por desgracia, leí tu mensaje demasiado tarde.",
+        "it": "Purtroppo ho letto il tuo messaggio troppo tardi.",
+        "fr": "J'ai malheureusement lu ton message trop tard.",
+        "pt": "Infelizmente li a tua mensagem tarde demais."
       }
     },
     {
@@ -10453,6 +15082,13 @@ window.EXERCISE_DB = {
         "it": "Domanda sì/no indiretta → **ob** + verbo alla fine (*ist*).",
         "fr": "Question fermée indirecte → **ob** + verbe à la fin (*ist*).",
         "pt": "Pergunta de sim/não indireta → **ob** + verbo no fim (*ist*)."
+      },
+      "translation": {
+        "en": "Can you tell me if the museum is open on Mondays?",
+        "es": "¿Puedes decirme si el museo abre los lunes?",
+        "it": "Puoi dirmi se il museo è aperto il lunedì?",
+        "fr": "Peux-tu me dire si le musée est ouvert le lundi ?",
+        "pt": "Podes dizer-me se o museu está aberto às segundas-feiras?"
       }
     },
     {
@@ -10469,6 +15105,13 @@ window.EXERCISE_DB = {
         "it": "Prima leggere, poi chiamare → **Nachdem** + Plusquamperfekt (*gelesen hatte*).",
         "fr": "D'abord lire, puis appeler → **Nachdem** + Plusquamperfekt (*gelesen hatte*).",
         "pt": "Primeiro ler, depois ligar → **Nachdem** + Plusquamperfekt (*gelesen hatte*)."
+      },
+      "translation": {
+        "en": "After I had read the message, I called her immediately.",
+        "es": "Después de leer el mensaje, la llamé enseguida.",
+        "it": "Dopo aver letto il messaggio, la chiamai subito.",
+        "fr": "Après avoir lu le message, je l'ai appelée tout de suite.",
+        "pt": "Depois de ler a mensagem, liguei-lhe logo."
       }
     },
     {
@@ -10484,6 +15127,13 @@ window.EXERCISE_DB = {
         "it": "Un avverbio di conseguenza (**deshalb** / *deswegen* / *darum*) occupa la posizione 1, quindi il verbo segue subito: *deshalb **habe** ich …* (non è una secondaria!).",
         "fr": "Un adverbe de conséquence (**deshalb** / *deswegen* / *darum*) occupe la position 1 : le verbe suit directement : *deshalb **habe** ich …* (ce n'est pas une subordonnée !).",
         "pt": "Um advérbio de consequência (**deshalb** / *deswegen* / *darum*) ocupa a posição 1, por isso o verbo vem logo: *deshalb **habe** ich …* (não é uma subordinada!)."
+      },
+      "translation": {
+        "en": "I was very hungry, so I quickly made myself a sandwich.",
+        "es": "Tenía mucha hambre, así que me preparé rápido un bocadillo.",
+        "it": "Avevo molta fame, perciò mi sono fatto subito un panino.",
+        "fr": "J'avais très faim, alors je me suis vite fait une tartine.",
+        "pt": "Tinha muita fome, por isso fiz depressa uma sandes."
       }
     },
     {
@@ -10500,6 +15150,13 @@ window.EXERCISE_DB = {
         "it": "**während** può esprimere anche un **contrasto** (= mentre invece), non solo il tempo.",
         "fr": "**während** peut aussi exprimer une **opposition** (= tandis que), pas seulement le temps.",
         "pt": "**während** também pode exprimir **contraste** (= enquanto que), não só tempo."
+      },
+      "translation": {
+        "en": "My brother loves football, while I prefer reading.",
+        "es": "A mi hermano le encanta el fútbol, mientras que yo prefiero leer.",
+        "it": "Mio fratello adora il calcio, mentre io preferisco leggere.",
+        "fr": "Mon frère adore le foot, tandis que moi, je préfère lire.",
+        "pt": "O meu irmão adora futebol, enquanto eu prefiro ler."
       }
     },
     {
@@ -10516,6 +15173,13 @@ window.EXERCISE_DB = {
         "it": "**sobald** (= non appena): verbo alla fine (*weiß*); poi la principale comincia con il verbo (*rufe*).",
         "fr": "**sobald** (= dès que) : verbe à la fin (*weiß*) ; ensuite la principale commence par le verbe (*rufe*).",
         "pt": "**sobald** (= assim que): verbo no fim (*weiß*); depois a principal começa pelo verbo (*rufe*)."
+      },
+      "translation": {
+        "en": "As soon as I know more, I'll call you.",
+        "es": "En cuanto sepa más, te llamo.",
+        "it": "Appena so qualcosa di più, ti chiamo.",
+        "fr": "Dès que j'en sais plus, je t'appelle.",
+        "pt": "Assim que souber mais, ligo-te."
       }
     },
     {
@@ -10532,6 +15196,13 @@ window.EXERCISE_DB = {
         "it": "*wie lange* introduce la domanda indiretta; il verbo *dauert* va proprio alla fine.",
         "fr": "*wie lange* introduit la question indirecte ; le verbe *dauert* va tout à la fin.",
         "pt": "*wie lange* introduz a pergunta indireta; o verbo *dauert* vai mesmo para o fim."
+      },
+      "translation": {
+        "en": "Do you know how long the journey to Berlin takes?",
+        "es": "¿Sabes cuánto dura el viaje a Berlín?",
+        "it": "Sai quanto dura il viaggio per Berlino?",
+        "fr": "Tu sais combien de temps dure le trajet jusqu'à Berlin ?",
+        "pt": "Sabes quanto tempo demora a viagem até Berlim?"
       }
     },
     {
@@ -10547,6 +15218,13 @@ window.EXERCISE_DB = {
         "it": "*der Garten*, accusativo dopo *einen* → **-en**.",
         "fr": "*der Garten*, accusatif après *einen* → **-en**.",
         "pt": "*der Garten*, acusativo depois de *einen* → **-en**."
+      },
+      "translation": {
+        "en": "Our grandparents have a big garden with lots of fruit trees.",
+        "es": "Nuestros abuelos tienen un jardín grande con muchos árboles frutales.",
+        "it": "I nostri nonni hanno un grande giardino con molti alberi da frutto.",
+        "fr": "Nos grands-parents ont un grand jardin avec beaucoup d'arbres fruitiers.",
+        "pt": "Os nossos avós têm um grande jardim com muitas árvores de fruto."
       }
     },
     {
@@ -10562,6 +15240,13 @@ window.EXERCISE_DB = {
         "it": "*mit* + dativo, dopo *dem* → **-en**: *mit dem **neuen** Fahrrad*.",
         "fr": "*mit* + datif, après *dem* → **-en** : *mit dem **neuen** Fahrrad*.",
         "pt": "*mit* + dativo, depois de *dem* → **-en**: *mit dem **neuen** Fahrrad*."
+      },
+      "translation": {
+        "en": "With the new bike I get to work much faster.",
+        "es": "Con la bicicleta nueva llego mucho más rápido al trabajo.",
+        "it": "Con la nuova bicicletta arrivo al lavoro molto più in fretta.",
+        "fr": "Avec le nouveau vélo, j'arrive beaucoup plus vite au travail.",
+        "pt": "Com a bicicleta nova chego muito mais depressa ao trabalho."
       }
     },
     {
@@ -10578,6 +15263,13 @@ window.EXERCISE_DB = {
         "it": "*das Brot*, accusativo, **senza articolo** → l'aggettivo mostra il neutro: **-es**.",
         "fr": "*das Brot*, accusatif, **sans article** → l'adjectif marque le neutre : **-es**.",
         "pt": "*das Brot*, acusativo, **sem artigo** → o adjetivo mostra o neutro: **-es**."
+      },
+      "translation": {
+        "en": "For breakfast I like fresh bread and butter best.",
+        "es": "Para desayunar, lo que más me gusta es el pan recién hecho con mantequilla.",
+        "it": "A colazione preferisco mangiare pane fresco con il burro.",
+        "fr": "Au petit déjeuner, ce que je préfère, c'est du pain frais avec du beurre.",
+        "pt": "Ao pequeno-almoço, o que mais gosto é de pão fresco com manteiga."
       }
     },
     {
@@ -10593,6 +15285,13 @@ window.EXERCISE_DB = {
         "it": "*Weihnachten* qui è usato come plurale, senza articolo, accusativo → **-e**: *frohe Weihnachten*.",
         "fr": "*Weihnachten* s'emploie ici comme un pluriel, sans article, à l'accusatif → **-e** : *frohe Weihnachten*.",
         "pt": "*Weihnachten* usa-se aqui como plural, sem artigo, acusativo → **-e**: *frohe Weihnachten*."
+      },
+      "translation": {
+        "en": "We wish you a merry Christmas and a happy New Year!",
+        "es": "¡Os deseamos una feliz Navidad y un próspero año nuevo!",
+        "it": "Vi auguriamo buon Natale e felice anno nuovo!",
+        "fr": "Nous vous souhaitons un joyeux Noël et une bonne année !",
+        "pt": "Desejamos-vos um feliz Natal e um bom ano novo!"
       }
     },
     {
@@ -10608,6 +15307,13 @@ window.EXERCISE_DB = {
         "it": "Nominativo maschile dopo *mein* (senza desinenza) → l'aggettivo prende **-er**: *mein **kleiner** Bruder*.",
         "fr": "Nominatif masculin après *mein* (sans terminaison) → l'adjectif prend **-er** : *mein **kleiner** Bruder*.",
         "pt": "Nominativo masculino depois de *mein* (sem terminação) → o adjetivo leva **-er**: *mein **kleiner** Bruder*."
+      },
+      "translation": {
+        "en": "My little brother still goes to kindergarten.",
+        "es": "Mi hermano pequeño todavía va a la guardería.",
+        "it": "Il mio fratellino va ancora all'asilo.",
+        "fr": "Mon petit frère va encore à l'école maternelle.",
+        "pt": "O meu irmão mais novo ainda anda no jardim de infância."
       }
     },
     {
@@ -10624,6 +15330,13 @@ window.EXERCISE_DB = {
         "it": "*in* + dativo plurale, senza articolo → **-en**: *in großen Städten*.",
         "fr": "*in* + datif pluriel, sans article → **-en** : *in großen Städten*.",
         "pt": "*in* + dativo plural, sem artigo → **-en**: *in großen Städten*."
+      },
+      "translation": {
+        "en": "In big cities there is often too much traffic.",
+        "es": "En las grandes ciudades suele haber demasiado tráfico.",
+        "it": "Nelle grandi città c'è spesso troppo traffico.",
+        "fr": "Dans les grandes villes, il y a souvent trop de circulation.",
+        "pt": "Nas grandes cidades há muitas vezes demasiado trânsito."
       }
     },
     {
@@ -10640,6 +15353,13 @@ window.EXERCISE_DB = {
         "it": "*im ersten / zweiten / dritten Stock* (= in dem).",
         "fr": "*im ersten / zweiten / dritten Stock* (= in dem).",
         "pt": "*im ersten / zweiten / dritten Stock* (= in dem)."
+      },
+      "translation": {
+        "en": "We live on the third floor, right next to the lift.",
+        "es": "Vivimos en la tercera planta, justo al lado del ascensor.",
+        "it": "Abitiamo al terzo piano, proprio accanto all'ascensore.",
+        "fr": "Nous habitons au troisième étage, juste à côté de l'ascenseur.",
+        "pt": "Moramos no terceiro andar, mesmo ao lado do elevador."
       }
     },
     {
@@ -10655,6 +15375,13 @@ window.EXERCISE_DB = {
         "it": "*auf dem Land* = in campagna (Wo?). Direzione: *aufs Land*.",
         "fr": "*auf dem Land* = à la campagne (Wo ?). Direction : *aufs Land*.",
         "pt": "*auf dem Land* = no campo (onde?). Direção: *aufs Land*."
+      },
+      "translation": {
+        "en": "My parents don't live in the city but in the country.",
+        "es": "Mis padres no viven en la ciudad, sino en el campo.",
+        "it": "I miei genitori non abitano in città, ma in campagna.",
+        "fr": "Mes parents n'habitent pas en ville, mais à la campagne.",
+        "pt": "Os meus pais não moram na cidade, mas sim no campo."
       }
     },
     {
@@ -10670,6 +15397,13 @@ window.EXERCISE_DB = {
         "it": "*fahren* = direzione (verso dove?) → *an* + accusativo: *an **den** Strand*.",
         "fr": "*fahren* = direction (Wohin ?) → *an* + accusatif : *an **den** Strand*.",
         "pt": "*fahren* = direção (para onde?) → *an* + acusativo: *an **den** Strand*."
+      },
+      "translation": {
+        "en": "Tomorrow we're going to the beach.",
+        "es": "Mañana vamos a la playa.",
+        "it": "Domani andiamo in spiaggia.",
+        "fr": "Demain, nous allons à la plage.",
+        "pt": "Amanhã vamos à praia."
       }
     },
     {
@@ -10686,6 +15420,13 @@ window.EXERCISE_DB = {
         "it": "*an der Haltestelle* = alla fermata (Wo? → dativo).",
         "fr": "*an der Haltestelle* = à l'arrêt (Wo ? → datif).",
         "pt": "*an der Haltestelle* = na paragem (onde? → dativo)."
+      },
+      "translation": {
+        "en": "I'll wait for you at the bus stop.",
+        "es": "Te espero en la parada.",
+        "it": "Ti aspetto alla fermata.",
+        "fr": "Je t'attends à l'arrêt.",
+        "pt": "Espero por ti na paragem."
       }
     },
     {
@@ -10701,6 +15442,13 @@ window.EXERCISE_DB = {
         "it": "*ohne* + accusativo; *das Handy* è neutro, e l'accusativo neutro di *sein* non ha desinenza: *ohne **sein** Handy*.",
         "fr": "*ohne* + accusatif ; *das Handy* est neutre, et l'accusatif neutre de *sein* n'a pas de terminaison : *ohne **sein** Handy*.",
         "pt": "*ohne* + acusativo; *das Handy* é neutro, e o acusativo neutro de *sein* não tem terminação: *ohne **sein** Handy*."
+      },
+      "translation": {
+        "en": "He never leaves the house without his phone.",
+        "es": "Nunca sale de casa sin el móvil.",
+        "it": "Non esce mai di casa senza il cellulare.",
+        "fr": "Il ne sort jamais de chez lui sans son portable.",
+        "pt": "Ele nunca sai de casa sem o telemóvel."
       }
     },
     {
@@ -10717,6 +15465,13 @@ window.EXERCISE_DB = {
         "it": "**gegen** + ora = verso: *gegen acht Uhr*.",
         "fr": "**gegen** + heure = vers : *gegen acht Uhr*.",
         "pt": "**gegen** + hora = por volta de: *gegen acht Uhr*."
+      },
+      "translation": {
+        "en": "I'll come around eight o'clock, maybe a little later.",
+        "es": "Llego sobre las ocho, quizá un poco más tarde.",
+        "it": "Vengo verso le otto, forse anche un po' più tardi.",
+        "fr": "Je viens vers huit heures, peut-être un peu plus tard.",
+        "pt": "Venho por volta das oito, talvez um pouco mais tarde."
       }
     },
     {
@@ -10732,6 +15487,13 @@ window.EXERCISE_DB = {
         "it": "*machen* → Perfekt con *haben*; *wir* → **haben**.",
         "fr": "*machen* → Perfekt avec *haben* ; *wir* → **haben**.",
         "pt": "*machen* → Perfekt com *haben*; *wir* → **haben**."
+      },
+      "translation": {
+        "en": "We went on a trip to Potsdam last week.",
+        "es": "La semana pasada hicimos una excursión a Potsdam.",
+        "it": "La settimana scorsa abbiamo fatto una gita a Potsdam.",
+        "fr": "La semaine dernière, nous avons fait une excursion à Potsdam.",
+        "pt": "Na semana passada fizemos um passeio a Potsdam."
       }
     },
     {
@@ -10747,6 +15509,13 @@ window.EXERCISE_DB = {
         "it": "Verbo separabile: *an-ge-kommen* → **angekommen** (con *sein*).",
         "fr": "Verbe séparable : *an-ge-kommen* → **angekommen** (avec *sein*).",
         "pt": "Verbo separável: *an-ge-kommen* → **angekommen** (com *sein*)."
+      },
+      "translation": {
+        "en": "Luckily our train arrived on time.",
+        "es": "Por suerte, nuestro tren llegó puntual.",
+        "it": "Per fortuna il nostro treno è arrivato puntuale.",
+        "fr": "Heureusement, notre train est arrivé à l'heure.",
+        "pt": "Felizmente o nosso comboio chegou à hora certa."
       }
     },
     {
@@ -10763,6 +15532,13 @@ window.EXERCISE_DB = {
         "it": "Präteritum di *essen*: **aß** (in contrasto con *heute* = presente).",
         "fr": "Präteritum de *essen* : **aß** (en opposition à *heute* = présent).",
         "pt": "Präteritum de *essen*: **aß** (em contraste com *heute* = presente)."
+      },
+      "translation": {
+        "en": "As a child I didn't like eating vegetables; today I eat them every day.",
+        "es": "De niño no me gustaba comer verdura, hoy la como todos los días.",
+        "it": "Da bambino non mi piaceva la verdura, oggi la mangio ogni giorno.",
+        "fr": "Enfant, je n'aimais pas les légumes ; aujourd'hui, j'en mange tous les jours.",
+        "pt": "Em criança não gostava de legumes, hoje como-os todos os dias."
       }
     },
     {
@@ -10778,6 +15554,13 @@ window.EXERCISE_DB = {
         "it": "Präteritum di *schreiben*: **schrieb** (ei → ie).",
         "fr": "Präteritum de *schreiben* : **schrieb** (ei → ie).",
         "pt": "Präteritum de *schreiben*: **schrieb** (ei → ie)."
+      },
+      "translation": {
+        "en": "She wrote me a long letter from Australia every week.",
+        "es": "Me escribía todas las semanas una larga carta desde Australia.",
+        "it": "Mi scriveva ogni settimana una lunga lettera dall'Australia.",
+        "fr": "Elle m'écrivait chaque semaine une longue lettre d'Australie.",
+        "pt": "Ela escrevia-me todas as semanas uma longa carta da Austrália."
       }
     },
     {
@@ -10794,6 +15577,13 @@ window.EXERCISE_DB = {
         "it": "I verbi riflessivi usano *haben*; il pronome *uns* va subito dopo il verbo o il soggetto.",
         "fr": "Les verbes pronominaux utilisent *haben* ; le pronom *uns* suit directement le verbe ou le sujet.",
         "pt": "Os verbos reflexos usam *haben*; o pronome *uns* vem logo a seguir ao verbo ou ao sujeito."
+      },
+      "translation": {
+        "en": "We had a very good rest on holiday.",
+        "es": "En las vacaciones descansamos muy bien.",
+        "it": "In vacanza ci siamo riposati molto bene.",
+        "fr": "Nous nous sommes très bien reposés pendant les vacances.",
+        "pt": "Nas férias descansámos muito bem."
       }
     },
     {
@@ -10809,6 +15599,13 @@ window.EXERCISE_DB = {
         "it": "Richiesta cortese: **Würdest** du … + infinito?",
         "fr": "Demande polie : **Würdest** du … + infinitif ?",
         "pt": "Pedido educado: **Würdest** du … + infinitivo?"
+      },
+      "translation": {
+        "en": "Would you please close the window? I'm cold.",
+        "es": "¿Cerrarías la ventana, por favor? Tengo frío.",
+        "it": "Chiuderesti la finestra, per favore? Ho freddo.",
+        "fr": "Tu voudrais bien fermer la fenêtre, s'il te plaît ? J'ai froid.",
+        "pt": "Fechavas a janela, por favor? Tenho frio."
       }
     },
     {
@@ -10824,6 +15621,13 @@ window.EXERCISE_DB = {
         "it": "Konjunktiv II di *müssen* = **müsste**: qualcosa che in realtà dovresti fare (ma forse non farai).",
         "fr": "Konjunktiv II de *müssen* = **müsste** : une chose qu'on devrait faire (mais qu'on ne fera sans doute pas).",
         "pt": "Konjunktiv II de *müssen* = **müsste**: algo que na verdade devias fazer (mas talvez não faças)."
+      },
+      "translation": {
+        "en": "I really ought to clean the kitchen today, but I don't feel like it.",
+        "es": "En realidad hoy tendría que limpiar la cocina, pero no me apetece.",
+        "it": "In realtà oggi dovrei ancora pulire la cucina, ma non ne ho voglia.",
+        "fr": "En fait, je devrais encore nettoyer la cuisine aujourd'hui, mais je n'en ai pas envie.",
+        "pt": "Na verdade ainda devia limpar a cozinha hoje, mas não me apetece."
       }
     },
     {
@@ -10840,6 +15644,13 @@ window.EXERCISE_DB = {
         "it": "Passato irreale: *schaffen* + *haben* → **hätte** … geschafft. *ohne* sostituisce qui una frase con wenn.",
         "fr": "Passé irréel : *schaffen* + *haben* → **hätte** … geschafft. *ohne* remplace ici une proposition en wenn.",
         "pt": "Passado irreal: *schaffen* + *haben* → **hätte** … geschafft. *ohne* substitui aqui uma oração com wenn."
+      },
+      "translation": {
+        "en": "Without your help I would never have passed the exam.",
+        "es": "Sin tu ayuda nunca habría aprobado el examen.",
+        "it": "Senza il tuo aiuto non avrei mai superato l'esame.",
+        "fr": "Sans ton aide, je n'aurais jamais réussi l'examen.",
+        "pt": "Sem a tua ajuda nunca teria passado no exame."
       }
     },
     {
@@ -10856,6 +15667,13 @@ window.EXERCISE_DB = {
         "it": "*Dürfte ich …?* = richiesta di permesso molto cortese; infinito alla fine.",
         "fr": "*Dürfte ich …?* = demande de permission très polie ; infinitif à la fin.",
         "pt": "*Dürfte ich …?* = pedido de licença muito educado; infinitivo no fim."
+      },
+      "translation": {
+        "en": "Might I use your telephone for a moment?",
+        "es": "¿Podría usar un momento su teléfono?",
+        "it": "Potrei usare un attimo il Suo telefono?",
+        "fr": "Pourrais-je utiliser votre téléphone un instant ?",
+        "pt": "Poderia usar o seu telefone um instante?"
       }
     },
     {
@@ -10871,6 +15689,13 @@ window.EXERCISE_DB = {
         "it": "Desiderio irreale: *Ich wünschte, du **wärst** hier.* (Konjunktiv II di *sein* per *du*).",
         "fr": "Souhait irréel : *Ich wünschte, du **wärst** hier.* (Konjunktiv II de *sein* pour *du*).",
         "pt": "Desejo irreal: *Ich wünschte, du **wärst** hier.* (Konjunktiv II de *sein* para *du*)."
+      },
+      "translation": {
+        "en": "I miss you so much! I wish you were here now.",
+        "es": "¡Te echo tanto de menos! Ojalá estuvieras aquí ahora.",
+        "it": "Mi manchi così tanto! Vorrei che tu fossi qui adesso.",
+        "fr": "Tu me manques tellement ! J'aimerais que tu sois ici maintenant.",
+        "pt": "Tenho tantas saudades tuas! Quem me dera que estivesses aqui agora."
       }
     },
     {
@@ -10886,6 +15711,13 @@ window.EXERCISE_DB = {
         "it": "Soggetto maschile → **der**.",
         "fr": "Sujet masculin → **der**.",
         "pt": "Sujeito masculino → **der**."
+      },
+      "translation": {
+        "en": "That's the bus that goes directly to the airport.",
+        "es": "Ese es el autobús que va directo al aeropuerto.",
+        "it": "Quello è l'autobus che va direttamente all'aeroporto.",
+        "fr": "C'est le bus qui va directement à l'aéroport.",
+        "pt": "É o autocarro que vai direto para o aeroporto."
       }
     },
     {
@@ -10902,6 +15734,13 @@ window.EXERCISE_DB = {
         "it": "Plurale, accusativo (*li* abbiamo conosciuti) → **die**. *denen* è dativo plurale.",
         "fr": "Pluriel, accusatif (nous *les* avons rencontrés) → **die**. *denen* est le datif pluriel.",
         "pt": "Plural, acusativo (conhecemo-*los*) → **die**. *denen* é dativo plural."
+      },
+      "translation": {
+        "en": "The people we met on holiday were very nice.",
+        "es": "La gente que conocimos en las vacaciones era muy simpática.",
+        "it": "Le persone che abbiamo conosciuto in vacanza erano molto simpatiche.",
+        "fr": "Les gens que nous avons rencontrés en vacances étaient très sympas.",
+        "pt": "As pessoas que conhecemos nas férias eram muito simpáticas."
       }
     },
     {
@@ -10917,6 +15756,13 @@ window.EXERCISE_DB = {
         "it": "*zu* + dativo; *die Ärztin* → **der**.",
         "fr": "*zu* + datif ; *die Ärztin* → **der**.",
         "pt": "*zu* + dativo; *die Ärztin* → **der**."
+      },
+      "translation": {
+        "en": "Dr Lang is the doctor I've been going to for years.",
+        "es": "La doctora Lang es la médica a la que voy desde hace años.",
+        "it": "La dottoressa Lang è il medico da cui vado da anni.",
+        "fr": "La docteure Lang est la médecin chez qui je vais depuis des années.",
+        "pt": "A doutora Lang é a médica a que vou há anos."
       }
     },
     {
@@ -10933,6 +15779,13 @@ window.EXERCISE_DB = {
         "it": "Dopo *etwas* il pronome relativo è **was**.",
         "fr": "Après *etwas*, le pronom relatif est **was**.",
         "pt": "Depois de *etwas* o pronome relativo é **was**."
+      },
+      "translation": {
+        "en": "I've found something that you're sure to like.",
+        "es": "He encontrado algo que seguro que te gusta.",
+        "it": "Ho trovato qualcosa che ti piacerà di sicuro.",
+        "fr": "J'ai trouvé quelque chose qui va sûrement te plaire.",
+        "pt": "Encontrei uma coisa de que vais gostar de certeza."
       }
     },
     {
@@ -10949,6 +15802,13 @@ window.EXERCISE_DB = {
         "it": "*in* + dativo, *das Hotel* → *in **dem***. La relativa tra virgole finisce con *haben*.",
         "fr": "*in* + datif, *das Hotel* → *in **dem***. La relative entre virgules se termine par *haben*.",
         "pt": "*in* + dativo, *das Hotel* → *in **dem***. A relativa entre vírgulas termina em *haben*."
+      },
+      "translation": {
+        "en": "The hotel we stayed in was very clean.",
+        "es": "El hotel en el que nos alojamos estaba muy limpio.",
+        "it": "L'hotel in cui abbiamo pernottato era molto pulito.",
+        "fr": "L'hôtel où nous avons passé la nuit était très propre.",
+        "pt": "O hotel em que ficámos era muito limpo."
       }
     },
     {
@@ -10964,6 +15824,13 @@ window.EXERCISE_DB = {
         "it": "*Es ist schwer, …* + infinito con **zu**; separabile → **aufzustehen**.",
         "fr": "*Es ist schwer, …* + infinitif avec **zu** ; séparable → **aufzustehen**.",
         "pt": "*Es ist schwer, …* + infinitivo com **zu**; separável → **aufzustehen**."
+      },
+      "translation": {
+        "en": "In winter it's hard for me to get up early.",
+        "es": "En invierno me cuesta levantarme temprano.",
+        "it": "In inverno per me è difficile alzarmi presto.",
+        "fr": "En hiver, il m'est difficile de me lever tôt.",
+        "pt": "No inverno é difícil para mim levantar-me cedo."
       }
     },
     {
@@ -10980,6 +15847,13 @@ window.EXERCISE_DB = {
         "it": "*beschließen* + **zu** + infinito alla fine.",
         "fr": "*beschließen* + **zu** + infinitif à la fin.",
         "pt": "*beschließen* + **zu** + infinitivo no fim."
+      },
+      "translation": {
+        "en": "My friend has decided to move to Hamburg.",
+        "es": "Mi amiga ha decidido mudarse a Hamburgo.",
+        "it": "La mia amica ha deciso di trasferirsi ad Amburgo.",
+        "fr": "Mon amie a décidé de déménager à Hambourg.",
+        "pt": "A minha amiga decidiu mudar-se para Hamburgo."
       }
     },
     {
@@ -10995,6 +15869,13 @@ window.EXERCISE_DB = {
         "it": "Scopo: **um … zu** + infinito alla fine.",
         "fr": "But : **um … zu** + infinitif à la fin.",
         "pt": "Finalidade: **um … zu** + infinitivo no fim."
+      },
+      "translation": {
+        "en": "I go to the library to study there in peace.",
+        "es": "Voy a la biblioteca para estudiar allí con tranquilidad.",
+        "it": "Vado in biblioteca per studiare in pace.",
+        "fr": "Je vais à la bibliothèque pour y étudier au calme.",
+        "pt": "Vou à biblioteca para estudar lá em sossego."
       }
     },
     {
@@ -11011,6 +15892,13 @@ window.EXERCISE_DB = {
         "it": "La parte con anstatt occupa la posizione 1, quindi l'ausiliare viene dopo. *gehen* → Perfekt con **sind**.",
         "fr": "La partie en anstatt occupe la position 1 : l'auxiliaire suit. *gehen* → Perfekt avec **sind**.",
         "pt": "A parte com anstatt ocupa a posição 1, por isso o auxiliar vem a seguir. *gehen* → Perfekt com **sind**."
+      },
+      "translation": {
+        "en": "Instead of waiting for the bus, we walked.",
+        "es": "En vez de esperar el autobús, fuimos andando.",
+        "it": "Invece di aspettare l'autobus, siamo andati a piedi.",
+        "fr": "Au lieu d'attendre le bus, nous sommes allés à pied.",
+        "pt": "Em vez de esperarmos pelo autocarro, fomos a pé."
       }
     },
     {
@@ -11027,6 +15915,13 @@ window.EXERCISE_DB = {
         "it": "*habe vergessen* + virgola + frase infinitiva che finisce con *zu schicken*.",
         "fr": "*habe vergessen* + virgule + proposition infinitive qui se termine par *zu schicken*.",
         "pt": "*habe vergessen* + vírgula + oração infinitiva que termina em *zu schicken*."
+      },
+      "translation": {
+        "en": "I forgot to send you a message.",
+        "es": "Se me olvidó mandarte un mensaje.",
+        "it": "Ho dimenticato di mandarti un messaggio.",
+        "fr": "J'ai oublié de t'envoyer un message.",
+        "pt": "Esqueci-me de te mandar uma mensagem."
       }
     },
     {
@@ -11042,6 +15937,13 @@ window.EXERCISE_DB = {
         "it": "Soggetto singolare (*frisches Brot*) → **wird** + *gebacken*.",
         "fr": "Sujet au singulier (*frisches Brot*) → **wird** + *gebacken*.",
         "pt": "Sujeito singular (*frisches Brot*) → **wird** + *gebacken*."
+      },
+      "translation": {
+        "en": "Fresh bread is baked every morning in this bakery.",
+        "es": "En esta panadería se hace pan fresco todas las mañanas.",
+        "it": "In questa panetteria ogni mattina si fa il pane fresco.",
+        "fr": "Dans cette boulangerie, on fait du pain frais tous les matins.",
+        "pt": "Nesta padaria faz-se pão fresco todas as manhãs."
       }
     },
     {
@@ -11057,6 +15959,13 @@ window.EXERCISE_DB = {
         "it": "Participio di *bringen* (verbo misto): **gebracht**.",
         "fr": "Participe de *bringen* (verbe mixte) : **gebracht**.",
         "pt": "Particípio de *bringen* (verbo misto): **gebracht**."
+      },
+      "translation": {
+        "en": "The patient was taken to hospital immediately.",
+        "es": "El paciente fue llevado de inmediato al hospital.",
+        "it": "Il paziente è stato portato subito in ospedale.",
+        "fr": "Le patient a été immédiatement conduit à l'hôpital.",
+        "pt": "O doente foi levado imediatamente para o hospital."
       }
     },
     {
@@ -11073,6 +15982,13 @@ window.EXERCISE_DB = {
         "it": "Domanda indiretta → verbo alla fine: participio + **wurde**: *wann das Rathaus gebaut **wurde***.",
         "fr": "Question indirecte → verbe à la fin : participe + **wurde** : *wann das Rathaus gebaut **wurde***.",
         "pt": "Pergunta indireta → verbo no fim: particípio + **wurde**: *wann das Rathaus gebaut **wurde***."
+      },
+      "translation": {
+        "en": "Do you know when the old town hall was built?",
+        "es": "¿Sabes cuándo se construyó el antiguo ayuntamiento?",
+        "it": "Sai quando fu costruito il vecchio municipio?",
+        "fr": "Tu sais quand l'ancien hôtel de ville a été construit ?",
+        "pt": "Sabes quando foi construída a antiga câmara municipal?"
       }
     },
     {
@@ -11089,6 +16005,13 @@ window.EXERCISE_DB = {
         "it": "Modale (*sollen*) + infinito passivo: participio + **werden** alla fine.",
         "fr": "Modal (*sollen*) + infinitif passif : participe + **werden** à la fin.",
         "pt": "Modal (*sollen*) + infinitivo passivo: particípio + **werden** no fim."
+      },
+      "translation": {
+        "en": "The children are supposed to be picked up at 3 p.m. today.",
+        "es": "Hoy hay que recoger a los niños a las 15:00.",
+        "it": "Oggi i bambini devono essere presi alle 15.",
+        "fr": "Il faut venir chercher les enfants à 15 heures aujourd'hui.",
+        "pt": "Hoje as crianças devem ser recolhidas às 15 horas."
       }
     },
     {
@@ -11105,6 +16028,13 @@ window.EXERCISE_DB = {
         "it": "Perfekt passivo: *ist* … participio + **worden** alla fine.",
         "fr": "Perfekt passif : *ist* … participe + **worden** à la fin.",
         "pt": "Perfekt passivo: *ist* … particípio + **worden** no fim."
+      },
+      "translation": {
+        "en": "The flat was renovated last week.",
+        "es": "El piso se reformó la semana pasada.",
+        "it": "L'appartamento è stato ristrutturato la settimana scorsa.",
+        "fr": "L'appartement a été rénové la semaine dernière.",
+        "pt": "O apartamento foi renovado na semana passada."
       }
     },
     {
@@ -11120,6 +16050,13 @@ window.EXERCISE_DB = {
         "it": "Genitivo femminile: *unsere* → **unserer**.",
         "fr": "Génitif féminin : *unsere* → **unserer**.",
         "pt": "Genitivo feminino: *unsere* → **unserer**."
+      },
+      "translation": {
+        "en": "Our neighbour's bike is always in the courtyard.",
+        "es": "La bicicleta de nuestra vecina siempre está en el patio.",
+        "it": "La bicicletta della nostra vicina è sempre in cortile.",
+        "fr": "Le vélo de notre voisine est toujours dans la cour.",
+        "pt": "A bicicleta da nossa vizinha está sempre no pátio."
       }
     },
     {
@@ -11136,6 +16073,13 @@ window.EXERCISE_DB = {
         "it": "*wegen* + genitivo; *das Gewitter* → **des Gewitters**.",
         "fr": "*wegen* + génitif ; *das Gewitter* → **des Gewitters**.",
         "pt": "*wegen* + genitivo; *das Gewitter* → **des Gewitters**."
+      },
+      "translation": {
+        "en": "Because of the thunderstorm we had to cancel the garden party.",
+        "es": "Por la tormenta tuvimos que cancelar la fiesta en el jardín.",
+        "it": "A causa del temporale abbiamo dovuto annullare la festa in giardino.",
+        "fr": "À cause de l'orage, nous avons dû annuler la fête dans le jardin.",
+        "pt": "Por causa da trovoada tivemos de cancelar a festa no jardim."
       }
     },
     {
@@ -11151,6 +16095,13 @@ window.EXERCISE_DB = {
         "it": "*am Anfang* + genitivo: *der Kurs* → **des** Kurs**es**.",
         "fr": "*am Anfang* + génitif : *der Kurs* → **des** Kurs**es**.",
         "pt": "*am Anfang* + genitivo: *der Kurs* → **des** Kurs**es**."
+      },
+      "translation": {
+        "en": "At the beginning of the course there were only eight of us.",
+        "es": "Al principio del curso éramos solo ocho participantes.",
+        "it": "All'inizio del corso eravamo solo otto partecipanti.",
+        "fr": "Au début du cours, nous n'étions que huit participants.",
+        "pt": "No início do curso éramos só oito participantes."
       }
     },
     {
@@ -11167,6 +16118,13 @@ window.EXERCISE_DB = {
         "it": "Genitivo plurale: *unserer Nachbarn* (= dei nostri vicini).",
         "fr": "Génitif pluriel : *unserer Nachbarn* (= de nos voisins).",
         "pt": "Genitivo plural: *unserer Nachbarn* (= dos nossos vizinhos)."
+      },
+      "translation": {
+        "en": "Our neighbours' daughter is now studying in Vienna.",
+        "es": "La hija de nuestros vecinos estudia ahora en Viena.",
+        "it": "La figlia dei nostri vicini adesso studia a Vienna.",
+        "fr": "La fille de nos voisins fait maintenant ses études à Vienne.",
+        "pt": "A filha dos nossos vizinhos estuda agora em Viena."
       }
     },
     {
@@ -11183,6 +16141,13 @@ window.EXERCISE_DB = {
         "it": "*während des Konzerts* (genitivo, *-s*); il verbo *hat* resta in posizione 2.",
         "fr": "*während des Konzerts* (génitif, *-s*) ; le verbe *hat* reste en position 2.",
         "pt": "*während des Konzerts* (genitivo, *-s*); o verbo *hat* fica na posição 2."
+      },
+      "translation": {
+        "en": "Nobody spoke during the concert.",
+        "es": "Durante el concierto no habló nadie.",
+        "it": "Durante il concerto nessuno ha parlato.",
+        "fr": "Personne n'a parlé pendant le concert.",
+        "pt": "Durante o concerto ninguém falou."
       }
     },
     {
@@ -11198,6 +16163,13 @@ window.EXERCISE_DB = {
         "it": "**weder … noch** = né … né.",
         "fr": "**weder … noch** = ni … ni.",
         "pt": "**weder … noch** = nem … nem."
+      },
+      "translation": {
+        "en": "He has neither the time nor the inclination to come along today.",
+        "es": "No tiene ni tiempo ni ganas de venir hoy.",
+        "it": "Oggi non ha né tempo né voglia di venire.",
+        "fr": "Il n'a ni le temps ni l'envie de venir aujourd'hui.",
+        "pt": "Ele não tem nem tempo nem vontade de vir hoje."
       }
     },
     {
@@ -11214,6 +16186,13 @@ window.EXERCISE_DB = {
         "it": "*nicht nur* → **sondern auch**.",
         "fr": "*nicht nur* → **sondern auch**.",
         "pt": "*nicht nur* → **sondern auch**."
+      },
+      "translation": {
+        "en": "She's not only my colleague but also my best friend.",
+        "es": "No solo es mi compañera de trabajo, sino también mi mejor amiga.",
+        "it": "Non è solo la mia collega, ma anche la mia migliore amica.",
+        "fr": "Elle est non seulement ma collègue, mais aussi ma meilleure amie.",
+        "pt": "Ela é não só minha colega, mas também a minha melhor amiga."
       }
     },
     {
@@ -11229,6 +16208,13 @@ window.EXERCISE_DB = {
         "it": "**entweder … oder**; dopo *oder* ordine normale (*ich mache*).",
         "fr": "**entweder … oder** ; après *oder*, ordre normal (*ich mache*).",
         "pt": "**entweder … oder**; depois de *oder*, ordem normal (*ich mache*)."
+      },
+      "translation": {
+        "en": "Either you help me now or I'll do everything on my own.",
+        "es": "O me ayudas ahora o lo hago todo solo.",
+        "it": "O mi aiuti adesso o faccio tutto da solo.",
+        "fr": "Soit tu m'aides maintenant, soit je fais tout tout seul.",
+        "pt": "Ou me ajudas agora ou faço tudo sozinho."
       }
     },
     {
@@ -11244,6 +16230,13 @@ window.EXERCISE_DB = {
         "it": "*je* + comparativo …, **desto / umso** + comparativo + verbo.",
         "fr": "*je* + comparatif …, **desto / umso** + comparatif + verbe.",
         "pt": "*je* + comparativo …, **desto / umso** + comparativo + verbo."
+      },
+      "translation": {
+        "en": "The older my grandpa gets, the less he sleeps.",
+        "es": "Cuanto mayor se hace mi abuelo, menos duerme.",
+        "it": "Più mio nonno invecchia, meno dorme.",
+        "fr": "Plus mon grand-père vieillit, moins il dort.",
+        "pt": "Quanto mais velho fica o meu avô, menos dorme."
       }
     },
     {
@@ -11260,6 +16253,13 @@ window.EXERCISE_DB = {
         "it": "*zwar* di solito va dopo il verbo; virgola prima di *aber*.",
         "fr": "*zwar* se place en général après le verbe ; virgule avant *aber*.",
         "pt": "*zwar* costuma vir depois do verbo; vírgula antes de *aber*."
+      },
+      "translation": {
+        "en": "The room is small but very bright.",
+        "es": "La habitación es pequeña, pero muy luminosa.",
+        "it": "La stanza è piccola, sì, ma molto luminosa.",
+        "fr": "La chambre est certes petite, mais très lumineuse.",
+        "pt": "O quarto é pequeno, mas muito luminoso."
       }
     },
     {
@@ -11275,6 +16275,13 @@ window.EXERCISE_DB = {
         "it": "Participio di *duschen*: **geduscht**.",
         "fr": "Participe de *duschen* : **geduscht**.",
         "pt": "Particípio de *duschen*: **geduscht**."
+      },
+      "translation": {
+        "en": "After I had showered, I got dressed quickly.",
+        "es": "Después de ducharme, me vestí rápidamente.",
+        "it": "Dopo essermi fatto la doccia, mi vestii in fretta.",
+        "fr": "Après avoir pris ma douche, je me suis vite habillé.",
+        "pt": "Depois de tomar duche, vesti-me depressa."
       }
     },
     {
@@ -11290,6 +16297,13 @@ window.EXERCISE_DB = {
         "it": "*einschlafen* → *sein*; plurale → **waren** … eingeschlafen.",
         "fr": "*einschlafen* → *sein* ; pluriel → **waren** … eingeschlafen.",
         "pt": "*einschlafen* → *sein*; plural → **waren** … eingeschlafen."
+      },
+      "translation": {
+        "en": "When the film was over, the children had already fallen asleep.",
+        "es": "Cuando terminó la película, los niños ya se habían dormido.",
+        "it": "Quando il film è finito, i bambini si erano già addormentati.",
+        "fr": "Quand le film s'est terminé, les enfants s'étaient déjà endormis.",
+        "pt": "Quando o filme acabou, as crianças já tinham adormecido."
       }
     },
     {
@@ -11306,6 +16320,13 @@ window.EXERCISE_DB = {
         "it": "Participio di *fliegen* (irregolare): **geflogen**, con *sein*.",
         "fr": "Participe de *fliegen* (irrégulier) : **geflogen**, avec *sein*.",
         "pt": "Particípio de *fliegen* (irregular): **geflogen**, com *sein*."
+      },
+      "translation": {
+        "en": "I was very nervous because I had never flown before.",
+        "es": "Estaba muy nervioso porque nunca antes había volado.",
+        "it": "Ero molto nervoso perché non avevo mai volato prima.",
+        "fr": "J'étais très nerveux parce que je n'avais jamais pris l'avion avant.",
+        "pt": "Estava muito nervoso porque nunca tinha andado de avião."
       }
     },
     {
@@ -11322,6 +16343,13 @@ window.EXERCISE_DB = {
         "it": "*bestellen* → *haben*; principale al Präteritum (*merkte*) → **hatte** … bestellt.",
         "fr": "*bestellen* → *haben* ; principale au Präteritum (*merkte*) → **hatte** … bestellt.",
         "pt": "*bestellen* → *haben*; principal no Präteritum (*merkte*) → **hatte** … bestellt."
+      },
+      "translation": {
+        "en": "After he had ordered the food, he realised that he had no money with him.",
+        "es": "Después de pedir la comida, se dio cuenta de que no llevaba dinero.",
+        "it": "Dopo aver ordinato da mangiare, si accorse di non avere soldi con sé.",
+        "fr": "Après avoir commandé le repas, il s'est aperçu qu'il n'avait pas d'argent sur lui.",
+        "pt": "Depois de pedir a comida, ele reparou que não tinha dinheiro consigo."
       }
     },
     {
@@ -11338,6 +16366,13 @@ window.EXERCISE_DB = {
         "it": "Fatto precedente al Plusquamperfekt; dopo *deshalb* viene prima il verbo (*kam*).",
         "fr": "Fait antérieur au Plusquamperfekt ; après *deshalb*, le verbe (*kam*) vient d'abord.",
         "pt": "Facto anterior no Plusquamperfekt; depois de *deshalb* vem primeiro o verbo (*kam*)."
+      },
+      "translation": {
+        "en": "She had missed the bus, so she was late.",
+        "es": "Había perdido el autobús, por eso llegó tarde.",
+        "it": "Aveva perso l'autobus, perciò arrivò in ritardo.",
+        "fr": "Elle avait raté le bus, c'est pourquoi elle est arrivée en retard.",
+        "pt": "Ela tinha perdido o autocarro, por isso chegou atrasada."
       }
     },
     {
@@ -11353,6 +16388,13 @@ window.EXERCISE_DB = {
         "it": "**helfen bei** + dativo = aiutare con.",
         "fr": "**helfen bei** + datif = aider pour.",
         "pt": "**helfen bei** + dativo = ajudar com."
+      },
+      "translation": {
+        "en": "Can you help me with my homework this evening?",
+        "es": "¿Puedes ayudarme esta noche con los deberes?",
+        "it": "Puoi aiutarmi con i compiti stasera?",
+        "fr": "Tu peux m'aider à faire mes devoirs ce soir ?",
+        "pt": "Podes ajudar-me hoje à noite com os trabalhos de casa?"
       }
     },
     {
@@ -11368,6 +16410,13 @@ window.EXERCISE_DB = {
         "it": "**nachdenken über** + accusativo = riflettere su.",
         "fr": "**nachdenken über** + accusatif = réfléchir à.",
         "pt": "**nachdenken über** + acusativo = refletir sobre."
+      },
+      "translation": {
+        "en": "Have you thought about the job offer yet?",
+        "es": "¿Ya has pensado en la oferta de trabajo?",
+        "it": "Hai già riflettuto sull'offerta di lavoro?",
+        "fr": "Tu as déjà réfléchi à l'offre d'emploi ?",
+        "pt": "Já pensaste na proposta de emprego?"
       }
     },
     {
@@ -11384,6 +16433,13 @@ window.EXERCISE_DB = {
         "it": "**sich gewöhnen an** + accusativo = abituarsi a.",
         "fr": "**sich gewöhnen an** + accusatif = s'habituer à.",
         "pt": "**sich gewöhnen an** + acusativo = habituar-se a."
+      },
+      "translation": {
+        "en": "After three months I've got used to the cold weather.",
+        "es": "Después de tres meses me he acostumbrado al frío.",
+        "it": "Dopo tre mesi mi sono abituato al freddo.",
+        "fr": "Après trois mois, je me suis habitué au temps froid.",
+        "pt": "Ao fim de três meses habituei-me ao tempo frio."
       }
     },
     {
@@ -11400,6 +16456,13 @@ window.EXERCISE_DB = {
         "it": "**sich anmelden für** → per una cosa: **dafür**.",
         "fr": "**sich anmelden für** → pour une chose : **dafür**.",
         "pt": "**sich anmelden für** → para uma coisa: **dafür**."
+      },
+      "translation": {
+        "en": "Have you signed up for the yoga course yet? – Yes, I signed up for it yesterday.",
+        "es": "¿Ya te has apuntado al curso de yoga? – Sí, me apunté ayer.",
+        "it": "Ti sei già iscritto al corso di yoga? – Sì, mi sono iscritto ieri.",
+        "fr": "Tu t'es déjà inscrit au cours de yoga ? – Oui, je m'y suis inscrit hier.",
+        "pt": "Já te inscreveste no curso de ioga? – Sim, inscrevi-me ontem."
       }
     },
     {
@@ -11415,6 +16478,13 @@ window.EXERCISE_DB = {
         "it": "*telefonieren mit* + una **persona** → **Mit wem** (dativo).",
         "fr": "*telefonieren mit* + une **personne** → **Mit wem** (datif).",
         "pt": "*telefonieren mit* + uma **pessoa** → **Mit wem** (dativo)."
+      },
+      "translation": {
+        "en": "Who were you on the phone to for so long yesterday? – To my grandma.",
+        "es": "¿Con quién hablaste ayer tanto rato por teléfono? – Con mi abuela.",
+        "it": "Con chi hai parlato così a lungo al telefono ieri? – Con mia nonna.",
+        "fr": "Avec qui as-tu parlé si longtemps au téléphone hier ? – Avec ma grand-mère.",
+        "pt": "Com quem falaste tanto tempo ao telefone ontem? – Com a minha avó."
       }
     },
     {
@@ -11431,6 +16501,13 @@ window.EXERCISE_DB = {
         "it": "**das Abendessen** = cena. *Abfahrt* = partenza, *Ausweis* = carta d'identità, *Anruf* = telefonata.",
         "fr": "**das Abendessen** = dîner. *Abfahrt* = départ, *Ausweis* = carte d'identité, *Anruf* = appel.",
         "pt": "**das Abendessen** = jantar. *Abfahrt* = partida, *Ausweis* = cartão de identificação, *Anruf* = chamada."
+      },
+      "translation": {
+        "en": "I'm very hungry. When is dinner today?",
+        "es": "Tengo mucha hambre. ¿A qué hora se cena hoy?",
+        "it": "Ho molta fame. A che ora si cena oggi?",
+        "fr": "J'ai très faim. À quelle heure mange-t-on ce soir ?",
+        "pt": "Tenho muita fome. A que horas é o jantar hoje?"
       }
     },
     {
@@ -11446,6 +16523,13 @@ window.EXERCISE_DB = {
         "it": "*Wie spät ist es?* = Che ore sono? (anche *Wie viel Uhr ist es?*).",
         "fr": "*Wie spät ist es ?* = Quelle heure est-il ? (aussi *Wie viel Uhr ist es ?*).",
         "pt": "*Wie spät ist es?* = Que horas são? (também *Wie viel Uhr ist es?*)."
+      },
+      "translation": {
+        "en": "My phone is dead. Do you know what time it is?",
+        "es": "Me he quedado sin batería. ¿Sabes qué hora es?",
+        "it": "Il mio cellulare è scarico. Sai che ore sono?",
+        "fr": "Mon portable est déchargé. Tu sais quelle heure il est ?",
+        "pt": "O meu telemóvel está sem bateria. Sabes que horas são?"
       }
     },
     {
@@ -11462,6 +16546,13 @@ window.EXERCISE_DB = {
         "it": "**die Idee** = idea. *Panne* = guasto (auto).",
         "fr": "**die Idee** = idée. *Panne* = panne (voiture).",
         "pt": "**die Idee** = ideia. *Panne* = avaria (carro)."
+      },
+      "translation": {
+        "en": "I'm looking for a present for my mother. Do you have a good idea?",
+        "es": "Busco un regalo para mi madre. ¿Tienes alguna buena idea?",
+        "it": "Cerco un regalo per mia madre. Hai una buona idea?",
+        "fr": "Je cherche un cadeau pour ma mère. Tu as une bonne idée ?",
+        "pt": "Procuro um presente para a minha mãe. Tens alguma boa ideia?"
       }
     },
     {
@@ -11477,6 +16568,13 @@ window.EXERCISE_DB = {
         "it": "*sich die Haare schneiden lassen* = farsi tagliare i capelli (*lassen* + infinito).",
         "fr": "*sich die Haare schneiden lassen* = se faire couper les cheveux (*lassen* + infinitif).",
         "pt": "*sich die Haare schneiden lassen* = cortar o cabelo (no cabeleireiro; *lassen* + infinitivo)."
+      },
+      "translation": {
+        "en": "Yesterday I was at the hairdresser's and had my hair cut.",
+        "es": "Ayer fui a la peluquería y me corté el pelo.",
+        "it": "Ieri sono stato dal parrucchiere e mi sono fatto tagliare i capelli.",
+        "fr": "Hier, je suis allé chez le coiffeur et je me suis fait couper les cheveux.",
+        "pt": "Ontem fui ao cabeleireiro cortar o cabelo."
       }
     },
     {
@@ -11492,6 +16590,13 @@ window.EXERCISE_DB = {
         "it": "**verlängern** = rinnovare / prolungare (un passaporto, un contratto).",
         "fr": "**verlängern** = renouveler / prolonger (un passeport, un contrat).",
         "pt": "**verlängern** = renovar / prolongar (um passaporte, um contrato)."
+      },
+      "translation": {
+        "en": "My passport is only valid until March. I have to get it renewed.",
+        "es": "Mi pasaporte solo es válido hasta marzo. Tengo que renovarlo.",
+        "it": "Il mio passaporto è valido solo fino a marzo. Devo farlo rinnovare.",
+        "fr": "Mon passeport n'est valable que jusqu'en mars. Je dois le faire prolonger.",
+        "pt": "O meu passaporte só é válido até março. Tenho de o renovar."
       }
     },
     {
@@ -11508,6 +16613,13 @@ window.EXERCISE_DB = {
         "it": "*aufstehen* è separabile: *stehe … auf*. *halb sieben* = le 6:30.",
         "fr": "*aufstehen* est séparable : *stehe … auf*. *halb sieben* = 6 h 30.",
         "pt": "*aufstehen* é separável: *stehe … auf*. *halb sieben* = 6:30."
+      },
+      "translation": {
+        "en": "I get up at half past six every morning.",
+        "es": "Me levanto todas las mañanas a las seis y media.",
+        "it": "Mi alzo ogni mattina alle sei e mezza.",
+        "fr": "Je me lève tous les matins à six heures et demie.",
+        "pt": "Levanto-me todas as manhãs às seis e meia."
       }
     },
     {
@@ -11523,6 +16635,13 @@ window.EXERCISE_DB = {
         "it": "*am Computer / am Schreibtisch sitzen* = stare seduto al computer / alla scrivania.",
         "fr": "*am Computer / am Schreibtisch sitzen* = être assis devant l'ordinateur / au bureau.",
         "pt": "*am Computer / am Schreibtisch sitzen* = estar sentado ao computador / à secretária."
+      },
+      "translation": {
+        "en": "I work in an office and sit at the computer almost all day.",
+        "es": "Trabajo en una oficina y paso casi todo el día sentado al ordenador.",
+        "it": "Lavoro in ufficio e sto seduto al computer quasi tutto il giorno.",
+        "fr": "Je travaille au bureau et je suis assis presque toute la journée devant l'ordinateur.",
+        "pt": "Trabalho num escritório e passo quase o dia todo sentado ao computador."
       }
     },
     {
@@ -11539,6 +16658,13 @@ window.EXERCISE_DB = {
         "it": "*Urlaub haben* = essere in ferie.",
         "fr": "*Urlaub haben* = être en congé.",
         "pt": "*Urlaub haben* = estar de férias."
+      },
+      "translation": {
+        "en": "My colleague isn't here this week. She's on holiday in Italy.",
+        "es": "Mi compañera no está esta semana. Tiene vacaciones y está en Italia.",
+        "it": "La mia collega non c'è questa settimana. È in ferie ed è in Italia.",
+        "fr": "Ma collègue n'est pas là cette semaine. Elle est en vacances en Italie.",
+        "pt": "A minha colega não está cá esta semana. Está de férias em Itália."
       }
     },
     {
@@ -11554,6 +16680,13 @@ window.EXERCISE_DB = {
         "it": "**das Gespräch** (anche *Treffen*, *Meeting*) = colloquio / incontro.",
         "fr": "**das Gespräch** (aussi *Treffen*, *Meeting*) = entretien / réunion.",
         "pt": "**das Gespräch** (também *Treffen*, *Meeting*) = reunião / conversa."
+      },
+      "translation": {
+        "en": "I have an important meeting with a new customer at ten tomorrow.",
+        "es": "Mañana a las diez tengo una reunión importante con un cliente nuevo.",
+        "it": "Domani alle dieci ho un colloquio importante con un nuovo cliente.",
+        "fr": "Demain à dix heures, j'ai un entretien important avec un nouveau client.",
+        "pt": "Amanhã às dez tenho uma conversa importante com um novo cliente."
       }
     },
     {
@@ -11570,6 +16703,13 @@ window.EXERCISE_DB = {
         "it": "**selbstständig** = lavoratore/lavoratrice autonomo/a.",
         "fr": "**selbstständig** = indépendant(e), à son compte.",
         "pt": "**selbstständig** = trabalhador/a independente."
+      },
+      "translation": {
+        "en": "She doesn't work for a company but has her own small business. She's self-employed.",
+        "es": "No trabaja para una empresa, sino que tiene su propio negocio pequeño. Es autónoma.",
+        "it": "Non lavora per un'azienda, ma ha una sua piccola attività. È una lavoratrice autonoma.",
+        "fr": "Elle ne travaille pas pour une entreprise, mais a son propre petit commerce. Elle est à son compte.",
+        "pt": "Ela não trabalha para uma empresa, tem o seu próprio pequeno negócio. Trabalha por conta própria."
       }
     },
     {
@@ -11586,6 +16726,13 @@ window.EXERCISE_DB = {
         "it": "Modale *muss* in posizione 2, *arbeiten* alla fine. *länger* = più a lungo.",
         "fr": "Modal *muss* en position 2, *arbeiten* à la fin. *länger* = plus longtemps.",
         "pt": "Modal *muss* na posição 2, *arbeiten* no fim. *länger* = mais tempo."
+      },
+      "translation": {
+        "en": "I have to work late today.",
+        "es": "Hoy tengo que trabajar más tiempo.",
+        "it": "Oggi devo lavorare più a lungo.",
+        "fr": "Je dois travailler plus longtemps aujourd'hui.",
+        "pt": "Hoje tenho de trabalhar até mais tarde."
       }
     },
     {
@@ -11602,6 +16749,13 @@ window.EXERCISE_DB = {
         "it": "**das Schlafzimmer** = camera da letto.",
         "fr": "**das Schlafzimmer** = chambre.",
         "pt": "**das Schlafzimmer** = quarto."
+      },
+      "translation": {
+        "en": "My bed is in the bedroom.",
+        "es": "Mi cama está en el dormitorio.",
+        "it": "Il mio letto è in camera da letto.",
+        "fr": "Mon lit est dans la chambre.",
+        "pt": "A minha cama está no quarto."
       }
     },
     {
@@ -11617,6 +16771,13 @@ window.EXERCISE_DB = {
         "it": "**hell** = luminoso (contrario: *dunkel*).",
         "fr": "**hell** = clair, lumineux (contraire : *dunkel*).",
         "pt": "**hell** = luminoso (contrário: *dunkel*)."
+      },
+      "translation": {
+        "en": "Our flat is very bright: the sun shines in all day.",
+        "es": "Nuestro piso es muy luminoso: le da el sol todo el día.",
+        "it": "Il nostro appartamento è molto luminoso: il sole entra tutto il giorno.",
+        "fr": "Notre appartement est très lumineux : le soleil y entre toute la journée.",
+        "pt": "O nosso apartamento é muito luminoso: o sol entra o dia todo."
       }
     },
     {
@@ -11633,6 +16794,13 @@ window.EXERCISE_DB = {
         "it": "*die Tür **abschließen*** = chiudere la porta a chiave.",
         "fr": "*die Tür **abschließen*** = fermer la porte à clé.",
         "pt": "*die Tür **abschließen*** = fechar a porta à chave."
+      },
+      "translation": {
+        "en": "Please lock the front door if you come home after 10 p.m.",
+        "es": "Cierre con llave el portal si llega a casa después de las 22:00, por favor.",
+        "it": "Chiuda a chiave il portone se torna a casa dopo le 22, per favore.",
+        "fr": "Veuillez fermer la porte d'entrée à clé si vous rentrez après 22 heures.",
+        "pt": "Tranque a porta do prédio se chegar a casa depois das 22 horas, por favor."
       }
     },
     {
@@ -11648,6 +16816,13 @@ window.EXERCISE_DB = {
         "it": "**das Treppenhaus** = vano scale.",
         "fr": "**das Treppenhaus** = cage d'escalier.",
         "pt": "**das Treppenhaus** = escadaria (zona comum)."
+      },
+      "translation": {
+        "en": "Bicycles must not be left in the stairwell.",
+        "es": "En la escalera no se pueden dejar bicicletas.",
+        "it": "Nelle scale non si possono lasciare biciclette.",
+        "fr": "Il est interdit de laisser des vélos dans la cage d'escalier.",
+        "pt": "Não se podem deixar bicicletas na escada do prédio."
       }
     },
     {
@@ -11664,6 +16839,13 @@ window.EXERCISE_DB = {
         "it": "*ziehen in* + accusativo = trasferirsi in.",
         "fr": "*ziehen in* + accusatif = emménager dans.",
         "pt": "*ziehen in* + acusativo = mudar-se para."
+      },
+      "translation": {
+        "en": "We're moving to a bigger flat next month.",
+        "es": "El mes que viene nos mudamos a un piso más grande.",
+        "it": "Il mese prossimo ci trasferiamo in un appartamento più grande.",
+        "fr": "Nous emménageons dans un appartement plus grand le mois prochain.",
+        "pt": "No próximo mês mudamo-nos para um apartamento maior."
       }
     },
     {
@@ -11679,6 +16861,13 @@ window.EXERCISE_DB = {
         "it": "**der Zahnarzt / die Zahnärztin** = dentista.",
         "fr": "**der Zahnarzt / die Zahnärztin** = dentiste.",
         "pt": "**der Zahnarzt / die Zahnärztin** = dentista."
+      },
+      "translation": {
+        "en": "My teeth hurt. I have to go to the dentist.",
+        "es": "Me duelen los dientes. Tengo que ir al dentista.",
+        "it": "Mi fanno male i denti. Devo andare dal dentista.",
+        "fr": "J'ai mal aux dents. Je dois aller chez le dentiste.",
+        "pt": "Doem-me os dentes. Tenho de ir ao dentista."
       }
     },
     {
@@ -11695,6 +16884,13 @@ window.EXERCISE_DB = {
         "it": "**das Fitnessstudio** = palestra.",
         "fr": "**das Fitnessstudio** = salle de sport.",
         "pt": "**das Fitnessstudio** = ginásio."
+      },
+      "translation": {
+        "en": "I go to the gym twice a week to keep fit.",
+        "es": "Voy dos veces por semana al gimnasio para mantenerme en forma.",
+        "it": "Vado in palestra due volte alla settimana per tenermi in forma.",
+        "fr": "Je vais à la salle de sport deux fois par semaine pour rester en forme.",
+        "pt": "Vou ao ginásio duas vezes por semana para me manter em forma."
       }
     },
     {
@@ -11710,6 +16906,13 @@ window.EXERCISE_DB = {
         "it": "*messen* (irregolare) → participio **gemessen**.",
         "fr": "*messen* (irrégulier) → participe **gemessen**.",
         "pt": "*messen* (irregular) → particípio **gemessen**."
+      },
+      "translation": {
+        "en": "The doctor took my blood pressure. It's completely normal.",
+        "es": "La médica me ha tomado la tensión. Está totalmente normal.",
+        "it": "La dottoressa mi ha misurato la pressione. È del tutto normale.",
+        "fr": "La médecin a pris ma tension. Elle est tout à fait normale.",
+        "pt": "A médica mediu-me a tensão. Está completamente normal."
       }
     },
     {
@@ -11726,6 +16929,13 @@ window.EXERCISE_DB = {
         "it": "*im Krankenhaus **bleiben*** = restare in ospedale.",
         "fr": "*im Krankenhaus **bleiben*** = rester à l'hôpital.",
         "pt": "*im Krankenhaus **bleiben*** = ficar no hospital."
+      },
+      "translation": {
+        "en": "After the operation I had to stay in hospital for another week.",
+        "es": "Después de la operación tuve que quedarme una semana más en el hospital.",
+        "it": "Dopo l'operazione sono dovuto restare ancora una settimana in ospedale.",
+        "fr": "Après l'opération, j'ai dû rester encore une semaine à l'hôpital.",
+        "pt": "Depois da operação tive de ficar mais uma semana no hospital."
       }
     },
     {
@@ -11742,6 +16952,13 @@ window.EXERCISE_DB = {
         "it": "*seit* + dativo (*einer Woche*) + presente.",
         "fr": "*seit* + datif (*einer Woche*) + présent.",
         "pt": "*seit* + dativo (*einer Woche*) + presente."
+      },
+      "translation": {
+        "en": "I've been coughing for a week.",
+        "es": "Llevo una semana tosiendo.",
+        "it": "Ho la tosse già da una settimana.",
+        "fr": "Je tousse depuis une semaine.",
+        "pt": "Estou com tosse há uma semana."
       }
     },
     {
@@ -11758,6 +16975,13 @@ window.EXERCISE_DB = {
         "it": "*Gleis 4* → **der Zug** (treno).",
         "fr": "*Gleis 4* → **der Zug** (train).",
         "pt": "*Gleis 4* → **der Zug** (comboio)."
+      },
+      "translation": {
+        "en": "We're going to Paris by train. It leaves at 8 a.m. from platform 4.",
+        "es": "Vamos a París en tren. Sale a las 8 de la vía 4.",
+        "it": "Andiamo a Parigi in treno. Parte alle 8 dal binario 4.",
+        "fr": "Nous allons à Paris en train. Il part à 8 heures de la voie 4.",
+        "pt": "Vamos a Paris de comboio. Parte às 8 horas da linha 4."
       }
     },
     {
@@ -11773,6 +16997,13 @@ window.EXERCISE_DB = {
         "it": "*den Koffer packen* = fare la valigia → **gepackt**.",
         "fr": "*den Koffer packen* = faire sa valise → **gepackt**.",
         "pt": "*den Koffer packen* = fazer a mala → **gepackt**."
+      },
+      "translation": {
+        "en": "I've already packed my suitcase. We can set off.",
+        "es": "Ya he hecho la maleta. Podemos salir.",
+        "it": "Ho già fatto la valigia. Possiamo partire.",
+        "fr": "J'ai déjà fait ma valise. Nous pouvons partir.",
+        "pt": "Já fiz a mala. Podemos partir."
       }
     },
     {
@@ -11789,6 +17020,13 @@ window.EXERCISE_DB = {
         "it": "**aussteigen** = scendere (dall'autobus, dal treno).",
         "fr": "**aussteigen** = descendre (du bus, du train).",
         "pt": "**aussteigen** = sair (do autocarro, do comboio)."
+      },
+      "translation": {
+        "en": "Please get off at the next stop if you want to go to the museum.",
+        "es": "Bájese en la próxima parada si quiere ir al museo, por favor.",
+        "it": "Scenda alla prossima fermata se vuole andare al museo, per favore.",
+        "fr": "Descendez au prochain arrêt si vous voulez aller au musée.",
+        "pt": "Saia na próxima paragem se quer ir ao museu, por favor."
       }
     },
     {
@@ -11804,6 +17042,13 @@ window.EXERCISE_DB = {
         "it": "*eine Reise **absagen*** = disdire un viaggio.",
         "fr": "*eine Reise **absagen*** = annuler un voyage.",
         "pt": "*eine Reise **absagen*** = cancelar uma viagem."
+      },
+      "translation": {
+        "en": "I'm ill and unfortunately I'd like to cancel my trip.",
+        "es": "Estoy enfermo y, por desgracia, quiero cancelar mi viaje.",
+        "it": "Sono malato e purtroppo vorrei annullare il mio viaggio.",
+        "fr": "Je suis malade et je voudrais malheureusement annuler mon voyage.",
+        "pt": "Estou doente e infelizmente quero cancelar a minha viagem."
       }
     },
     {
@@ -11820,6 +17065,13 @@ window.EXERCISE_DB = {
         "it": "*alle zehn Minuten* = ogni dieci minuti.",
         "fr": "*alle zehn Minuten* = toutes les dix minutes.",
         "pt": "*alle zehn Minuten* = de dez em dez minutos."
+      },
+      "translation": {
+        "en": "The bus runs every ten minutes.",
+        "es": "El autobús pasa cada diez minutos.",
+        "it": "L'autobus passa ogni dieci minuti.",
+        "fr": "Le bus passe toutes les dix minutes.",
+        "pt": "O autocarro passa de dez em dez minutos."
       }
     },
     {
@@ -11835,6 +17087,13 @@ window.EXERCISE_DB = {
         "it": "*im Fernsehen* = in TV.",
         "fr": "*im Fernsehen* = à la télé.",
         "pt": "*im Fernsehen* = na televisão."
+      },
+      "translation": {
+        "en": "In the evening I like watching films on TV.",
+        "es": "Por la noche me gusta ver películas en la tele.",
+        "it": "La sera guardo volentieri film in TV.",
+        "fr": "Le soir, j'aime regarder des films à la télé.",
+        "pt": "À noite gosto de ver filmes na televisão."
       }
     },
     {
@@ -11851,6 +17110,13 @@ window.EXERCISE_DB = {
         "it": "*das Handy **ausmachen*** = spegnere il telefono.",
         "fr": "*das Handy **ausmachen*** = éteindre le portable.",
         "pt": "*das Handy **ausmachen*** = desligar o telemóvel."
+      },
+      "translation": {
+        "en": "Please switch off your phone during the performance.",
+        "es": "Apague el móvil durante la función, por favor.",
+        "it": "Spenga il cellulare durante lo spettacolo, per favore.",
+        "fr": "Veuillez éteindre votre portable pendant la représentation.",
+        "pt": "Desligue o telemóvel durante o espetáculo, por favor."
       }
     },
     {
@@ -11866,6 +17132,13 @@ window.EXERCISE_DB = {
         "it": "**trocken** = secco (contrario: *nass*).",
         "fr": "**trocken** = sec (contraire : *nass*).",
         "pt": "**trocken** = seco (contrário: *nass*)."
+      },
+      "translation": {
+        "en": "It hasn't rained for weeks. The ground is completely dry.",
+        "es": "Hace semanas que no llueve. El suelo está totalmente seco.",
+        "it": "Non piove da settimane. Il terreno è completamente asciutto.",
+        "fr": "Il n'a pas plu depuis des semaines. Le sol est tout sec.",
+        "pt": "Não chove há semanas. O solo está completamente seco."
       }
     },
     {
@@ -11882,6 +17155,13 @@ window.EXERCISE_DB = {
         "it": "**der Klimawandel** = cambiamento climatico.",
         "fr": "**der Klimawandel** = changement climatique.",
         "pt": "**der Klimawandel** = alterações climáticas."
+      },
+      "translation": {
+        "en": "Because of climate change, our summers are getting hotter and hotter.",
+        "es": "Por el cambio climático, aquí los veranos son cada vez más calurosos.",
+        "it": "A causa del cambiamento climatico, da noi le estati diventano sempre più calde.",
+        "fr": "À cause du changement climatique, les étés sont de plus en plus chauds chez nous.",
+        "pt": "Devido às alterações climáticas, os verões aqui são cada vez mais quentes."
       }
     },
     {
@@ -11898,6 +17178,13 @@ window.EXERCISE_DB = {
         "it": "*kein … mehr* = non … più.",
         "fr": "*kein … mehr* = ne … plus.",
         "pt": "*kein … mehr* = já não … nenhum."
+      },
+      "translation": {
+        "en": "We don't use paper in the office any more.",
+        "es": "En la oficina ya no usamos papel.",
+        "it": "In ufficio non usiamo più la carta.",
+        "fr": "Nous n'utilisons plus de papier au bureau.",
+        "pt": "No escritório já não usamos papel."
       }
     },
     {
@@ -11913,6 +17200,13 @@ window.EXERCISE_DB = {
         "it": "Condizione → **wenn** / **falls**; verbo alla fine (*hast*).",
         "fr": "Condition → **wenn** / **falls** ; verbe à la fin (*hast*).",
         "pt": "Condição → **wenn** / **falls**; verbo no fim (*hast*)."
+      },
+      "translation": {
+        "en": "I'd be happy to stay a bit longer if you don't mind.",
+        "es": "Me quedo un poco más con gusto, si no te importa.",
+        "it": "Resto volentieri ancora un po', se non hai niente in contrario.",
+        "fr": "Je reste volontiers encore un peu, si tu n'as rien contre.",
+        "pt": "Fico com gosto mais um pouco, se não te importares."
       }
     },
     {
@@ -11929,6 +17223,13 @@ window.EXERCISE_DB = {
         "it": "**so …, dass** = così … che (conseguenza).",
         "fr": "**so …, dass** = si … que (conséquence).",
         "pt": "**so …, dass** = tão … que (consequência)."
+      },
+      "translation": {
+        "en": "He was so tired that he fell asleep on the sofa straight away.",
+        "es": "Estaba tan cansado que se durmió enseguida en el sofá.",
+        "it": "Era così stanco che si è addormentato subito sul divano.",
+        "fr": "Il était si fatigué qu'il s'est endormi tout de suite sur le canapé.",
+        "pt": "Ele estava tão cansado que adormeceu logo no sofá."
       }
     },
     {
@@ -11944,6 +17245,13 @@ window.EXERCISE_DB = {
         "it": "Un evento passato → **Als** (o **Nachdem** = dopo che). La principale comincia poi con il verbo (*sind*).",
         "fr": "Un événement passé → **Als** (ou **Nachdem** = après que). La principale commence ensuite par le verbe (*sind*).",
         "pt": "Um acontecimento passado → **Als** (ou **Nachdem** = depois de). A principal começa depois pelo verbo (*sind*)."
+      },
+      "translation": {
+        "en": "When the film was over, we went for a drink.",
+        "es": "Cuando terminó la película, fuimos a tomar algo.",
+        "it": "Quando il film è finito, siamo andati ancora a bere qualcosa.",
+        "fr": "Quand le film a été fini, nous sommes encore allés boire un verre.",
+        "pt": "Quando o filme acabou, ainda fomos beber qualquer coisa."
       }
     },
     {
@@ -11960,6 +17268,13 @@ window.EXERCISE_DB = {
         "it": "*… oder nicht* indica due possibilità → **ob** (= se).",
         "fr": "*… oder nicht* montre deux possibilités → **ob** (= si).",
         "pt": "*… oder nicht* mostra duas possibilidades → **ob** (= se)."
+      },
+      "translation": {
+        "en": "I really don't mind whether you come along this evening or not.",
+        "es": "Me da realmente igual si vienes esta noche o no.",
+        "it": "Per me è davvero lo stesso se stasera vieni o no.",
+        "fr": "Ça m'est vraiment égal que tu viennes ce soir ou non.",
+        "pt": "É-me mesmo indiferente se vens hoje à noite ou não."
       }
     },
     {
@@ -11976,6 +17291,13 @@ window.EXERCISE_DB = {
         "it": "*keine Ahnung haben* = non avere idea; poi virgola + *wo* + verbo alla fine.",
         "fr": "*keine Ahnung haben* = n'avoir aucune idée ; puis virgule + *wo* + verbe à la fin.",
         "pt": "*keine Ahnung haben* = não fazer ideia; depois vírgula + *wo* + verbo no fim."
+      },
+      "translation": {
+        "en": "I have no idea where my glasses are.",
+        "es": "No tengo ni idea de dónde están mis gafas.",
+        "it": "Non ho idea di dove siano i miei occhiali.",
+        "fr": "Je n'ai aucune idée d'où sont mes lunettes.",
+        "pt": "Não faço ideia onde estão os meus óculos."
       }
     },
     {
@@ -11992,6 +17314,13 @@ window.EXERCISE_DB = {
         "it": "*als* per un periodo del passato; verbo alla fine (*wohnte*), poi la principale comincia con *ging*.",
         "fr": "*als* pour une période du passé ; verbe à la fin (*wohnte*), puis la principale commence par *ging*.",
         "pt": "*als* para um período do passado; verbo no fim (*wohnte*), depois a principal começa por *ging*."
+      },
+      "translation": {
+        "en": "When I lived in Vienna, I often went to the theatre.",
+        "es": "Cuando vivía en Viena, iba a menudo al teatro.",
+        "it": "Quando abitavo a Vienna, andavo spesso a teatro.",
+        "fr": "Quand j'habitais à Vienne, j'allais souvent au théâtre.",
+        "pt": "Quando morava em Viena, ia muitas vezes ao teatro."
       }
     },
     {
@@ -12007,6 +17336,13 @@ window.EXERCISE_DB = {
         "it": "*die Idee*, nominativo dopo *eine* → **-e**.",
         "fr": "*die Idee*, nominatif après *eine* → **-e**.",
         "pt": "*die Idee*, nominativo depois de *eine* → **-e**."
+      },
+      "translation": {
+        "en": "That's a really good idea!",
+        "es": "¡Es una idea realmente buena!",
+        "it": "È davvero una buona idea!",
+        "fr": "C'est vraiment une bonne idée !",
+        "pt": "É uma ideia mesmo boa!"
       }
     },
     {
@@ -12022,6 +17358,13 @@ window.EXERCISE_DB = {
         "it": "*das Bier*, accusativo dopo *ein* → **-es**.",
         "fr": "*das Bier*, accusatif après *ein* → **-es**.",
         "pt": "*das Bier*, acusativo depois de *ein* → **-es**."
+      },
+      "translation": {
+        "en": "After work I like to drink a cold beer.",
+        "es": "Después del trabajo me gusta beber una cerveza fría.",
+        "it": "Dopo il lavoro bevo volentieri una birra fredda.",
+        "fr": "Après le travail, j'aime boire une bière fraîche.",
+        "pt": "Depois do trabalho gosto de beber uma cerveja fresca."
       }
     },
     {
@@ -12038,6 +17381,13 @@ window.EXERCISE_DB = {
         "it": "Plurale accusativo, senza articolo → **-e**.",
         "fr": "Pluriel accusatif, sans article → **-e**.",
         "pt": "Plural acusativo, sem artigo → **-e**."
+      },
+      "translation": {
+        "en": "My father always wears white shirts at the office.",
+        "es": "Mi padre siempre lleva camisas blancas en la oficina.",
+        "it": "In ufficio mio padre porta sempre camicie bianche.",
+        "fr": "Au bureau, mon père porte toujours des chemises blanches.",
+        "pt": "O meu pai usa sempre camisas brancas no escritório."
       }
     },
     {
@@ -12054,6 +17404,13 @@ window.EXERCISE_DB = {
         "it": "*mit* + dativo, *der Blick*, **senza articolo** → l'aggettivo prende *-em* (come *dem*): *mit tollem Blick*.",
         "fr": "*mit* + datif, *der Blick*, **sans article** → l'adjectif prend *-em* (comme *dem*) : *mit tollem Blick*.",
         "pt": "*mit* + dativo, *der Blick*, **sem artigo** → o adjetivo leva *-em* (como *dem*): *mit tollem Blick*."
+      },
+      "translation": {
+        "en": "We've booked a room with a great view of the sea.",
+        "es": "Hemos reservado una habitación con unas vistas estupendas al mar.",
+        "it": "Abbiamo prenotato una camera con una splendida vista sul mare.",
+        "fr": "Nous avons réservé une chambre avec une superbe vue sur la mer.",
+        "pt": "Reservámos um quarto com uma vista fantástica para o mar."
       }
     },
     {
@@ -12069,6 +17426,13 @@ window.EXERCISE_DB = {
         "it": "Dativo dopo *dem* → **-en**.",
         "fr": "Datif après *dem* → **-en**.",
         "pt": "Dativo depois de *dem* → **-en**."
+      },
+      "translation": {
+        "en": "The children are playing in the garden with the red ball.",
+        "es": "Los niños juegan en el jardín con la pelota roja.",
+        "it": "I bambini giocano in giardino con la palla rossa.",
+        "fr": "Les enfants jouent dans le jardin avec le ballon rouge.",
+        "pt": "As crianças brincam no jardim com a bola vermelha."
       }
     },
     {
@@ -12084,6 +17448,13 @@ window.EXERCISE_DB = {
         "it": "Genitivo dopo *meiner* → **-en**; *älter* è un comparativo usato come aggettivo: *meiner **älteren** Schwester*.",
         "fr": "Génitif après *meiner* → **-en** ; *älter* est un comparatif employé comme adjectif : *meiner **älteren** Schwester*.",
         "pt": "Genitivo depois de *meiner* → **-en**; *älter* é um comparativo usado como adjetivo: *meiner **älteren** Schwester*."
+      },
+      "translation": {
+        "en": "Tomorrow is my older sister's birthday.",
+        "es": "Mañana es el cumpleaños de mi hermana mayor.",
+        "it": "Domani è il compleanno di mia sorella maggiore.",
+        "fr": "Demain, c'est l'anniversaire de ma sœur aînée.",
+        "pt": "Amanhã é o aniversário da minha irmã mais velha."
       }
     },
     {
@@ -12100,6 +17471,13 @@ window.EXERCISE_DB = {
         "it": "*mit* + dativo; *der Zug* → **mit dem**.",
         "fr": "*mit* + datif ; *der Zug* → **mit dem**.",
         "pt": "*mit* + dativo; *der Zug* → **mit dem**."
+      },
+      "translation": {
+        "en": "On Saturday we're going to Hamburg by train.",
+        "es": "El sábado vamos en tren a Hamburgo.",
+        "it": "Sabato andiamo ad Amburgo in treno.",
+        "fr": "Samedi, nous allons à Hambourg en train.",
+        "pt": "No sábado vamos de comboio a Hamburgo."
       }
     },
     {
@@ -12115,6 +17493,13 @@ window.EXERCISE_DB = {
         "it": "**für** + accusativo: *für dich*.",
         "fr": "**für** + accusatif : *für dich*.",
         "pt": "**für** + acusativo: *für dich*."
+      },
+      "translation": {
+        "en": "Happy birthday! The present is for you.",
+        "es": "¡Feliz cumpleaños! El regalo es para ti.",
+        "it": "Buon compleanno! Il regalo è per te.",
+        "fr": "Joyeux anniversaire ! Le cadeau est pour toi.",
+        "pt": "Feliz aniversário! O presente é para ti."
       }
     },
     {
@@ -12130,6 +17515,13 @@ window.EXERCISE_DB = {
         "it": "*legen* = direzione (verso dove?) → *neben* + accusativo: *neben **den** Computer*.",
         "fr": "*legen* = direction (Wohin ?) → *neben* + accusatif : *neben **den** Computer*.",
         "pt": "*legen* = direção (para onde?) → *neben* + acusativo: *neben **den** Computer*."
+      },
+      "translation": {
+        "en": "Please put the newspaper next to the computer.",
+        "es": "Deja el periódico al lado del ordenador, por favor.",
+        "it": "Metti il giornale accanto al computer, per favore.",
+        "fr": "Pose le journal à côté de l'ordinateur, s'il te plaît.",
+        "pt": "Põe o jornal ao lado do computador, por favor."
       }
     },
     {
@@ -12146,6 +17538,13 @@ window.EXERCISE_DB = {
         "it": "Da qualcuno (negozio/studio) → **bei** + dativo: *beim Friseur*.",
         "fr": "Chez quelqu'un → **bei** + datif : *beim Friseur*.",
         "pt": "Em casa de alguém / no seu negócio → **bei** + dativo: *beim Friseur*."
+      },
+      "translation": {
+        "en": "Your hair looks great! Have you been to the hairdresser's?",
+        "es": "¡Tienes el pelo genial! ¿Has ido a la peluquería?",
+        "it": "I tuoi capelli stanno benissimo! Sei stata dal parrucchiere?",
+        "fr": "Tes cheveux sont superbes ! Tu es allée chez le coiffeur ?",
+        "pt": "O teu cabelo está ótimo! Foste ao cabeleireiro?"
       }
     },
     {
@@ -12161,6 +17560,13 @@ window.EXERCISE_DB = {
         "it": "**um** regge sempre l'accusativo: *um **den** See* (= intorno al lago).",
         "fr": "**um** est toujours suivi de l'accusatif : *um **den** See* (= autour du lac).",
         "pt": "**um** pede sempre acusativo: *um **den** See* (= à volta do lago)."
+      },
+      "translation": {
+        "en": "He runs once around the lake every morning.",
+        "es": "Todas las mañanas da una vuelta corriendo al lago.",
+        "it": "Ogni mattina fa un giro del lago di corsa.",
+        "fr": "Tous les matins, il fait une fois le tour du lac en courant.",
+        "pt": "Todas as manhãs ele dá uma volta ao lago a correr."
       }
     },
     {
@@ -12177,6 +17583,13 @@ window.EXERCISE_DB = {
         "it": "*mitkommen* / *mit jemandem kommen* → **mit** + dativo: *mit uns*.",
         "fr": "*mitkommen* / *mit jemandem kommen* → **mit** + datif : *mit uns*.",
         "pt": "*mitkommen* / *mit jemandem kommen* → **mit** + dativo: *mit uns*."
+      },
+      "translation": {
+        "en": "We're going to the cinema this evening. Are you coming with us?",
+        "es": "Esta noche vamos al cine. ¿Vienes con nosotros?",
+        "it": "Stasera andiamo al cinema. Vieni con noi?",
+        "fr": "Nous allons au cinéma ce soir. Tu viens avec nous ?",
+        "pt": "Hoje à noite vamos ao cinema. Vens connosco?"
       }
     },
     {
@@ -12192,6 +17605,13 @@ window.EXERCISE_DB = {
         "it": "Separabile: *auf-ge-standen* → **aufgestanden** (con *sein*).",
         "fr": "Séparable : *auf-ge-standen* → **aufgestanden** (avec *sein*).",
         "pt": "Separável: *auf-ge-standen* → **aufgestanden** (com *sein*)."
+      },
+      "translation": {
+        "en": "I got up very early today.",
+        "es": "Hoy me he levantado muy temprano.",
+        "it": "Oggi mi sono alzato molto presto.",
+        "fr": "Je me suis levé très tôt aujourd'hui.",
+        "pt": "Hoje levantei-me muito cedo."
       }
     },
     {
@@ -12208,6 +17628,13 @@ window.EXERCISE_DB = {
         "it": "*sich kennenlernen* (riflessivo) → Perfekt con **haben**.",
         "fr": "*sich kennenlernen* (pronominal) → Perfekt avec **haben**.",
         "pt": "*sich kennenlernen* (reflexo) → Perfekt com **haben**."
+      },
+      "translation": {
+        "en": "We met three years ago on a language course.",
+        "es": "Nos conocimos hace tres años en un curso de idiomas.",
+        "it": "Ci siamo conosciuti tre anni fa a un corso di lingua.",
+        "fr": "Nous nous sommes rencontrés il y a trois ans à un cours de langue.",
+        "pt": "Conhecemo-nos há três anos no curso de línguas."
       }
     },
     {
@@ -12223,6 +17650,13 @@ window.EXERCISE_DB = {
         "it": "*öffnen* → **geöffnet** (*-et* dopo *n*).",
         "fr": "*öffnen* → **geöffnet** (*-et* après *n*).",
         "pt": "*öffnen* → **geöffnet** (*-et* depois de *n*)."
+      },
+      "translation": {
+        "en": "It's so cold here! Who opened the window?",
+        "es": "¡Qué frío hace aquí! ¿Quién ha abierto la ventana?",
+        "it": "Fa così freddo qui! Chi ha aperto la finestra?",
+        "fr": "Il fait si froid ici ! Qui a ouvert la fenêtre ?",
+        "pt": "Está tanto frio aqui! Quem abriu a janela?"
       }
     },
     {
@@ -12238,6 +17672,13 @@ window.EXERCISE_DB = {
         "it": "Präteritum di *sehen*: **sah**.",
         "fr": "Präteritum de *sehen* : **sah**.",
         "pt": "Präteritum de *sehen*: **sah**."
+      },
+      "translation": {
+        "en": "She could already see the bus, but it drove off right under her nose.",
+        "es": "Ya veía el autobús, pero se le fue delante de las narices.",
+        "it": "Vedeva già l'autobus, ma le è partito proprio sotto il naso.",
+        "fr": "Elle voyait déjà le bus, mais il est parti juste sous son nez.",
+        "pt": "Ela já via o autocarro, mas ele partiu mesmo debaixo do seu nariz."
       }
     },
     {
@@ -12254,6 +17695,13 @@ window.EXERCISE_DB = {
         "it": "*fahren* → *sein*. *zum ersten Mal* = per la prima volta.",
         "fr": "*fahren* → *sein*. *zum ersten Mal* = pour la première fois.",
         "pt": "*fahren* → *sein*. *zum ersten Mal* = pela primeira vez."
+      },
+      "translation": {
+        "en": "I went skiing for the first time last year.",
+        "es": "El año pasado esquié por primera vez.",
+        "it": "L'anno scorso ho sciato per la prima volta.",
+        "fr": "L'année dernière, j'ai skié pour la première fois.",
+        "pt": "No ano passado esquiei pela primeira vez."
       }
     },
     {
@@ -12269,6 +17717,13 @@ window.EXERCISE_DB = {
         "it": "Cortese: Konjunktiv II **Könnten** Sie …?",
         "fr": "Poli : Konjunktiv II **Könnten** Sie … ?",
         "pt": "Educado: Konjunktiv II **Könnten** Sie …?"
+      },
+      "translation": {
+        "en": "Excuse me, could you please bring me the bill?",
+        "es": "Disculpe, ¿podría traerme la cuenta, por favor?",
+        "it": "Mi scusi, potrebbe portarmi il conto, per favore?",
+        "fr": "Excusez-moi, pourriez-vous m'apporter l'addition, s'il vous plaît ?",
+        "pt": "Desculpe, podia trazer-me a conta, por favor?"
       }
     },
     {
@@ -12285,6 +17740,13 @@ window.EXERCISE_DB = {
         "it": "Condizione irreale, *ich* → **hätte**.",
         "fr": "Condition irréelle, *ich* → **hätte**.",
         "pt": "Condição irreal, *ich* → **hätte**."
+      },
+      "translation": {
+        "en": "If I had more space, I would get a dog.",
+        "es": "Si tuviera más espacio, me buscaría un perro.",
+        "it": "Se avessi più spazio, prenderei un cane.",
+        "fr": "Si j'avais plus de place, je prendrais un chien.",
+        "pt": "Se tivesse mais espaço, arranjava um cão."
       }
     },
     {
@@ -12300,6 +17762,13 @@ window.EXERCISE_DB = {
         "it": "Proposta: Konjunktiv II di *sollen* = **sollten**.",
         "fr": "Proposition : Konjunktiv II de *sollen* = **sollten**.",
         "pt": "Proposta: Konjunktiv II de *sollen* = **sollten**."
+      },
+      "translation": {
+        "en": "We should meet up again some time! How about Saturday?",
+        "es": "¡Deberíamos volver a quedar! ¿Qué tal el sábado?",
+        "it": "Dovremmo rivederci una volta! Che ne dici di sabato?",
+        "fr": "Nous devrions nous revoir un de ces jours ! Que dirais-tu de samedi ?",
+        "pt": "Devíamos encontrar-nos outra vez! Que tal no sábado?"
       }
     },
     {
@@ -12319,6 +17788,13 @@ window.EXERCISE_DB = {
         "it": "Passato irreale: *hätte* (con *regnen*) alla fine della frase con wenn; principale *wären … gefahren* (movimento → sein).",
         "fr": "Passé irréel : *hätte* (avec *regnen*) à la fin de la proposition en wenn ; principale *wären … gefahren* (déplacement → sein).",
         "pt": "Passado irreal: *hätte* (com *regnen*) no fim da oração com wenn; principal *wären … gefahren* (movimento → sein)."
+      },
+      "translation": {
+        "en": "If it hadn't rained, we would have gone to the lake.",
+        "es": "Si no hubiera llovido, habríamos ido al lago.",
+        "it": "Se non avesse piovuto, saremmo andati al lago.",
+        "fr": "S'il n'avait pas plu, nous serions allés au lac.",
+        "pt": "Se não tivesse chovido, teríamos ido ao lago."
       }
     },
     {
@@ -12335,6 +17811,13 @@ window.EXERCISE_DB = {
         "it": "La seconda parte è un fatto **reale** del passato (davvero non avevo tempo) → indicativo **hatte**, non Konjunktiv II.",
         "fr": "La deuxième partie est un fait **réel** du passé (je n'avais vraiment pas le temps) → indicatif **hatte**, pas Konjunktiv II.",
         "pt": "A segunda parte é um facto **real** do passado (não tive mesmo tempo) → indicativo **hatte**, não Konjunktiv II."
+      },
+      "translation": {
+        "en": "I would have liked to read the book, but unfortunately I had no time.",
+        "es": "Me habría gustado leer el libro, pero por desgracia no tuve tiempo.",
+        "it": "Avrei letto volentieri il libro, ma purtroppo non avevo tempo.",
+        "fr": "J'aurais aimé lire le livre, mais je n'avais malheureusement pas le temps.",
+        "pt": "Gostava de ter lido o livro, mas infelizmente não tive tempo."
       }
     },
     {
@@ -12350,6 +17833,13 @@ window.EXERCISE_DB = {
         "it": "Oggetto neutro all'accusativo (*wir haben das Kind getroffen*) → **das**.",
         "fr": "Complément neutre à l'accusatif (*wir haben das Kind getroffen*) → **das**.",
         "pt": "Objeto neutro no acusativo (*wir haben das Kind getroffen*) → **das**."
+      },
+      "translation": {
+        "en": "The child we met in the park yesterday is my nephew.",
+        "es": "El niño que nos encontramos ayer en el parque es mi sobrino.",
+        "it": "Il bambino che abbiamo incontrato ieri al parco è mio nipote.",
+        "fr": "L'enfant que nous avons rencontré hier au parc est mon neveu.",
+        "pt": "A criança que encontrámos ontem no parque é o meu sobrinho."
       }
     },
     {
@@ -12365,6 +17855,13 @@ window.EXERCISE_DB = {
         "it": "*mit* + dativo, maschile → **dem**.",
         "fr": "*mit* + datif, masculin → **dem**.",
         "pt": "*mit* + dativo, masculino → **dem**."
+      },
+      "translation": {
+        "en": "Mr Yilmaz is the colleague I share the office with.",
+        "es": "El señor Yilmaz es el compañero con el que comparto la oficina.",
+        "it": "Il signor Yilmaz è il collega con cui condivido l'ufficio.",
+        "fr": "Monsieur Yilmaz est le collègue avec qui je partage le bureau.",
+        "pt": "O senhor Yilmaz é o colega com quem partilho o escritório."
       }
     },
     {
@@ -12381,6 +17878,13 @@ window.EXERCISE_DB = {
         "it": "*wohnen in* + dativo (Wo?): *in der Stadt* → *…, **in der** ich wohnen würde*.",
         "fr": "*wohnen in* + datif (Wo ?) : *in der Stadt* → *…, **in der** ich wohnen würde*.",
         "pt": "*wohnen in* + dativo (onde?): *in der Stadt* → *…, **in der** ich wohnen würde*."
+      },
+      "translation": {
+        "en": "The city I'd most like to live in is Hamburg.",
+        "es": "La ciudad en la que más me gustaría vivir es Hamburgo.",
+        "it": "La città in cui mi piacerebbe di più vivere è Amburgo.",
+        "fr": "La ville où j'aimerais le plus habiter est Hambourg.",
+        "pt": "A cidade em que mais gostava de morar é Hamburgo."
       }
     },
     {
@@ -12397,6 +17901,13 @@ window.EXERCISE_DB = {
         "it": "Possesso; *das Mädchen* è **neutro** → **dessen** (non *deren*).",
         "fr": "Possession ; *das Mädchen* est **neutre** → **dessen** (pas *deren*).",
         "pt": "Posse; *das Mädchen* é **neutro** → **dessen** (não *deren*)."
+      },
+      "translation": {
+        "en": "The girl whose bike was stolen is very sad.",
+        "es": "La niña a la que le robaron la bicicleta está muy triste.",
+        "it": "La ragazza a cui hanno rubato la bicicletta è molto triste.",
+        "fr": "La fille dont le vélo a été volé est très triste.",
+        "pt": "A rapariga cuja bicicleta foi roubada está muito triste."
       }
     },
     {
@@ -12413,6 +17924,13 @@ window.EXERCISE_DB = {
         "it": "*der Job* è il soggetto della relativa → *der*; verbo alla fine (*macht*).",
         "fr": "*der Job* est sujet de la relative → *der* ; verbe à la fin (*macht*).",
         "pt": "*der Job* é o sujeito da relativa → *der*; verbo no fim (*macht*)."
+      },
+      "translation": {
+        "en": "I'm looking for a job that I enjoy.",
+        "es": "Busco un trabajo que me guste.",
+        "it": "Cerco un lavoro che mi piaccia.",
+        "fr": "Je cherche un travail qui me plaise.",
+        "pt": "Procuro um emprego que me dê prazer."
       }
     },
     {
@@ -12428,6 +17946,13 @@ window.EXERCISE_DB = {
         "it": "*Es ist (nicht) einfach, …* + **zu** + infinito.",
         "fr": "*Es ist (nicht) einfach, …* + **zu** + infinitif.",
         "pt": "*Es ist (nicht) einfach, …* + **zu** + infinitivo."
+      },
+      "translation": {
+        "en": "It's not easy to learn a new language as an adult.",
+        "es": "No es fácil aprender un idioma nuevo de adulto.",
+        "it": "Non è facile imparare una nuova lingua da adulti.",
+        "fr": "Il n'est pas facile d'apprendre une nouvelle langue à l'âge adulte.",
+        "pt": "Não é fácil aprender uma língua nova em adulto."
       }
     },
     {
@@ -12444,6 +17969,13 @@ window.EXERCISE_DB = {
         "it": "*vorhaben* + **zu**; separabile *umziehen* → **umzuziehen**.",
         "fr": "*vorhaben* + **zu** ; séparable *umziehen* → **umzuziehen**.",
         "pt": "*vorhaben* + **zu**; separável *umziehen* → **umzuziehen**."
+      },
+      "translation": {
+        "en": "We're planning to move to a bigger flat in the summer.",
+        "es": "Tenemos pensado mudarnos en verano a un piso más grande.",
+        "it": "In estate abbiamo intenzione di trasferirci in un appartamento più grande.",
+        "fr": "Nous avons l'intention d'emménager cet été dans un appartement plus grand.",
+        "pt": "Tencionamos mudar-nos no verão para um apartamento maior."
       }
     },
     {
@@ -12459,6 +17991,13 @@ window.EXERCISE_DB = {
         "it": "Scopo con lo stesso soggetto → **um … zu verdienen**.",
         "fr": "But avec le même sujet → **um … zu verdienen**.",
         "pt": "Finalidade com o mesmo sujeito → **um … zu verdienen**."
+      },
+      "translation": {
+        "en": "He's doing a lot of overtime to earn enough money for the trip.",
+        "es": "Hace muchas horas extra para ganar suficiente dinero para el viaje.",
+        "it": "Fa molti straordinari per guadagnare abbastanza soldi per il viaggio.",
+        "fr": "Il fait beaucoup d'heures supplémentaires pour gagner assez d'argent pour le voyage.",
+        "pt": "Ele faz muitas horas extraordinárias para ganhar dinheiro suficiente para a viagem."
       }
     },
     {
@@ -12475,6 +18014,13 @@ window.EXERCISE_DB = {
         "it": "**ohne … zu** + infinito: *ohne ein Wort **zu sagen*** (= senza dire una parola).",
         "fr": "**ohne … zu** + infinitif : *ohne ein Wort **zu sagen*** (= sans dire un mot).",
         "pt": "**ohne … zu** + infinitivo: *ohne ein Wort **zu sagen*** (= sem dizer uma palavra)."
+      },
+      "translation": {
+        "en": "Without saying a word, she left the room.",
+        "es": "Sin decir una palabra, salió de la habitación.",
+        "it": "Senza dire una parola, uscì dalla stanza.",
+        "fr": "Sans dire un mot, elle est sortie de la pièce.",
+        "pt": "Sem dizer uma palavra, ela saiu da sala."
       }
     },
     {
@@ -12491,6 +18037,13 @@ window.EXERCISE_DB = {
         "it": "*einkaufen gehen* + zu → *einkaufen **zu gehen*** (*zu* prima dell'ultimo verbo).",
         "fr": "*einkaufen gehen* + zu → *einkaufen **zu gehen*** (*zu* devant le dernier verbe).",
         "pt": "*einkaufen gehen* + zu → *einkaufen **zu gehen*** (*zu* antes do último verbo)."
+      },
+      "translation": {
+        "en": "Would you like to go shopping with me on Saturday?",
+        "es": "¿Te apetece ir de compras conmigo el sábado?",
+        "it": "Hai voglia di venire a fare acquisti con me sabato?",
+        "fr": "Tu as envie d'aller faire du shopping avec moi samedi ?",
+        "pt": "Apetece-te ir às compras comigo no sábado?"
       }
     },
     {
@@ -12506,6 +18059,13 @@ window.EXERCISE_DB = {
         "it": "Soggetto singolare → **wird** + participio.",
         "fr": "Sujet au singulier → **wird** + participe.",
         "pt": "Sujeito singular → **wird** + particípio."
+      },
+      "translation": {
+        "en": "A short meeting is held at our company every Friday.",
+        "es": "En nuestra empresa se hace una breve reunión todos los viernes.",
+        "it": "Nella nostra azienda si fa una breve riunione ogni venerdì.",
+        "fr": "Dans notre entreprise, une courte réunion a lieu tous les vendredis.",
+        "pt": "Na nossa empresa faz-se uma pequena reunião todas as sextas-feiras."
       }
     },
     {
@@ -12521,6 +18081,13 @@ window.EXERCISE_DB = {
         "it": "Separabile: *ab-ge-schickt* → **abgeschickt**.",
         "fr": "Séparable : *ab-ge-schickt* → **abgeschickt**.",
         "pt": "Separável: *ab-ge-schickt* → **abgeschickt**."
+      },
+      "translation": {
+        "en": "When was the parcel sent? It still hasn't arrived.",
+        "es": "¿Cuándo se envió el paquete? Todavía no ha llegado.",
+        "it": "Quando è stato spedito il pacco? Non è ancora arrivato.",
+        "fr": "Quand le colis a-t-il été envoyé ? Il n'est toujours pas arrivé.",
+        "pt": "Quando foi enviada a encomenda? Ainda não chegou."
       }
     },
     {
@@ -12537,6 +18104,13 @@ window.EXERCISE_DB = {
         "it": "Soggetto plurale (*die Zimmer*) → **werden** + participio.",
         "fr": "Sujet au pluriel (*die Zimmer*) → **werden** + participe.",
         "pt": "Sujeito plural (*die Zimmer*) → **werden** + particípio."
+      },
+      "translation": {
+        "en": "At the hotel the rooms are cleaned every day.",
+        "es": "En el hotel las habitaciones se limpian todos los días.",
+        "it": "In hotel le camere vengono pulite ogni giorno.",
+        "fr": "À l'hôtel, les chambres sont nettoyées tous les jours.",
+        "pt": "No hotel os quartos são limpos todos os dias."
       }
     },
     {
@@ -12553,6 +18127,13 @@ window.EXERCISE_DB = {
         "it": "Modale + passivo: **participio** + *werden*: *ausgefüllt werden*.",
         "fr": "Modal + passif : **participe** + *werden* : *ausgefüllt werden*.",
         "pt": "Modal + passiva: **particípio** + *werden*: *ausgefüllt werden*."
+      },
+      "translation": {
+        "en": "The form must be filled in by Monday.",
+        "es": "El formulario tiene que rellenarse antes del lunes.",
+        "it": "Il modulo deve essere compilato entro lunedì.",
+        "fr": "Le formulaire doit être rempli d'ici lundi.",
+        "pt": "O formulário tem de ser preenchido até segunda-feira."
       }
     },
     {
@@ -12569,6 +18150,13 @@ window.EXERCISE_DB = {
         "it": "*wurde* in posizione 2, *abgesagt* alla fine; *wegen des Regens* può andare all'inizio.",
         "fr": "*wurde* en position 2, *abgesagt* à la fin ; *wegen des Regens* peut venir en premier.",
         "pt": "*wurde* na posição 2, *abgesagt* no fim; *wegen des Regens* pode ir primeiro."
+      },
+      "translation": {
+        "en": "The party was cancelled because of the rain.",
+        "es": "La fiesta se canceló por la lluvia.",
+        "it": "La festa è stata annullata a causa della pioggia.",
+        "fr": "La fête a été annulée à cause de la pluie.",
+        "pt": "A festa foi cancelada por causa da chuva."
       }
     },
     {
@@ -12584,6 +18172,13 @@ window.EXERCISE_DB = {
         "it": "Genitivo maschile: *mein* → **meines** + nome con *-es*.",
         "fr": "Génitif masculin : *mein* → **meines** + nom en *-es*.",
         "pt": "Genitivo masculino: *mein* → **meines** + nome com *-es*."
+      },
+      "translation": {
+        "en": "This is my son's room.",
+        "es": "Esta es la habitación de mi hijo.",
+        "it": "Questa è la stanza di mio figlio.",
+        "fr": "C'est la chambre de mon fils.",
+        "pt": "Este é o quarto do meu filho."
       }
     },
     {
@@ -12600,6 +18195,13 @@ window.EXERCISE_DB = {
         "it": "*trotz* + genitivo; *die Verletzung* → **seiner** Verletzung.",
         "fr": "*trotz* + génitif ; *die Verletzung* → **seiner** Verletzung.",
         "pt": "*trotz* + genitivo; *die Verletzung* → **seiner** Verletzung."
+      },
+      "translation": {
+        "en": "Despite his injury he ran the whole marathon.",
+        "es": "A pesar de su lesión, corrió el maratón entero.",
+        "it": "Nonostante l'infortunio, ha corso tutta la maratona.",
+        "fr": "Malgré sa blessure, il a couru tout le marathon.",
+        "pt": "Apesar da lesão, ele correu a maratona inteira."
       }
     },
     {
@@ -12615,6 +18217,13 @@ window.EXERCISE_DB = {
         "it": "*außerhalb* + genitivo; *die Saison* → **der**.",
         "fr": "*außerhalb* + génitif ; *die Saison* → **der**.",
         "pt": "*außerhalb* + genitivo; *die Saison* → **der**."
+      },
+      "translation": {
+        "en": "The hotel is much cheaper out of season.",
+        "es": "Fuera de temporada el hotel es mucho más barato.",
+        "it": "Fuori stagione l'hotel costa molto meno.",
+        "fr": "Hors saison, l'hôtel est beaucoup moins cher.",
+        "pt": "Fora da época alta o hotel é muito mais barato."
       }
     },
     {
@@ -12631,6 +18240,13 @@ window.EXERCISE_DB = {
         "it": "Genitivo neutro: *deines* + aggettivo *-en* + nome *-s*.",
         "fr": "Génitif neutre : *deines* + adjectif en *-en* + nom en *-s*.",
         "pt": "Genitivo neutro: *deines* + adjetivo *-en* + nome *-s*."
+      },
+      "translation": {
+        "en": "I think the engine of your new car is broken.",
+        "es": "Creo que el motor de tu coche nuevo está averiado.",
+        "it": "Credo che il motore della tua nuova macchina sia rotto.",
+        "fr": "Je crois que le moteur de ta nouvelle voiture est en panne.",
+        "pt": "Acho que o motor do teu carro novo está avariado."
       }
     },
     {
@@ -12647,6 +18263,13 @@ window.EXERCISE_DB = {
         "it": "Genitivo dopo il nome: *die Mutter **meines Freundes***.",
         "fr": "Génitif après le nom : *die Mutter **meines Freundes***.",
         "pt": "Genitivo depois do nome: *die Mutter **meines Freundes***."
+      },
+      "translation": {
+        "en": "My friend's mother works as a doctor.",
+        "es": "La madre de mi amigo trabaja de médica.",
+        "it": "La madre del mio amico lavora come medico.",
+        "fr": "La mère de mon ami est médecin.",
+        "pt": "A mãe do meu amigo trabalha como médica."
       }
     },
     {
@@ -12662,6 +18285,13 @@ window.EXERCISE_DB = {
         "it": "**sowohl … als auch** = sia … sia.",
         "fr": "**sowohl … als auch** = aussi bien … que.",
         "pt": "**sowohl … als auch** = tanto … como."
+      },
+      "translation": {
+        "en": "I drink coffee both in the morning and in the afternoon.",
+        "es": "Bebo café tanto por la mañana como por la tarde.",
+        "it": "Bevo caffè sia la mattina che il pomeriggio.",
+        "fr": "Je bois du café le matin comme l'après-midi.",
+        "pt": "Bebo café tanto de manhã como à tarde."
       }
     },
     {
@@ -12678,6 +18308,13 @@ window.EXERCISE_DB = {
         "it": "*Weder* → **noch**.",
         "fr": "*Weder* → **noch**.",
         "pt": "*Weder* → **noch**."
+      },
+      "translation": {
+        "en": "Neither my sister nor I were at the wedding.",
+        "es": "Ni mi hermana ni yo estuvimos en la boda.",
+        "it": "Né io né mia sorella eravamo al matrimonio.",
+        "fr": "Ni ma sœur ni moi n'étions au mariage.",
+        "pt": "Nem eu nem a minha irmã estivemos no casamento."
       }
     },
     {
@@ -12693,6 +18330,13 @@ window.EXERCISE_DB = {
         "it": "*nicht nur* → **sondern auch**.",
         "fr": "*nicht nur* → **sondern auch**.",
         "pt": "*nicht nur* → **sondern auch**."
+      },
+      "translation": {
+        "en": "My sister speaks not only English but also a bit of Spanish.",
+        "es": "Mi hermana no solo habla inglés, sino también un poco de español.",
+        "it": "Mia sorella parla non solo l'inglese, ma anche un po' di spagnolo.",
+        "fr": "Ma sœur parle non seulement anglais, mais aussi un peu espagnol.",
+        "pt": "A minha irmã fala não só inglês, mas também um pouco de espanhol."
       }
     },
     {
@@ -12714,6 +18358,13 @@ window.EXERCISE_DB = {
         "it": "Ordine: *desto* + comparativo, poi **il verbo**, poi il soggetto: *desto besser **wird** dein Deutsch*.",
         "fr": "Ordre : *desto* + comparatif, puis **le verbe**, puis le sujet : *desto besser **wird** dein Deutsch*.",
         "pt": "Ordem: *desto* + comparativo, depois **o verbo** e depois o sujeito: *desto besser **wird** dein Deutsch*."
+      },
+      "translation": {
+        "en": "The more you read, the better your German gets.",
+        "es": "Cuanto más lees, mejor es tu alemán.",
+        "it": "Più leggi, più migliora il tuo tedesco.",
+        "fr": "Plus tu lis, meilleur devient ton allemand.",
+        "pt": "Quanto mais leres, melhor fica o teu alemão."
       }
     },
     {
@@ -12730,6 +18381,13 @@ window.EXERCISE_DB = {
         "it": "Due soggetti uniti con *sowohl … als auch* → verbo al plurale (*arbeiten*) in posizione 2.",
         "fr": "Deux sujets reliés par *sowohl … als auch* → verbe au pluriel (*arbeiten*) en position 2.",
         "pt": "Dois sujeitos ligados com *sowohl … als auch* → verbo no plural (*arbeiten*) na posição 2."
+      },
+      "translation": {
+        "en": "Both my father and my mother work at the hospital.",
+        "es": "Tanto mi padre como mi madre trabajan en el hospital.",
+        "it": "Sia mio padre che mia madre lavorano in ospedale.",
+        "fr": "Mon père comme ma mère travaillent à l'hôpital.",
+        "pt": "Tanto o meu pai como a minha mãe trabalham no hospital."
       }
     },
     {
@@ -12745,6 +18403,13 @@ window.EXERCISE_DB = {
         "it": "Separabile: *fern-ge-sehen* → **ferngesehen**.",
         "fr": "Séparable : *fern-ge-sehen* → **ferngesehen**.",
         "pt": "Separável: *fern-ge-sehen* → **ferngesehen**."
+      },
+      "translation": {
+        "en": "After we had watched a bit more TV, we went to bed.",
+        "es": "Después de ver un rato más la tele, nos fuimos a la cama.",
+        "it": "Dopo aver guardato ancora un po' la TV, andammo a letto.",
+        "fr": "Après avoir encore un peu regardé la télé, nous sommes allés nous coucher.",
+        "pt": "Depois de vermos mais um pouco de televisão, fomos para a cama."
       }
     },
     {
@@ -12760,6 +18425,13 @@ window.EXERCISE_DB = {
         "it": "Mangiare è successo prima che arrivassero → **hatte** gegessen.",
         "fr": "Manger s'est passé avant leur arrivée → **hatte** gegessen.",
         "pt": "Comer aconteceu antes de eles chegarem → **hatte** gegessen."
+      },
+      "translation": {
+        "en": "I had already eaten when my friends came for dinner.",
+        "es": "Yo ya había comido cuando mis amigos llegaron a cenar.",
+        "it": "Avevo già mangiato quando i miei amici sono venuti a cena.",
+        "fr": "J'avais déjà mangé quand mes amis sont venus dîner.",
+        "pt": "Eu já tinha comido quando os meus amigos vieram jantar."
       }
     },
     {
@@ -12776,6 +18448,13 @@ window.EXERCISE_DB = {
         "it": "*passieren* → *sein*: Plusquamperfekt **war** passiert.",
         "fr": "*passieren* → *sein* : Plusquamperfekt **war** passiert.",
         "pt": "*passieren* → *sein*: Plusquamperfekt **war** passiert."
+      },
+      "translation": {
+        "en": "When I opened the letter, I already knew what had happened.",
+        "es": "Cuando abrí la carta, ya sabía lo que había pasado.",
+        "it": "Quando aprii la lettera, sapevo già che cosa era successo.",
+        "fr": "Quand j'ai ouvert la lettre, je savais déjà ce qui s'était passé.",
+        "pt": "Quando abri a carta, já sabia o que tinha acontecido."
       }
     },
     {
@@ -12792,6 +18471,13 @@ window.EXERCISE_DB = {
         "it": "*leben* → *haben*: Plusquamperfekt **gelebt hatte** (verbo alla fine dopo *weil*).",
         "fr": "*leben* → *haben* : Plusquamperfekt **gelebt hatte** (verbe à la fin après *weil*).",
         "pt": "*leben* → *haben*: Plusquamperfekt **gelebt hatte** (verbo no fim depois de *weil*)."
+      },
+      "translation": {
+        "en": "Because she had lived in Berlin for a long time, she spoke very good German.",
+        "es": "Como había vivido mucho tiempo en Berlín, hablaba muy bien alemán.",
+        "it": "Poiché aveva vissuto a lungo a Berlino, parlava molto bene il tedesco.",
+        "fr": "Comme elle avait longtemps vécu à Berlin, elle parlait très bien allemand.",
+        "pt": "Como tinha vivido muito tempo em Berlim, ela falava muito bem alemão."
       }
     },
     {
@@ -12808,6 +18494,13 @@ window.EXERCISE_DB = {
         "it": "*hatten* in posizione 2, *gesehen* alla fine; *nicht mehr* = non più.",
         "fr": "*hatten* en position 2, *gesehen* à la fin ; *nicht mehr* = ne … plus.",
         "pt": "*hatten* na posição 2, *gesehen* no fim; *nicht mehr* = já não."
+      },
+      "translation": {
+        "en": "We hadn't seen each other for a long time.",
+        "es": "Hacía mucho que no nos veíamos.",
+        "it": "Non ci vedevamo da molto tempo.",
+        "fr": "Nous ne nous étions pas vus depuis longtemps.",
+        "pt": "Já não nos víamos há muito tempo."
       }
     },
     {
@@ -12823,6 +18516,13 @@ window.EXERCISE_DB = {
         "it": "**Angst haben vor** + dativo.",
         "fr": "**Angst haben vor** + datif.",
         "pt": "**Angst haben vor** + dativo."
+      },
+      "translation": {
+        "en": "My little son is afraid of the dark.",
+        "es": "Mi hijo pequeño tiene miedo a la oscuridad.",
+        "it": "Il mio figlio piccolo ha paura del buio.",
+        "fr": "Mon petit garçon a peur du noir.",
+        "pt": "O meu filho pequeno tem medo do escuro."
       }
     },
     {
@@ -12839,6 +18539,13 @@ window.EXERCISE_DB = {
         "it": "**sich ärgern über** + accusativo.",
         "fr": "**sich ärgern über** + accusatif.",
         "pt": "**sich ärgern über** + acusativo."
+      },
+      "translation": {
+        "en": "I get annoyed about the noise from the street every evening.",
+        "es": "Todas las noches me molesta el ruido de la calle.",
+        "it": "Ogni sera mi arrabbio per il rumore della strada.",
+        "fr": "Je m'énerve tous les soirs à cause du bruit de la rue.",
+        "pt": "Todas as noites me irrito com o barulho da rua."
       }
     },
     {
@@ -12854,6 +18561,13 @@ window.EXERCISE_DB = {
         "it": "**sich anmelden für** (o *zu*) + accusativo.",
         "fr": "**sich anmelden für** (ou *zu*) + accusatif.",
         "pt": "**sich anmelden für** (ou *zu*) + acusativo."
+      },
+      "translation": {
+        "en": "I still have to sign up for the language course by Friday.",
+        "es": "Tengo que apuntarme al curso de idiomas antes del viernes.",
+        "it": "Entro venerdì devo ancora iscrivermi al corso di lingua.",
+        "fr": "Je dois encore m'inscrire au cours de langue d'ici vendredi.",
+        "pt": "Até sexta-feira ainda tenho de me inscrever no curso de línguas."
       }
     },
     {
@@ -12870,6 +18584,13 @@ window.EXERCISE_DB = {
         "it": "*sich freuen auf* (futuro) → **Worauf**. (*Worüber* sarebbe per qualcosa già successo.)",
         "fr": "*sich freuen auf* (futur) → **Worauf**. (*Worüber* serait pour une chose déjà arrivée.)",
         "pt": "*sich freuen auf* (futuro) → **Worauf**. (*Worüber* seria para algo que já aconteceu.)"
+      },
+      "translation": {
+        "en": "What are you looking forward to most? – The summer holidays!",
+        "es": "¿Qué es lo que más ilusión te hace? – ¡Las vacaciones de verano!",
+        "it": "Che cosa aspetti con più gioia? – Le vacanze estive!",
+        "fr": "Qu'est-ce que tu attends avec le plus d'impatience ? – Les vacances d'été !",
+        "pt": "O que é que mais desejas que chegue? – As férias de verão!"
       }
     },
     {
@@ -12885,6 +18606,13 @@ window.EXERCISE_DB = {
         "it": "**sich erinnern an** + accusativo.",
         "fr": "**sich erinnern an** + accusatif.",
         "pt": "**sich erinnern an** + acusativo."
+      },
+      "translation": {
+        "en": "Can you still remember my name?",
+        "es": "¿Todavía te acuerdas de mi nombre?",
+        "it": "Ti ricordi ancora il mio nome?",
+        "fr": "Tu te souviens encore de mon nom ?",
+        "pt": "Ainda te lembras do meu nome?"
       }
     },
     {
@@ -12901,6 +18629,13 @@ window.EXERCISE_DB = {
         "it": "*Schuhe anziehen* = mettersi le scarpe.",
         "fr": "*Schuhe anziehen* = mettre ses chaussures.",
         "pt": "*Schuhe anziehen* = calçar os sapatos."
+      },
+      "translation": {
+        "en": "Today I'm putting on my new shoes. They're very comfortable.",
+        "es": "Hoy me pongo los zapatos nuevos. Son muy cómodos.",
+        "it": "Oggi mi metto le scarpe nuove. Sono molto comode.",
+        "fr": "Aujourd'hui, je mets mes nouvelles chaussures. Elles sont très confortables.",
+        "pt": "Hoje calço os meus sapatos novos. São muito confortáveis."
       }
     },
     {
@@ -12916,6 +18651,13 @@ window.EXERCISE_DB = {
         "it": "*einen Tisch reservieren* → **das Restaurant**.",
         "fr": "*einen Tisch reservieren* → **das Restaurant**.",
         "pt": "*einen Tisch reservieren* → **das Restaurant**."
+      },
+      "translation": {
+        "en": "We're not eating at home this evening but at a restaurant. I've booked a table.",
+        "es": "Esta noche no cenamos en casa, sino en un restaurante. He reservado una mesa.",
+        "it": "Stasera non mangiamo a casa, ma al ristorante. Ho prenotato un tavolo.",
+        "fr": "Ce soir, nous ne mangeons pas à la maison, mais au restaurant. J'ai réservé une table.",
+        "pt": "Hoje à noite não comemos em casa, mas no restaurante. Reservei uma mesa."
       }
     },
     {
@@ -12932,6 +18674,13 @@ window.EXERCISE_DB = {
         "it": "**ausmachen** = spegnere.",
         "fr": "**ausmachen** = éteindre.",
         "pt": "**ausmachen** = desligar."
+      },
+      "translation": {
+        "en": "Can you turn off the music, please? I want to sleep now.",
+        "es": "¿Puedes apagar la música, por favor? Quiero dormir ya.",
+        "it": "Puoi spegnere la musica, per favore? Adesso vorrei dormire.",
+        "fr": "Tu peux éteindre la musique, s'il te plaît ? Je voudrais dormir maintenant.",
+        "pt": "Podes desligar a música, por favor? Quero dormir agora."
       }
     },
     {
@@ -12947,6 +18696,13 @@ window.EXERCISE_DB = {
         "it": "*Wäsche waschen* = fare il bucato.",
         "fr": "*Wäsche waschen* = faire la lessive.",
         "pt": "*Wäsche waschen* = lavar a roupa."
+      },
+      "translation": {
+        "en": "The washing machine is free. I still have to do my laundry today.",
+        "es": "La lavadora está libre. Hoy todavía tengo que lavar la ropa.",
+        "it": "La lavatrice è libera. Oggi devo ancora fare il bucato.",
+        "fr": "La machine à laver est libre. Je dois encore laver mon linge aujourd'hui.",
+        "pt": "A máquina de lavar está livre. Ainda tenho de lavar a minha roupa hoje."
       }
     },
     {
@@ -12962,6 +18718,13 @@ window.EXERCISE_DB = {
         "it": "**umtauschen** = cambiare (un articolo in negozio).",
         "fr": "**umtauschen** = échanger (un article).",
         "pt": "**umtauschen** = trocar (um artigo na loja)."
+      },
+      "translation": {
+        "en": "The trousers are too small for me. Can I still exchange them?",
+        "es": "Los pantalones me quedan pequeños. ¿Todavía puedo cambiarlos?",
+        "it": "I pantaloni mi stanno piccoli. Posso ancora cambiarli?",
+        "fr": "Le pantalon est trop petit pour moi. Je peux encore l'échanger ?",
+        "pt": "As calças ficam-me pequenas. Ainda as posso trocar?"
       }
     },
     {
@@ -12978,6 +18741,13 @@ window.EXERCISE_DB = {
         "it": "*essen gehen* = andare a mangiare fuori: *gehe … essen*.",
         "fr": "*essen gehen* = aller au restaurant : *gehe … essen*.",
         "pt": "*essen gehen* = ir comer fora: *gehe … essen*."
+      },
+      "translation": {
+        "en": "I'm going out for dinner with my girlfriend this evening.",
+        "es": "Esta noche salgo a cenar con mi novia.",
+        "it": "Stasera vado a cena fuori con la mia ragazza.",
+        "fr": "Ce soir, je vais au restaurant avec ma copine.",
+        "pt": "Hoje à noite vou jantar fora com a minha namorada."
       }
     },
     {
@@ -12993,6 +18763,13 @@ window.EXERCISE_DB = {
         "it": "*an einer Schule arbeiten* = lavorare in una scuola.",
         "fr": "*an einer Schule arbeiten* = travailler dans une école.",
         "pt": "*an einer Schule arbeiten* = trabalhar numa escola."
+      },
+      "translation": {
+        "en": "I'm a teacher and work at a school.",
+        "es": "Soy profesora y trabajo en un colegio.",
+        "it": "Sono insegnante e lavoro in una scuola.",
+        "fr": "Je suis enseignante et je travaille dans une école.",
+        "pt": "Sou professora e trabalho numa escola."
       }
     },
     {
@@ -13009,6 +18786,13 @@ window.EXERCISE_DB = {
         "it": "*jemandem eine Stelle **anbieten*** = offrire un posto a qualcuno.",
         "fr": "*jemandem eine Stelle **anbieten*** = proposer un poste à quelqu'un.",
         "pt": "*jemandem eine Stelle **anbieten*** = oferecer um emprego a alguém."
+      },
+      "translation": {
+        "en": "The company has offered me the job. I start on 1 May.",
+        "es": "La empresa me ha ofrecido el puesto. Empiezo el 1 de mayo.",
+        "it": "L'azienda mi ha offerto il posto. Comincio il 1º maggio.",
+        "fr": "L'entreprise m'a proposé le poste. Je commence le 1er mai.",
+        "pt": "A empresa ofereceu-me o emprego. Começo no dia 1 de maio."
       }
     },
     {
@@ -13024,6 +18808,13 @@ window.EXERCISE_DB = {
         "it": "*(Mittags)pause machen* = fare la pausa (pranzo).",
         "fr": "*(Mittags)pause machen* = faire la pause (déjeuner).",
         "pt": "*(Mittags)pause machen* = fazer a pausa (de almoço)."
+      },
+      "translation": {
+        "en": "From 12 to 1 p.m. I have my lunch break every day and go to eat with colleagues.",
+        "es": "Todos los días hago la pausa de mediodía de 12 a 13 y voy a comer con compañeros.",
+        "it": "Ogni giorno dalle 12 alle 13 faccio la pausa pranzo e vado a mangiare con i colleghi.",
+        "fr": "Tous les jours de 12 à 13 heures, je fais ma pause de midi et je vais manger avec des collègues.",
+        "pt": "Todos os dias, das 12 às 13 horas, faço a pausa do almoço e vou comer com colegas."
       }
     },
     {
@@ -13040,6 +18831,13 @@ window.EXERCISE_DB = {
         "it": "**beenden** = finire, concludere.",
         "fr": "**beenden** = terminer.",
         "pt": "**beenden** = terminar."
+      },
+      "translation": {
+        "en": "We have to finish the project by Friday, otherwise there'll be problems with the customer.",
+        "es": "Tenemos que terminar el proyecto antes del viernes; si no, habrá problemas con el cliente.",
+        "it": "Dobbiamo finire il progetto entro venerdì, altrimenti ci saranno problemi con il cliente.",
+        "fr": "Nous devons terminer le projet d'ici vendredi, sinon il y aura des problèmes avec le client.",
+        "pt": "Temos de acabar o projeto até sexta-feira, senão há problemas com o cliente."
       }
     },
     {
@@ -13056,6 +18854,13 @@ window.EXERCISE_DB = {
         "it": "*sich bewerben um* + accusativo; participio **beworben**.",
         "fr": "*sich bewerben um* + accusatif ; participe **beworben**.",
         "pt": "*sich bewerben um* + acusativo; particípio **beworben**."
+      },
+      "translation": {
+        "en": "I've applied for a job as a shop assistant.",
+        "es": "He solicitado un puesto de dependienta.",
+        "it": "Mi sono candidata per un posto di commessa.",
+        "fr": "J'ai postulé à un poste de vendeuse.",
+        "pt": "Candidatei-me a um lugar de vendedora."
       }
     },
     {
@@ -13072,6 +18877,13 @@ window.EXERCISE_DB = {
         "it": "**der Herd** = fornello, cucina.",
         "fr": "**der Herd** = cuisinière.",
         "pt": "**der Herd** = fogão."
+      },
+      "translation": {
+        "en": "In the kitchen you cook on the cooker.",
+        "es": "En la cocina se cocina en los fogones.",
+        "it": "In cucina si cucina sui fornelli.",
+        "fr": "Dans la cuisine, on cuisine sur la cuisinière.",
+        "pt": "Na cozinha cozinha-se no fogão."
       }
     },
     {
@@ -13087,6 +18899,13 @@ window.EXERCISE_DB = {
         "it": "*finden* → **gefunden**.",
         "fr": "*finden* → **gefunden**.",
         "pt": "*finden* → **gefunden**."
+      },
+      "translation": {
+        "en": "We've finally found a nice flat, and the rent isn't that high.",
+        "es": "Por fin hemos encontrado un piso bonito, y el alquiler no es tan alto.",
+        "it": "Finalmente abbiamo trovato un bell'appartamento, e l'affitto non è così alto.",
+        "fr": "Nous avons enfin trouvé un bel appartement, et le loyer n'est pas si élevé.",
+        "pt": "Finalmente encontrámos um apartamento bonito, e a renda não é assim tão alta."
       }
     },
     {
@@ -13103,6 +18922,13 @@ window.EXERCISE_DB = {
         "it": "Un edificio con vari appartamenti → **Wohnungen**.",
         "fr": "Un immeuble avec plusieurs appartements → **Wohnungen**.",
         "pt": "Um prédio com vários apartamentos → **Wohnungen**."
+      },
+      "translation": {
+        "en": "Our building has twelve flats and a shared garden for all the tenants.",
+        "es": "Nuestro edificio tiene doce pisos y un jardín común para todos los inquilinos.",
+        "it": "Il nostro palazzo ha dodici appartamenti e un giardino in comune per tutti gli inquilini.",
+        "fr": "Notre immeuble a douze appartements et un jardin commun pour tous les locataires.",
+        "pt": "O nosso prédio tem doze apartamentos e um jardim comum para todos os inquilinos."
       }
     },
     {
@@ -13119,6 +18945,13 @@ window.EXERCISE_DB = {
         "it": "Solo il proprietario (**Vermieter**) può aumentare l'affitto. *Mieter* = inquilino.",
         "fr": "Seul le propriétaire (**Vermieter**) peut augmenter le loyer. *Mieter* = locataire.",
         "pt": "Só o senhorio (**Vermieter**) pode aumentar a renda. *Mieter* = inquilino."
+      },
+      "translation": {
+        "en": "The landlord has written to us: from January the flat will cost 50 euros more.",
+        "es": "El casero nos ha escrito: a partir de enero el piso cuesta 50 euros más.",
+        "it": "Il padrone di casa ci ha scritto: da gennaio l'appartamento costa 50 euro in più.",
+        "fr": "Le propriétaire nous a écrit : à partir de janvier, l'appartement coûtera 50 euros de plus.",
+        "pt": "O senhorio escreveu-nos: a partir de janeiro o apartamento custa mais 50 euros."
       }
     },
     {
@@ -13135,6 +18968,13 @@ window.EXERCISE_DB = {
         "it": "*hilfsbereit* = disponibile.",
         "fr": "*hilfsbereit* = serviable.",
         "pt": "*hilfsbereit* = prestável."
+      },
+      "translation": {
+        "en": "Our neighbours are very friendly and helpful.",
+        "es": "Nuestros vecinos son muy amables y serviciales.",
+        "it": "I nostri vicini sono molto gentili e disponibili.",
+        "fr": "Nos voisins sont très aimables et serviables.",
+        "pt": "Os nossos vizinhos são muito simpáticos e prestáveis."
       }
     },
     {
@@ -13150,6 +18990,13 @@ window.EXERCISE_DB = {
         "it": "*ins Bett gehen* = andare a letto.",
         "fr": "*ins Bett gehen* = aller au lit.",
         "pt": "*ins Bett gehen* = ir para a cama."
+      },
+      "translation": {
+        "en": "I'm totally exhausted. I'm going to bed now.",
+        "es": "Estoy cansadísimo. Me voy a la cama.",
+        "it": "Sono stanchissimo. Adesso vado a letto.",
+        "fr": "Je suis complètement crevé. Je vais me coucher maintenant.",
+        "pt": "Estou cansadíssimo. Vou agora para a cama."
       }
     },
     {
@@ -13166,6 +19013,13 @@ window.EXERCISE_DB = {
         "it": "**die Brille** = occhiali.",
         "fr": "**die Brille** = lunettes.",
         "pt": "**die Brille** = óculos."
+      },
+      "translation": {
+        "en": "I can't see well any more. I need new glasses.",
+        "es": "Ya no veo bien. Necesito unas gafas nuevas.",
+        "it": "Non ci vedo più bene. Ho bisogno di occhiali nuovi.",
+        "fr": "Je ne vois plus bien. J'ai besoin de nouvelles lunettes.",
+        "pt": "Já não vejo bem. Preciso de uns óculos novos."
       }
     },
     {
@@ -13181,6 +19035,13 @@ window.EXERCISE_DB = {
         "it": "*aufhören mit* = smettere di.",
         "fr": "*aufhören mit* = arrêter de.",
         "pt": "*aufhören mit* = deixar de."
+      },
+      "translation": {
+        "en": "My doctor says I should finally stop smoking.",
+        "es": "Mi médico dice que deje de fumar de una vez.",
+        "it": "Il mio medico dice che devo finalmente smettere di fumare.",
+        "fr": "Mon médecin dit que je dois enfin arrêter de fumer.",
+        "pt": "O meu médico diz que devo deixar de fumar de uma vez por todas."
       }
     },
     {
@@ -13197,6 +19058,13 @@ window.EXERCISE_DB = {
         "it": "*sich impfen lassen* = farsi vaccinare.",
         "fr": "*sich impfen lassen* = se faire vacciner.",
         "pt": "*sich impfen lassen* = vacinar-se."
+      },
+      "translation": {
+        "en": "I got vaccinated before the trip to Africa.",
+        "es": "Antes del viaje a África me vacuné.",
+        "it": "Prima del viaggio in Africa mi sono fatto vaccinare.",
+        "fr": "Avant le voyage en Afrique, je me suis fait vacciner.",
+        "pt": "Antes da viagem a África fui vacinar-me."
       }
     },
     {
@@ -13213,6 +19081,13 @@ window.EXERCISE_DB = {
         "it": "*zur Apotheke* (= zu der); modale + *gehen* alla fine.",
         "fr": "*zur Apotheke* (= zu der) ; modal + *gehen* à la fin.",
         "pt": "*zur Apotheke* (= zu der); modal + *gehen* no fim."
+      },
+      "translation": {
+        "en": "I have to go to the pharmacy this afternoon.",
+        "es": "Esta tarde tengo que ir a la farmacia.",
+        "it": "Oggi pomeriggio devo andare in farmacia.",
+        "fr": "Je dois aller à la pharmacie cet après-midi.",
+        "pt": "Hoje à tarde tenho de ir à farmácia."
       }
     },
     {
@@ -13229,6 +19104,13 @@ window.EXERCISE_DB = {
         "it": "Sul mare → **das Schiff** (nave, traghetto).",
         "fr": "Sur la mer → **das Schiff** (bateau).",
         "pt": "Pelo mar → **das Schiff** (barco)."
+      },
+      "translation": {
+        "en": "We're travelling across the sea to Majorca by ship.",
+        "es": "Viajamos en barco por mar a Mallorca.",
+        "it": "Andiamo a Maiorca in nave, via mare.",
+        "fr": "Nous allons à Majorque en bateau, par la mer.",
+        "pt": "Viajamos de barco pelo mar até Maiorca."
       }
     },
     {
@@ -13244,6 +19126,13 @@ window.EXERCISE_DB = {
         "it": "*buchen* → **gebucht**.",
         "fr": "*buchen* → **gebucht**.",
         "pt": "*buchen* → **gebucht**."
+      },
+      "translation": {
+        "en": "We booked a room in a small hotel on the internet.",
+        "es": "Hemos reservado por internet una habitación en un hotel pequeño.",
+        "it": "Abbiamo prenotato su internet una camera in un piccolo hotel.",
+        "fr": "Nous avons réservé sur Internet une chambre dans un petit hôtel.",
+        "pt": "Reservámos na internet um quarto num hotel pequeno."
       }
     },
     {
@@ -13260,6 +19149,13 @@ window.EXERCISE_DB = {
         "it": "**landen** = atterrare.",
         "fr": "**landen** = atterrir.",
         "pt": "**landen** = aterrar."
+      },
+      "translation": {
+        "en": "When does the plane land in Madrid?",
+        "es": "¿Cuándo aterriza el avión en Madrid?",
+        "it": "Quando atterra l'aereo a Madrid?",
+        "fr": "Quand l'avion atterrit-il à Madrid ?",
+        "pt": "Quando aterra o avião em Madrid?"
       }
     },
     {
@@ -13275,6 +19171,13 @@ window.EXERCISE_DB = {
         "it": "**der (Reise)pass** = passaporto.",
         "fr": "**der (Reise)pass** = passeport.",
         "pt": "**der (Reise)pass** = passaporte."
+      },
+      "translation": {
+        "en": "At the airport: \"Please show me your ticket and your passport.\"",
+        "es": "En el aeropuerto: «Enséñeme su billete y su pasaporte, por favor».",
+        "it": "All'aeroporto: «Mi mostri il biglietto e il passaporto, per favore».",
+        "fr": "À l'aéroport : « Montrez-moi votre billet et votre passeport, s'il vous plaît. »",
+        "pt": "No aeroporto: «Mostre-me o seu bilhete e o seu passaporte, por favor»."
       }
     },
     {
@@ -13291,6 +19194,13 @@ window.EXERCISE_DB = {
         "it": "*ankommen* → *sein*; *angekommen* alla fine.",
         "fr": "*ankommen* → *sein* ; *angekommen* à la fin.",
         "pt": "*ankommen* → *sein*; *angekommen* no fim."
+      },
+      "translation": {
+        "en": "We arrived safely in Lisbon yesterday evening.",
+        "es": "Anoche llegamos bien a Lisboa.",
+        "it": "Ieri sera siamo arrivati bene a Lisbona.",
+        "fr": "Nous sommes bien arrivés à Lisbonne hier soir.",
+        "pt": "Ontem à noite chegámos bem a Lisboa."
       }
     },
     {
@@ -13306,6 +19216,13 @@ window.EXERCISE_DB = {
         "it": "*Musik hören* = ascoltare musica.",
         "fr": "*Musik hören* = écouter de la musique.",
         "pt": "*Musik hören* = ouvir música."
+      },
+      "translation": {
+        "en": "I always like listening to music while cooking.",
+        "es": "Siempre me gusta escuchar música mientras cocino.",
+        "it": "Quando cucino ascolto sempre volentieri la musica.",
+        "fr": "J'aime toujours écouter de la musique en cuisinant.",
+        "pt": "Gosto sempre de ouvir música enquanto cozinho."
       }
     },
     {
@@ -13322,6 +19239,13 @@ window.EXERCISE_DB = {
         "it": "*eine Nachricht lesen* → **gelesen**.",
         "fr": "*eine Nachricht lesen* → **gelesen**.",
         "pt": "*eine Nachricht lesen* → **gelesen**."
+      },
+      "translation": {
+        "en": "Have you read my message yet? – Yes, just now.",
+        "es": "¿Ya has leído mi mensaje? – Sí, ahora mismo.",
+        "it": "Hai già letto il mio messaggio? – Sì, proprio adesso.",
+        "fr": "Tu as déjà lu mon message ? – Oui, à l'instant.",
+        "pt": "Já leste a minha mensagem? – Sim, agora mesmo."
       }
     },
     {
@@ -13337,6 +19261,13 @@ window.EXERCISE_DB = {
         "it": "**die (Müll)tonne** = bidone della spazzatura.",
         "fr": "**die (Müll)tonne** = poubelle.",
         "pt": "**die (Müll)tonne** = caixote do lixo."
+      },
+      "translation": {
+        "en": "Here old paper and newspapers go in the blue bin.",
+        "es": "Aquí el papel usado y los periódicos van al contenedor azul.",
+        "it": "Da noi la carta vecchia e i giornali vanno nel bidone blu.",
+        "fr": "Chez nous, les vieux papiers et les journaux vont dans la poubelle bleue.",
+        "pt": "Aqui o papel velho e os jornais vão para o contentor azul."
       }
     },
     {
@@ -13353,6 +19284,13 @@ window.EXERCISE_DB = {
         "it": "**speichern** = salvare (dati).",
         "fr": "**speichern** = enregistrer, sauvegarder.",
         "pt": "**speichern** = guardar (dados)."
+      },
+      "translation": {
+        "en": "Nowadays many people no longer store their photos on their phone but on the internet.",
+        "es": "Hoy mucha gente ya no guarda sus fotos en el móvil, sino en internet.",
+        "it": "Oggi molte persone non salvano più le foto sul cellulare, ma su internet.",
+        "fr": "Aujourd'hui, beaucoup de gens n'enregistrent plus leurs photos sur leur portable, mais sur Internet.",
+        "pt": "Hoje muitas pessoas já não guardam as fotografias no telemóvel, mas na internet."
       }
     },
     {
@@ -13369,6 +19307,2309 @@ window.EXERCISE_DB = {
         "it": "*gern* + verbo = fare volentieri qualcosa.",
         "fr": "*gern* + verbe = aimer faire quelque chose.",
         "pt": "*gern* + verbo = gostar de fazer algo."
+      },
+      "translation": {
+        "en": "I like reading the newspaper at the weekend.",
+        "es": "Los fines de semana me gusta leer el periódico.",
+        "it": "Nel fine settimana leggo volentieri il giornale.",
+        "fr": "Le week-end, j'aime lire le journal.",
+        "pt": "Ao fim de semana gosto de ler o jornal."
+      }
+    }
+  ],
+  "declensions": [
+    {
+      "id": "dc-001",
+      "topic": "dc-definite",
+      "difficulty": "easy",
+      "type": "gap",
+      "case": "akk",
+      "question": "Es zieht! Machst du bitte ___ Fenster zu? (bestimmter Artikel)",
+      "answers": ["das"],
+      "explanation": {
+        "en": "**Akkusativ** (accusative), neuter singular (*das Fenster*). It is the direct object of *zumachen* (*wen? / was?*). The neuter article is the same in nominative and accusative: **das**.",
+        "es": "**Akkusativ** (acusativo), neutro singular (*das Fenster*). Es el objeto directo de *zumachen* (*wen? / was?*). El artículo neutro es igual en nominativo y acusativo: **das**.",
+        "it": "**Akkusativ** (accusativo), neutro singolare (*das Fenster*). È il complemento oggetto di *zumachen* (*wen? / was?*). L'articolo neutro è uguale al nominativo e all'accusativo: **das**.",
+        "fr": "**Akkusativ** (accusatif), neutre singulier (*das Fenster*). C'est le complément d'objet direct de *zumachen* (*wen? / was?*). L'article neutre est identique au nominatif et à l'accusatif : **das**.",
+        "pt": "**Akkusativ** (acusativo), neutro singular (*das Fenster*). É o objeto direto de *zumachen* (*wen? / was?*). O artigo neutro é igual no nominativo e no acusativo: **das**."
+      },
+      "translation": {
+        "en": "There's a draught! Could you close the window, please?",
+        "es": "¡Hay corriente! ¿Puedes cerrar la ventana, por favor?",
+        "it": "C'è corrente! Chiudi la finestra, per favore?",
+        "fr": "Il y a un courant d'air ! Tu peux fermer la fenêtre, s'il te plaît ?",
+        "pt": "Está uma corrente de ar! Fechas a janela, por favor?"
+      }
+    },
+    {
+      "id": "dc-002",
+      "topic": "dc-definite",
+      "difficulty": "easy",
+      "type": "decl",
+      "case": "dat",
+      "question": "Der Hund schläft am liebsten unter ___ Treppe. (die)",
+      "answers": ["der"],
+      "explanation": {
+        "en": "**Dativ** (dative), feminine singular (*die Treppe*). *unter* is a two-way preposition. Here it says where something is (*wo?*), so it takes the dative. Ending **-er**: **der**.",
+        "es": "**Dativ** (dativo), femenino singular (*die Treppe*). *unter* es una preposición de doble caso. Aquí indica dónde está algo (*wo?*), por eso rige dativo. Terminación **-er**: **der**.",
+        "it": "**Dativ** (dativo), femminile singolare (*die Treppe*). *unter* è una preposizione a doppio caso. Qui indica dove si trova qualcosa (*wo?*), quindi regge il dativo. Desinenza **-er**: **der**.",
+        "fr": "**Dativ** (datif), féminin singulier (*die Treppe*). *unter* est une préposition mixte. Ici, elle indique où se trouve quelque chose (*wo?*), donc datif. Terminaison **-er** : **der**.",
+        "pt": "**Dativ** (dativo), feminino singular (*die Treppe*). *unter* é uma preposição de dois casos. Aqui indica onde está algo (*wo?*), por isso rege dativo. Terminação **-er**: **der**."
+      },
+      "translation": {
+        "en": "The dog likes sleeping under the stairs best.",
+        "es": "Donde más le gusta dormir al perro es debajo de la escalera.",
+        "it": "Il cane dorme più volentieri sotto la scala.",
+        "fr": "Le chien préfère dormir sous l'escalier.",
+        "pt": "O cão gosta mais de dormir debaixo da escada."
+      }
+    },
+    {
+      "id": "dc-003",
+      "topic": "dc-definite",
+      "difficulty": "easy",
+      "type": "mc",
+      "case": "akk",
+      "question": "Vergiss ___ Regenschirm nicht, es sieht nach Gewitter aus.",
+      "options": ["den", "der", "dem", "des"],
+      "correct": 0,
+      "explanation": {
+        "en": "**Akkusativ** (accusative), masculine singular (*der Regenschirm*). It is the direct object of *vergessen* (*wen? / was?*). Ending **-en**: **den**. The masculine is the only gender whose article changes in the accusative.",
+        "es": "**Akkusativ** (acusativo), masculino singular (*der Regenschirm*). Es el objeto directo de *vergessen* (*wen? / was?*). Terminación **-en**: **den**. El masculino es el único género cuyo artículo cambia en acusativo.",
+        "it": "**Akkusativ** (accusativo), maschile singolare (*der Regenschirm*). È il complemento oggetto di *vergessen* (*wen? / was?*). Desinenza **-en**: **den**. Il maschile è l'unico genere il cui articolo cambia all'accusativo.",
+        "fr": "**Akkusativ** (accusatif), masculin singulier (*der Regenschirm*). C'est le complément d'objet direct de *vergessen* (*wen? / was?*). Terminaison **-en** : **den**. Le masculin est le seul genre dont l'article change à l'accusatif.",
+        "pt": "**Akkusativ** (acusativo), masculino singular (*der Regenschirm*). É o objeto direto de *vergessen* (*wen? / was?*). Terminação **-en**: **den**. O masculino é o único género cujo artigo muda no acusativo."
+      },
+      "translation": {
+        "en": "Don't forget the umbrella, it looks like a storm is coming.",
+        "es": "No olvides el paraguas, parece que va a haber tormenta.",
+        "it": "Non dimenticare l'ombrello, sembra che arrivi un temporale.",
+        "fr": "N'oublie pas le parapluie, on dirait qu'il va y avoir de l'orage.",
+        "pt": "Não te esqueças do guarda-chuva, parece que vem aí trovoada."
+      }
+    },
+    {
+      "id": "dc-004",
+      "topic": "dc-definite",
+      "difficulty": "easy",
+      "type": "case",
+      "case": "nom",
+      "question": "**Die Suppe** schmeckt heute ein bisschen salzig.",
+      "correct": "nom",
+      "explanation": {
+        "en": "**Nominativ** (nominative), feminine singular (*die Suppe*). It is the subject of the sentence (*wer? / was?*). The feminine article is **die** in the nominative and the accusative. The verb *schmeckt* agrees with it.",
+        "es": "**Nominativ** (nominativo), femenino singular (*die Suppe*). Es el sujeto de la oración (*wer? / was?*). El artículo femenino es **die** en nominativo y en acusativo. El verbo *schmeckt* concuerda con ella.",
+        "it": "**Nominativ** (nominativo), femminile singolare (*die Suppe*). È il soggetto della frase (*wer? / was?*). L'articolo femminile è **die** al nominativo e all'accusativo. Il verbo *schmeckt* concorda con essa.",
+        "fr": "**Nominativ** (nominatif), féminin singulier (*die Suppe*). C'est le sujet de la phrase (*wer? / was?*). L'article féminin est **die** au nominatif et à l'accusatif. Le verbe *schmeckt* s'accorde avec elle.",
+        "pt": "**Nominativ** (nominativo), feminino singular (*die Suppe*). É o sujeito da frase (*wer? / was?*). O artigo feminino é **die** no nominativo e no acusativo. O verbo *schmeckt* concorda com ela."
+      },
+      "translation": {
+        "en": "The soup tastes a bit salty today.",
+        "es": "La sopa está hoy un poco salada.",
+        "it": "Oggi la zuppa è un po' salata.",
+        "fr": "La soupe est un peu salée aujourd'hui.",
+        "pt": "A sopa hoje está um pouco salgada."
+      }
+    },
+    {
+      "id": "dc-005",
+      "topic": "dc-definite",
+      "difficulty": "easy",
+      "type": "table",
+      "case": ["nom", "akk", "dat", "gen"],
+      "question": "Ergänze den bestimmten Artikel.",
+      "table": {
+        "columns": ["m", "f", "n", "pl"],
+        "rows": [
+          { "head": "nom", "cells": ["der", "die", "das", "die"] },
+          { "head": "akk", "cells": [{ "answers": ["den"] }, { "answers": ["die"] }, "das", "die"] },
+          { "head": "dat", "cells": [{ "answers": ["dem"] }, { "answers": ["der"] }, { "answers": ["dem"] }, { "answers": ["den"] }] },
+          { "head": "gen", "cells": [{ "answers": ["des"] }, "der", "des", { "answers": ["der"] }] }
+        ]
+      },
+      "explanation": {
+        "en": "Only the masculine changes in the accusative: *der* → **den**. Dative: **dem** (masculine and neuter), **der** (feminine), **den** (plural). Genitive: **des** (masculine and neuter), **der** (feminine and plural).",
+        "es": "En acusativo solo cambia el masculino: *der* → **den**. Dativo: **dem** (masculino y neutro), **der** (femenino), **den** (plural). Genitivo: **des** (masculino y neutro), **der** (femenino y plural).",
+        "it": "All'accusativo cambia solo il maschile: *der* → **den**. Dativo: **dem** (maschile e neutro), **der** (femminile), **den** (plurale). Genitivo: **des** (maschile e neutro), **der** (femminile e plurale).",
+        "fr": "À l'accusatif, seul le masculin change : *der* → **den**. Datif : **dem** (masculin et neutre), **der** (féminin), **den** (pluriel). Génitif : **des** (masculin et neutre), **der** (féminin et pluriel).",
+        "pt": "No acusativo só muda o masculino: *der* → **den**. Dativo: **dem** (masculino e neutro), **der** (feminino), **den** (plural). Genitivo: **des** (masculino e neutro), **der** (feminino e plural)."
+      }
+    },
+    {
+      "id": "dc-006",
+      "topic": "dc-definite",
+      "difficulty": "medium",
+      "type": "gap",
+      "case": "dat",
+      "question": "Der Trainer gratuliert ___ Spielerinnen zum ersten Sieg. (bestimmter Artikel)",
+      "answers": ["den"],
+      "explanation": {
+        "en": "**Dativ** (dative), plural (*die Spielerinnen*). The verb *gratulieren* always takes the dative (*wem?*). Ending **-en**: **den**.",
+        "es": "**Dativ** (dativo), plural (*die Spielerinnen*). El verbo *gratulieren* siempre rige dativo (*wem?*). Terminación **-en**: **den**.",
+        "it": "**Dativ** (dativo), plurale (*die Spielerinnen*). Il verbo *gratulieren* regge sempre il dativo (*wem?*). Desinenza **-en**: **den**.",
+        "fr": "**Dativ** (datif), pluriel (*die Spielerinnen*). Le verbe *gratulieren* est toujours suivi du datif (*wem?*). Terminaison **-en** : **den**.",
+        "pt": "**Dativ** (dativo), plural (*die Spielerinnen*). O verbo *gratulieren* rege sempre dativo (*wem?*). Terminação **-en**: **den**."
+      },
+      "translation": {
+        "en": "The coach congratulates the players on their first win.",
+        "es": "El entrenador felicita a las jugadoras por la primera victoria.",
+        "it": "L'allenatore si congratula con le giocatrici per la prima vittoria.",
+        "fr": "L'entraîneur félicite les joueuses pour leur première victoire.",
+        "pt": "O treinador dá os parabéns às jogadoras pela primeira vitória."
+      }
+    },
+    {
+      "id": "dc-007",
+      "topic": "dc-definite",
+      "difficulty": "medium",
+      "type": "mc",
+      "case": "gen",
+      "question": "Am Rand ___ Waldes steht eine kleine Holzhütte.",
+      "options": ["dem", "des", "der", "den"],
+      "correct": 1,
+      "explanation": {
+        "en": "**Genitiv** (genitive), masculine singular (*der Wald*). It depends on the noun *Rand* and says whose or of what (*wessen?*). Ending **-es**: **des**. The noun also changes: *Wald* → *Waldes*.",
+        "es": "**Genitiv** (genitivo), masculino singular (*der Wald*). Depende del sustantivo *Rand* e indica de quién o de qué (*wessen?*). Terminación **-es**: **des**. El sustantivo también cambia: *Wald* → *Waldes*.",
+        "it": "**Genitiv** (genitivo), maschile singolare (*der Wald*). Dipende dal nome *Rand* e indica di chi o di che cosa (*wessen?*). Desinenza **-es**: **des**. Cambia anche il nome: *Wald* → *Waldes*.",
+        "fr": "**Genitiv** (génitif), masculin singulier (*der Wald*). Il dépend du nom *Rand* et indique de qui ou de quoi (*wessen?*). Terminaison **-es** : **des**. Le nom change aussi : *Wald* → *Waldes*.",
+        "pt": "**Genitiv** (genitivo), masculino singular (*der Wald*). Depende do substantivo *Rand* e indica de quem ou de quê (*wessen?*). Terminação **-es**: **des**. O substantivo também muda: *Wald* → *Waldes*."
+      },
+      "translation": {
+        "en": "There is a small wooden hut at the edge of the forest.",
+        "es": "En el borde del bosque hay una pequeña cabaña de madera.",
+        "it": "Al margine del bosco c'è una piccola capanna di legno.",
+        "fr": "À la lisière de la forêt se trouve une petite cabane en bois.",
+        "pt": "Na orla da floresta há uma pequena cabana de madeira."
+      }
+    },
+    {
+      "id": "dc-008",
+      "topic": "dc-definite",
+      "difficulty": "medium",
+      "type": "case",
+      "case": "dat",
+      "question": "Der Kellner bringt **den Gästen** die Rechnung.",
+      "correct": "dat",
+      "explanation": {
+        "en": "**Dativ** (dative), plural (*die Gäste*). It is the indirect object of *bringen*: the person who receives something (*wem?*). The endings show it: article **den** + noun with **-n** (*Gäste* → *Gästen*) is dative plural.",
+        "es": "**Dativ** (dativo), plural (*die Gäste*). Es el objeto indirecto de *bringen*: la persona que recibe algo (*wem?*). Lo muestran las terminaciones: artículo **den** + sustantivo con **-n** (*Gäste* → *Gästen*) es dativo plural.",
+        "it": "**Dativ** (dativo), plurale (*die Gäste*). È il complemento di termine di *bringen*: la persona che riceve qualcosa (*wem?*). Lo mostrano le desinenze: articolo **den** + nome con **-n** (*Gäste* → *Gästen*) è dativo plurale.",
+        "fr": "**Dativ** (datif), pluriel (*die Gäste*). C'est le complément d'objet indirect de *bringen* : la personne qui reçoit quelque chose (*wem?*). Les terminaisons le montrent : article **den** + nom en **-n** (*Gäste* → *Gästen*) = datif pluriel.",
+        "pt": "**Dativ** (dativo), plural (*die Gäste*). É o objeto indireto de *bringen*: a pessoa que recebe algo (*wem?*). As terminações mostram-no: artigo **den** + substantivo com **-n** (*Gäste* → *Gästen*) é dativo plural."
+      },
+      "translation": {
+        "en": "The waiter brings the guests the bill.",
+        "es": "El camarero les trae la cuenta a los clientes.",
+        "it": "Il cameriere porta il conto ai clienti.",
+        "fr": "Le serveur apporte l'addition aux clients.",
+        "pt": "O empregado traz a conta aos clientes."
+      }
+    },
+    {
+      "id": "dc-009",
+      "topic": "dc-indefinite",
+      "difficulty": "easy",
+      "type": "decl",
+      "case": "akk",
+      "question": "Für die Kartoffelsuppe brauche ich noch ___ Zwiebel. (ein)",
+      "answers": ["eine"],
+      "explanation": {
+        "en": "**Akkusativ** (accusative), feminine singular (*die Zwiebel*). It is the direct object of *brauchen* (*wen? / was?*). Ending **-e**: **eine**.",
+        "es": "**Akkusativ** (acusativo), femenino singular (*die Zwiebel*). Es el objeto directo de *brauchen* (*wen? / was?*). Terminación **-e**: **eine**.",
+        "it": "**Akkusativ** (accusativo), femminile singolare (*die Zwiebel*). È il complemento oggetto di *brauchen* (*wen? / was?*). Desinenza **-e**: **eine**.",
+        "fr": "**Akkusativ** (accusatif), féminin singulier (*die Zwiebel*). C'est le complément d'objet direct de *brauchen* (*wen? / was?*). Terminaison **-e** : **eine**.",
+        "pt": "**Akkusativ** (acusativo), feminino singular (*die Zwiebel*). É o objeto direto de *brauchen* (*wen? / was?*). Terminação **-e**: **eine**."
+      },
+      "translation": {
+        "en": "I still need an onion for the potato soup.",
+        "es": "Para la sopa de patata todavía necesito una cebolla.",
+        "it": "Per la zuppa di patate mi serve ancora una cipolla.",
+        "fr": "Pour la soupe de pommes de terre, il me faut encore un oignon.",
+        "pt": "Para a sopa de batata ainda preciso de uma cebola."
+      }
+    },
+    {
+      "id": "dc-010",
+      "topic": "dc-indefinite",
+      "difficulty": "easy",
+      "type": "mc",
+      "case": "akk",
+      "question": "Lisa hat keine Geschwister, aber sie hat ___ Cousin in Graz.",
+      "options": ["ein", "einem", "einen", "einer"],
+      "correct": 2,
+      "explanation": {
+        "en": "**Akkusativ** (accusative), masculine singular (*der Cousin*). It is the direct object of *haben* (*wen? / was?*). Ending **-en**: **einen**.",
+        "es": "**Akkusativ** (acusativo), masculino singular (*der Cousin*). Es el objeto directo de *haben* (*wen? / was?*). Terminación **-en**: **einen**.",
+        "it": "**Akkusativ** (accusativo), maschile singolare (*der Cousin*). È il complemento oggetto di *haben* (*wen? / was?*). Desinenza **-en**: **einen**.",
+        "fr": "**Akkusativ** (accusatif), masculin singulier (*der Cousin*). C'est le complément d'objet direct de *haben* (*wen? / was?*). Terminaison **-en** : **einen**.",
+        "pt": "**Akkusativ** (acusativo), masculino singular (*der Cousin*). É o objeto direto de *haben* (*wen? / was?*). Terminação **-en**: **einen**."
+      },
+      "translation": {
+        "en": "Lisa has no brothers or sisters, but she has a cousin in Graz.",
+        "es": "Lisa no tiene hermanos, pero tiene un primo en Graz.",
+        "it": "Lisa non ha fratelli né sorelle, ma ha un cugino a Graz.",
+        "fr": "Lisa n'a ni frères ni sœurs, mais elle a un cousin à Graz.",
+        "pt": "A Lisa não tem irmãos, mas tem um primo em Graz."
+      }
+    },
+    {
+      "id": "dc-011",
+      "topic": "dc-indefinite",
+      "difficulty": "easy",
+      "type": "gap",
+      "case": "akk",
+      "question": "Hast du Haustiere? – Nein, ich habe leider ___ Haustiere. (Negation)",
+      "answers": ["keine"],
+      "explanation": {
+        "en": "**Akkusativ** (accusative), plural (*die Haustiere*). It is the direct object of *haben* (*wen? / was?*). *ein* has no plural, but *kein* does. Ending **-e**: **keine**.",
+        "es": "**Akkusativ** (acusativo), plural (*die Haustiere*). Es el objeto directo de *haben* (*wen? / was?*). *ein* no tiene plural, pero *kein* sí. Terminación **-e**: **keine**.",
+        "it": "**Akkusativ** (accusativo), plurale (*die Haustiere*). È il complemento oggetto di *haben* (*wen? / was?*). *ein* non ha il plurale, *kein* invece sì. Desinenza **-e**: **keine**.",
+        "fr": "**Akkusativ** (accusatif), pluriel (*die Haustiere*). C'est le complément d'objet direct de *haben* (*wen? / was?*). *ein* n'a pas de pluriel, mais *kein* en a un. Terminaison **-e** : **keine**.",
+        "pt": "**Akkusativ** (acusativo), plural (*die Haustiere*). É o objeto direto de *haben* (*wen? / was?*). *ein* não tem plural, mas *kein* tem. Terminação **-e**: **keine**."
+      },
+      "translation": {
+        "en": "Do you have any pets? – No, unfortunately I don't have any pets.",
+        "es": "¿Tienes mascotas? – No, por desgracia no tengo mascotas.",
+        "it": "Hai animali domestici? – No, purtroppo non ho animali domestici.",
+        "fr": "Tu as des animaux de compagnie ? – Non, malheureusement je n'ai pas d'animaux.",
+        "pt": "Tens animais de estimação? – Não, infelizmente não tenho animais de estimação."
+      }
+    },
+    {
+      "id": "dc-012",
+      "topic": "dc-indefinite",
+      "difficulty": "medium",
+      "type": "decl",
+      "case": "dat",
+      "question": "Wir haben den Schlüssel bei ___ Nachbarin abgegeben. (ein)",
+      "answers": ["einer"],
+      "explanation": {
+        "en": "**Dativ** (dative), feminine singular (*die Nachbarin*). The preposition *bei* takes the dative. Ending **-er**: **einer**.",
+        "es": "**Dativ** (dativo), femenino singular (*die Nachbarin*). La preposición *bei* rige dativo. Terminación **-er**: **einer**.",
+        "it": "**Dativ** (dativo), femminile singolare (*die Nachbarin*). La preposizione *bei* regge il dativo. Desinenza **-er**: **einer**.",
+        "fr": "**Dativ** (datif), féminin singulier (*die Nachbarin*). La préposition *bei* est suivie du datif. Terminaison **-er** : **einer**.",
+        "pt": "**Dativ** (dativo), feminino singular (*die Nachbarin*). A preposição *bei* rege dativo. Terminação **-er**: **einer**."
+      },
+      "translation": {
+        "en": "We left the key with a neighbour.",
+        "es": "Hemos dejado la llave en casa de una vecina.",
+        "it": "Abbiamo lasciato la chiave da una vicina.",
+        "fr": "Nous avons déposé la clé chez une voisine.",
+        "pt": "Deixámos a chave em casa de uma vizinha."
+      }
+    },
+    {
+      "id": "dc-013",
+      "topic": "dc-indefinite",
+      "difficulty": "medium",
+      "type": "case",
+      "case": "nom",
+      "question": "Hinter dem Sofa lag die ganze Zeit **ein Ohrring**.",
+      "correct": "nom",
+      "explanation": {
+        "en": "**Nominativ** (nominative), masculine singular (*der Ohrring*). It is the subject of the sentence (*wer? / was?*). The subject can come at the end: *hinter dem Sofa* is only the place. The accusative would be *einen Ohrring*. This form has no ending: **ein**.",
+        "es": "**Nominativ** (nominativo), masculino singular (*der Ohrring*). Es el sujeto de la oración (*wer? / was?*). El sujeto puede ir al final: *hinter dem Sofa* solo es el lugar. El acusativo sería *einen Ohrring*. Esta forma no lleva terminación: **ein**.",
+        "it": "**Nominativ** (nominativo), maschile singolare (*der Ohrring*). È il soggetto della frase (*wer? / was?*). Il soggetto può stare alla fine: *hinter dem Sofa* è solo il luogo. L'accusativo sarebbe *einen Ohrring*. Questa forma non ha desinenza: **ein**.",
+        "fr": "**Nominativ** (nominatif), masculin singulier (*der Ohrring*). C'est le sujet de la phrase (*wer? / was?*). Le sujet peut être à la fin : *hinter dem Sofa* n'est que le lieu. L'accusatif serait *einen Ohrring*. Cette forme n'a pas de terminaison : **ein**.",
+        "pt": "**Nominativ** (nominativo), masculino singular (*der Ohrring*). É o sujeito da frase (*wer? / was?*). O sujeito pode vir no fim: *hinter dem Sofa* é só o lugar. O acusativo seria *einen Ohrring*. Esta forma não tem terminação: **ein**."
+      },
+      "translation": {
+        "en": "An earring was behind the sofa the whole time.",
+        "es": "Todo el tiempo hubo un pendiente detrás del sofá.",
+        "it": "Per tutto il tempo c'era un orecchino dietro il divano.",
+        "fr": "Une boucle d'oreille était derrière le canapé pendant tout ce temps.",
+        "pt": "Esteve sempre um brinco atrás do sofá."
+      }
+    },
+    {
+      "id": "dc-014",
+      "topic": "dc-indefinite",
+      "difficulty": "medium",
+      "type": "table",
+      "case": ["nom", "akk", "dat", "gen"],
+      "question": "Ergänze „ein“ (Singular) und „kein“ (Plural).",
+      "table": {
+        "columns": ["m", "f", "n", "pl"],
+        "rows": [
+          { "head": "nom", "cells": ["ein", { "answers": ["eine"] }, "ein", "keine"] },
+          { "head": "akk", "cells": [{ "answers": ["einen"] }, "eine", { "answers": ["ein"] }, { "answers": ["keine"] }] },
+          { "head": "dat", "cells": [{ "answers": ["einem"] }, { "answers": ["einer"] }, "einem", { "answers": ["keinen"] }] },
+          { "head": "gen", "cells": ["eines", "einer", { "answers": ["eines"] }, "keiner"] }
+        ]
+      },
+      "explanation": {
+        "en": "*ein* has no ending in the masculine nominative and in the neuter nominative and accusative. The other endings match the definite article: ein**en**, ein**em**, ein**er**, ein**es**. The plural only exists with *kein*: kein**e**, kein**en**, kein**er**.",
+        "es": "*ein* no lleva terminación en el nominativo masculino ni en el nominativo y acusativo neutros. Las demás terminaciones son las del artículo determinado: ein**en**, ein**em**, ein**er**, ein**es**. El plural solo existe con *kein*: kein**e**, kein**en**, kein**er**.",
+        "it": "*ein* non ha desinenza al nominativo maschile né al nominativo e accusativo neutri. Le altre desinenze sono quelle dell'articolo determinativo: ein**en**, ein**em**, ein**er**, ein**es**. Il plurale esiste solo con *kein*: kein**e**, kein**en**, kein**er**.",
+        "fr": "*ein* n'a pas de terminaison au nominatif masculin ni au nominatif et à l'accusatif neutres. Les autres terminaisons sont celles de l'article défini : ein**en**, ein**em**, ein**er**, ein**es**. Le pluriel n'existe qu'avec *kein* : kein**e**, kein**en**, kein**er**.",
+        "pt": "*ein* não tem terminação no nominativo masculino nem no nominativo e acusativo neutros. As outras terminações são as do artigo definido: ein**en**, ein**em**, ein**er**, ein**es**. O plural só existe com *kein*: kein**e**, kein**en**, kein**er**."
+      }
+    },
+    {
+      "id": "dc-015",
+      "topic": "dc-indefinite",
+      "difficulty": "hard",
+      "type": "decl",
+      "case": "gen",
+      "question": "Mitten in der Nacht hörten wir das Weinen ___ Kindes. (ein)",
+      "answers": ["eines"],
+      "explanation": {
+        "en": "**Genitiv** (genitive), neuter singular (*das Kind*). It depends on the noun *Weinen* and says whose or of what (*wessen?*). Ending **-es**: **eines**. The noun gives a hint: *Kindes* already has the genitive ending.",
+        "es": "**Genitiv** (genitivo), neutro singular (*das Kind*). Depende del sustantivo *Weinen* e indica de quién o de qué (*wessen?*). Terminación **-es**: **eines**. El sustantivo da una pista: *Kindes* ya lleva la terminación del genitivo.",
+        "it": "**Genitiv** (genitivo), neutro singolare (*das Kind*). Dipende dal nome *Weinen* e indica di chi o di che cosa (*wessen?*). Desinenza **-es**: **eines**. Il nome dà un indizio: *Kindes* ha già la desinenza del genitivo.",
+        "fr": "**Genitiv** (génitif), neutre singulier (*das Kind*). Il dépend du nom *Weinen* et indique de qui ou de quoi (*wessen?*). Terminaison **-es** : **eines**. Le nom donne un indice : *Kindes* porte déjà la terminaison du génitif.",
+        "pt": "**Genitiv** (genitivo), neutro singular (*das Kind*). Depende do substantivo *Weinen* e indica de quem ou de quê (*wessen?*). Terminação **-es**: **eines**. O substantivo dá uma pista: *Kindes* já tem a terminação do genitivo."
+      },
+      "translation": {
+        "en": "In the middle of the night we heard a child crying.",
+        "es": "En plena noche oímos el llanto de un niño.",
+        "it": "Nel cuore della notte abbiamo sentito il pianto di un bambino.",
+        "fr": "Au milieu de la nuit, nous avons entendu les pleurs d'un enfant.",
+        "pt": "A meio da noite ouvimos o choro de uma criança."
+      }
+    },
+    {
+      "id": "dc-016",
+      "topic": "dc-possessive",
+      "difficulty": "easy",
+      "type": "decl",
+      "case": "nom",
+      "question": "Tim, ist das ___ Rucksack hier auf der Bank? (dein)",
+      "answers": ["dein"],
+      "explanation": {
+        "en": "**Nominativ** (nominative), masculine singular (*der Rucksack*). After *sein* the noun stays in the nominative. This form has no ending: **dein**.",
+        "es": "**Nominativ** (nominativo), masculino singular (*der Rucksack*). Después de *sein*, el sustantivo va en nominativo. Esta forma no lleva terminación: **dein**.",
+        "it": "**Nominativ** (nominativo), maschile singolare (*der Rucksack*). Dopo *sein* il nome resta al nominativo. Questa forma non ha desinenza: **dein**.",
+        "fr": "**Nominativ** (nominatif), masculin singulier (*der Rucksack*). Après *sein*, le nom reste au nominatif. Cette forme n'a pas de terminaison : **dein**.",
+        "pt": "**Nominativ** (nominativo), masculino singular (*der Rucksack*). Depois de *sein*, o substantivo fica no nominativo. Esta forma não tem terminação: **dein**."
+      },
+      "translation": {
+        "en": "Tim, is this your backpack here on the bench?",
+        "es": "Tim, ¿es tuya la mochila que está aquí en el banco?",
+        "it": "Tim, è tuo lo zaino qui sulla panchina?",
+        "fr": "Tim, c'est ton sac à dos, ici sur le banc ?",
+        "pt": "Tim, esta mochila aqui no banco é tua?"
+      }
+    },
+    {
+      "id": "dc-017",
+      "topic": "dc-possessive",
+      "difficulty": "easy",
+      "type": "decl",
+      "case": "akk",
+      "question": "Oma ruft jeden Sonntag ___ Schwester in Kiel an. (ihr)",
+      "answers": ["ihre"],
+      "explanation": {
+        "en": "**Akkusativ** (accusative), feminine singular (*die Schwester*). It is the direct object of *anrufen* (*wen? / was?*). Ending **-e**: **ihre**.",
+        "es": "**Akkusativ** (acusativo), femenino singular (*die Schwester*). Es el objeto directo de *anrufen* (*wen? / was?*). Terminación **-e**: **ihre**.",
+        "it": "**Akkusativ** (accusativo), femminile singolare (*die Schwester*). È il complemento oggetto di *anrufen* (*wen? / was?*). Desinenza **-e**: **ihre**.",
+        "fr": "**Akkusativ** (accusatif), féminin singulier (*die Schwester*). C'est le complément d'objet direct de *anrufen* (*wen? / was?*). Terminaison **-e** : **ihre**.",
+        "pt": "**Akkusativ** (acusativo), feminino singular (*die Schwester*). É o objeto direto de *anrufen* (*wen? / was?*). Terminação **-e**: **ihre**."
+      },
+      "translation": {
+        "en": "Grandma phones her sister in Kiel every Sunday.",
+        "es": "La abuela llama todos los domingos a su hermana de Kiel.",
+        "it": "La nonna telefona ogni domenica a sua sorella a Kiel.",
+        "fr": "Mamie appelle chaque dimanche sa sœur à Kiel.",
+        "pt": "A avó telefona todos os domingos à irmã em Kiel."
+      }
+    },
+    {
+      "id": "dc-018",
+      "topic": "dc-possessive",
+      "difficulty": "easy",
+      "type": "mc",
+      "case": "akk",
+      "question": "Herr Albrecht sucht schon wieder ___ Brille.",
+      "options": ["sein", "seinen", "seiner", "seine"],
+      "correct": 3,
+      "explanation": {
+        "en": "**Akkusativ** (accusative), feminine singular (*die Brille*). It is the direct object of *suchen* (*wen? / was?*). The owner (*Herr Albrecht*) decides the word *sein-*; the thing owned (*die Brille*) decides the ending. Ending **-e**: **seine**.",
+        "es": "**Akkusativ** (acusativo), femenino singular (*die Brille*). Es el objeto directo de *suchen* (*wen? / was?*). El poseedor (*Herr Albrecht*) determina la palabra *sein-*; lo poseído (*die Brille*) determina la terminación. Terminación **-e**: **seine**.",
+        "it": "**Akkusativ** (accusativo), femminile singolare (*die Brille*). È il complemento oggetto di *suchen* (*wen? / was?*). Il possessore (*Herr Albrecht*) decide la parola *sein-*; la cosa posseduta (*die Brille*) decide la desinenza. Desinenza **-e**: **seine**.",
+        "fr": "**Akkusativ** (accusatif), féminin singulier (*die Brille*). C'est le complément d'objet direct de *suchen* (*wen? / was?*). Le possesseur (*Herr Albrecht*) détermine le mot *sein-* ; l'objet possédé (*die Brille*) détermine la terminaison. Terminaison **-e** : **seine**.",
+        "pt": "**Akkusativ** (acusativo), feminino singular (*die Brille*). É o objeto direto de *suchen* (*wen? / was?*). O possuidor (*Herr Albrecht*) determina a palavra *sein-*; a coisa possuída (*die Brille*) determina a terminação. Terminação **-e**: **seine**."
+      },
+      "translation": {
+        "en": "Mr Albrecht is looking for his glasses yet again.",
+        "es": "El señor Albrecht está buscando otra vez sus gafas.",
+        "it": "Il signor Albrecht sta cercando di nuovo i suoi occhiali.",
+        "fr": "Monsieur Albrecht cherche encore une fois ses lunettes.",
+        "pt": "O senhor Albrecht anda outra vez à procura dos óculos."
+      }
+    },
+    {
+      "id": "dc-019",
+      "topic": "dc-possessive",
+      "difficulty": "medium",
+      "type": "decl",
+      "case": "akk",
+      "question": "Kinder, habt ihr ___ Hausschuhe schon ausgezogen? (euer)",
+      "answers": ["eure", "euere"],
+      "explanation": {
+        "en": "**Akkusativ** (accusative), plural (*die Hausschuhe*). It is the direct object of *ausziehen* (*wen? / was?*). Ending **-e**: **eure**. With an ending, *euer* usually loses its second *e*: *eur-*.",
+        "es": "**Akkusativ** (acusativo), plural (*die Hausschuhe*). Es el objeto directo de *ausziehen* (*wen? / was?*). Terminación **-e**: **eure**. Con terminación, *euer* suele perder la segunda *e*: *eur-*.",
+        "it": "**Akkusativ** (accusativo), plurale (*die Hausschuhe*). È il complemento oggetto di *ausziehen* (*wen? / was?*). Desinenza **-e**: **eure**. Con una desinenza, *euer* di solito perde la seconda *e*: *eur-*.",
+        "fr": "**Akkusativ** (accusatif), pluriel (*die Hausschuhe*). C'est le complément d'objet direct de *ausziehen* (*wen? / was?*). Terminaison **-e** : **eure**. Avec une terminaison, *euer* perd en général son deuxième *e* : *eur-*.",
+        "pt": "**Akkusativ** (acusativo), plural (*die Hausschuhe*). É o objeto direto de *ausziehen* (*wen? / was?*). Terminação **-e**: **eure**. Com terminação, *euer* costuma perder o segundo *e*: *eur-*."
+      },
+      "translation": {
+        "en": "Children, have you already taken off your slippers?",
+        "es": "Niños, ¿ya os habéis quitado las zapatillas de casa?",
+        "it": "Bambini, vi siete già tolti le pantofole?",
+        "fr": "Les enfants, vous avez déjà enlevé vos chaussons ?",
+        "pt": "Meninos, já tiraram as pantufas?"
+      }
+    },
+    {
+      "id": "dc-020",
+      "topic": "dc-possessive",
+      "difficulty": "medium",
+      "type": "decl",
+      "case": "dat",
+      "question": "Frau Sommer, wir schicken den Vertrag heute noch zu ___ Anwalt. (Ihr)",
+      "answers": ["Ihrem"],
+      "explanation": {
+        "en": "**Dativ** (dative), masculine singular (*der Anwalt*). The preposition *zu* takes the dative. Ending **-em**: **Ihrem**. The formal *Ihr* always has a capital letter.",
+        "es": "**Dativ** (dativo), masculino singular (*der Anwalt*). La preposición *zu* rige dativo. Terminación **-em**: **Ihrem**. El *Ihr* de cortesía siempre va en mayúscula.",
+        "it": "**Dativ** (dativo), maschile singolare (*der Anwalt*). La preposizione *zu* regge il dativo. Desinenza **-em**: **Ihrem**. L'*Ihr* di cortesia si scrive sempre con la maiuscola.",
+        "fr": "**Dativ** (datif), masculin singulier (*der Anwalt*). La préposition *zu* est suivie du datif. Terminaison **-em** : **Ihrem**. Le *Ihr* de politesse prend toujours une majuscule.",
+        "pt": "**Dativ** (dativo), masculino singular (*der Anwalt*). A preposição *zu* rege dativo. Terminação **-em**: **Ihrem**. O *Ihr* de cortesia escreve-se sempre com maiúscula."
+      },
+      "translation": {
+        "en": "Ms Sommer, we will send the contract to your lawyer today.",
+        "es": "Señora Sommer, hoy mismo le enviamos el contrato a su abogado.",
+        "it": "Signora Sommer, oggi stesso mandiamo il contratto al Suo avvocato.",
+        "fr": "Madame Sommer, nous envoyons le contrat à votre avocat aujourd'hui même.",
+        "pt": "Senhora Sommer, ainda hoje enviamos o contrato ao seu advogado."
+      }
+    },
+    {
+      "id": "dc-021",
+      "topic": "dc-possessive",
+      "difficulty": "medium",
+      "type": "gap",
+      "case": "dat",
+      "question": "Wir haben einen Garten hinter dem Haus. In ___ Garten wachsen sogar Feigen. (Possessivartikel zu „wir“)",
+      "answers": ["unserem", "unserm", "unsrem"],
+      "explanation": {
+        "en": "**Dativ** (dative), masculine singular (*der Garten*). *in* is a two-way preposition. Here it says where something is (*wo?*), so it takes the dative. Ending **-em**: **unserem**. In spoken German you also hear *unserm*.",
+        "es": "**Dativ** (dativo), masculino singular (*der Garten*). *in* es una preposición de doble caso. Aquí indica dónde está algo (*wo?*), por eso rige dativo. Terminación **-em**: **unserem**. En la lengua hablada también se oye *unserm*.",
+        "it": "**Dativ** (dativo), maschile singolare (*der Garten*). *in* è una preposizione a doppio caso. Qui indica dove si trova qualcosa (*wo?*), quindi regge il dativo. Desinenza **-em**: **unserem**. Nella lingua parlata si sente anche *unserm*.",
+        "fr": "**Dativ** (datif), masculin singulier (*der Garten*). *in* est une préposition mixte. Ici, elle indique où se trouve quelque chose (*wo?*), donc datif. Terminaison **-em** : **unserem**. À l'oral, on entend aussi *unserm*.",
+        "pt": "**Dativ** (dativo), masculino singular (*der Garten*). *in* é uma preposição de dois casos. Aqui indica onde está algo (*wo?*), por isso rege dativo. Terminação **-em**: **unserem**. Na língua falada também se ouve *unserm*."
+      },
+      "translation": {
+        "en": "We have a garden behind the house. Even figs grow in our garden.",
+        "es": "Tenemos un jardín detrás de la casa. En nuestro jardín crecen hasta higos.",
+        "it": "Abbiamo un giardino dietro casa. Nel nostro giardino crescono persino i fichi.",
+        "fr": "Nous avons un jardin derrière la maison. Dans notre jardin poussent même des figues.",
+        "pt": "Temos um jardim atrás da casa. No nosso jardim até crescem figos."
+      }
+    },
+    {
+      "id": "dc-022",
+      "topic": "dc-possessive",
+      "difficulty": "medium",
+      "type": "table",
+      "case": ["nom", "akk", "dat", "gen"],
+      "question": "Ergänze das Possessivpronomen „dein“.",
+      "table": {
+        "columns": ["m", "f", "n", "pl"],
+        "rows": [
+          { "head": "nom", "cells": ["dein", { "answers": ["deine"] }, { "answers": ["dein"] }, "deine"] },
+          { "head": "akk", "cells": [{ "answers": ["deinen"] }, "deine", "dein", { "answers": ["deine"] }] },
+          { "head": "dat", "cells": [{ "answers": ["deinem"] }, { "answers": ["deiner"] }, "deinem", "deinen"] },
+          { "head": "gen", "cells": ["deines", "deiner", { "answers": ["deines"] }, { "answers": ["deiner"] }] }
+        ]
+      },
+      "explanation": {
+        "en": "Possessives take exactly the same endings as *kein*. No ending: masculine nominative, neuter nominative and accusative. Dative: **-em**, **-er**, **-em**, plural **-en**. Genitive: **-es** (masculine and neuter), **-er** (feminine and plural).",
+        "es": "Los posesivos llevan exactamente las mismas terminaciones que *kein*. Sin terminación: nominativo masculino y nominativo y acusativo neutros. Dativo: **-em**, **-er**, **-em**, plural **-en**. Genitivo: **-es** (masculino y neutro), **-er** (femenino y plural).",
+        "it": "I possessivi hanno esattamente le stesse desinenze di *kein*. Senza desinenza: nominativo maschile, nominativo e accusativo neutri. Dativo: **-em**, **-er**, **-em**, plurale **-en**. Genitivo: **-es** (maschile e neutro), **-er** (femminile e plurale).",
+        "fr": "Les possessifs ont exactement les mêmes terminaisons que *kein*. Sans terminaison : nominatif masculin, nominatif et accusatif neutres. Datif : **-em**, **-er**, **-em**, pluriel **-en**. Génitif : **-es** (masculin et neutre), **-er** (féminin et pluriel).",
+        "pt": "Os possessivos têm exatamente as mesmas terminações que *kein*. Sem terminação: nominativo masculino, nominativo e acusativo neutros. Dativo: **-em**, **-er**, **-em**, plural **-en**. Genitivo: **-es** (masculino e neutro), **-er** (feminino e plural)."
+      }
+    },
+    {
+      "id": "dc-023",
+      "topic": "dc-possessive",
+      "difficulty": "hard",
+      "type": "case",
+      "case": "gen",
+      "question": "Nur der Chef kannte den wahren Grund **ihrer Kündigung**.",
+      "correct": "gen",
+      "explanation": {
+        "en": "**Genitiv** (genitive), feminine singular (*die Kündigung*). It depends on the noun *Grund* and says whose or of what (*wessen?*). In the feminine, genitive and dative look the same (*ihrer*), so only the function tells you the case. Ending **-er**: **ihrer**.",
+        "es": "**Genitiv** (genitivo), femenino singular (*die Kündigung*). Depende del sustantivo *Grund* e indica de quién o de qué (*wessen?*). En femenino, genitivo y dativo tienen la misma forma (*ihrer*), así que solo la función indica el caso. Terminación **-er**: **ihrer**.",
+        "it": "**Genitiv** (genitivo), femminile singolare (*die Kündigung*). Dipende dal nome *Grund* e indica di chi o di che cosa (*wessen?*). Al femminile genitivo e dativo hanno la stessa forma (*ihrer*), quindi solo la funzione indica il caso. Desinenza **-er**: **ihrer**.",
+        "fr": "**Genitiv** (génitif), féminin singulier (*die Kündigung*). Il dépend du nom *Grund* et indique de qui ou de quoi (*wessen?*). Au féminin, génitif et datif ont la même forme (*ihrer*) : seule la fonction indique le cas. Terminaison **-er** : **ihrer**.",
+        "pt": "**Genitiv** (genitivo), feminino singular (*die Kündigung*). Depende do substantivo *Grund* e indica de quem ou de quê (*wessen?*). No feminino, genitivo e dativo têm a mesma forma (*ihrer*), por isso só a função indica o caso. Terminação **-er**: **ihrer**."
+      },
+      "translation": {
+        "en": "Only the boss knew the real reason for her resignation.",
+        "es": "Solo el jefe conocía el verdadero motivo de su dimisión.",
+        "it": "Solo il capo conosceva il vero motivo delle sue dimissioni.",
+        "fr": "Seul le chef connaissait la vraie raison de sa démission.",
+        "pt": "Só o chefe sabia o verdadeiro motivo da demissão dela."
+      }
+    },
+    {
+      "id": "dc-024",
+      "topic": "dc-possessive",
+      "difficulty": "hard",
+      "type": "decl",
+      "case": "gen",
+      "question": "Trotz ___ Müdigkeit lernt Jonas noch eine Stunde Vokabeln. (sein)",
+      "answers": ["seiner"],
+      "explanation": {
+        "en": "**Genitiv** (genitive), feminine singular (*die Müdigkeit*). The preposition *trotz* takes the genitive. Ending **-er**: **seiner**.",
+        "es": "**Genitiv** (genitivo), femenino singular (*die Müdigkeit*). La preposición *trotz* rige genitivo. Terminación **-er**: **seiner**.",
+        "it": "**Genitiv** (genitivo), femminile singolare (*die Müdigkeit*). La preposizione *trotz* regge il genitivo. Desinenza **-er**: **seiner**.",
+        "fr": "**Genitiv** (génitif), féminin singulier (*die Müdigkeit*). La préposition *trotz* est suivie du génitif. Terminaison **-er** : **seiner**.",
+        "pt": "**Genitiv** (genitivo), feminino singular (*die Müdigkeit*). A preposição *trotz* rege genitivo. Terminação **-er**: **seiner**."
+      },
+      "translation": {
+        "en": "Despite his tiredness, Jonas studies vocabulary for another hour.",
+        "es": "A pesar de su cansancio, Jonas estudia vocabulario una hora más.",
+        "it": "Nonostante la stanchezza, Jonas studia vocaboli ancora per un'ora.",
+        "fr": "Malgré sa fatigue, Jonas apprend encore du vocabulaire pendant une heure.",
+        "pt": "Apesar do cansaço, o Jonas ainda estuda vocabulário durante uma hora."
+      }
+    },
+    {
+      "id": "dc-025",
+      "topic": "dc-demonstrative",
+      "difficulty": "easy",
+      "type": "decl",
+      "case": "nom",
+      "question": "In unserer Gruppe bekommt ___ Kind einen Luftballon. (jeder)",
+      "answers": ["jedes"],
+      "explanation": {
+        "en": "**Nominativ** (nominative), neuter singular (*das Kind*). It is the subject of the sentence (*wer? / was?*). Ending **-es**: **jedes**. *jeder* takes the endings of the definite article: *das* → *jedes*.",
+        "es": "**Nominativ** (nominativo), neutro singular (*das Kind*). Es el sujeto de la oración (*wer? / was?*). Terminación **-es**: **jedes**. *jeder* lleva las terminaciones del artículo determinado: *das* → *jedes*.",
+        "it": "**Nominativ** (nominativo), neutro singolare (*das Kind*). È il soggetto della frase (*wer? / was?*). Desinenza **-es**: **jedes**. *jeder* prende le desinenze dell'articolo determinativo: *das* → *jedes*.",
+        "fr": "**Nominativ** (nominatif), neutre singulier (*das Kind*). C'est le sujet de la phrase (*wer? / was?*). Terminaison **-es** : **jedes**. *jeder* prend les terminaisons de l'article défini : *das* → *jedes*.",
+        "pt": "**Nominativ** (nominativo), neutro singular (*das Kind*). É o sujeito da frase (*wer? / was?*). Terminação **-es**: **jedes**. *jeder* tem as terminações do artigo definido: *das* → *jedes*."
+      },
+      "translation": {
+        "en": "In our group every child gets a balloon.",
+        "es": "En nuestro grupo cada niño recibe un globo.",
+        "it": "Nel nostro gruppo ogni bambino riceve un palloncino.",
+        "fr": "Dans notre groupe, chaque enfant reçoit un ballon.",
+        "pt": "No nosso grupo, cada criança recebe um balão."
+      }
+    },
+    {
+      "id": "dc-026",
+      "topic": "dc-demonstrative",
+      "difficulty": "easy",
+      "type": "mc",
+      "case": "akk",
+      "question": "Probier mal ___ Käse, der ist aus der Region!",
+      "options": ["diesen", "dieser", "diesem", "dieses"],
+      "correct": 0,
+      "explanation": {
+        "en": "**Akkusativ** (accusative), masculine singular (*der Käse*). It is the direct object of *probieren* (*wen? / was?*). Ending **-en**: **diesen**.",
+        "es": "**Akkusativ** (acusativo), masculino singular (*der Käse*). Es el objeto directo de *probieren* (*wen? / was?*). Terminación **-en**: **diesen**.",
+        "it": "**Akkusativ** (accusativo), maschile singolare (*der Käse*). È il complemento oggetto di *probieren* (*wen? / was?*). Desinenza **-en**: **diesen**.",
+        "fr": "**Akkusativ** (accusatif), masculin singulier (*der Käse*). C'est le complément d'objet direct de *probieren* (*wen? / was?*). Terminaison **-en** : **diesen**.",
+        "pt": "**Akkusativ** (acusativo), masculino singular (*der Käse*). É o objeto direto de *probieren* (*wen? / was?*). Terminação **-en**: **diesen**."
+      },
+      "translation": {
+        "en": "Try this cheese, it's from the region!",
+        "es": "Prueba este queso, ¡es de la región!",
+        "it": "Assaggia questo formaggio, è della regione!",
+        "fr": "Goûte ce fromage, il est de la région !",
+        "pt": "Prova este queijo, é da região!"
+      }
+    },
+    {
+      "id": "dc-027",
+      "topic": "dc-demonstrative",
+      "difficulty": "medium",
+      "type": "decl",
+      "case": "nom",
+      "question": "Weißt du, ___ Bus zum Stadion fährt? (welcher)",
+      "answers": ["welcher"],
+      "explanation": {
+        "en": "**Nominativ** (nominative), masculine singular (*der Bus*). It is the subject of the indirect question (*wer? / was?*). Ending **-er**: **welcher**.",
+        "es": "**Nominativ** (nominativo), masculino singular (*der Bus*). Es el sujeto de la pregunta indirecta (*wer? / was?*). Terminación **-er**: **welcher**.",
+        "it": "**Nominativ** (nominativo), maschile singolare (*der Bus*). È il soggetto della domanda indiretta (*wer? / was?*). Desinenza **-er**: **welcher**.",
+        "fr": "**Nominativ** (nominatif), masculin singulier (*der Bus*). C'est le sujet de l'interrogative indirecte (*wer? / was?*). Terminaison **-er** : **welcher**.",
+        "pt": "**Nominativ** (nominativo), masculino singular (*der Bus*). É o sujeito da pergunta indireta (*wer? / was?*). Terminação **-er**: **welcher**."
+      },
+      "translation": {
+        "en": "Do you know which bus goes to the stadium?",
+        "es": "¿Sabes qué autobús va al estadio?",
+        "it": "Sai quale autobus va allo stadio?",
+        "fr": "Tu sais quel bus va au stade ?",
+        "pt": "Sabes que autocarro vai para o estádio?"
+      }
+    },
+    {
+      "id": "dc-028",
+      "topic": "dc-demonstrative",
+      "difficulty": "medium",
+      "type": "gap",
+      "case": "nom",
+      "question": "Kein einziger Schüler fehlt heute: ___ Schüler sind da. (100 %)",
+      "answers": ["alle", "sämtliche"],
+      "explanation": {
+        "en": "**Nominativ** (nominative), plural (*die Schüler*). It is the subject of the sentence (*wer? / was?*). *alle* means all of them and is used in the plural. Ending **-e**: **alle**.",
+        "es": "**Nominativ** (nominativo), plural (*die Schüler*). Es el sujeto de la oración (*wer? / was?*). *alle* significa «todos» y se usa en plural. Terminación **-e**: **alle**.",
+        "it": "**Nominativ** (nominativo), plurale (*die Schüler*). È il soggetto della frase (*wer? / was?*). *alle* significa «tutti» e si usa al plurale. Desinenza **-e**: **alle**.",
+        "fr": "**Nominativ** (nominatif), pluriel (*die Schüler*). C'est le sujet de la phrase (*wer? / was?*). *alle* signifie « tous » et s'emploie au pluriel. Terminaison **-e** : **alle**.",
+        "pt": "**Nominativ** (nominativo), plural (*die Schüler*). É o sujeito da frase (*wer? / was?*). *alle* significa «todos» e usa-se no plural. Terminação **-e**: **alle**."
+      },
+      "translation": {
+        "en": "Not a single pupil is missing today: all the pupils are here.",
+        "es": "Hoy no falta ni un solo alumno: están todos los alumnos.",
+        "it": "Oggi non manca nemmeno uno studente: ci sono tutti gli studenti.",
+        "fr": "Pas un seul élève ne manque aujourd'hui : tous les élèves sont là.",
+        "pt": "Hoje não falta um único aluno: estão cá todos os alunos."
+      }
+    },
+    {
+      "id": "dc-029",
+      "topic": "dc-demonstrative",
+      "difficulty": "medium",
+      "type": "decl",
+      "case": "akk",
+      "question": "Auf dem Flohmarkt findet man ___ Dinge, die es im Laden nicht mehr gibt. (mancher)",
+      "answers": ["manche"],
+      "explanation": {
+        "en": "**Akkusativ** (accusative), plural (*die Dinge*). It is the direct object of *finden* (*wen? / was?*). Ending **-e**: **manche**.",
+        "es": "**Akkusativ** (acusativo), plural (*die Dinge*). Es el objeto directo de *finden* (*wen? / was?*). Terminación **-e**: **manche**.",
+        "it": "**Akkusativ** (accusativo), plurale (*die Dinge*). È il complemento oggetto di *finden* (*wen? / was?*). Desinenza **-e**: **manche**.",
+        "fr": "**Akkusativ** (accusatif), pluriel (*die Dinge*). C'est le complément d'objet direct de *finden* (*wen? / was?*). Terminaison **-e** : **manche**.",
+        "pt": "**Akkusativ** (acusativo), plural (*die Dinge*). É o objeto direto de *finden* (*wen? / was?*). Terminação **-e**: **manche**."
+      },
+      "translation": {
+        "en": "At the flea market you find some things that shops no longer sell.",
+        "es": "En el mercadillo se encuentran algunas cosas que ya no hay en las tiendas.",
+        "it": "Al mercatino delle pulci si trovano alcune cose che nei negozi non ci sono più.",
+        "fr": "Au marché aux puces, on trouve certaines choses qui n'existent plus en magasin.",
+        "pt": "Na feira da ladra encontram-se algumas coisas que já não há nas lojas."
+      }
+    },
+    {
+      "id": "dc-030",
+      "topic": "dc-demonstrative",
+      "difficulty": "medium",
+      "type": "table",
+      "case": ["nom", "akk", "dat", "gen"],
+      "question": "Ergänze „dieser“ in der richtigen Form.",
+      "table": {
+        "columns": ["m", "f", "n", "pl"],
+        "rows": [
+          { "head": "nom", "cells": ["dieser", "diese", { "answers": ["dieses"] }, { "answers": ["diese"] }] },
+          { "head": "akk", "cells": [{ "answers": ["diesen"] }, { "answers": ["diese"] }, "dieses", "diese"] },
+          { "head": "dat", "cells": ["diesem", { "answers": ["dieser"] }, { "answers": ["diesem"] }, { "answers": ["diesen"] }] },
+          { "head": "gen", "cells": [{ "answers": ["dieses"] }, "dieser", "dieses", "dieser"] }
+        ]
+      },
+      "explanation": {
+        "en": "*dieser, jeder, welcher, mancher* and *solcher* take the endings of the definite article: d**er** → dies**er**, d**en** → dies**en**, d**em** → dies**em**. Note *die* → dies**e** and *das* → dies**es**.",
+        "es": "*dieser, jeder, welcher, mancher* y *solcher* llevan las terminaciones del artículo determinado: d**er** → dies**er**, d**en** → dies**en**, d**em** → dies**em**. Ojo: *die* → dies**e** y *das* → dies**es**.",
+        "it": "*dieser, jeder, welcher, mancher* e *solcher* prendono le desinenze dell'articolo determinativo: d**er** → dies**er**, d**en** → dies**en**, d**em** → dies**em**. Attenzione: *die* → dies**e** e *das* → dies**es**.",
+        "fr": "*dieser, jeder, welcher, mancher* et *solcher* prennent les terminaisons de l'article défini : d**er** → dies**er**, d**en** → dies**en**, d**em** → dies**em**. Attention : *die* → dies**e** et *das* → dies**es**.",
+        "pt": "*dieser, jeder, welcher, mancher* e *solcher* têm as terminações do artigo definido: d**er** → dies**er**, d**en** → dies**en**, d**em** → dies**em**. Atenção: *die* → dies**e** e *das* → dies**es**."
+      }
+    },
+    {
+      "id": "dc-031",
+      "topic": "dc-demonstrative",
+      "difficulty": "hard",
+      "type": "mc",
+      "case": "dat",
+      "question": "Bei ___ Hitze kann ich nachts nicht schlafen.",
+      "options": ["solche", "solcher", "solchem", "solchen"],
+      "correct": 1,
+      "explanation": {
+        "en": "**Dativ** (dative), feminine singular (*die Hitze*). The preposition *bei* takes the dative. Ending **-er**: **solcher**.",
+        "es": "**Dativ** (dativo), femenino singular (*die Hitze*). La preposición *bei* rige dativo. Terminación **-er**: **solcher**.",
+        "it": "**Dativ** (dativo), femminile singolare (*die Hitze*). La preposizione *bei* regge il dativo. Desinenza **-er**: **solcher**.",
+        "fr": "**Dativ** (datif), féminin singulier (*die Hitze*). La préposition *bei* est suivie du datif. Terminaison **-er** : **solcher**.",
+        "pt": "**Dativ** (dativo), feminino singular (*die Hitze*). A preposição *bei* rege dativo. Terminação **-er**: **solcher**."
+      },
+      "translation": {
+        "en": "I can't sleep at night in such heat.",
+        "es": "Con tanto calor no puedo dormir por la noche.",
+        "it": "Con un caldo simile di notte non riesco a dormire.",
+        "fr": "Par une telle chaleur, je n'arrive pas à dormir la nuit.",
+        "pt": "Com um calor destes não consigo dormir à noite."
+      }
+    },
+    {
+      "id": "dc-032",
+      "topic": "dc-demonstrative",
+      "difficulty": "hard",
+      "type": "case",
+      "case": "gen",
+      "question": "An der Tür hängt eine Liste mit den Namen **aller Teilnehmer**.",
+      "correct": "gen",
+      "explanation": {
+        "en": "**Genitiv** (genitive), plural (*die Teilnehmer*). It depends on the noun *Namen* and says whose or of what (*wessen?*). Ending **-er**: **aller**. The dative plural would be *allen Teilnehmern*.",
+        "es": "**Genitiv** (genitivo), plural (*die Teilnehmer*). Depende del sustantivo *Namen* e indica de quién o de qué (*wessen?*). Terminación **-er**: **aller**. El dativo plural sería *allen Teilnehmern*.",
+        "it": "**Genitiv** (genitivo), plurale (*die Teilnehmer*). Dipende dal nome *Namen* e indica di chi o di che cosa (*wessen?*). Desinenza **-er**: **aller**. Il dativo plurale sarebbe *allen Teilnehmern*.",
+        "fr": "**Genitiv** (génitif), pluriel (*die Teilnehmer*). Il dépend du nom *Namen* et indique de qui ou de quoi (*wessen?*). Terminaison **-er** : **aller**. Le datif pluriel serait *allen Teilnehmern*.",
+        "pt": "**Genitiv** (genitivo), plural (*die Teilnehmer*). Depende do substantivo *Namen* e indica de quem ou de quê (*wessen?*). Terminação **-er**: **aller**. O dativo plural seria *allen Teilnehmern*."
+      },
+      "translation": {
+        "en": "On the door there is a list with the names of all the participants.",
+        "es": "En la puerta hay una lista con los nombres de todos los participantes.",
+        "it": "Sulla porta c'è una lista con i nomi di tutti i partecipanti.",
+        "fr": "Sur la porte, il y a une liste avec les noms de tous les participants.",
+        "pt": "Na porta há uma lista com os nomes de todos os participantes."
+      }
+    },
+    {
+      "id": "dc-033",
+      "topic": "dc-demonstrative",
+      "difficulty": "hard",
+      "type": "decl",
+      "case": "dat",
+      "question": "Ich habe zwei Brüder und verstehe mich mit ___ sehr gut. (beide)",
+      "answers": ["beiden"],
+      "explanation": {
+        "en": "**Dativ** (dative), plural (*beide Brüder*). The fixed combination *sich verstehen mit* takes the dative. Ending **-en**: **beiden**.",
+        "es": "**Dativ** (dativo), plural (*beide Brüder*). La combinación fija *sich verstehen mit* rige dativo. Terminación **-en**: **beiden**.",
+        "it": "**Dativ** (dativo), plurale (*beide Brüder*). La combinazione fissa *sich verstehen mit* regge il dativo. Desinenza **-en**: **beiden**.",
+        "fr": "**Dativ** (datif), pluriel (*beide Brüder*). La construction *sich verstehen mit* est suivie du datif. Terminaison **-en** : **beiden**.",
+        "pt": "**Dativ** (dativo), plural (*beide Brüder*). A combinação fixa *sich verstehen mit* rege dativo. Terminação **-en**: **beiden**."
+      },
+      "translation": {
+        "en": "I have two brothers and I get on very well with both of them.",
+        "es": "Tengo dos hermanos y me llevo muy bien con los dos.",
+        "it": "Ho due fratelli e vado molto d'accordo con entrambi.",
+        "fr": "J'ai deux frères et je m'entends très bien avec les deux.",
+        "pt": "Tenho dois irmãos e dou-me muito bem com os dois."
+      }
+    },
+    {
+      "id": "dc-034",
+      "topic": "dc-pronouns",
+      "difficulty": "easy",
+      "type": "decl",
+      "case": "akk",
+      "question": "Wo bleibt denn Paul? Ich sehe ___ nirgends. (er)",
+      "answers": ["ihn"],
+      "explanation": {
+        "en": "**Akkusativ** (accusative), 3rd person singular, masculine (*er*). It is the direct object of *sehen* (*wen? / was?*). So *er* becomes **ihn**.",
+        "es": "**Akkusativ** (acusativo), 3.ª persona del singular, masculino (*er*). Es el objeto directo de *sehen* (*wen? / was?*). Así, *er* pasa a **ihn**.",
+        "it": "**Akkusativ** (accusativo), 3ª persona singolare, maschile (*er*). È il complemento oggetto di *sehen* (*wen? / was?*). Quindi *er* diventa **ihn**.",
+        "fr": "**Akkusativ** (accusatif), 3e personne du singulier, masculin (*er*). C'est le complément d'objet direct de *sehen* (*wen? / was?*). Ainsi, *er* devient **ihn**.",
+        "pt": "**Akkusativ** (acusativo), 3.ª pessoa do singular, masculino (*er*). É o objeto direto de *sehen* (*wen? / was?*). Assim, *er* passa a **ihn**."
+      },
+      "translation": {
+        "en": "Where is Paul? I can't see him anywhere.",
+        "es": "¿Dónde está Paul? No lo veo por ninguna parte.",
+        "it": "Ma dov'è Paul? Non lo vedo da nessuna parte.",
+        "fr": "Mais où est Paul ? Je ne le vois nulle part.",
+        "pt": "Onde está o Paul? Não o vejo em lado nenhum."
+      }
+    },
+    {
+      "id": "dc-035",
+      "topic": "dc-pronouns",
+      "difficulty": "easy",
+      "type": "mc",
+      "case": "dat",
+      "question": "Gefällt ___ die neue Frisur, Sandra?",
+      "options": ["dich", "du", "dir", "dein"],
+      "correct": 2,
+      "explanation": {
+        "en": "**Dativ** (dative), 2nd person singular (*du*). The verb *gefallen* always takes the dative (*wem?*). So *du* becomes **dir**. The thing you like (*die neue Frisur*) is the subject.",
+        "es": "**Dativ** (dativo), 2.ª persona del singular (*du*). El verbo *gefallen* siempre rige dativo (*wem?*). Así, *du* pasa a **dir**. Lo que gusta (*die neue Frisur*) es el sujeto.",
+        "it": "**Dativ** (dativo), 2ª persona singolare (*du*). Il verbo *gefallen* regge sempre il dativo (*wem?*). Quindi *du* diventa **dir**. La cosa che piace (*die neue Frisur*) è il soggetto.",
+        "fr": "**Dativ** (datif), 2e personne du singulier (*du*). Le verbe *gefallen* est toujours suivi du datif (*wem?*). Ainsi, *du* devient **dir**. La chose qui plaît (*die neue Frisur*) est le sujet.",
+        "pt": "**Dativ** (dativo), 2.ª pessoa do singular (*du*). O verbo *gefallen* rege sempre dativo (*wem?*). Assim, *du* passa a **dir**. A coisa de que se gosta (*die neue Frisur*) é o sujeito."
+      },
+      "translation": {
+        "en": "Do you like the new hairstyle, Sandra?",
+        "es": "¿Te gusta el nuevo peinado, Sandra?",
+        "it": "Ti piace la nuova pettinatura, Sandra?",
+        "fr": "La nouvelle coiffure te plaît, Sandra ?",
+        "pt": "Gostas do novo penteado, Sandra?"
+      }
+    },
+    {
+      "id": "dc-036",
+      "topic": "dc-pronouns",
+      "difficulty": "easy",
+      "type": "gap",
+      "case": "akk",
+      "question": "Beeil ___, der Film fängt gleich an! (Reflexivpronomen)",
+      "answers": ["dich"],
+      "explanation": {
+        "en": "**Akkusativ** (accusative), 2nd person singular (*du*). The reflexive pronoun of *sich beeilen* is in the accusative. There is no other object, so the pronoun is accusative: **dich**.",
+        "es": "**Akkusativ** (acusativo), 2.ª persona del singular (*du*). El pronombre reflexivo de *sich beeilen* va en acusativo. No hay otro objeto, así que el pronombre va en acusativo: **dich**.",
+        "it": "**Akkusativ** (accusativo), 2ª persona singolare (*du*). Il pronome riflessivo di *sich beeilen* va all'accusativo. Non c'è un altro oggetto, quindi il pronome è all'accusativo: **dich**.",
+        "fr": "**Akkusativ** (accusatif), 2e personne du singulier (*du*). Le pronom réfléchi de *sich beeilen* est à l'accusatif. Il n'y a pas d'autre objet, donc le pronom est à l'accusatif : **dich**.",
+        "pt": "**Akkusativ** (acusativo), 2.ª pessoa do singular (*du*). O pronome reflexivo de *sich beeilen* vai no acusativo. Não há outro objeto, por isso o pronome vai no acusativo: **dich**."
+      },
+      "translation": {
+        "en": "Hurry up, the film is about to start!",
+        "es": "¡Date prisa, la película empieza enseguida!",
+        "it": "Sbrigati, il film sta per cominciare!",
+        "fr": "Dépêche-toi, le film va commencer !",
+        "pt": "Despacha-te, o filme está quase a começar!"
+      }
+    },
+    {
+      "id": "dc-037",
+      "topic": "dc-pronouns",
+      "difficulty": "medium",
+      "type": "gap",
+      "case": "dat",
+      "question": "Ich ziehe ___ schnell eine Jacke an, dann können wir los. (Reflexivpronomen)",
+      "answers": ["mir"],
+      "explanation": {
+        "en": "**Dativ** (dative), 1st person singular (*ich*). The reflexive pronoun of *sich etwas anziehen* is in the dative. The accusative object is already there (*eine Jacke*), so the pronoun is dative: **mir**.",
+        "es": "**Dativ** (dativo), 1.ª persona del singular (*ich*). El pronombre reflexivo de *sich etwas anziehen* va en dativo. Ya hay un objeto en acusativo (*eine Jacke*), así que el pronombre va en dativo: **mir**.",
+        "it": "**Dativ** (dativo), 1ª persona singolare (*ich*). Il pronome riflessivo di *sich etwas anziehen* va al dativo. C'è già un oggetto all'accusativo (*eine Jacke*), quindi il pronome va al dativo: **mir**.",
+        "fr": "**Dativ** (datif), 1re personne du singulier (*ich*). Le pronom réfléchi de *sich etwas anziehen* est au datif. Il y a déjà un objet à l'accusatif (*eine Jacke*), donc le pronom est au datif : **mir**.",
+        "pt": "**Dativ** (dativo), 1.ª pessoa do singular (*ich*). O pronome reflexivo de *sich etwas anziehen* vai no dativo. Já há um objeto no acusativo (*eine Jacke*), por isso o pronome vai no dativo: **mir**."
+      },
+      "translation": {
+        "en": "I'll quickly put on a jacket, then we can go.",
+        "es": "Me pongo rápido una chaqueta y nos podemos ir.",
+        "it": "Mi metto velocemente una giacca, poi possiamo andare.",
+        "fr": "J'enfile vite une veste, puis on peut y aller.",
+        "pt": "Visto depressa um casaco e depois podemos ir."
+      }
+    },
+    {
+      "id": "dc-038",
+      "topic": "dc-pronouns",
+      "difficulty": "medium",
+      "type": "decl",
+      "case": "dat",
+      "question": "Unsere Nachbarn sind verreist. Ich schicke ___ jeden Tag ein Foto von ihrer Katze. (sie, Plural)",
+      "answers": ["ihnen"],
+      "explanation": {
+        "en": "**Dativ** (dative), 3rd person plural (*sie*). It is the indirect object of *schicken*: the person who receives something (*wem?*). So *sie* becomes **ihnen**. With a small letter: *Ihnen* is the formal *you*.",
+        "es": "**Dativ** (dativo), 3.ª persona del plural (*sie*). Es el objeto indirecto de *schicken*: la persona que recibe algo (*wem?*). Así, *sie* pasa a **ihnen**. Con minúscula: *Ihnen* es la forma de cortesía.",
+        "it": "**Dativ** (dativo), 3ª persona plurale (*sie*). È il complemento di termine di *schicken*: la persona che riceve qualcosa (*wem?*). Quindi *sie* diventa **ihnen**. Con la minuscola: *Ihnen* è la forma di cortesia.",
+        "fr": "**Dativ** (datif), 3e personne du pluriel (*sie*). C'est le complément d'objet indirect de *schicken* : la personne qui reçoit quelque chose (*wem?*). Ainsi, *sie* devient **ihnen**. Avec une minuscule : *Ihnen* est la forme de politesse.",
+        "pt": "**Dativ** (dativo), 3.ª pessoa do plural (*sie*). É o objeto indireto de *schicken*: a pessoa que recebe algo (*wem?*). Assim, *sie* passa a **ihnen**. Com minúscula: *Ihnen* é a forma de cortesia."
+      },
+      "translation": {
+        "en": "Our neighbours are away. I send them a photo of their cat every day.",
+        "es": "Nuestros vecinos están de viaje. Todos los días les mando una foto de su gata.",
+        "it": "I nostri vicini sono in viaggio. Ogni giorno mando loro una foto del loro gatto.",
+        "fr": "Nos voisins sont en voyage. Je leur envoie chaque jour une photo de leur chat.",
+        "pt": "Os nossos vizinhos estão de viagem. Mando-lhes todos os dias uma foto da gata deles."
+      }
+    },
+    {
+      "id": "dc-039",
+      "topic": "dc-pronouns",
+      "difficulty": "medium",
+      "type": "case",
+      "case": "nom",
+      "question": "Zum Glück hat **sie** den Schlüssel gleich gefunden.",
+      "correct": "nom",
+      "explanation": {
+        "en": "**Nominativ** (nominative), 3rd person singular, feminine (*sie*). It is the subject of the sentence (*wer? / was?*). *sie* can be nominative or accusative. Here *den Schlüssel* is already the accusative object, so *sie* is the subject.",
+        "es": "**Nominativ** (nominativo), 3.ª persona del singular, femenino (*sie*). Es el sujeto de la oración (*wer? / was?*). *sie* puede ser nominativo o acusativo. Aquí *den Schlüssel* ya es el objeto en acusativo, así que *sie* es el sujeto.",
+        "it": "**Nominativ** (nominativo), 3ª persona singolare, femminile (*sie*). È il soggetto della frase (*wer? / was?*). *sie* può essere nominativo o accusativo. Qui *den Schlüssel* è già l'oggetto all'accusativo, quindi *sie* è il soggetto.",
+        "fr": "**Nominativ** (nominatif), 3e personne du singulier, féminin (*sie*). C'est le sujet de la phrase (*wer? / was?*). *sie* peut être nominatif ou accusatif. Ici, *den Schlüssel* est déjà l'objet à l'accusatif, donc *sie* est le sujet.",
+        "pt": "**Nominativ** (nominativo), 3.ª pessoa do singular, feminino (*sie*). É o sujeito da frase (*wer? / was?*). *sie* pode ser nominativo ou acusativo. Aqui *den Schlüssel* já é o objeto no acusativo, por isso *sie* é o sujeito."
+      },
+      "translation": {
+        "en": "Luckily she found the key straight away.",
+        "es": "Por suerte, ella encontró la llave enseguida.",
+        "it": "Per fortuna lei ha trovato subito la chiave.",
+        "fr": "Heureusement, elle a trouvé la clé tout de suite.",
+        "pt": "Felizmente, ela encontrou logo a chave."
+      }
+    },
+    {
+      "id": "dc-040",
+      "topic": "dc-pronouns",
+      "difficulty": "medium",
+      "type": "table",
+      "case": ["akk", "dat"],
+      "question": "Ergänze die Personalpronomen.",
+      "table": {
+        "columns": ["nom", "akk", "dat"],
+        "rows": [
+          { "head": "1. Sg.", "cells": ["ich", { "answers": ["mich"] }, "mir"] },
+          { "head": "2. Sg.", "cells": ["du", "dich", { "answers": ["dir"] }] },
+          { "head": "3. Sg. (m)", "cells": ["er", { "answers": ["ihn"] }, { "answers": ["ihm"] }] },
+          { "head": "3. Sg. (f)", "cells": ["sie", "sie", { "answers": ["ihr"] }] },
+          { "head": "3. Sg. (n)", "cells": ["es", "es", { "answers": ["ihm"] }] },
+          { "head": "1. Pl.", "cells": ["wir", "uns", "uns"] },
+          { "head": "2. Pl.", "cells": ["ihr", { "answers": ["euch"] }, "euch"] },
+          { "head": "3. Pl.", "cells": ["sie", "sie", { "answers": ["ihnen"] }] }
+        ]
+      },
+      "explanation": {
+        "en": "Accusative: **mich, dich, ihn, sie, es, uns, euch, sie**. Dative: **mir, dir, ihm, ihr, ihm, uns, euch, ihnen**. *uns* and *euch* are the same in both cases. The formal *Sie* works like the 3rd person plural, with a capital letter: *Sie, Ihnen*.",
+        "es": "Acusativo: **mich, dich, ihn, sie, es, uns, euch, sie**. Dativo: **mir, dir, ihm, ihr, ihm, uns, euch, ihnen**. *uns* y *euch* son iguales en los dos casos. El *Sie* de cortesía funciona como la 3.ª persona del plural, con mayúscula: *Sie, Ihnen*.",
+        "it": "Accusativo: **mich, dich, ihn, sie, es, uns, euch, sie**. Dativo: **mir, dir, ihm, ihr, ihm, uns, euch, ihnen**. *uns* ed *euch* sono uguali nei due casi. Il *Sie* di cortesia funziona come la 3ª persona plurale, con la maiuscola: *Sie, Ihnen*.",
+        "fr": "Accusatif : **mich, dich, ihn, sie, es, uns, euch, sie**. Datif : **mir, dir, ihm, ihr, ihm, uns, euch, ihnen**. *uns* et *euch* sont identiques aux deux cas. Le *Sie* de politesse fonctionne comme la 3e personne du pluriel, avec une majuscule : *Sie, Ihnen*.",
+        "pt": "Acusativo: **mich, dich, ihn, sie, es, uns, euch, sie**. Dativo: **mir, dir, ihm, ihr, ihm, uns, euch, ihnen**. *uns* e *euch* são iguais nos dois casos. O *Sie* de cortesia funciona como a 3.ª pessoa do plural, com maiúscula: *Sie, Ihnen*."
+      }
+    },
+    {
+      "id": "dc-041",
+      "topic": "dc-pronouns",
+      "difficulty": "hard",
+      "type": "mc",
+      "case": "dat",
+      "question": "Merk ___ bitte die Nummer, ich habe nichts zum Schreiben.",
+      "options": ["dich", "du", "sich", "dir"],
+      "correct": 3,
+      "explanation": {
+        "en": "**Dativ** (dative), 2nd person singular (*du*). The reflexive pronoun of *sich etwas merken* is in the dative. *die Nummer* is the accusative object, so the pronoun is dative: **dir**.",
+        "es": "**Dativ** (dativo), 2.ª persona del singular (*du*). El pronombre reflexivo de *sich etwas merken* va en dativo. *die Nummer* es el objeto en acusativo, así que el pronombre va en dativo: **dir**.",
+        "it": "**Dativ** (dativo), 2ª persona singolare (*du*). Il pronome riflessivo di *sich etwas merken* va al dativo. *die Nummer* è l'oggetto all'accusativo, quindi il pronome va al dativo: **dir**.",
+        "fr": "**Dativ** (datif), 2e personne du singulier (*du*). Le pronom réfléchi de *sich etwas merken* est au datif. *die Nummer* est l'objet à l'accusatif, donc le pronom est au datif : **dir**.",
+        "pt": "**Dativ** (dativo), 2.ª pessoa do singular (*du*). O pronome reflexivo de *sich etwas merken* vai no dativo. *die Nummer* é o objeto no acusativo, por isso o pronome vai no dativo: **dir**."
+      },
+      "translation": {
+        "en": "Please remember the number, I have nothing to write with.",
+        "es": "Acuérdate del número, por favor, que no tengo con qué escribir.",
+        "it": "Ricordati il numero, per favore, non ho niente per scrivere.",
+        "fr": "Retiens le numéro, s'il te plaît, je n'ai rien pour écrire.",
+        "pt": "Fixa o número, por favor, não tenho com que escrever."
+      }
+    },
+    {
+      "id": "dc-042",
+      "topic": "dc-pronouns",
+      "difficulty": "hard",
+      "type": "gap",
+      "case": "dat",
+      "question": "Haben Sie ___ die Hände schon gewaschen, Herr Vogt? (Reflexivpronomen)",
+      "answers": ["sich"],
+      "explanation": {
+        "en": "**Dativ** (dative), formal *Sie*. The reflexive pronoun of *sich etwas waschen* is in the dative. With *Sie* the reflexive pronoun is always **sich**, with a small letter, in the accusative and the dative.",
+        "es": "**Dativ** (dativo), forma de cortesía *Sie*. El pronombre reflexivo de *sich etwas waschen* va en dativo. Con *Sie*, el pronombre reflexivo es siempre **sich**, con minúscula, en acusativo y en dativo.",
+        "it": "**Dativ** (dativo), forma di cortesia *Sie*. Il pronome riflessivo di *sich etwas waschen* va al dativo. Con *Sie* il pronome riflessivo è sempre **sich**, con la minuscola, all'accusativo e al dativo.",
+        "fr": "**Dativ** (datif), forme de politesse *Sie*. Le pronom réfléchi de *sich etwas waschen* est au datif. Avec *Sie*, le pronom réfléchi est toujours **sich**, avec une minuscule, à l'accusatif comme au datif.",
+        "pt": "**Dativ** (dativo), forma de cortesia *Sie*. O pronome reflexivo de *sich etwas waschen* vai no dativo. Com *Sie*, o pronome reflexivo é sempre **sich**, com minúscula, no acusativo e no dativo."
+      },
+      "translation": {
+        "en": "Have you washed your hands yet, Mr Vogt?",
+        "es": "¿Ya se ha lavado las manos, señor Vogt?",
+        "it": "Si è già lavato le mani, signor Vogt?",
+        "fr": "Vous êtes-vous déjà lavé les mains, monsieur Vogt ?",
+        "pt": "Já lavou as mãos, senhor Vogt?"
+      }
+    },
+    {
+      "id": "dc-043",
+      "topic": "dc-relative",
+      "difficulty": "easy",
+      "type": "gap",
+      "case": "nom",
+      "question": "Weißt du, ___ die Tür offen gelassen hat? – Bestimmt Moritz. (Fragewort)",
+      "answers": ["wer"],
+      "explanation": {
+        "en": "**Nominativ** (nominative), asks about a person. It is the subject of the indirect question. The four forms follow the masculine article: **wer**, *wen*, *wem*, *wessen*.",
+        "es": "**Nominativ** (nominativo), pregunta por una persona. Es el sujeto de la pregunta indirecta. Las cuatro formas siguen el artículo masculino: **wer**, *wen*, *wem*, *wessen*.",
+        "it": "**Nominativ** (nominativo), chiede di una persona. È il soggetto della domanda indiretta. Le quattro forme seguono l'articolo maschile: **wer**, *wen*, *wem*, *wessen*.",
+        "fr": "**Nominativ** (nominatif), interroge sur une personne. C'est le sujet de l'interrogative indirecte. Les quatre formes suivent l'article masculin : **wer**, *wen*, *wem*, *wessen*.",
+        "pt": "**Nominativ** (nominativo), pergunta por uma pessoa. É o sujeito da pergunta indireta. As quatro formas seguem o artigo masculino: **wer**, *wen*, *wem*, *wessen*."
+      },
+      "translation": {
+        "en": "Do you know who left the door open? – Moritz, for sure.",
+        "es": "¿Sabes quién ha dejado la puerta abierta? – Seguro que Moritz.",
+        "it": "Sai chi ha lasciato la porta aperta? – Sicuramente Moritz.",
+        "fr": "Tu sais qui a laissé la porte ouverte ? – Sûrement Moritz.",
+        "pt": "Sabes quem deixou a porta aberta? – De certeza que foi o Moritz."
+      }
+    },
+    {
+      "id": "dc-044",
+      "topic": "dc-relative",
+      "difficulty": "easy",
+      "type": "mc",
+      "case": "akk",
+      "question": "Für ___ ist der zweite Kaffee? – Für mich!",
+      "options": ["wen", "wem", "wer", "wessen"],
+      "correct": 0,
+      "explanation": {
+        "en": "**Akkusativ** (accusative), asks about a person. The preposition *für* takes the accusative. Ending **-en**: **wen**.",
+        "es": "**Akkusativ** (acusativo), pregunta por una persona. La preposición *für* rige acusativo. Terminación **-en**: **wen**.",
+        "it": "**Akkusativ** (accusativo), chiede di una persona. La preposizione *für* regge l'accusativo. Desinenza **-en**: **wen**.",
+        "fr": "**Akkusativ** (accusatif), interroge sur une personne. La préposition *für* est suivie de l'accusatif. Terminaison **-en** : **wen**.",
+        "pt": "**Akkusativ** (acusativo), pergunta por uma pessoa. A preposição *für* rege acusativo. Terminação **-en**: **wen**."
+      },
+      "translation": {
+        "en": "Who is the second coffee for? – For me!",
+        "es": "¿Para quién es el segundo café? – ¡Para mí!",
+        "it": "Per chi è il secondo caffè? – Per me!",
+        "fr": "Pour qui est le deuxième café ? – Pour moi !",
+        "pt": "Para quem é o segundo café? – Para mim!"
+      }
+    },
+    {
+      "id": "dc-045",
+      "topic": "dc-relative",
+      "difficulty": "medium",
+      "type": "gap",
+      "case": "dat",
+      "question": "Weißt du, ___ dieser Schal gehört? – Ja, meiner Schwester. (Fragewort)",
+      "answers": ["wem"],
+      "explanation": {
+        "en": "**Dativ** (dative), asks about a person. The verb *gehören* always takes the dative (*wem?*). Ending **-em**: **wem**. The answer *meiner Schwester* is dative too.",
+        "es": "**Dativ** (dativo), pregunta por una persona. El verbo *gehören* siempre rige dativo (*wem?*). Terminación **-em**: **wem**. La respuesta *meiner Schwester* también está en dativo.",
+        "it": "**Dativ** (dativo), chiede di una persona. Il verbo *gehören* regge sempre il dativo (*wem?*). Desinenza **-em**: **wem**. Anche la risposta *meiner Schwester* è al dativo.",
+        "fr": "**Dativ** (datif), interroge sur une personne. Le verbe *gehören* est toujours suivi du datif (*wem?*). Terminaison **-em** : **wem**. La réponse *meiner Schwester* est aussi au datif.",
+        "pt": "**Dativ** (dativo), pergunta por uma pessoa. O verbo *gehören* rege sempre dativo (*wem?*). Terminação **-em**: **wem**. A resposta *meiner Schwester* também está no dativo."
+      },
+      "translation": {
+        "en": "Do you know who this scarf belongs to? – Yes, my sister.",
+        "es": "¿Sabes de quién es esta bufanda? – Sí, de mi hermana.",
+        "it": "Sai di chi è questa sciarpa? – Sì, di mia sorella.",
+        "fr": "Tu sais à qui est cette écharpe ? – Oui, à ma sœur.",
+        "pt": "Sabes de quem é este cachecol? – Sim, da minha irmã."
+      }
+    },
+    {
+      "id": "dc-046",
+      "topic": "dc-relative",
+      "difficulty": "medium",
+      "type": "gap",
+      "case": "akk",
+      "question": "Der Kuchen, ___ du mitgebracht hast, war sofort weg. (Relativpronomen)",
+      "answers": ["den", "welchen"],
+      "explanation": {
+        "en": "**Akkusativ** (accusative), masculine singular (*der Kuchen*). The pronoun takes its gender and number from *Kuchen*, but its case from its role in the relative clause. It is the direct object of *mitbringen* (*wen? / was?*). Ending **-en**: **den**. *welchen* is also correct, but sounds formal.",
+        "es": "**Akkusativ** (acusativo), masculino singular (*der Kuchen*). El pronombre toma el género y el número de *Kuchen*, pero el caso depende de su función en la oración de relativo. Es el objeto directo de *mitbringen* (*wen? / was?*). Terminación **-en**: **den**. *welchen* también es correcto, pero suena formal.",
+        "it": "**Akkusativ** (accusativo), maschile singolare (*der Kuchen*). Il pronome prende genere e numero da *Kuchen*, ma il caso dipende dalla sua funzione nella frase relativa. È il complemento oggetto di *mitbringen* (*wen? / was?*). Desinenza **-en**: **den**. Anche *welchen* è corretto, ma suona formale.",
+        "fr": "**Akkusativ** (accusatif), masculin singulier (*der Kuchen*). Le pronom prend le genre et le nombre de *Kuchen*, mais son cas dépend de sa fonction dans la relative. C'est le complément d'objet direct de *mitbringen* (*wen? / was?*). Terminaison **-en** : **den**. *welchen* est aussi correct, mais plus soutenu.",
+        "pt": "**Akkusativ** (acusativo), masculino singular (*der Kuchen*). O pronome recebe o género e o número de *Kuchen*, mas o caso depende da sua função na oração relativa. É o objeto direto de *mitbringen* (*wen? / was?*). Terminação **-en**: **den**. *welchen* também está certo, mas soa formal."
+      },
+      "translation": {
+        "en": "The cake you brought was gone in no time.",
+        "es": "El pastel que trajiste desapareció enseguida.",
+        "it": "La torta che hai portato è finita subito.",
+        "fr": "Le gâteau que tu as apporté a disparu tout de suite.",
+        "pt": "O bolo que trouxeste desapareceu logo."
+      }
+    },
+    {
+      "id": "dc-047",
+      "topic": "dc-relative",
+      "difficulty": "medium",
+      "type": "mc",
+      "case": "dat",
+      "question": "Die Kollegin, ___ ich den Laptop geliehen habe, ist heute krank.",
+      "options": ["die", "der", "deren", "dem"],
+      "correct": 1,
+      "explanation": {
+        "en": "**Dativ** (dative), feminine singular (*die Kollegin*). The pronoun takes its gender and number from *Kollegin*, but its case from its role in the relative clause. It is the indirect object of *leihen*: the person who receives something (*wem?*). Ending **-er**: **der**.",
+        "es": "**Dativ** (dativo), femenino singular (*die Kollegin*). El pronombre toma el género y el número de *Kollegin*, pero el caso depende de su función en la oración de relativo. Es el objeto indirecto de *leihen*: la persona que recibe algo (*wem?*). Terminación **-er**: **der**.",
+        "it": "**Dativ** (dativo), femminile singolare (*die Kollegin*). Il pronome prende genere e numero da *Kollegin*, ma il caso dipende dalla sua funzione nella frase relativa. È il complemento di termine di *leihen*: la persona che riceve qualcosa (*wem?*). Desinenza **-er**: **der**.",
+        "fr": "**Dativ** (datif), féminin singulier (*die Kollegin*). Le pronom prend le genre et le nombre de *Kollegin*, mais son cas dépend de sa fonction dans la relative. C'est le complément d'objet indirect de *leihen* : la personne qui reçoit quelque chose (*wem?*). Terminaison **-er** : **der**.",
+        "pt": "**Dativ** (dativo), feminino singular (*die Kollegin*). O pronome recebe o género e o número de *Kollegin*, mas o caso depende da sua função na oração relativa. É o objeto indireto de *leihen*: a pessoa que recebe algo (*wem?*). Terminação **-er**: **der**."
+      },
+      "translation": {
+        "en": "The colleague I lent the laptop to is ill today.",
+        "es": "La compañera a la que le presté el portátil está hoy enferma.",
+        "it": "La collega a cui ho prestato il portatile oggi è malata.",
+        "fr": "La collègue à qui j'ai prêté l'ordinateur portable est malade aujourd'hui.",
+        "pt": "A colega a quem emprestei o portátil está doente hoje."
+      }
+    },
+    {
+      "id": "dc-048",
+      "topic": "dc-relative",
+      "difficulty": "medium",
+      "type": "table",
+      "case": ["nom", "akk", "dat", "gen"],
+      "question": "Ergänze die Relativpronomen.",
+      "table": {
+        "columns": ["m", "f", "n", "pl"],
+        "rows": [
+          { "head": "nom", "cells": ["der", "die", { "answers": ["das"] }, "die"] },
+          { "head": "akk", "cells": [{ "answers": ["den"] }, "die", "das", { "answers": ["die"] }] },
+          { "head": "dat", "cells": [{ "answers": ["dem"] }, { "answers": ["der"] }, "dem", { "answers": ["denen"] }] },
+          { "head": "gen", "cells": [{ "answers": ["dessen"] }, { "answers": ["deren"] }, "dessen", "deren"] }
+        ]
+      },
+      "explanation": {
+        "en": "Relative pronouns look like the definite article, with three differences: dative plural **denen**, genitive **dessen** (masculine and neuter) and genitive **deren** (feminine and plural).",
+        "es": "Los pronombres relativos son como el artículo determinado, con tres diferencias: dativo plural **denen**, genitivo **dessen** (masculino y neutro) y genitivo **deren** (femenino y plural).",
+        "it": "I pronomi relativi sono come l'articolo determinativo, con tre differenze: dativo plurale **denen**, genitivo **dessen** (maschile e neutro) e genitivo **deren** (femminile e plurale).",
+        "fr": "Les pronoms relatifs sont comme l'article défini, avec trois différences : datif pluriel **denen**, génitif **dessen** (masculin et neutre) et génitif **deren** (féminin et pluriel).",
+        "pt": "Os pronomes relativos são como o artigo definido, com três diferenças: dativo plural **denen**, genitivo **dessen** (masculino e neutro) e genitivo **deren** (feminino e plural)."
+      }
+    },
+    {
+      "id": "dc-049",
+      "topic": "dc-relative",
+      "difficulty": "hard",
+      "type": "mc",
+      "case": "gen",
+      "question": "___ Handschrift ist das? Ich kann kein Wort lesen.",
+      "options": ["Wem", "Wer", "Wessen", "Wen"],
+      "correct": 2,
+      "explanation": {
+        "en": "**Genitiv** (genitive), asks about a person. It depends on the noun *Handschrift* and says whose or of what (*wessen?*). **Wessen** never changes, whatever noun follows.",
+        "es": "**Genitiv** (genitivo), pregunta por una persona. Depende del sustantivo *Handschrift* e indica de quién o de qué (*wessen?*). **Wessen** no cambia nunca, sea cual sea el sustantivo que siga.",
+        "it": "**Genitiv** (genitivo), chiede di una persona. Dipende dal nome *Handschrift* e indica di chi o di che cosa (*wessen?*). **Wessen** non cambia mai, qualunque sia il nome che segue.",
+        "fr": "**Genitiv** (génitif), interroge sur une personne. Il dépend du nom *Handschrift* et indique de qui ou de quoi (*wessen?*). **Wessen** ne change jamais, quel que soit le nom qui suit.",
+        "pt": "**Genitiv** (genitivo), pergunta por uma pessoa. Depende do substantivo *Handschrift* e indica de quem ou de quê (*wessen?*). **Wessen** nunca muda, seja qual for o substantivo seguinte."
+      },
+      "translation": {
+        "en": "Whose handwriting is this? I can't read a word.",
+        "es": "¿De quién es esta letra? No entiendo ni una palabra.",
+        "it": "Di chi è questa calligrafia? Non riesco a leggere una parola.",
+        "fr": "À qui est cette écriture ? Je n'arrive pas à lire un mot.",
+        "pt": "De quem é esta letra? Não consigo ler uma palavra."
+      }
+    },
+    {
+      "id": "dc-050",
+      "topic": "dc-relative",
+      "difficulty": "hard",
+      "type": "gap",
+      "case": "gen",
+      "question": "Der Autor, ___ Bücher ich alle gelesen habe, liest morgen in Leipzig. (Relativpronomen)",
+      "answers": ["dessen"],
+      "explanation": {
+        "en": "**Genitiv** (genitive), masculine singular (*der Autor*). The pronoun takes its gender and number from *Autor*, but its case from its role in the relative clause. It replaces a possessive (*seine Bücher*), so it is genitive: **dessen**. The gender of *Bücher* does not matter.",
+        "es": "**Genitiv** (genitivo), masculino singular (*der Autor*). El pronombre toma el género y el número de *Autor*, pero el caso depende de su función en la oración de relativo. Sustituye a un posesivo (*seine Bücher*), por eso va en genitivo: **dessen**. El género de *Bücher* no influye.",
+        "it": "**Genitiv** (genitivo), maschile singolare (*der Autor*). Il pronome prende genere e numero da *Autor*, ma il caso dipende dalla sua funzione nella frase relativa. Sostituisce un possessivo (*seine Bücher*), quindi è al genitivo: **dessen**. Il genere di *Bücher* non conta.",
+        "fr": "**Genitiv** (génitif), masculin singulier (*der Autor*). Le pronom prend le genre et le nombre de *Autor*, mais son cas dépend de sa fonction dans la relative. Il remplace un possessif (*seine Bücher*), il est donc au génitif : **dessen**. Le genre de *Bücher* ne compte pas.",
+        "pt": "**Genitiv** (genitivo), masculino singular (*der Autor*). O pronome recebe o género e o número de *Autor*, mas o caso depende da sua função na oração relativa. Substitui um possessivo (*seine Bücher*), por isso vai no genitivo: **dessen**. O género de *Bücher* não importa."
+      },
+      "translation": {
+        "en": "The author whose books I have all read is giving a reading in Leipzig tomorrow.",
+        "es": "El autor del que he leído todos los libros hace mañana una lectura en Leipzig.",
+        "it": "L'autore di cui ho letto tutti i libri domani tiene una lettura a Lipsia.",
+        "fr": "L'auteur dont j'ai lu tous les livres fait une lecture demain à Leipzig.",
+        "pt": "O autor de quem li todos os livros faz amanhã uma leitura em Leipzig."
+      }
+    },
+    {
+      "id": "dc-051",
+      "topic": "dc-relative",
+      "difficulty": "hard",
+      "type": "case",
+      "case": "dat",
+      "question": "Die Verkäuferin, **der** ich das kaputte Radio gezeigt habe, war sehr freundlich.",
+      "correct": "dat",
+      "explanation": {
+        "en": "**Dativ** (dative), feminine singular (*die Verkäuferin*). The pronoun takes its gender and number from *Verkäuferin*, but its case from its role in the relative clause. It is the indirect object of *zeigen*: the person who receives something (*wem?*). It is not masculine nominative: the subject of the clause is *ich*. Ending **-er**: **der**.",
+        "es": "**Dativ** (dativo), femenino singular (*die Verkäuferin*). El pronombre toma el género y el número de *Verkäuferin*, pero el caso depende de su función en la oración de relativo. Es el objeto indirecto de *zeigen*: la persona que recibe algo (*wem?*). No es nominativo masculino: el sujeto de la oración es *ich*. Terminación **-er**: **der**.",
+        "it": "**Dativ** (dativo), femminile singolare (*die Verkäuferin*). Il pronome prende genere e numero da *Verkäuferin*, ma il caso dipende dalla sua funzione nella frase relativa. È il complemento di termine di *zeigen*: la persona che riceve qualcosa (*wem?*). Non è un nominativo maschile: il soggetto della frase è *ich*. Desinenza **-er**: **der**.",
+        "fr": "**Dativ** (datif), féminin singulier (*die Verkäuferin*). Le pronom prend le genre et le nombre de *Verkäuferin*, mais son cas dépend de sa fonction dans la relative. C'est le complément d'objet indirect de *zeigen* : la personne qui reçoit quelque chose (*wem?*). Ce n'est pas un nominatif masculin : le sujet de la proposition est *ich*. Terminaison **-er** : **der**.",
+        "pt": "**Dativ** (dativo), feminino singular (*die Verkäuferin*). O pronome recebe o género e o número de *Verkäuferin*, mas o caso depende da sua função na oração relativa. É o objeto indireto de *zeigen*: a pessoa que recebe algo (*wem?*). Não é nominativo masculino: o sujeito da oração é *ich*. Terminação **-er**: **der**."
+      },
+      "translation": {
+        "en": "The shop assistant I showed the broken radio to was very friendly.",
+        "es": "La dependienta a la que le enseñé la radio rota fue muy amable.",
+        "it": "La commessa a cui ho mostrato la radio rotta è stata molto gentile.",
+        "fr": "La vendeuse à qui j'ai montré la radio cassée était très aimable.",
+        "pt": "A empregada a quem mostrei o rádio avariado foi muito simpática."
+      }
+    },
+    {
+      "id": "dc-052",
+      "topic": "dc-adjectives",
+      "difficulty": "easy",
+      "type": "decl",
+      "case": "nom",
+      "question": "Der ___ Koffer hier gehört mir, nicht der blaue. (grün)",
+      "answers": ["grüne"],
+      "explanation": {
+        "en": "**Nominativ** (nominative), masculine singular (*der Koffer*). It is the subject of the sentence (*wer? / was?*). After *der/die/das* or *dieser* the adjective takes the weak declension. Ending **-e**: **grüne**.",
+        "es": "**Nominativ** (nominativo), masculino singular (*der Koffer*). Es el sujeto de la oración (*wer? / was?*). Después de *der/die/das* o *dieser*, el adjetivo sigue la declinación débil. Terminación **-e**: **grüne**.",
+        "it": "**Nominativ** (nominativo), maschile singolare (*der Koffer*). È il soggetto della frase (*wer? / was?*). Dopo *der/die/das* o *dieser* l'aggettivo segue la declinazione debole. Desinenza **-e**: **grüne**.",
+        "fr": "**Nominativ** (nominatif), masculin singulier (*der Koffer*). C'est le sujet de la phrase (*wer? / was?*). Après *der/die/das* ou *dieser*, l'adjectif suit la déclinaison faible. Terminaison **-e** : **grüne**.",
+        "pt": "**Nominativ** (nominativo), masculino singular (*der Koffer*). É o sujeito da frase (*wer? / was?*). Depois de *der/die/das* ou *dieser*, o adjetivo segue a declinação fraca. Terminação **-e**: **grüne**."
+      },
+      "translation": {
+        "en": "The green suitcase here is mine, not the blue one.",
+        "es": "La maleta verde de aquí es mía, no la azul.",
+        "it": "La valigia verde qui è mia, non quella blu.",
+        "fr": "La valise verte ici est à moi, pas la bleue.",
+        "pt": "A mala verde aqui é minha, não a azul."
+      }
+    },
+    {
+      "id": "dc-053",
+      "topic": "dc-adjectives",
+      "difficulty": "easy",
+      "type": "decl",
+      "case": "akk",
+      "question": "Jana hat sich eine ___ Tasse mit ihrem Namen gekauft. (bunt)",
+      "answers": ["bunte"],
+      "explanation": {
+        "en": "**Akkusativ** (accusative), feminine singular (*die Tasse*). It is the direct object of *kaufen* (*wen? / was?*). After *ein*, *kein* or a possessive the adjective takes the mixed declension. Ending **-e**: **bunte**.",
+        "es": "**Akkusativ** (acusativo), femenino singular (*die Tasse*). Es el objeto directo de *kaufen* (*wen? / was?*). Después de *ein*, *kein* o un posesivo, el adjetivo sigue la declinación mixta. Terminación **-e**: **bunte**.",
+        "it": "**Akkusativ** (accusativo), femminile singolare (*die Tasse*). È il complemento oggetto di *kaufen* (*wen? / was?*). Dopo *ein*, *kein* o un possessivo l'aggettivo segue la declinazione mista. Desinenza **-e**: **bunte**.",
+        "fr": "**Akkusativ** (accusatif), féminin singulier (*die Tasse*). C'est le complément d'objet direct de *kaufen* (*wen? / was?*). Après *ein*, *kein* ou un possessif, l'adjectif suit la déclinaison mixte. Terminaison **-e** : **bunte**.",
+        "pt": "**Akkusativ** (acusativo), feminino singular (*die Tasse*). É o objeto direto de *kaufen* (*wen? / was?*). Depois de *ein*, *kein* ou de um possessivo, o adjetivo segue a declinação mista. Terminação **-e**: **bunte**."
+      },
+      "translation": {
+        "en": "Jana bought herself a colourful mug with her name on it.",
+        "es": "Jana se ha comprado una taza de colores con su nombre.",
+        "it": "Jana si è comprata una tazza colorata con il suo nome.",
+        "fr": "Jana s'est acheté une tasse colorée avec son nom.",
+        "pt": "A Jana comprou uma caneca colorida com o nome dela."
+      }
+    },
+    {
+      "id": "dc-054",
+      "topic": "dc-adjectives",
+      "difficulty": "easy",
+      "type": "mc",
+      "case": "dat",
+      "question": "Wir treffen uns an der ___ Brücke hinter dem Rathaus.",
+      "options": ["alte", "alter", "altem", "alten"],
+      "correct": 3,
+      "explanation": {
+        "en": "**Dativ** (dative), feminine singular (*die Brücke*). *an* is a two-way preposition. Here it says where something is (*wo?*), so it takes the dative. After *der/die/das* or *dieser* the adjective takes the weak declension. Ending **-en**: **alten**. In the dative the weak ending is always **-en**.",
+        "es": "**Dativ** (dativo), femenino singular (*die Brücke*). *an* es una preposición de doble caso. Aquí indica dónde está algo (*wo?*), por eso rige dativo. Después de *der/die/das* o *dieser*, el adjetivo sigue la declinación débil. Terminación **-en**: **alten**. En dativo, la terminación débil es siempre **-en**.",
+        "it": "**Dativ** (dativo), femminile singolare (*die Brücke*). *an* è una preposizione a doppio caso. Qui indica dove si trova qualcosa (*wo?*), quindi regge il dativo. Dopo *der/die/das* o *dieser* l'aggettivo segue la declinazione debole. Desinenza **-en**: **alten**. Al dativo la desinenza debole è sempre **-en**.",
+        "fr": "**Dativ** (datif), féminin singulier (*die Brücke*). *an* est une préposition mixte. Ici, elle indique où se trouve quelque chose (*wo?*), donc datif. Après *der/die/das* ou *dieser*, l'adjectif suit la déclinaison faible. Terminaison **-en** : **alten**. Au datif, la terminaison faible est toujours **-en**.",
+        "pt": "**Dativ** (dativo), feminino singular (*die Brücke*). *an* é uma preposição de dois casos. Aqui indica onde está algo (*wo?*), por isso rege dativo. Depois de *der/die/das* ou *dieser*, o adjetivo segue a declinação fraca. Terminação **-en**: **alten**. No dativo, a terminação fraca é sempre **-en**."
+      },
+      "translation": {
+        "en": "We are meeting at the old bridge behind the town hall.",
+        "es": "Quedamos en el puente viejo, detrás del ayuntamiento.",
+        "it": "Ci troviamo al vecchio ponte dietro il municipio.",
+        "fr": "On se retrouve au vieux pont derrière la mairie.",
+        "pt": "Encontramo-nos na ponte velha atrás da câmara municipal."
+      }
+    },
+    {
+      "id": "dc-055",
+      "topic": "dc-adjectives",
+      "difficulty": "medium",
+      "type": "decl",
+      "case": "nom",
+      "question": "Im Keller steht noch ein ___ Schrank, den niemand braucht. (leer)",
+      "answers": ["leerer"],
+      "explanation": {
+        "en": "**Nominativ** (nominative), masculine singular (*der Schrank*). It is the subject of the sentence (*wer? / was?*). After *ein*, *kein* or a possessive the adjective takes the mixed declension. *ein* has no ending here, so the adjective itself shows the gender. Ending **-er**: **leerer**.",
+        "es": "**Nominativ** (nominativo), masculino singular (*der Schrank*). Es el sujeto de la oración (*wer? / was?*). Después de *ein*, *kein* o un posesivo, el adjetivo sigue la declinación mixta. *ein* no lleva terminación aquí, así que el adjetivo marca el género. Terminación **-er**: **leerer**.",
+        "it": "**Nominativ** (nominativo), maschile singolare (*der Schrank*). È il soggetto della frase (*wer? / was?*). Dopo *ein*, *kein* o un possessivo l'aggettivo segue la declinazione mista. Qui *ein* non ha desinenza, quindi è l'aggettivo a indicare il genere. Desinenza **-er**: **leerer**.",
+        "fr": "**Nominativ** (nominatif), masculin singulier (*der Schrank*). C'est le sujet de la phrase (*wer? / was?*). Après *ein*, *kein* ou un possessif, l'adjectif suit la déclinaison mixte. Ici, *ein* n'a pas de terminaison : c'est donc l'adjectif qui indique le genre. Terminaison **-er** : **leerer**.",
+        "pt": "**Nominativ** (nominativo), masculino singular (*der Schrank*). É o sujeito da frase (*wer? / was?*). Depois de *ein*, *kein* ou de um possessivo, o adjetivo segue a declinação mista. Aqui *ein* não tem terminação, por isso é o adjetivo que marca o género. Terminação **-er**: **leerer**."
+      },
+      "translation": {
+        "en": "There is still an empty cupboard in the basement that nobody needs.",
+        "es": "En el sótano hay todavía un armario vacío que nadie necesita.",
+        "it": "In cantina c'è ancora un armadio vuoto che non serve a nessuno.",
+        "fr": "À la cave, il y a encore une armoire vide dont personne n'a besoin.",
+        "pt": "Na cave ainda há um armário vazio de que ninguém precisa."
+      }
+    },
+    {
+      "id": "dc-056",
+      "topic": "dc-adjectives",
+      "difficulty": "medium",
+      "type": "decl",
+      "case": "akk",
+      "question": "Zum Salat esse ich gern ___ Käse. (griechisch)",
+      "answers": ["griechischen"],
+      "explanation": {
+        "en": "**Akkusativ** (accusative), masculine singular (*der Käse*). It is the direct object of *essen* (*wen? / was?*). There is no article, so the adjective takes the strong declension and shows the case itself. Ending **-en**: **griechischen**.",
+        "es": "**Akkusativ** (acusativo), masculino singular (*der Käse*). Es el objeto directo de *essen* (*wen? / was?*). No hay artículo, así que el adjetivo sigue la declinación fuerte y marca él mismo el caso. Terminación **-en**: **griechischen**.",
+        "it": "**Akkusativ** (accusativo), maschile singolare (*der Käse*). È il complemento oggetto di *essen* (*wen? / was?*). Non c'è articolo, quindi l'aggettivo segue la declinazione forte e indica da solo il caso. Desinenza **-en**: **griechischen**.",
+        "fr": "**Akkusativ** (accusatif), masculin singulier (*der Käse*). C'est le complément d'objet direct de *essen* (*wen? / was?*). Il n'y a pas d'article : l'adjectif suit la déclinaison forte et marque lui-même le cas. Terminaison **-en** : **griechischen**.",
+        "pt": "**Akkusativ** (acusativo), masculino singular (*der Käse*). É o objeto direto de *essen* (*wen? / was?*). Não há artigo, por isso o adjetivo segue a declinação forte e marca ele próprio o caso. Terminação **-en**: **griechischen**."
+      },
+      "translation": {
+        "en": "I like eating Greek cheese with salad.",
+        "es": "Con la ensalada me gusta comer queso griego.",
+        "it": "Con l'insalata mangio volentieri il formaggio greco.",
+        "fr": "Avec la salade, j'aime bien manger du fromage grec.",
+        "pt": "Com a salada gosto de comer queijo grego."
+      }
+    },
+    {
+      "id": "dc-057",
+      "topic": "dc-adjectives",
+      "difficulty": "medium",
+      "type": "mc",
+      "case": "nom",
+      "question": "In dem Regal stehen ___ Wörterbücher, die keiner mehr benutzt.",
+      "options": ["dicke", "dicken", "dicker", "dickes"],
+      "correct": 0,
+      "explanation": {
+        "en": "**Nominativ** (nominative), plural (*die Wörterbücher*). It is the subject of the sentence (*wer? / was?*). There is no article, so the adjective takes the strong declension and shows the case itself. Ending **-e**: **dicke**.",
+        "es": "**Nominativ** (nominativo), plural (*die Wörterbücher*). Es el sujeto de la oración (*wer? / was?*). No hay artículo, así que el adjetivo sigue la declinación fuerte y marca él mismo el caso. Terminación **-e**: **dicke**.",
+        "it": "**Nominativ** (nominativo), plurale (*die Wörterbücher*). È il soggetto della frase (*wer? / was?*). Non c'è articolo, quindi l'aggettivo segue la declinazione forte e indica da solo il caso. Desinenza **-e**: **dicke**.",
+        "fr": "**Nominativ** (nominatif), pluriel (*die Wörterbücher*). C'est le sujet de la phrase (*wer? / was?*). Il n'y a pas d'article : l'adjectif suit la déclinaison forte et marque lui-même le cas. Terminaison **-e** : **dicke**.",
+        "pt": "**Nominativ** (nominativo), plural (*die Wörterbücher*). É o sujeito da frase (*wer? / was?*). Não há artigo, por isso o adjetivo segue a declinação forte e marca ele próprio o caso. Terminação **-e**: **dicke**."
+      },
+      "translation": {
+        "en": "On the shelf there are thick dictionaries that nobody uses any more.",
+        "es": "En la estantería hay diccionarios gruesos que ya nadie usa.",
+        "it": "Sullo scaffale ci sono grossi dizionari che nessuno usa più.",
+        "fr": "Sur l'étagère, il y a de gros dictionnaires que plus personne n'utilise.",
+        "pt": "Na estante há dicionários grossos que já ninguém usa."
+      }
+    },
+    {
+      "id": "dc-058",
+      "topic": "dc-adjectives",
+      "difficulty": "medium",
+      "type": "table",
+      "case": ["nom", "akk", "dat", "gen"],
+      "question": "Ergänze das Adjektiv „neu“ nach dem bestimmten Artikel.",
+      "table": {
+        "columns": ["m", "f", "n", "pl"],
+        "rows": [
+          { "head": "nom", "cells": [{ "pre": "der", "answers": ["neue"] }, "die neue", "das neue", { "pre": "die", "answers": ["neuen"] }] },
+          { "head": "akk", "cells": [{ "pre": "den", "answers": ["neuen"] }, { "pre": "die", "answers": ["neue"] }, { "pre": "das", "answers": ["neue"] }, "die neuen"] },
+          { "head": "dat", "cells": ["dem neuen", { "pre": "der", "answers": ["neuen"] }, "dem neuen", { "pre": "den", "answers": ["neuen"] }] },
+          { "head": "gen", "cells": ["des neuen", "der neuen", { "pre": "des", "answers": ["neuen"] }, "der neuen"] }
+        ]
+      },
+      "explanation": {
+        "en": "Weak declension: only two endings. **-e** in the nominative singular (all genders) and in the feminine and neuter accusative. **-en** everywhere else.",
+        "es": "Declinación débil: solo dos terminaciones. **-e** en el nominativo singular (los tres géneros) y en el acusativo femenino y neutro. **-en** en todo lo demás.",
+        "it": "Declinazione debole: solo due desinenze. **-e** al nominativo singolare (tutti i generi) e all'accusativo femminile e neutro. **-en** in tutti gli altri casi.",
+        "fr": "Déclinaison faible : deux terminaisons seulement. **-e** au nominatif singulier (tous les genres) et à l'accusatif féminin et neutre. **-en** partout ailleurs.",
+        "pt": "Declinação fraca: só duas terminações. **-e** no nominativo singular (todos os géneros) e no acusativo feminino e neutro. **-en** em todo o resto."
+      }
+    },
+    {
+      "id": "dc-059",
+      "topic": "dc-adjectives",
+      "difficulty": "medium",
+      "type": "table",
+      "case": ["nom", "akk", "dat", "gen"],
+      "question": "Ergänze das Adjektiv „klein“ nach „ein“ (Singular) und „keine“ (Plural).",
+      "table": {
+        "columns": ["m", "f", "n", "pl"],
+        "rows": [
+          { "head": "nom", "cells": [{ "pre": "ein", "answers": ["kleiner"] }, { "pre": "eine", "answers": ["kleine"] }, { "pre": "ein", "answers": ["kleines"] }, "keine kleinen"] },
+          { "head": "akk", "cells": [{ "pre": "einen", "answers": ["kleinen"] }, "eine kleine", { "pre": "ein", "answers": ["kleines"] }, { "pre": "keine", "answers": ["kleinen"] }] },
+          { "head": "dat", "cells": ["einem kleinen", { "pre": "einer", "answers": ["kleinen"] }, "einem kleinen", "keinen kleinen"] },
+          { "head": "gen", "cells": [{ "pre": "eines", "answers": ["kleinen"] }, "einer kleinen", "eines kleinen", "keiner kleinen"] }
+        ]
+      },
+      "explanation": {
+        "en": "Mixed declension: where *ein* has no ending, the adjective shows the gender: ein klein**er**, ein klein**es**. Feminine nominative and accusative: **-e**. All other forms: **-en**.",
+        "es": "Declinación mixta: donde *ein* no lleva terminación, el adjetivo marca el género: ein klein**er**, ein klein**es**. Nominativo y acusativo femeninos: **-e**. Todas las demás formas: **-en**.",
+        "it": "Declinazione mista: dove *ein* non ha desinenza, l'aggettivo indica il genere: ein klein**er**, ein klein**es**. Nominativo e accusativo femminili: **-e**. Tutte le altre forme: **-en**.",
+        "fr": "Déclinaison mixte : là où *ein* n'a pas de terminaison, l'adjectif marque le genre : ein klein**er**, ein klein**es**. Nominatif et accusatif féminins : **-e**. Toutes les autres formes : **-en**.",
+        "pt": "Declinação mista: onde *ein* não tem terminação, o adjetivo marca o género: ein klein**er**, ein klein**es**. Nominativo e acusativo femininos: **-e**. Todas as outras formas: **-en**."
+      }
+    },
+    {
+      "id": "dc-060",
+      "topic": "dc-adjectives",
+      "difficulty": "medium",
+      "type": "decl",
+      "case": "dat",
+      "question": "Nach einer ___ Dusche geht es mir gleich besser. (heiß)",
+      "answers": ["heißen"],
+      "explanation": {
+        "en": "**Dativ** (dative), feminine singular (*die Dusche*). The preposition *nach* takes the dative. After *ein*, *kein* or a possessive the adjective takes the mixed declension. Ending **-en**: **heißen**.",
+        "es": "**Dativ** (dativo), femenino singular (*die Dusche*). La preposición *nach* rige dativo. Después de *ein*, *kein* o un posesivo, el adjetivo sigue la declinación mixta. Terminación **-en**: **heißen**.",
+        "it": "**Dativ** (dativo), femminile singolare (*die Dusche*). La preposizione *nach* regge il dativo. Dopo *ein*, *kein* o un possessivo l'aggettivo segue la declinazione mista. Desinenza **-en**: **heißen**.",
+        "fr": "**Dativ** (datif), féminin singulier (*die Dusche*). La préposition *nach* est suivie du datif. Après *ein*, *kein* ou un possessif, l'adjectif suit la déclinaison mixte. Terminaison **-en** : **heißen**.",
+        "pt": "**Dativ** (dativo), feminino singular (*die Dusche*). A preposição *nach* rege dativo. Depois de *ein*, *kein* ou de um possessivo, o adjetivo segue a declinação mista. Terminação **-en**: **heißen**."
+      },
+      "translation": {
+        "en": "After a hot shower I feel better straight away.",
+        "es": "Después de una ducha caliente me siento mejor enseguida.",
+        "it": "Dopo una doccia calda sto subito meglio.",
+        "fr": "Après une douche chaude, je me sens tout de suite mieux.",
+        "pt": "Depois de um duche quente, sinto-me logo melhor."
+      }
+    },
+    {
+      "id": "dc-061",
+      "topic": "dc-adjectives",
+      "difficulty": "hard",
+      "type": "decl",
+      "case": "gen",
+      "question": "Das Haus ist die Idee eines ___ Architekten aus Dresden. (jung)",
+      "answers": ["jungen"],
+      "explanation": {
+        "en": "**Genitiv** (genitive), masculine singular (*der Architekt*). It depends on the noun *Idee* and says whose or of what (*wessen?*). After *ein*, *kein* or a possessive the adjective takes the mixed declension. Ending **-en**: **jungen**.",
+        "es": "**Genitiv** (genitivo), masculino singular (*der Architekt*). Depende del sustantivo *Idee* e indica de quién o de qué (*wessen?*). Después de *ein*, *kein* o un posesivo, el adjetivo sigue la declinación mixta. Terminación **-en**: **jungen**.",
+        "it": "**Genitiv** (genitivo), maschile singolare (*der Architekt*). Dipende dal nome *Idee* e indica di chi o di che cosa (*wessen?*). Dopo *ein*, *kein* o un possessivo l'aggettivo segue la declinazione mista. Desinenza **-en**: **jungen**.",
+        "fr": "**Genitiv** (génitif), masculin singulier (*der Architekt*). Il dépend du nom *Idee* et indique de qui ou de quoi (*wessen?*). Après *ein*, *kein* ou un possessif, l'adjectif suit la déclinaison mixte. Terminaison **-en** : **jungen**.",
+        "pt": "**Genitiv** (genitivo), masculino singular (*der Architekt*). Depende do substantivo *Idee* e indica de quem ou de quê (*wessen?*). Depois de *ein*, *kein* ou de um possessivo, o adjetivo segue a declinação mista. Terminação **-en**: **jungen**."
+      },
+      "translation": {
+        "en": "The house is the idea of a young architect from Dresden.",
+        "es": "La casa es idea de un joven arquitecto de Dresde.",
+        "it": "La casa è l'idea di un giovane architetto di Dresda.",
+        "fr": "La maison est l'idée d'un jeune architecte de Dresde.",
+        "pt": "A casa é ideia de um jovem arquiteto de Dresden."
+      }
+    },
+    {
+      "id": "dc-062",
+      "topic": "dc-adjectives",
+      "difficulty": "hard",
+      "type": "decl",
+      "case": "dat",
+      "question": "Der Fisch schmeckt mir am besten mit ___ Zitronensaft. (frisch)",
+      "answers": ["frischem"],
+      "explanation": {
+        "en": "**Dativ** (dative), masculine singular (*der Zitronensaft*). The preposition *mit* takes the dative. There is no article, so the adjective takes the strong declension and shows the case itself. Ending **-em**: **frischem**. The adjective takes the ending of the missing article *dem*.",
+        "es": "**Dativ** (dativo), masculino singular (*der Zitronensaft*). La preposición *mit* rige dativo. No hay artículo, así que el adjetivo sigue la declinación fuerte y marca él mismo el caso. Terminación **-em**: **frischem**. El adjetivo toma la terminación del artículo que falta: *dem*.",
+        "it": "**Dativ** (dativo), maschile singolare (*der Zitronensaft*). La preposizione *mit* regge il dativo. Non c'è articolo, quindi l'aggettivo segue la declinazione forte e indica da solo il caso. Desinenza **-em**: **frischem**. L'aggettivo prende la desinenza dell'articolo mancante *dem*.",
+        "fr": "**Dativ** (datif), masculin singulier (*der Zitronensaft*). La préposition *mit* est suivie du datif. Il n'y a pas d'article : l'adjectif suit la déclinaison forte et marque lui-même le cas. Terminaison **-em** : **frischem**. L'adjectif prend la terminaison de l'article absent *dem*.",
+        "pt": "**Dativ** (dativo), masculino singular (*der Zitronensaft*). A preposição *mit* rege dativo. Não há artigo, por isso o adjetivo segue a declinação forte e marca ele próprio o caso. Terminação **-em**: **frischem**. O adjetivo recebe a terminação do artigo que falta: *dem*."
+      },
+      "translation": {
+        "en": "I like the fish best with fresh lemon juice.",
+        "es": "El pescado me gusta más con zumo de limón recién exprimido.",
+        "it": "Il pesce mi piace di più con succo di limone fresco.",
+        "fr": "Je préfère le poisson avec du jus de citron frais.",
+        "pt": "Gosto mais do peixe com sumo de limão fresco."
+      }
+    },
+    {
+      "id": "dc-063",
+      "topic": "dc-adjectives",
+      "difficulty": "hard",
+      "type": "mc",
+      "case": "gen",
+      "question": "Der Preis ___ Äpfel ist in diesem Jahr stark gestiegen.",
+      "options": ["regionalen", "regionaler", "regionale", "regionales"],
+      "correct": 1,
+      "explanation": {
+        "en": "**Genitiv** (genitive), plural (*die Äpfel*). It depends on the noun *Preis* and says whose or of what (*wessen?*). There is no article, so the adjective takes the strong declension and shows the case itself. Ending **-er**: **regionaler**. It takes the ending of the missing article *der*.",
+        "es": "**Genitiv** (genitivo), plural (*die Äpfel*). Depende del sustantivo *Preis* e indica de quién o de qué (*wessen?*). No hay artículo, así que el adjetivo sigue la declinación fuerte y marca él mismo el caso. Terminación **-er**: **regionaler**. Toma la terminación del artículo que falta: *der*.",
+        "it": "**Genitiv** (genitivo), plurale (*die Äpfel*). Dipende dal nome *Preis* e indica di chi o di che cosa (*wessen?*). Non c'è articolo, quindi l'aggettivo segue la declinazione forte e indica da solo il caso. Desinenza **-er**: **regionaler**. Prende la desinenza dell'articolo mancante *der*.",
+        "fr": "**Genitiv** (génitif), pluriel (*die Äpfel*). Il dépend du nom *Preis* et indique de qui ou de quoi (*wessen?*). Il n'y a pas d'article : l'adjectif suit la déclinaison forte et marque lui-même le cas. Terminaison **-er** : **regionaler**. Il prend la terminaison de l'article absent *der*.",
+        "pt": "**Genitiv** (genitivo), plural (*die Äpfel*). Depende do substantivo *Preis* e indica de quem ou de quê (*wessen?*). Não há artigo, por isso o adjetivo segue a declinação forte e marca ele próprio o caso. Terminação **-er**: **regionaler**. Recebe a terminação do artigo que falta: *der*."
+      },
+      "translation": {
+        "en": "The price of regional apples has risen sharply this year.",
+        "es": "El precio de las manzanas de la región ha subido mucho este año.",
+        "it": "Il prezzo delle mele della regione è aumentato molto quest'anno.",
+        "fr": "Le prix des pommes de la région a fortement augmenté cette année.",
+        "pt": "O preço das maçãs da região subiu muito este ano."
+      }
+    },
+    {
+      "id": "dc-064",
+      "topic": "dc-adjectives",
+      "difficulty": "hard",
+      "type": "table",
+      "case": ["nom", "akk", "dat", "gen"],
+      "question": "Ergänze das Adjektiv „frisch“ ohne Artikel (z. B. Fisch, Milch, Brot, Eier).",
+      "table": {
+        "columns": ["m", "f", "n", "pl"],
+        "rows": [
+          { "head": "nom", "cells": [{ "answers": ["frischer"] }, "frische", { "answers": ["frisches"] }, "frische"] },
+          { "head": "akk", "cells": ["frischen", { "answers": ["frische"] }, "frisches", { "answers": ["frische"] }] },
+          { "head": "dat", "cells": [{ "answers": ["frischem"] }, { "answers": ["frischer"] }, "frischem", { "answers": ["frischen"] }] },
+          { "head": "gen", "cells": ["frischen", "frischer", "frischen", { "answers": ["frischer"] }] }
+        ]
+      },
+      "explanation": {
+        "en": "Strong declension: the adjective takes the endings of the definite article (d**er** → frisch**er**, d**em** → frisch**em**). Exception: in the masculine and neuter genitive it is **-en**, because the noun already shows the case with *-(e)s*.",
+        "es": "Declinación fuerte: el adjetivo toma las terminaciones del artículo determinado (d**er** → frisch**er**, d**em** → frisch**em**). Excepción: en el genitivo masculino y neutro es **-en**, porque el sustantivo ya marca el caso con *-(e)s*.",
+        "it": "Declinazione forte: l'aggettivo prende le desinenze dell'articolo determinativo (d**er** → frisch**er**, d**em** → frisch**em**). Eccezione: al genitivo maschile e neutro è **-en**, perché il nome indica già il caso con *-(e)s*.",
+        "fr": "Déclinaison forte : l'adjectif prend les terminaisons de l'article défini (d**er** → frisch**er**, d**em** → frisch**em**). Exception : au génitif masculin et neutre, c'est **-en**, car le nom marque déjà le cas avec *-(e)s*.",
+        "pt": "Declinação forte: o adjetivo recebe as terminações do artigo definido (d**er** → frisch**er**, d**em** → frisch**em**). Exceção: no genitivo masculino e neutro é **-en**, porque o substantivo já marca o caso com *-(e)s*."
+      }
+    },
+    {
+      "id": "dc-065",
+      "topic": "dc-nouns",
+      "difficulty": "easy",
+      "type": "decl",
+      "case": "akk",
+      "question": "Kennst du den ___ dort am Kiosk? (Junge)",
+      "answers": ["Jungen"],
+      "explanation": {
+        "en": "**Akkusativ** (accusative), masculine singular (*der Junge*). It is the direct object of *kennen* (*wen? / was?*). *der Junge* follows the n-Deklination: **-(e)n** in every form except the nominative singular. Ending **-n**: **Jungen**.",
+        "es": "**Akkusativ** (acusativo), masculino singular (*der Junge*). Es el objeto directo de *kennen* (*wen? / was?*). *der Junge* sigue la n-Deklination: **-(e)n** en todas las formas menos en el nominativo singular. Terminación **-n**: **Jungen**.",
+        "it": "**Akkusativ** (accusativo), maschile singolare (*der Junge*). È il complemento oggetto di *kennen* (*wen? / was?*). *der Junge* segue la n-Deklination: **-(e)n** in tutte le forme tranne il nominativo singolare. Desinenza **-n**: **Jungen**.",
+        "fr": "**Akkusativ** (accusatif), masculin singulier (*der Junge*). C'est le complément d'objet direct de *kennen* (*wen? / was?*). *der Junge* suit la n-Deklination : **-(e)n** à toutes les formes sauf au nominatif singulier. Terminaison **-n** : **Jungen**.",
+        "pt": "**Akkusativ** (acusativo), masculino singular (*der Junge*). É o objeto direto de *kennen* (*wen? / was?*). *der Junge* segue a n-Deklination: **-(e)n** em todas as formas, exceto no nominativo singular. Terminação **-n**: **Jungen**."
+      },
+      "translation": {
+        "en": "Do you know the boy over there at the kiosk?",
+        "es": "¿Conoces al chico de allí, el del quiosco?",
+        "it": "Conosci il ragazzo laggiù al chiosco?",
+        "fr": "Tu connais le garçon là-bas, au kiosque ?",
+        "pt": "Conheces o rapaz ali no quiosque?"
+      }
+    },
+    {
+      "id": "dc-066",
+      "topic": "dc-nouns",
+      "difficulty": "easy",
+      "type": "mc",
+      "case": "dat",
+      "question": "Die Lehrerin liest den ___ jeden Morgen eine Geschichte vor.",
+      "options": ["Kinder", "Kindes", "Kindern", "Kind"],
+      "correct": 2,
+      "explanation": {
+        "en": "**Dativ** (dative), plural (*die Kinder*). It is the indirect object of *vorlesen*: the person who receives something (*wem?*). In the dative plural the noun adds **-n**, unless its plural already ends in *-n* or *-s*. Ending **-n**: **Kindern**.",
+        "es": "**Dativ** (dativo), plural (*die Kinder*). Es el objeto indirecto de *vorlesen*: la persona que recibe algo (*wem?*). En el dativo plural, el sustantivo añade **-n**, salvo que su plural ya termine en *-n* o *-s*. Terminación **-n**: **Kindern**.",
+        "it": "**Dativ** (dativo), plurale (*die Kinder*). È il complemento di termine di *vorlesen*: la persona che riceve qualcosa (*wem?*). Al dativo plurale il nome aggiunge **-n**, a meno che il plurale non finisca già in *-n* o *-s*. Desinenza **-n**: **Kindern**.",
+        "fr": "**Dativ** (datif), pluriel (*die Kinder*). C'est le complément d'objet indirect de *vorlesen* : la personne qui reçoit quelque chose (*wem?*). Au datif pluriel, le nom prend **-n**, sauf si son pluriel se termine déjà par *-n* ou *-s*. Terminaison **-n** : **Kindern**.",
+        "pt": "**Dativ** (dativo), plural (*die Kinder*). É o objeto indireto de *vorlesen*: a pessoa que recebe algo (*wem?*). No dativo plural, o substantivo recebe **-n**, exceto se o plural já terminar em *-n* ou *-s*. Terminação **-n**: **Kindern**."
+      },
+      "translation": {
+        "en": "The teacher reads the children a story every morning.",
+        "es": "La maestra les lee un cuento a los niños todas las mañanas.",
+        "it": "La maestra legge ogni mattina una storia ai bambini.",
+        "fr": "La maîtresse lit chaque matin une histoire aux enfants.",
+        "pt": "A professora lê todas as manhãs uma história às crianças."
+      }
+    },
+    {
+      "id": "dc-067",
+      "topic": "dc-nouns",
+      "difficulty": "medium",
+      "type": "decl",
+      "case": "dat",
+      "question": "Das Formular geben Sie bitte ___ Krüger im zweiten Stock. (Herr)",
+      "answers": ["Herrn"],
+      "explanation": {
+        "en": "**Dativ** (dative), masculine singular (*der Herr*). It is the indirect object of *geben*: the person who receives something (*wem?*). *der Herr* follows the n-Deklination: **-(e)n** in every form except the nominative singular. Ending **-n**: **Herrn**. This also applies before a surname.",
+        "es": "**Dativ** (dativo), masculino singular (*der Herr*). Es el objeto indirecto de *geben*: la persona que recibe algo (*wem?*). *der Herr* sigue la n-Deklination: **-(e)n** en todas las formas menos en el nominativo singular. Terminación **-n**: **Herrn**. Esto vale también delante de un apellido.",
+        "it": "**Dativ** (dativo), maschile singolare (*der Herr*). È il complemento di termine di *geben*: la persona che riceve qualcosa (*wem?*). *der Herr* segue la n-Deklination: **-(e)n** in tutte le forme tranne il nominativo singolare. Desinenza **-n**: **Herrn**. Questo vale anche davanti a un cognome.",
+        "fr": "**Dativ** (datif), masculin singulier (*der Herr*). C'est le complément d'objet indirect de *geben* : la personne qui reçoit quelque chose (*wem?*). *der Herr* suit la n-Deklination : **-(e)n** à toutes les formes sauf au nominatif singulier. Terminaison **-n** : **Herrn**. C'est aussi le cas devant un nom de famille.",
+        "pt": "**Dativ** (dativo), masculino singular (*der Herr*). É o objeto indireto de *geben*: a pessoa que recebe algo (*wem?*). *der Herr* segue a n-Deklination: **-(e)n** em todas as formas, exceto no nominativo singular. Terminação **-n**: **Herrn**. Isto também se aplica antes de um apelido."
+      },
+      "translation": {
+        "en": "Please give the form to Mr Krüger on the second floor.",
+        "es": "Entréguele el formulario al señor Krüger, en el segundo piso, por favor.",
+        "it": "Per favore, consegni il modulo al signor Krüger al secondo piano.",
+        "fr": "Remettez le formulaire à monsieur Krüger au deuxième étage, s'il vous plaît.",
+        "pt": "Entregue o formulário ao senhor Krüger, no segundo andar, por favor."
+      }
+    },
+    {
+      "id": "dc-068",
+      "topic": "dc-nouns",
+      "difficulty": "medium",
+      "type": "decl",
+      "case": "gen",
+      "question": "Die Tasten des ___ sind schon ganz gelb. (Klavier)",
+      "answers": ["Klaviers", "Klavieres"],
+      "explanation": {
+        "en": "**Genitiv** (genitive), neuter singular (*das Klavier*). It depends on the noun *Tasten* and says whose or of what (*wessen?*). Masculine and neuter nouns add **-s** or **-es** in the genitive singular. Ending **-s**: **Klaviers**.",
+        "es": "**Genitiv** (genitivo), neutro singular (*das Klavier*). Depende del sustantivo *Tasten* e indica de quién o de qué (*wessen?*). Los sustantivos masculinos y neutros añaden **-s** o **-es** en el genitivo singular. Terminación **-s**: **Klaviers**.",
+        "it": "**Genitiv** (genitivo), neutro singolare (*das Klavier*). Dipende dal nome *Tasten* e indica di chi o di che cosa (*wessen?*). I nomi maschili e neutri aggiungono **-s** o **-es** al genitivo singolare. Desinenza **-s**: **Klaviers**.",
+        "fr": "**Genitiv** (génitif), neutre singulier (*das Klavier*). Il dépend du nom *Tasten* et indique de qui ou de quoi (*wessen?*). Les noms masculins et neutres prennent **-s** ou **-es** au génitif singulier. Terminaison **-s** : **Klaviers**.",
+        "pt": "**Genitiv** (genitivo), neutro singular (*das Klavier*). Depende do substantivo *Tasten* e indica de quem ou de quê (*wessen?*). Os substantivos masculinos e neutros recebem **-s** ou **-es** no genitivo singular. Terminação **-s**: **Klaviers**."
+      },
+      "translation": {
+        "en": "The piano keys have already turned quite yellow.",
+        "es": "Las teclas del piano ya están muy amarillas.",
+        "it": "I tasti del pianoforte sono ormai tutti gialli.",
+        "fr": "Les touches du piano sont déjà toutes jaunes.",
+        "pt": "As teclas do piano já estão todas amarelas."
+      }
+    },
+    {
+      "id": "dc-069",
+      "topic": "dc-nouns",
+      "difficulty": "medium",
+      "type": "decl",
+      "case": "dat",
+      "question": "Auf den ___ liegt schon der erste Schnee. (Berg, Plural)",
+      "answers": ["Bergen"],
+      "explanation": {
+        "en": "**Dativ** (dative), plural (*die Berge*). *auf* is a two-way preposition. Here it says where something is (*wo?*), so it takes the dative. In the dative plural the noun adds **-n**, unless its plural already ends in *-n* or *-s*. Ending **-n**: **Bergen**.",
+        "es": "**Dativ** (dativo), plural (*die Berge*). *auf* es una preposición de doble caso. Aquí indica dónde está algo (*wo?*), por eso rige dativo. En el dativo plural, el sustantivo añade **-n**, salvo que su plural ya termine en *-n* o *-s*. Terminación **-n**: **Bergen**.",
+        "it": "**Dativ** (dativo), plurale (*die Berge*). *auf* è una preposizione a doppio caso. Qui indica dove si trova qualcosa (*wo?*), quindi regge il dativo. Al dativo plurale il nome aggiunge **-n**, a meno che il plurale non finisca già in *-n* o *-s*. Desinenza **-n**: **Bergen**.",
+        "fr": "**Dativ** (datif), pluriel (*die Berge*). *auf* est une préposition mixte. Ici, elle indique où se trouve quelque chose (*wo?*), donc datif. Au datif pluriel, le nom prend **-n**, sauf si son pluriel se termine déjà par *-n* ou *-s*. Terminaison **-n** : **Bergen**.",
+        "pt": "**Dativ** (dativo), plural (*die Berge*). *auf* é uma preposição de dois casos. Aqui indica onde está algo (*wo?*), por isso rege dativo. No dativo plural, o substantivo recebe **-n**, exceto se o plural já terminar em *-n* ou *-s*. Terminação **-n**: **Bergen**."
+      },
+      "translation": {
+        "en": "The first snow is already lying on the mountains.",
+        "es": "En las montañas ya está la primera nieve.",
+        "it": "Sulle montagne c'è già la prima neve.",
+        "fr": "La première neige recouvre déjà les montagnes.",
+        "pt": "Nas montanhas já há a primeira neve."
+      }
+    },
+    {
+      "id": "dc-070",
+      "topic": "dc-nouns",
+      "difficulty": "medium",
+      "type": "table",
+      "case": ["akk", "dat", "gen"],
+      "question": "Ergänze die Nomen: Student, Stadt, Haus, Bücher.",
+      "table": {
+        "columns": ["m", "f", "n", "pl"],
+        "rows": [
+          { "head": "nom", "cells": ["der Student", "die Stadt", "das Haus", "die Bücher"] },
+          { "head": "akk", "cells": [{ "pre": "den", "answers": ["Studenten"] }, "die Stadt", { "pre": "das", "answers": ["Haus"] }, { "pre": "die", "answers": ["Bücher"] }] },
+          { "head": "dat", "cells": [{ "pre": "dem", "answers": ["Studenten"] }, { "pre": "der", "answers": ["Stadt"] }, "dem Haus", { "pre": "den", "answers": ["Büchern"] }] },
+          { "head": "gen", "cells": [{ "pre": "des", "answers": ["Studenten"] }, "der Stadt", { "pre": "des", "answers": ["Hauses"] }, "der Bücher"] }
+        ]
+      },
+      "explanation": {
+        "en": "Four patterns: *der Student* (n-Deklination) has **-en** in every form except the nominative. Feminine nouns never change in the singular. Neuter and most masculine nouns add **-(e)s** in the genitive. In the dative plural you add **-n**: *den Büchern*.",
+        "es": "Cuatro modelos: *der Student* (n-Deklination) lleva **-en** en todas las formas menos en el nominativo. Los femeninos nunca cambian en singular. Los neutros y la mayoría de los masculinos añaden **-(e)s** en genitivo. En el dativo plural se añade **-n**: *den Büchern*.",
+        "it": "Quattro modelli: *der Student* (n-Deklination) ha **-en** in tutte le forme tranne il nominativo. I femminili non cambiano mai al singolare. I neutri e la maggior parte dei maschili aggiungono **-(e)s** al genitivo. Al dativo plurale si aggiunge **-n**: *den Büchern*.",
+        "fr": "Quatre modèles : *der Student* (n-Deklination) prend **-en** partout sauf au nominatif. Les féminins ne changent jamais au singulier. Les neutres et la plupart des masculins prennent **-(e)s** au génitif. Au datif pluriel, on ajoute **-n** : *den Büchern*.",
+        "pt": "Quatro modelos: *der Student* (n-Deklination) tem **-en** em todas as formas, exceto no nominativo. Os femininos nunca mudam no singular. Os neutros e a maioria dos masculinos recebem **-(e)s** no genitivo. No dativo plural acrescenta-se **-n**: *den Büchern*."
+      }
+    },
+    {
+      "id": "dc-071",
+      "topic": "dc-nouns",
+      "difficulty": "hard",
+      "type": "mc",
+      "case": "gen",
+      "question": "Das Fell des ___ glänzt in der Sonne.",
+      "options": ["Löwe", "Löwes", "Löwens", "Löwen"],
+      "correct": 3,
+      "explanation": {
+        "en": "**Genitiv** (genitive), masculine singular (*der Löwe*). It depends on the noun *Fell* and says whose or of what (*wessen?*). *der Löwe* follows the n-Deklination: **-(e)n** in every form except the nominative singular. Ending **-n**: **Löwen**. These nouns do not add *-s* in the genitive.",
+        "es": "**Genitiv** (genitivo), masculino singular (*der Löwe*). Depende del sustantivo *Fell* e indica de quién o de qué (*wessen?*). *der Löwe* sigue la n-Deklination: **-(e)n** en todas las formas menos en el nominativo singular. Terminación **-n**: **Löwen**. Estos sustantivos no añaden *-s* en genitivo.",
+        "it": "**Genitiv** (genitivo), maschile singolare (*der Löwe*). Dipende dal nome *Fell* e indica di chi o di che cosa (*wessen?*). *der Löwe* segue la n-Deklination: **-(e)n** in tutte le forme tranne il nominativo singolare. Desinenza **-n**: **Löwen**. Questi nomi non aggiungono *-s* al genitivo.",
+        "fr": "**Genitiv** (génitif), masculin singulier (*der Löwe*). Il dépend du nom *Fell* et indique de qui ou de quoi (*wessen?*). *der Löwe* suit la n-Deklination : **-(e)n** à toutes les formes sauf au nominatif singulier. Terminaison **-n** : **Löwen**. Ces noms ne prennent pas de *-s* au génitif.",
+        "pt": "**Genitiv** (genitivo), masculino singular (*der Löwe*). Depende do substantivo *Fell* e indica de quem ou de quê (*wessen?*). *der Löwe* segue a n-Deklination: **-(e)n** em todas as formas, exceto no nominativo singular. Terminação **-n**: **Löwen**. Estes substantivos não recebem *-s* no genitivo."
+      },
+      "translation": {
+        "en": "The lion's fur shines in the sun.",
+        "es": "El pelaje del león brilla al sol.",
+        "it": "Il pelo del leone brilla al sole.",
+        "fr": "Le pelage du lion brille au soleil.",
+        "pt": "O pelo do leão brilha ao sol."
+      }
+    },
+    {
+      "id": "dc-072",
+      "topic": "dc-nouns",
+      "difficulty": "hard",
+      "type": "decl",
+      "case": "gen",
+      "question": "Am Ende des ___ fehlt ein Buchstabe. (Name)",
+      "answers": ["Namens"],
+      "explanation": {
+        "en": "**Genitiv** (genitive), masculine singular (*der Name*). It depends on the noun *Ende* and says whose or of what (*wessen?*). *der Name* is a special case of the n-Deklination: *den Namen, dem Namen*, but **-ns** in the genitive. Ending **-ns**: **Namens**.",
+        "es": "**Genitiv** (genitivo), masculino singular (*der Name*). Depende del sustantivo *Ende* e indica de quién o de qué (*wessen?*). *der Name* es un caso especial de la n-Deklination: *den Namen, dem Namen*, pero **-ns** en genitivo. Terminación **-ns**: **Namens**.",
+        "it": "**Genitiv** (genitivo), maschile singolare (*der Name*). Dipende dal nome *Ende* e indica di chi o di che cosa (*wessen?*). *der Name* è un caso speciale della n-Deklination: *den Namen, dem Namen*, ma **-ns** al genitivo. Desinenza **-ns**: **Namens**.",
+        "fr": "**Genitiv** (génitif), masculin singulier (*der Name*). Il dépend du nom *Ende* et indique de qui ou de quoi (*wessen?*). *der Name* est un cas particulier de la n-Deklination : *den Namen, dem Namen*, mais **-ns** au génitif. Terminaison **-ns** : **Namens**.",
+        "pt": "**Genitiv** (genitivo), masculino singular (*der Name*). Depende do substantivo *Ende* e indica de quem ou de quê (*wessen?*). *der Name* é um caso especial da n-Deklination: *den Namen, dem Namen*, mas **-ns** no genitivo. Terminação **-ns**: **Namens**."
+      },
+      "translation": {
+        "en": "There is a letter missing at the end of the name.",
+        "es": "Al final del nombre falta una letra.",
+        "it": "Alla fine del nome manca una lettera.",
+        "fr": "Il manque une lettre à la fin du nom.",
+        "pt": "Falta uma letra no fim do nome."
+      }
+    },
+    {
+      "id": "dc-073",
+      "topic": "dc-nouns",
+      "difficulty": "hard",
+      "type": "case",
+      "case": "dat",
+      "question": "Ein Dolmetscher hilft **den Touristen** bei der Anmeldung.",
+      "correct": "dat",
+      "explanation": {
+        "en": "**Dativ** (dative), plural (*die Touristen*). The verb *helfen* always takes the dative (*wem?*). *den Touristen* can also be accusative singular (*der Tourist*, n-Deklination), but *helfen* never takes the accusative. Ending **-en**: **den Touristen**.",
+        "es": "**Dativ** (dativo), plural (*die Touristen*). El verbo *helfen* siempre rige dativo (*wem?*). *den Touristen* también puede ser acusativo singular (*der Tourist*, n-Deklination), pero *helfen* nunca rige acusativo. Terminación **-en**: **den Touristen**.",
+        "it": "**Dativ** (dativo), plurale (*die Touristen*). Il verbo *helfen* regge sempre il dativo (*wem?*). *den Touristen* può essere anche accusativo singolare (*der Tourist*, n-Deklination), ma *helfen* non regge mai l'accusativo. Desinenza **-en**: **den Touristen**.",
+        "fr": "**Dativ** (datif), pluriel (*die Touristen*). Le verbe *helfen* est toujours suivi du datif (*wem?*). *den Touristen* peut aussi être un accusatif singulier (*der Tourist*, n-Deklination), mais *helfen* n'est jamais suivi de l'accusatif. Terminaison **-en** : **den Touristen**.",
+        "pt": "**Dativ** (dativo), plural (*die Touristen*). O verbo *helfen* rege sempre dativo (*wem?*). *den Touristen* também pode ser acusativo singular (*der Tourist*, n-Deklination), mas *helfen* nunca rege acusativo. Terminação **-en**: **den Touristen**."
+      },
+      "translation": {
+        "en": "An interpreter helps the tourists with the registration.",
+        "es": "Un intérprete ayuda a los turistas con la inscripción.",
+        "it": "Un interprete aiuta i turisti con la registrazione.",
+        "fr": "Un interprète aide les touristes pour l'inscription.",
+        "pt": "Um intérprete ajuda os turistas na inscrição."
+      }
+    },
+    {
+      "id": "dc-074",
+      "topic": "dc-nominalised",
+      "difficulty": "medium",
+      "type": "decl",
+      "case": "nom",
+      "question": "Auf der Party war auch ein ___ von mir aus der Schulzeit. (bekannt, Mann)",
+      "answers": ["Bekannter"],
+      "explanation": {
+        "en": "**Nominativ** (nominative), masculine singular (*der Bekannte*). It is the subject of the sentence (*wer? / was?*). An adjective used as a noun is written with a capital letter but keeps its adjective ending. *ein* has no ending here, so the adjective itself shows the gender. Ending **-er**: **ein Bekannter**.",
+        "es": "**Nominativ** (nominativo), masculino singular (*der Bekannte*). Es el sujeto de la oración (*wer? / was?*). Un adjetivo sustantivado se escribe con mayúscula, pero conserva la terminación de adjetivo. *ein* no lleva terminación aquí, así que el adjetivo marca el género. Terminación **-er**: **ein Bekannter**.",
+        "it": "**Nominativ** (nominativo), maschile singolare (*der Bekannte*). È il soggetto della frase (*wer? / was?*). Un aggettivo sostantivato si scrive con la maiuscola, ma mantiene la desinenza dell'aggettivo. Qui *ein* non ha desinenza, quindi è l'aggettivo a indicare il genere. Desinenza **-er**: **ein Bekannter**.",
+        "fr": "**Nominativ** (nominatif), masculin singulier (*der Bekannte*). C'est le sujet de la phrase (*wer? / was?*). Un adjectif substantivé prend une majuscule, mais garde sa terminaison d'adjectif. Ici, *ein* n'a pas de terminaison : c'est donc l'adjectif qui indique le genre. Terminaison **-er** : **ein Bekannter**.",
+        "pt": "**Nominativ** (nominativo), masculino singular (*der Bekannte*). É o sujeito da frase (*wer? / was?*). Um adjetivo substantivado escreve-se com maiúscula, mas mantém a terminação de adjetivo. Aqui *ein* não tem terminação, por isso é o adjetivo que marca o género. Terminação **-er**: **ein Bekannter**."
+      },
+      "translation": {
+        "en": "An acquaintance of mine from my school days was at the party too.",
+        "es": "En la fiesta también estaba un conocido mío de la época del colegio.",
+        "it": "Alla festa c'era anche un mio conoscente dei tempi della scuola.",
+        "fr": "À la fête, il y avait aussi une connaissance à moi du temps de l'école.",
+        "pt": "Na festa também estava um conhecido meu do tempo da escola."
+      }
+    },
+    {
+      "id": "dc-075",
+      "topic": "dc-nominalised",
+      "difficulty": "medium",
+      "type": "mc",
+      "case": "akk",
+      "question": "Hast du heute etwas ___ erlebt?",
+      "options": ["Neues", "Neue", "Neuen", "Neuem"],
+      "correct": 0,
+      "explanation": {
+        "en": "**Akkusativ** (accusative), neuter singular (*das Neue*). It is the direct object of *erleben* (*wen? / was?*). After *etwas, nichts, viel* and *wenig* the adjective becomes a neuter noun with a capital letter and the strong ending. Ending **-es**: **Neues**.",
+        "es": "**Akkusativ** (acusativo), neutro singular (*das Neue*). Es el objeto directo de *erleben* (*wen? / was?*). Después de *etwas, nichts, viel* y *wenig*, el adjetivo pasa a ser un sustantivo neutro con mayúscula y terminación fuerte. Terminación **-es**: **Neues**.",
+        "it": "**Akkusativ** (accusativo), neutro singolare (*das Neue*). È il complemento oggetto di *erleben* (*wen? / was?*). Dopo *etwas, nichts, viel* e *wenig* l'aggettivo diventa un nome neutro con la maiuscola e la desinenza forte. Desinenza **-es**: **Neues**.",
+        "fr": "**Akkusativ** (accusatif), neutre singulier (*das Neue*). C'est le complément d'objet direct de *erleben* (*wen? / was?*). Après *etwas, nichts, viel* et *wenig*, l'adjectif devient un nom neutre avec majuscule et terminaison forte. Terminaison **-es** : **Neues**.",
+        "pt": "**Akkusativ** (acusativo), neutro singular (*das Neue*). É o objeto direto de *erleben* (*wen? / was?*). Depois de *etwas, nichts, viel* e *wenig*, o adjetivo torna-se um substantivo neutro com maiúscula e terminação forte. Terminação **-es**: **Neues**."
+      },
+      "translation": {
+        "en": "Did you experience anything new today?",
+        "es": "¿Has vivido hoy algo nuevo?",
+        "it": "Hai vissuto qualcosa di nuovo oggi?",
+        "fr": "Tu as vécu quelque chose de nouveau aujourd'hui ?",
+        "pt": "Viveste alguma coisa nova hoje?"
+      }
+    },
+    {
+      "id": "dc-076",
+      "topic": "dc-nominalised",
+      "difficulty": "medium",
+      "type": "decl",
+      "case": "akk",
+      "question": "Der Arzt untersucht gerade die ___ in Zimmer acht. (krank, eine Frau)",
+      "answers": ["Kranke"],
+      "explanation": {
+        "en": "**Akkusativ** (accusative), feminine singular (*die Kranke*). It is the direct object of *untersuchen* (*wen? / was?*). An adjective used as a noun is written with a capital letter but keeps its adjective ending. After *der/die/das* or *dieser* the adjective takes the weak declension. Ending **-e**: **die Kranke**. *die Kranken* would be several people.",
+        "es": "**Akkusativ** (acusativo), femenino singular (*die Kranke*). Es el objeto directo de *untersuchen* (*wen? / was?*). Un adjetivo sustantivado se escribe con mayúscula, pero conserva la terminación de adjetivo. Después de *der/die/das* o *dieser*, el adjetivo sigue la declinación débil. Terminación **-e**: **die Kranke**. *die Kranken* serían varias personas.",
+        "it": "**Akkusativ** (accusativo), femminile singolare (*die Kranke*). È il complemento oggetto di *untersuchen* (*wen? / was?*). Un aggettivo sostantivato si scrive con la maiuscola, ma mantiene la desinenza dell'aggettivo. Dopo *der/die/das* o *dieser* l'aggettivo segue la declinazione debole. Desinenza **-e**: **die Kranke**. *die Kranken* sarebbero più persone.",
+        "fr": "**Akkusativ** (accusatif), féminin singulier (*die Kranke*). C'est le complément d'objet direct de *untersuchen* (*wen? / was?*). Un adjectif substantivé prend une majuscule, mais garde sa terminaison d'adjectif. Après *der/die/das* ou *dieser*, l'adjectif suit la déclinaison faible. Terminaison **-e** : **die Kranke**. *die Kranken* désignerait plusieurs personnes.",
+        "pt": "**Akkusativ** (acusativo), feminino singular (*die Kranke*). É o objeto direto de *untersuchen* (*wen? / was?*). Um adjetivo substantivado escreve-se com maiúscula, mas mantém a terminação de adjetivo. Depois de *der/die/das* ou *dieser*, o adjetivo segue a declinação fraca. Terminação **-e**: **die Kranke**. *die Kranken* seriam várias pessoas."
+      },
+      "translation": {
+        "en": "The doctor is examining the patient (a woman) in room eight.",
+        "es": "El médico está examinando a la enferma de la habitación ocho.",
+        "it": "Il medico sta visitando la malata nella stanza otto.",
+        "fr": "Le médecin examine en ce moment la malade de la chambre huit.",
+        "pt": "O médico está a examinar a doente do quarto oito."
+      }
+    },
+    {
+      "id": "dc-077",
+      "topic": "dc-nominalised",
+      "difficulty": "medium",
+      "type": "table",
+      "case": ["nom", "akk", "dat", "gen"],
+      "question": "Ergänze „bekannt“ als Nomen (Person).",
+      "table": {
+        "columns": ["m + der", "m + ein", "f + die", "pl + die"],
+        "rows": [
+          { "head": "nom", "cells": [{ "pre": "der", "answers": ["Bekannte"] }, { "pre": "ein", "answers": ["Bekannter"] }, "die Bekannte", { "pre": "die", "answers": ["Bekannten"] }] },
+          { "head": "akk", "cells": [{ "pre": "den", "answers": ["Bekannten"] }, "einen Bekannten", { "pre": "die", "answers": ["Bekannte"] }, "die Bekannten"] },
+          { "head": "dat", "cells": ["dem Bekannten", { "pre": "einem", "answers": ["Bekannten"] }, { "pre": "der", "answers": ["Bekannten"] }, "den Bekannten"] },
+          { "head": "gen", "cells": [{ "pre": "des", "answers": ["Bekannten"] }, "eines Bekannten", "der Bekannten", "der Bekannten"] }
+        ]
+      },
+      "explanation": {
+        "en": "A noun made from an adjective keeps the adjective endings. After *der*: der Bekannt**e**. After *ein*: ein Bekannt**er**. Feminine nominative and accusative: die Bekannt**e**. All other forms, and the plural after *die*: **-en**.",
+        "es": "Un sustantivo formado a partir de un adjetivo conserva sus terminaciones. Tras *der*: der Bekannt**e**. Tras *ein*: ein Bekannt**er**. Nominativo y acusativo femeninos: die Bekannt**e**. Todas las demás formas, y el plural tras *die*: **-en**.",
+        "it": "Un nome formato da un aggettivo ne mantiene le desinenze. Dopo *der*: der Bekannt**e**. Dopo *ein*: ein Bekannt**er**. Nominativo e accusativo femminili: die Bekannt**e**. Tutte le altre forme, e il plurale dopo *die*: **-en**.",
+        "fr": "Un nom formé à partir d'un adjectif en garde les terminaisons. Après *der* : der Bekannt**e**. Après *ein* : ein Bekannt**er**. Nominatif et accusatif féminins : die Bekannt**e**. Toutes les autres formes, et le pluriel après *die* : **-en**.",
+        "pt": "Um substantivo formado a partir de um adjetivo mantém as terminações deste. Depois de *der*: der Bekannt**e**. Depois de *ein*: ein Bekannt**er**. Nominativo e acusativo femininos: die Bekannt**e**. Todas as outras formas, e o plural depois de *die*: **-en**."
+      }
+    },
+    {
+      "id": "dc-078",
+      "topic": "dc-nominalised",
+      "difficulty": "hard",
+      "type": "decl",
+      "case": "dat",
+      "question": "Mit einem ___ im Zug habe ich lange über Fußball geredet. (fremd, Mann)",
+      "answers": ["Fremden"],
+      "explanation": {
+        "en": "**Dativ** (dative), masculine singular (*der Fremde*). The preposition *mit* takes the dative. An adjective used as a noun is written with a capital letter but keeps its adjective ending. After *ein*, *kein* or a possessive the adjective takes the mixed declension. Ending **-en**: **einem Fremden**.",
+        "es": "**Dativ** (dativo), masculino singular (*der Fremde*). La preposición *mit* rige dativo. Un adjetivo sustantivado se escribe con mayúscula, pero conserva la terminación de adjetivo. Después de *ein*, *kein* o un posesivo, el adjetivo sigue la declinación mixta. Terminación **-en**: **einem Fremden**.",
+        "it": "**Dativ** (dativo), maschile singolare (*der Fremde*). La preposizione *mit* regge il dativo. Un aggettivo sostantivato si scrive con la maiuscola, ma mantiene la desinenza dell'aggettivo. Dopo *ein*, *kein* o un possessivo l'aggettivo segue la declinazione mista. Desinenza **-en**: **einem Fremden**.",
+        "fr": "**Dativ** (datif), masculin singulier (*der Fremde*). La préposition *mit* est suivie du datif. Un adjectif substantivé prend une majuscule, mais garde sa terminaison d'adjectif. Après *ein*, *kein* ou un possessif, l'adjectif suit la déclinaison mixte. Terminaison **-en** : **einem Fremden**.",
+        "pt": "**Dativ** (dativo), masculino singular (*der Fremde*). A preposição *mit* rege dativo. Um adjetivo substantivado escreve-se com maiúscula, mas mantém a terminação de adjetivo. Depois de *ein*, *kein* ou de um possessivo, o adjetivo segue a declinação mista. Terminação **-en**: **einem Fremden**."
+      },
+      "translation": {
+        "en": "I talked about football with a stranger on the train for a long time.",
+        "es": "En el tren hablé mucho rato de fútbol con un desconocido.",
+        "it": "In treno ho parlato a lungo di calcio con uno sconosciuto.",
+        "fr": "Dans le train, j'ai longtemps parlé de foot avec un inconnu.",
+        "pt": "No comboio falei muito tempo sobre futebol com um desconhecido."
+      }
+    },
+    {
+      "id": "dc-079",
+      "topic": "dc-nominalised",
+      "difficulty": "hard",
+      "type": "mc",
+      "case": "akk",
+      "question": "Zur Prüfung wünschen wir euch alles ___!",
+      "options": ["Gutes", "Gute", "Guten", "Guter"],
+      "correct": 1,
+      "explanation": {
+        "en": "**Akkusativ** (accusative), neuter singular (*das Gute*). It is the direct object of *wünschen* (*wen? / was?*). After *alles* the adjective takes the weak ending, unlike after *etwas* or *nichts*: *alles Gute*, but *etwas Gutes*. Ending **-e**: **Gute**.",
+        "es": "**Akkusativ** (acusativo), neutro singular (*das Gute*). Es el objeto directo de *wünschen* (*wen? / was?*). Después de *alles*, el adjetivo lleva la terminación débil, a diferencia de *etwas* o *nichts*: *alles Gute*, pero *etwas Gutes*. Terminación **-e**: **Gute**.",
+        "it": "**Akkusativ** (accusativo), neutro singolare (*das Gute*). È il complemento oggetto di *wünschen* (*wen? / was?*). Dopo *alles* l'aggettivo prende la desinenza debole, a differenza di *etwas* o *nichts*: *alles Gute*, ma *etwas Gutes*. Desinenza **-e**: **Gute**.",
+        "fr": "**Akkusativ** (accusatif), neutre singulier (*das Gute*). C'est le complément d'objet direct de *wünschen* (*wen? / was?*). Après *alles*, l'adjectif prend la terminaison faible, contrairement à *etwas* ou *nichts* : *alles Gute*, mais *etwas Gutes*. Terminaison **-e** : **Gute**.",
+        "pt": "**Akkusativ** (acusativo), neutro singular (*das Gute*). É o objeto direto de *wünschen* (*wen? / was?*). Depois de *alles*, o adjetivo tem a terminação fraca, ao contrário de *etwas* ou *nichts*: *alles Gute*, mas *etwas Gutes*. Terminação **-e**: **Gute**."
+      },
+      "translation": {
+        "en": "We wish you all the best for the exam!",
+        "es": "¡Os deseamos mucha suerte en el examen!",
+        "it": "Vi auguriamo ogni bene per l'esame!",
+        "fr": "Nous vous souhaitons bonne chance pour l'examen !",
+        "pt": "Desejamos-vos tudo de bom para o exame!"
+      }
+    },
+    {
+      "id": "dc-080",
+      "topic": "dc-nominalised",
+      "difficulty": "hard",
+      "type": "decl",
+      "case": "gen",
+      "question": "Die Zahl der ___ ist im letzten Monat leicht gesunken. (arbeitslos, Plural)",
+      "answers": ["Arbeitslosen"],
+      "explanation": {
+        "en": "**Genitiv** (genitive), plural (*die Arbeitslosen*). It depends on the noun *Zahl* and says whose or of what (*wessen?*). An adjective used as a noun is written with a capital letter but keeps its adjective ending. After *der/die/das* or *dieser* the adjective takes the weak declension. Ending **-en**: **der Arbeitslosen**.",
+        "es": "**Genitiv** (genitivo), plural (*die Arbeitslosen*). Depende del sustantivo *Zahl* e indica de quién o de qué (*wessen?*). Un adjetivo sustantivado se escribe con mayúscula, pero conserva la terminación de adjetivo. Después de *der/die/das* o *dieser*, el adjetivo sigue la declinación débil. Terminación **-en**: **der Arbeitslosen**.",
+        "it": "**Genitiv** (genitivo), plurale (*die Arbeitslosen*). Dipende dal nome *Zahl* e indica di chi o di che cosa (*wessen?*). Un aggettivo sostantivato si scrive con la maiuscola, ma mantiene la desinenza dell'aggettivo. Dopo *der/die/das* o *dieser* l'aggettivo segue la declinazione debole. Desinenza **-en**: **der Arbeitslosen**.",
+        "fr": "**Genitiv** (génitif), pluriel (*die Arbeitslosen*). Il dépend du nom *Zahl* et indique de qui ou de quoi (*wessen?*). Un adjectif substantivé prend une majuscule, mais garde sa terminaison d'adjectif. Après *der/die/das* ou *dieser*, l'adjectif suit la déclinaison faible. Terminaison **-en** : **der Arbeitslosen**.",
+        "pt": "**Genitiv** (genitivo), plural (*die Arbeitslosen*). Depende do substantivo *Zahl* e indica de quem ou de quê (*wessen?*). Um adjetivo substantivado escreve-se com maiúscula, mas mantém a terminação de adjetivo. Depois de *der/die/das* ou *dieser*, o adjetivo segue a declinação fraca. Terminação **-en**: **der Arbeitslosen**."
+      },
+      "translation": {
+        "en": "The number of unemployed people fell slightly last month.",
+        "es": "El número de desempleados bajó ligeramente el mes pasado.",
+        "it": "Il numero dei disoccupati è leggermente diminuito il mese scorso.",
+        "fr": "Le nombre de chômeurs a légèrement baissé le mois dernier.",
+        "pt": "O número de desempregados desceu ligeiramente no mês passado."
+      }
+    },
+    {
+      "id": "dc-081",
+      "topic": "dc-mixed",
+      "difficulty": "medium",
+      "type": "decl",
+      "case": "akk",
+      "instruction": {
+        "en": "Decline the whole group in brackets (determiner + adjective + noun). Press Enter to check.",
+        "es": "Declina todo el grupo entre paréntesis (determinante + adjetivo + sustantivo). Pulsa Enter para comprobar.",
+        "it": "Declina tutto il gruppo tra parentesi (determinante + aggettivo + nome). Premi Invio per controllare.",
+        "fr": "Décline tout le groupe entre parenthèses (déterminant + adjectif + nom). Appuie sur Entrée pour vérifier.",
+        "pt": "Declina todo o grupo entre parênteses (determinante + adjetivo + substantivo). Carrega em Enter para verificar."
+      },
+      "question": "Für den Umzug leihen wir uns ___ aus. (ein, groß, Wagen)",
+      "answers": ["einen großen Wagen"],
+      "explanation": {
+        "en": "**Akkusativ** (accusative), masculine singular (*der Wagen*). It is the direct object of *sich ausleihen* (*wen? / was?*). After *ein*, *kein* or a possessive the adjective takes the mixed declension. Endings: ein**en** groß**en** Wagen.",
+        "es": "**Akkusativ** (acusativo), masculino singular (*der Wagen*). Es el objeto directo de *sich ausleihen* (*wen? / was?*). Después de *ein*, *kein* o un posesivo, el adjetivo sigue la declinación mixta. Terminaciones: ein**en** groß**en** Wagen.",
+        "it": "**Akkusativ** (accusativo), maschile singolare (*der Wagen*). È il complemento oggetto di *sich ausleihen* (*wen? / was?*). Dopo *ein*, *kein* o un possessivo l'aggettivo segue la declinazione mista. Desinenze: ein**en** groß**en** Wagen.",
+        "fr": "**Akkusativ** (accusatif), masculin singulier (*der Wagen*). C'est le complément d'objet direct de *sich ausleihen* (*wen? / was?*). Après *ein*, *kein* ou un possessif, l'adjectif suit la déclinaison mixte. Terminaisons : ein**en** groß**en** Wagen.",
+        "pt": "**Akkusativ** (acusativo), masculino singular (*der Wagen*). É o objeto direto de *sich ausleihen* (*wen? / was?*). Depois de *ein*, *kein* ou de um possessivo, o adjetivo segue a declinação mista. Terminações: ein**en** groß**en** Wagen."
+      },
+      "translation": {
+        "en": "We are borrowing a big car for the move.",
+        "es": "Para la mudanza tomamos prestado un coche grande.",
+        "it": "Per il trasloco prendiamo in prestito una macchina grande.",
+        "fr": "Pour le déménagement, nous empruntons une grande voiture.",
+        "pt": "Para a mudança vamos pedir emprestado um carro grande."
+      }
+    },
+    {
+      "id": "dc-082",
+      "topic": "dc-mixed",
+      "difficulty": "medium",
+      "type": "decl",
+      "case": "dat",
+      "instruction": {
+        "en": "Decline the whole group in brackets (determiner + adjective + noun). Press Enter to check.",
+        "es": "Declina todo el grupo entre paréntesis (determinante + adjetivo + sustantivo). Pulsa Enter para comprobar.",
+        "it": "Declina tutto il gruppo tra parentesi (determinante + aggettivo + nome). Premi Invio per controllare.",
+        "fr": "Décline tout le groupe entre parenthèses (déterminant + adjectif + nom). Appuie sur Entrée pour vérifier.",
+        "pt": "Declina todo o grupo entre parênteses (determinante + adjetivo + substantivo). Carrega em Enter para verificar."
+      },
+      "question": "Am Wochenende waren wir bei ___. (mein, alt, Tante)",
+      "answers": ["meiner alten Tante"],
+      "explanation": {
+        "en": "**Dativ** (dative), feminine singular (*die Tante*). The preposition *bei* takes the dative. After *ein*, *kein* or a possessive the adjective takes the mixed declension. Endings: mein**er** alt**en** Tante.",
+        "es": "**Dativ** (dativo), femenino singular (*die Tante*). La preposición *bei* rige dativo. Después de *ein*, *kein* o un posesivo, el adjetivo sigue la declinación mixta. Terminaciones: mein**er** alt**en** Tante.",
+        "it": "**Dativ** (dativo), femminile singolare (*die Tante*). La preposizione *bei* regge il dativo. Dopo *ein*, *kein* o un possessivo l'aggettivo segue la declinazione mista. Desinenze: mein**er** alt**en** Tante.",
+        "fr": "**Dativ** (datif), féminin singulier (*die Tante*). La préposition *bei* est suivie du datif. Après *ein*, *kein* ou un possessif, l'adjectif suit la déclinaison mixte. Terminaisons : mein**er** alt**en** Tante.",
+        "pt": "**Dativ** (dativo), feminino singular (*die Tante*). A preposição *bei* rege dativo. Depois de *ein*, *kein* ou de um possessivo, o adjetivo segue a declinação mista. Terminações: mein**er** alt**en** Tante."
+      },
+      "translation": {
+        "en": "At the weekend we were at my old aunt's.",
+        "es": "El fin de semana estuvimos en casa de mi anciana tía.",
+        "it": "Nel fine settimana siamo stati dalla mia vecchia zia.",
+        "fr": "Le week-end, nous étions chez ma vieille tante.",
+        "pt": "No fim de semana estivemos em casa da minha velha tia."
+      }
+    },
+    {
+      "id": "dc-083",
+      "topic": "dc-mixed",
+      "difficulty": "medium",
+      "type": "decl",
+      "case": "akk",
+      "instruction": {
+        "en": "Decline the whole group in brackets (determiner + adjective + noun). Press Enter to check.",
+        "es": "Declina todo el grupo entre paréntesis (determinante + adjetivo + sustantivo). Pulsa Enter para comprobar.",
+        "it": "Declina tutto il gruppo tra parentesi (determinante + aggettivo + nome). Premi Invio per controllare.",
+        "fr": "Décline tout le groupe entre parenthèses (déterminant + adjectif + nom). Appuie sur Entrée pour vérifier.",
+        "pt": "Declina todo o grupo entre parênteses (determinante + adjetivo + substantivo). Carrega em Enter para verificar."
+      },
+      "question": "Leg die Handtücher bitte in ___! (der, weiß, Korb)",
+      "answers": ["den weißen Korb"],
+      "explanation": {
+        "en": "**Akkusativ** (accusative), masculine singular (*der Korb*). *in* is a two-way preposition. Here there is movement towards a place (*wohin?*), so it takes the accusative. After *der/die/das* or *dieser* the adjective takes the weak declension. Endings: d**en** weiß**en** Korb.",
+        "es": "**Akkusativ** (acusativo), masculino singular (*der Korb*). *in* es una preposición de doble caso. Aquí hay movimiento hacia un lugar (*wohin?*), por eso rige acusativo. Después de *der/die/das* o *dieser*, el adjetivo sigue la declinación débil. Terminaciones: d**en** weiß**en** Korb.",
+        "it": "**Akkusativ** (accusativo), maschile singolare (*der Korb*). *in* è una preposizione a doppio caso. Qui c'è un movimento verso un luogo (*wohin?*), quindi regge l'accusativo. Dopo *der/die/das* o *dieser* l'aggettivo segue la declinazione debole. Desinenze: d**en** weiß**en** Korb.",
+        "fr": "**Akkusativ** (accusatif), masculin singulier (*der Korb*). *in* est une préposition mixte. Ici, il y a un mouvement vers un lieu (*wohin?*), donc accusatif. Après *der/die/das* ou *dieser*, l'adjectif suit la déclinaison faible. Terminaisons : d**en** weiß**en** Korb.",
+        "pt": "**Akkusativ** (acusativo), masculino singular (*der Korb*). *in* é uma preposição de dois casos. Aqui há movimento para um lugar (*wohin?*), por isso rege acusativo. Depois de *der/die/das* ou *dieser*, o adjetivo segue a declinação fraca. Terminações: d**en** weiß**en** Korb."
+      },
+      "translation": {
+        "en": "Please put the towels in the white basket!",
+        "es": "¡Pon las toallas en la cesta blanca, por favor!",
+        "it": "Metti gli asciugamani nel cesto bianco, per favore!",
+        "fr": "Mets les serviettes dans le panier blanc, s'il te plaît !",
+        "pt": "Põe as toalhas no cesto branco, por favor!"
+      }
+    },
+    {
+      "id": "dc-084",
+      "topic": "dc-mixed",
+      "difficulty": "medium",
+      "type": "case",
+      "case": "nom",
+      "question": "Über dem Waschbecken hängt **ein riesiger Spiegel**.",
+      "correct": "nom",
+      "explanation": {
+        "en": "**Nominativ** (nominative), masculine singular (*der Spiegel*). It is the subject of the sentence (*wer? / was?*). *ein* has no ending here, so the adjective itself shows the gender. Endings: ein riesig**er** Spiegel. The accusative would be *einen riesigen Spiegel*.",
+        "es": "**Nominativ** (nominativo), masculino singular (*der Spiegel*). Es el sujeto de la oración (*wer? / was?*). *ein* no lleva terminación aquí, así que el adjetivo marca el género. Terminaciones: ein riesig**er** Spiegel. El acusativo sería *einen riesigen Spiegel*.",
+        "it": "**Nominativ** (nominativo), maschile singolare (*der Spiegel*). È il soggetto della frase (*wer? / was?*). Qui *ein* non ha desinenza, quindi è l'aggettivo a indicare il genere. Desinenze: ein riesig**er** Spiegel. L'accusativo sarebbe *einen riesigen Spiegel*.",
+        "fr": "**Nominativ** (nominatif), masculin singulier (*der Spiegel*). C'est le sujet de la phrase (*wer? / was?*). Ici, *ein* n'a pas de terminaison : c'est donc l'adjectif qui indique le genre. Terminaisons : ein riesig**er** Spiegel. L'accusatif serait *einen riesigen Spiegel*.",
+        "pt": "**Nominativ** (nominativo), masculino singular (*der Spiegel*). É o sujeito da frase (*wer? / was?*). Aqui *ein* não tem terminação, por isso é o adjetivo que marca o género. Terminações: ein riesig**er** Spiegel. O acusativo seria *einen riesigen Spiegel*."
+      },
+      "translation": {
+        "en": "A huge mirror hangs above the washbasin.",
+        "es": "Encima del lavabo cuelga un espejo enorme.",
+        "it": "Sopra il lavandino è appeso uno specchio enorme.",
+        "fr": "Un immense miroir est accroché au-dessus du lavabo.",
+        "pt": "Por cima do lavatório está pendurado um espelho enorme."
+      }
+    },
+    {
+      "id": "dc-085",
+      "topic": "dc-mixed",
+      "difficulty": "hard",
+      "type": "decl",
+      "case": "dat",
+      "instruction": {
+        "en": "Decline the whole group in brackets (determiner + adjective + noun). Press Enter to check.",
+        "es": "Declina todo el grupo entre paréntesis (determinante + adjetivo + sustantivo). Pulsa Enter para comprobar.",
+        "it": "Declina tutto il gruppo tra parentesi (determinante + aggettivo + nome). Premi Invio per controllare.",
+        "fr": "Décline tout le groupe entre parenthèses (déterminant + adjectif + nom). Appuie sur Entrée pour vérifier.",
+        "pt": "Declina todo o grupo entre parênteses (determinante + adjetivo + substantivo). Carrega em Enter para verificar."
+      },
+      "question": "Die Stadt hilft ___ bei der Suche nach einer Wohnung. (viele, jung, Familie; Plural)",
+      "answers": ["vielen jungen Familien"],
+      "explanation": {
+        "en": "**Dativ** (dative), plural (*viele Familien*). The verb *helfen* always takes the dative (*wem?*). After *viele* the adjective has the same ending as *viele* itself. Endings: viel**en** jung**en** Familie**n**.",
+        "es": "**Dativ** (dativo), plural (*viele Familien*). El verbo *helfen* siempre rige dativo (*wem?*). Después de *viele*, el adjetivo lleva la misma terminación que *viele*. Terminaciones: viel**en** jung**en** Familie**n**.",
+        "it": "**Dativ** (dativo), plurale (*viele Familien*). Il verbo *helfen* regge sempre il dativo (*wem?*). Dopo *viele* l'aggettivo ha la stessa desinenza di *viele*. Desinenze: viel**en** jung**en** Familie**n**.",
+        "fr": "**Dativ** (datif), pluriel (*viele Familien*). Le verbe *helfen* est toujours suivi du datif (*wem?*). Après *viele*, l'adjectif prend la même terminaison que *viele*. Terminaisons : viel**en** jung**en** Familie**n**.",
+        "pt": "**Dativ** (dativo), plural (*viele Familien*). O verbo *helfen* rege sempre dativo (*wem?*). Depois de *viele*, o adjetivo tem a mesma terminação que *viele*. Terminações: viel**en** jung**en** Familie**n**."
+      },
+      "translation": {
+        "en": "The city helps many young families to find a flat.",
+        "es": "La ciudad ayuda a muchas familias jóvenes a buscar piso.",
+        "it": "La città aiuta molte giovani famiglie a cercare un appartamento.",
+        "fr": "La ville aide de nombreuses jeunes familles à chercher un logement.",
+        "pt": "A cidade ajuda muitas famílias jovens a procurar casa."
+      }
+    },
+    {
+      "id": "dc-086",
+      "topic": "dc-mixed",
+      "difficulty": "hard",
+      "type": "decl",
+      "case": "gen",
+      "instruction": {
+        "en": "Decline the whole group in brackets (determiner + adjective + noun). Press Enter to check.",
+        "es": "Declina todo el grupo entre paréntesis (determinante + adjetivo + sustantivo). Pulsa Enter para comprobar.",
+        "it": "Declina tutto il gruppo tra parentesi (determinante + aggettivo + nome). Premi Invio per controllare.",
+        "fr": "Décline tout le groupe entre parenthèses (déterminant + adjectif + nom). Appuie sur Entrée pour vérifier.",
+        "pt": "Declina todo o grupo entre parênteses (determinante + adjetivo + substantivo). Carrega em Enter para verificar."
+      },
+      "question": "Wegen ___ fiel gestern der Strom aus. (ein, technisch, Problem; Genitiv)",
+      "answers": ["eines technischen Problems", "eines technischen Problemes"],
+      "explanation": {
+        "en": "**Genitiv** (genitive), neuter singular (*das Problem*). The preposition *wegen* takes the genitive. After *ein*, *kein* or a possessive the adjective takes the mixed declension. Masculine and neuter nouns add **-s** or **-es** in the genitive singular. Endings: ein**es** technisch**en** Problem**s**. In spoken German *wegen* often takes the dative, but the genitive is the standard in writing.",
+        "es": "**Genitiv** (genitivo), neutro singular (*das Problem*). La preposición *wegen* rige genitivo. Después de *ein*, *kein* o un posesivo, el adjetivo sigue la declinación mixta. Los sustantivos masculinos y neutros añaden **-s** o **-es** en el genitivo singular. Terminaciones: ein**es** technisch**en** Problem**s**. En la lengua hablada, *wegen* va a menudo con dativo, pero por escrito lo correcto es el genitivo.",
+        "it": "**Genitiv** (genitivo), neutro singolare (*das Problem*). La preposizione *wegen* regge il genitivo. Dopo *ein*, *kein* o un possessivo l'aggettivo segue la declinazione mista. I nomi maschili e neutri aggiungono **-s** o **-es** al genitivo singolare. Desinenze: ein**es** technisch**en** Problem**s**. Nella lingua parlata *wegen* si usa spesso con il dativo, ma nello scritto la norma è il genitivo.",
+        "fr": "**Genitiv** (génitif), neutre singulier (*das Problem*). La préposition *wegen* est suivie du génitif. Après *ein*, *kein* ou un possessif, l'adjectif suit la déclinaison mixte. Les noms masculins et neutres prennent **-s** ou **-es** au génitif singulier. Terminaisons : ein**es** technisch**en** Problem**s**. À l'oral, *wegen* est souvent suivi du datif, mais à l'écrit la norme est le génitif.",
+        "pt": "**Genitiv** (genitivo), neutro singular (*das Problem*). A preposição *wegen* rege genitivo. Depois de *ein*, *kein* ou de um possessivo, o adjetivo segue a declinação mista. Os substantivos masculinos e neutros recebem **-s** ou **-es** no genitivo singular. Terminações: ein**es** technisch**en** Problem**s**. Na língua falada, *wegen* usa-se muitas vezes com dativo, mas na escrita a norma é o genitivo."
+      },
+      "translation": {
+        "en": "The power went out yesterday because of a technical problem.",
+        "es": "Ayer se fue la luz por un problema técnico.",
+        "it": "Ieri è mancata la corrente per un problema tecnico.",
+        "fr": "Hier, il y a eu une panne de courant à cause d'un problème technique.",
+        "pt": "Ontem faltou a luz por causa de um problema técnico."
+      }
+    },
+    {
+      "id": "dc-087",
+      "topic": "dc-mixed",
+      "difficulty": "hard",
+      "type": "decl",
+      "case": "nom",
+      "instruction": {
+        "en": "Decline the whole group in brackets (determiner + adjective + noun). Press Enter to check.",
+        "es": "Declina todo el grupo entre paréntesis (determinante + adjetivo + sustantivo). Pulsa Enter para comprobar.",
+        "it": "Declina tutto il gruppo tra parentesi (determinante + aggettivo + nome). Premi Invio per controllare.",
+        "fr": "Décline tout le groupe entre parenthèses (déterminant + adjectif + nom). Appuie sur Entrée pour vérifier.",
+        "pt": "Declina todo o grupo entre parênteses (determinante + adjetivo + substantivo). Carrega em Enter para verificar."
+      },
+      "question": "Nächste Woche besucht uns ___ aus Norwegen. (unser, neu, Kollege; Singular)",
+      "answers": ["unser neuer Kollege"],
+      "explanation": {
+        "en": "**Nominativ** (nominative), masculine singular (*der Kollege*). It is the subject of the sentence (*wer? / was?*). *uns* is the object. *unser* has no ending here, so the adjective shows the gender. Endings: unser neu**er** Kollege.",
+        "es": "**Nominativ** (nominativo), masculino singular (*der Kollege*). Es el sujeto de la oración (*wer? / was?*). *uns* es el objeto. *unser* no lleva terminación aquí, así que el adjetivo marca el género. Terminaciones: unser neu**er** Kollege.",
+        "it": "**Nominativ** (nominativo), maschile singolare (*der Kollege*). È il soggetto della frase (*wer? / was?*). *uns* è l'oggetto. Qui *unser* non ha desinenza, quindi è l'aggettivo a indicare il genere. Desinenze: unser neu**er** Kollege.",
+        "fr": "**Nominativ** (nominatif), masculin singulier (*der Kollege*). C'est le sujet de la phrase (*wer? / was?*). *uns* est l'objet. Ici, *unser* n'a pas de terminaison : c'est donc l'adjectif qui indique le genre. Terminaisons : unser neu**er** Kollege.",
+        "pt": "**Nominativ** (nominativo), masculino singular (*der Kollege*). É o sujeito da frase (*wer? / was?*). *uns* é o objeto. Aqui *unser* não tem terminação, por isso é o adjetivo que marca o género. Terminações: unser neu**er** Kollege."
+      },
+      "translation": {
+        "en": "Our new colleague from Norway is visiting us next week.",
+        "es": "La semana que viene nos visita nuestro nuevo compañero de Noruega.",
+        "it": "La settimana prossima viene a trovarci il nostro nuovo collega norvegese.",
+        "fr": "La semaine prochaine, notre nouveau collègue de Norvège nous rend visite.",
+        "pt": "Na próxima semana visita-nos o nosso novo colega da Noruega."
+      }
+    },
+    {
+      "id": "dc-088",
+      "topic": "dc-mixed",
+      "difficulty": "hard",
+      "type": "decl",
+      "case": "gen",
+      "instruction": {
+        "en": "Decline the whole group in brackets (determiner + adjective + noun). Press Enter to check.",
+        "es": "Declina todo el grupo entre paréntesis (determinante + adjetivo + sustantivo). Pulsa Enter para comprobar.",
+        "it": "Declina tutto il gruppo tra parentesi (determinante + aggettivo + nome). Premi Invio per controllare.",
+        "fr": "Décline tout le groupe entre parenthèses (déterminant + adjectif + nom). Appuie sur Entrée pour vérifier.",
+        "pt": "Declina todo o grupo entre parênteses (determinante + adjetivo + substantivo). Carrega em Enter para verificar."
+      },
+      "question": "Das Dach ___ muss dringend repariert werden. (dieser, alt, Haus)",
+      "answers": ["dieses alten Hauses"],
+      "explanation": {
+        "en": "**Genitiv** (genitive), neuter singular (*das Haus*). It depends on the noun *Dach* and says whose or of what (*wessen?*). After *der/die/das* or *dieser* the adjective takes the weak declension. Masculine and neuter nouns add **-s** or **-es** in the genitive singular. Endings: dies**es** alt**en** Haus**es**.",
+        "es": "**Genitiv** (genitivo), neutro singular (*das Haus*). Depende del sustantivo *Dach* e indica de quién o de qué (*wessen?*). Después de *der/die/das* o *dieser*, el adjetivo sigue la declinación débil. Los sustantivos masculinos y neutros añaden **-s** o **-es** en el genitivo singular. Terminaciones: dies**es** alt**en** Haus**es**.",
+        "it": "**Genitiv** (genitivo), neutro singolare (*das Haus*). Dipende dal nome *Dach* e indica di chi o di che cosa (*wessen?*). Dopo *der/die/das* o *dieser* l'aggettivo segue la declinazione debole. I nomi maschili e neutri aggiungono **-s** o **-es** al genitivo singolare. Desinenze: dies**es** alt**en** Haus**es**.",
+        "fr": "**Genitiv** (génitif), neutre singulier (*das Haus*). Il dépend du nom *Dach* et indique de qui ou de quoi (*wessen?*). Après *der/die/das* ou *dieser*, l'adjectif suit la déclinaison faible. Les noms masculins et neutres prennent **-s** ou **-es** au génitif singulier. Terminaisons : dies**es** alt**en** Haus**es**.",
+        "pt": "**Genitiv** (genitivo), neutro singular (*das Haus*). Depende do substantivo *Dach* e indica de quem ou de quê (*wessen?*). Depois de *der/die/das* ou *dieser*, o adjetivo segue a declinação fraca. Os substantivos masculinos e neutros recebem **-s** ou **-es** no genitivo singular. Terminações: dies**es** alt**en** Haus**es**."
+      },
+      "translation": {
+        "en": "The roof of this old house urgently needs to be repaired.",
+        "es": "Hay que reparar con urgencia el tejado de esta casa vieja.",
+        "it": "Il tetto di questa vecchia casa va riparato con urgenza.",
+        "fr": "Le toit de cette vieille maison doit être réparé d'urgence.",
+        "pt": "O telhado desta casa velha precisa de ser reparado com urgência."
+      }
+    },
+    {
+      "id": "dc-089",
+      "topic": "dc-mixed",
+      "difficulty": "hard",
+      "type": "decl",
+      "case": "akk",
+      "instruction": {
+        "en": "Decline the whole group in brackets (determiner + adjective + noun). Press Enter to check.",
+        "es": "Declina todo el grupo entre paréntesis (determinante + adjetivo + sustantivo). Pulsa Enter para comprobar.",
+        "it": "Declina tutto il gruppo tra parentesi (determinante + aggettivo + nome). Premi Invio per controllare.",
+        "fr": "Décline tout le groupe entre parenthèses (déterminant + adjectif + nom). Appuie sur Entrée pour vérifier.",
+        "pt": "Declina todo o grupo entre parênteses (determinante + adjetivo + substantivo). Carrega em Enter para verificar."
+      },
+      "question": "Für das Büro suchen wir noch ___. (ein, freundlich, Praktikant)",
+      "answers": ["einen freundlichen Praktikanten"],
+      "explanation": {
+        "en": "**Akkusativ** (accusative), masculine singular (*der Praktikant*). It is the direct object of *suchen* (*wen? / was?*). After *ein*, *kein* or a possessive the adjective takes the mixed declension. *der Praktikant* follows the n-Deklination: **-(e)n** in every form except the nominative singular. Endings: ein**en** freundlich**en** Praktikant**en**.",
+        "es": "**Akkusativ** (acusativo), masculino singular (*der Praktikant*). Es el objeto directo de *suchen* (*wen? / was?*). Después de *ein*, *kein* o un posesivo, el adjetivo sigue la declinación mixta. *der Praktikant* sigue la n-Deklination: **-(e)n** en todas las formas menos en el nominativo singular. Terminaciones: ein**en** freundlich**en** Praktikant**en**.",
+        "it": "**Akkusativ** (accusativo), maschile singolare (*der Praktikant*). È il complemento oggetto di *suchen* (*wen? / was?*). Dopo *ein*, *kein* o un possessivo l'aggettivo segue la declinazione mista. *der Praktikant* segue la n-Deklination: **-(e)n** in tutte le forme tranne il nominativo singolare. Desinenze: ein**en** freundlich**en** Praktikant**en**.",
+        "fr": "**Akkusativ** (accusatif), masculin singulier (*der Praktikant*). C'est le complément d'objet direct de *suchen* (*wen? / was?*). Après *ein*, *kein* ou un possessif, l'adjectif suit la déclinaison mixte. *der Praktikant* suit la n-Deklination : **-(e)n** à toutes les formes sauf au nominatif singulier. Terminaisons : ein**en** freundlich**en** Praktikant**en**.",
+        "pt": "**Akkusativ** (acusativo), masculino singular (*der Praktikant*). É o objeto direto de *suchen* (*wen? / was?*). Depois de *ein*, *kein* ou de um possessivo, o adjetivo segue a declinação mista. *der Praktikant* segue a n-Deklination: **-(e)n** em todas as formas, exceto no nominativo singular. Terminações: ein**en** freundlich**en** Praktikant**en**."
+      },
+      "translation": {
+        "en": "We are still looking for a friendly intern for the office.",
+        "es": "Todavía buscamos un becario simpático para la oficina.",
+        "it": "Per l'ufficio cerchiamo ancora un tirocinante gentile.",
+        "fr": "Nous cherchons encore un stagiaire sympathique pour le bureau.",
+        "pt": "Ainda procuramos um estagiário simpático para o escritório."
+      }
+    },
+    {
+      "id": "dc-090",
+      "topic": "dc-mixed",
+      "difficulty": "hard",
+      "type": "case",
+      "case": "gen",
+      "question": "Das Lachen **der kleinen Kinder** hört man bis auf die Straße.",
+      "correct": "gen",
+      "explanation": {
+        "en": "**Genitiv** (genitive), plural (*die Kinder*). It depends on the noun *Lachen* and says whose or of what (*wessen?*). After *der/die/das* or *dieser* the adjective takes the weak declension. Endings: d**er** klein**en** Kinder. The dative plural would be *den kleinen Kindern*.",
+        "es": "**Genitiv** (genitivo), plural (*die Kinder*). Depende del sustantivo *Lachen* e indica de quién o de qué (*wessen?*). Después de *der/die/das* o *dieser*, el adjetivo sigue la declinación débil. Terminaciones: d**er** klein**en** Kinder. El dativo plural sería *den kleinen Kindern*.",
+        "it": "**Genitiv** (genitivo), plurale (*die Kinder*). Dipende dal nome *Lachen* e indica di chi o di che cosa (*wessen?*). Dopo *der/die/das* o *dieser* l'aggettivo segue la declinazione debole. Desinenze: d**er** klein**en** Kinder. Il dativo plurale sarebbe *den kleinen Kindern*.",
+        "fr": "**Genitiv** (génitif), pluriel (*die Kinder*). Il dépend du nom *Lachen* et indique de qui ou de quoi (*wessen?*). Après *der/die/das* ou *dieser*, l'adjectif suit la déclinaison faible. Terminaisons : d**er** klein**en** Kinder. Le datif pluriel serait *den kleinen Kindern*.",
+        "pt": "**Genitiv** (genitivo), plural (*die Kinder*). Depende do substantivo *Lachen* e indica de quem ou de quê (*wessen?*). Depois de *der/die/das* ou *dieser*, o adjetivo segue a declinação fraca. Terminações: d**er** klein**en** Kinder. O dativo plural seria *den kleinen Kindern*."
+      },
+      "translation": {
+        "en": "You can hear the small children's laughter all the way to the street.",
+        "es": "La risa de los niños pequeños se oye hasta en la calle.",
+        "it": "Le risate dei bambini piccoli si sentono fino in strada.",
+        "fr": "On entend les rires des petits enfants jusque dans la rue.",
+        "pt": "O riso das crianças pequenas ouve-se até à rua."
+      }
+    }
+  ],
+  "declensionTables": [
+    {
+      "id": "dt-nom",
+      "case": "nom",
+      "question": "wer? / was?",
+      "use": {
+        "en": "Subject of the sentence, and nouns after *sein*, *werden* and *bleiben*.",
+        "es": "Sujeto de la oración y sustantivos después de *sein*, *werden* y *bleiben*.",
+        "it": "Soggetto della frase e nomi dopo *sein*, *werden* e *bleiben*.",
+        "fr": "Sujet de la phrase et noms après *sein*, *werden* et *bleiben*.",
+        "pt": "Sujeito da frase e substantivos depois de *sein*, *werden* e *bleiben*."
+      },
+      "rows": [
+        { "label": { "en": "definite article", "es": "art. determinado", "it": "art. determinativo", "fr": "article défini", "pt": "artigo definido" }, "cells": ["d**er**", "d**ie**", "d**as**", "d**ie**"] },
+        { "label": { "en": "*ein*", "es": "*ein*", "it": "*ein*", "fr": "*ein*", "pt": "*ein*" }, "cells": ["ein", "ein**e**", "ein", "–"] },
+        { "label": { "en": "*kein*, *mein*, *dein*…", "es": "*kein*, *mein*, *dein*…", "it": "*kein*, *mein*, *dein*…", "fr": "*kein*, *mein*, *dein*…", "pt": "*kein*, *mein*, *dein*…" }, "cells": ["mein", "mein**e**", "mein", "mein**e**"] },
+        { "label": { "en": "*dieser*, *jeder*, *welcher*…", "es": "*dieser*, *jeder*, *welcher*…", "it": "*dieser*, *jeder*, *welcher*…", "fr": "*dieser*, *jeder*, *welcher*…", "pt": "*dieser*, *jeder*, *welcher*…" }, "cells": ["dies**er**", "dies**e**", "dies**es**", "dies**e**"] },
+        { "label": { "en": "adjective after *der*", "es": "adjetivo tras *der*", "it": "aggettivo dopo *der*", "fr": "adjectif après *der*", "pt": "adjetivo após *der*" }, "cells": ["neu**e**", "neu**e**", "neu**e**", "neu**en**"] },
+        { "label": { "en": "adjective after *ein*, *kein*", "es": "adjetivo tras *ein*, *kein*", "it": "aggettivo dopo *ein*, *kein*", "fr": "adjectif après *ein*, *kein*", "pt": "adjetivo após *ein*, *kein*" }, "cells": ["neu**er**", "neu**e**", "neu**es**", "neu**en**"] },
+        { "label": { "en": "adjective without article", "es": "adjetivo sin artículo", "it": "aggettivo senza articolo", "fr": "adjectif sans article", "pt": "adjetivo sem artigo" }, "cells": ["neu**er**", "neu**e**", "neu**es**", "neu**e**"] },
+        { "label": { "en": "noun", "es": "sustantivo", "it": "nome", "fr": "nom", "pt": "substantivo" }, "cells": ["Tisch", "Lampe", "Bild", "Bilder"] },
+        { "label": { "en": "noun, n-Deklination", "es": "sustantivo, n-Deklination", "it": "nome, n-Deklination", "fr": "nom, n-Deklination", "pt": "substantivo, n-Deklination" }, "cells": ["Student", "–", "–", "Student**en**"] },
+        { "label": { "en": "relative pronoun", "es": "pron. relativo", "it": "pronome relativo", "fr": "pronom relatif", "pt": "pronome relativo" }, "cells": ["d**er**", "d**ie**", "d**as**", "d**ie**"] }
+      ],
+      "pronouns": "ich, du, er, sie, es, wir, ihr, sie / Sie",
+      "example": "D**er** neu**e** Nachbar spielt abends Trompete.",
+      "translation": {
+        "en": "The new neighbour plays the trumpet in the evenings.",
+        "es": "El nuevo vecino toca la trompeta por las noches.",
+        "it": "Il nuovo vicino la sera suona la tromba.",
+        "fr": "Le nouveau voisin joue de la trompette le soir.",
+        "pt": "O novo vizinho toca trompete à noite."
+      }
+    },
+    {
+      "id": "dt-akk",
+      "case": "akk",
+      "question": "wen? / was?",
+      "use": {
+        "en": "Direct object. Always after *durch, für, gegen, ohne, um*. After two-way prepositions for direction (*wohin?*).",
+        "es": "Objeto directo. Siempre tras *durch, für, gegen, ohne, um*. Con preposiciones de doble caso, para la dirección (*wohin?*).",
+        "it": "Complemento oggetto. Sempre dopo *durch, für, gegen, ohne, um*. Con le preposizioni a doppio caso, per la direzione (*wohin?*).",
+        "fr": "Complément d'objet direct. Toujours après *durch, für, gegen, ohne, um*. Avec les prépositions mixtes, pour la direction (*wohin?*).",
+        "pt": "Objeto direto. Sempre depois de *durch, für, gegen, ohne, um*. Com preposições de dois casos, para a direção (*wohin?*)."
+      },
+      "rows": [
+        { "label": { "en": "definite article", "es": "art. determinado", "it": "art. determinativo", "fr": "article défini", "pt": "artigo definido" }, "cells": ["d**en**", "d**ie**", "d**as**", "d**ie**"] },
+        { "label": { "en": "*ein*", "es": "*ein*", "it": "*ein*", "fr": "*ein*", "pt": "*ein*" }, "cells": ["ein**en**", "ein**e**", "ein", "–"] },
+        { "label": { "en": "*kein*, *mein*, *dein*…", "es": "*kein*, *mein*, *dein*…", "it": "*kein*, *mein*, *dein*…", "fr": "*kein*, *mein*, *dein*…", "pt": "*kein*, *mein*, *dein*…" }, "cells": ["mein**en**", "mein**e**", "mein", "mein**e**"] },
+        { "label": { "en": "*dieser*, *jeder*, *welcher*…", "es": "*dieser*, *jeder*, *welcher*…", "it": "*dieser*, *jeder*, *welcher*…", "fr": "*dieser*, *jeder*, *welcher*…", "pt": "*dieser*, *jeder*, *welcher*…" }, "cells": ["dies**en**", "dies**e**", "dies**es**", "dies**e**"] },
+        { "label": { "en": "adjective after *der*", "es": "adjetivo tras *der*", "it": "aggettivo dopo *der*", "fr": "adjectif après *der*", "pt": "adjetivo após *der*" }, "cells": ["neu**en**", "neu**e**", "neu**e**", "neu**en**"] },
+        { "label": { "en": "adjective after *ein*, *kein*", "es": "adjetivo tras *ein*, *kein*", "it": "aggettivo dopo *ein*, *kein*", "fr": "adjectif après *ein*, *kein*", "pt": "adjetivo após *ein*, *kein*" }, "cells": ["neu**en**", "neu**e**", "neu**es**", "neu**en**"] },
+        { "label": { "en": "adjective without article", "es": "adjetivo sin artículo", "it": "aggettivo senza articolo", "fr": "adjectif sans article", "pt": "adjetivo sem artigo" }, "cells": ["neu**en**", "neu**e**", "neu**es**", "neu**e**"] },
+        { "label": { "en": "noun", "es": "sustantivo", "it": "nome", "fr": "nom", "pt": "substantivo" }, "cells": ["Tisch", "Lampe", "Bild", "Bilder"] },
+        { "label": { "en": "noun, n-Deklination", "es": "sustantivo, n-Deklination", "it": "nome, n-Deklination", "fr": "nom, n-Deklination", "pt": "substantivo, n-Deklination" }, "cells": ["Student**en**", "–", "–", "Student**en**"] },
+        { "label": { "en": "relative pronoun", "es": "pron. relativo", "it": "pronome relativo", "fr": "pronom relatif", "pt": "pronome relativo" }, "cells": ["d**en**", "d**ie**", "d**as**", "d**ie**"] }
+      ],
+      "pronouns": "mich, dich, ihn, sie, es, uns, euch, sie / Sie",
+      "reflexive": "mich, dich, sich, uns, euch, sich",
+      "example": "Mira repariert ihr**en** alt**en** Roller selbst.",
+      "translation": {
+        "en": "Mira repairs her old scooter herself.",
+        "es": "Mira repara ella misma su viejo patinete.",
+        "it": "Mira ripara da sola il suo vecchio monopattino.",
+        "fr": "Mira répare elle-même sa vieille trottinette.",
+        "pt": "A Mira conserta ela própria a sua velha trotinete."
+      }
+    },
+    {
+      "id": "dt-dat",
+      "case": "dat",
+      "question": "wem?",
+      "use": {
+        "en": "Indirect object. Always after *aus, bei, mit, nach, seit, von, zu* and verbs like *helfen, danken, gehören*. After two-way prepositions for location (*wo?*).",
+        "es": "Objeto indirecto. Siempre tras *aus, bei, mit, nach, seit, von, zu* y verbos como *helfen, danken, gehören*. Con preposiciones de doble caso, para el lugar (*wo?*).",
+        "it": "Complemento di termine. Sempre dopo *aus, bei, mit, nach, seit, von, zu* e verbi come *helfen, danken, gehören*. Con le preposizioni a doppio caso, per il luogo (*wo?*).",
+        "fr": "Complément d'objet indirect. Toujours après *aus, bei, mit, nach, seit, von, zu* et des verbes comme *helfen, danken, gehören*. Avec les prépositions mixtes, pour le lieu (*wo?*).",
+        "pt": "Objeto indireto. Sempre depois de *aus, bei, mit, nach, seit, von, zu* e de verbos como *helfen, danken, gehören*. Com preposições de dois casos, para o lugar (*wo?*)."
+      },
+      "rows": [
+        { "label": { "en": "definite article", "es": "art. determinado", "it": "art. determinativo", "fr": "article défini", "pt": "artigo definido" }, "cells": ["d**em**", "d**er**", "d**em**", "d**en**"] },
+        { "label": { "en": "*ein*", "es": "*ein*", "it": "*ein*", "fr": "*ein*", "pt": "*ein*" }, "cells": ["ein**em**", "ein**er**", "ein**em**", "–"] },
+        { "label": { "en": "*kein*, *mein*, *dein*…", "es": "*kein*, *mein*, *dein*…", "it": "*kein*, *mein*, *dein*…", "fr": "*kein*, *mein*, *dein*…", "pt": "*kein*, *mein*, *dein*…" }, "cells": ["mein**em**", "mein**er**", "mein**em**", "mein**en**"] },
+        { "label": { "en": "*dieser*, *jeder*, *welcher*…", "es": "*dieser*, *jeder*, *welcher*…", "it": "*dieser*, *jeder*, *welcher*…", "fr": "*dieser*, *jeder*, *welcher*…", "pt": "*dieser*, *jeder*, *welcher*…" }, "cells": ["dies**em**", "dies**er**", "dies**em**", "dies**en**"] },
+        { "label": { "en": "adjective after *der*", "es": "adjetivo tras *der*", "it": "aggettivo dopo *der*", "fr": "adjectif après *der*", "pt": "adjetivo após *der*" }, "cells": ["neu**en**", "neu**en**", "neu**en**", "neu**en**"] },
+        { "label": { "en": "adjective after *ein*, *kein*", "es": "adjetivo tras *ein*, *kein*", "it": "aggettivo dopo *ein*, *kein*", "fr": "adjectif après *ein*, *kein*", "pt": "adjetivo após *ein*, *kein*" }, "cells": ["neu**en**", "neu**en**", "neu**en**", "neu**en**"] },
+        { "label": { "en": "adjective without article", "es": "adjetivo sin artículo", "it": "aggettivo senza articolo", "fr": "adjectif sans article", "pt": "adjetivo sem artigo" }, "cells": ["neu**em**", "neu**er**", "neu**em**", "neu**en**"] },
+        { "label": { "en": "noun", "es": "sustantivo", "it": "nome", "fr": "nom", "pt": "substantivo" }, "cells": ["Tisch", "Lampe", "Bild", "Bilder**n**"] },
+        { "label": { "en": "noun, n-Deklination", "es": "sustantivo, n-Deklination", "it": "nome, n-Deklination", "fr": "nom, n-Deklination", "pt": "substantivo, n-Deklination" }, "cells": ["Student**en**", "–", "–", "Student**en**"] },
+        { "label": { "en": "relative pronoun", "es": "pron. relativo", "it": "pronome relativo", "fr": "pronom relatif", "pt": "pronome relativo" }, "cells": ["d**em**", "d**er**", "d**em**", "d**enen**"] }
+      ],
+      "pronouns": "mir, dir, ihm, ihr, ihm, uns, euch, ihnen / Ihnen",
+      "reflexive": "mir, dir, sich, uns, euch, sich",
+      "example": "Der Gärtner erklärt d**en** neugierig**en** Kinder**n** jede Pflanze.",
+      "translation": {
+        "en": "The gardener explains every plant to the curious children.",
+        "es": "El jardinero les explica cada planta a los niños curiosos.",
+        "it": "Il giardiniere spiega ogni pianta ai bambini curiosi.",
+        "fr": "Le jardinier explique chaque plante aux enfants curieux.",
+        "pt": "O jardineiro explica cada planta às crianças curiosas."
+      }
+    },
+    {
+      "id": "dt-gen",
+      "case": "gen",
+      "question": "wessen?",
+      "use": {
+        "en": "Possession and relations between two nouns. After *während, wegen, trotz, statt, innerhalb, außerhalb*.",
+        "es": "Posesión y relación entre dos sustantivos. Tras *während, wegen, trotz, statt, innerhalb, außerhalb*.",
+        "it": "Possesso e relazione tra due nomi. Dopo *während, wegen, trotz, statt, innerhalb, außerhalb*.",
+        "fr": "Possession et relation entre deux noms. Après *während, wegen, trotz, statt, innerhalb, außerhalb*.",
+        "pt": "Posse e relação entre dois substantivos. Depois de *während, wegen, trotz, statt, innerhalb, außerhalb*."
+      },
+      "rows": [
+        { "label": { "en": "definite article", "es": "art. determinado", "it": "art. determinativo", "fr": "article défini", "pt": "artigo definido" }, "cells": ["d**es**", "d**er**", "d**es**", "d**er**"] },
+        { "label": { "en": "*ein*", "es": "*ein*", "it": "*ein*", "fr": "*ein*", "pt": "*ein*" }, "cells": ["ein**es**", "ein**er**", "ein**es**", "–"] },
+        { "label": { "en": "*kein*, *mein*, *dein*…", "es": "*kein*, *mein*, *dein*…", "it": "*kein*, *mein*, *dein*…", "fr": "*kein*, *mein*, *dein*…", "pt": "*kein*, *mein*, *dein*…" }, "cells": ["mein**es**", "mein**er**", "mein**es**", "mein**er**"] },
+        { "label": { "en": "*dieser*, *jeder*, *welcher*…", "es": "*dieser*, *jeder*, *welcher*…", "it": "*dieser*, *jeder*, *welcher*…", "fr": "*dieser*, *jeder*, *welcher*…", "pt": "*dieser*, *jeder*, *welcher*…" }, "cells": ["dies**es**", "dies**er**", "dies**es**", "dies**er**"] },
+        { "label": { "en": "adjective after *der*", "es": "adjetivo tras *der*", "it": "aggettivo dopo *der*", "fr": "adjectif après *der*", "pt": "adjetivo após *der*" }, "cells": ["neu**en**", "neu**en**", "neu**en**", "neu**en**"] },
+        { "label": { "en": "adjective after *ein*, *kein*", "es": "adjetivo tras *ein*, *kein*", "it": "aggettivo dopo *ein*, *kein*", "fr": "adjectif après *ein*, *kein*", "pt": "adjetivo após *ein*, *kein*" }, "cells": ["neu**en**", "neu**en**", "neu**en**", "neu**en**"] },
+        { "label": { "en": "adjective without article", "es": "adjetivo sin artículo", "it": "aggettivo senza articolo", "fr": "adjectif sans article", "pt": "adjetivo sem artigo" }, "cells": ["neu**en**", "neu**er**", "neu**en**", "neu**er**"] },
+        { "label": { "en": "noun", "es": "sustantivo", "it": "nome", "fr": "nom", "pt": "substantivo" }, "cells": ["Tisch**es**", "Lampe", "Bild**es**", "Bilder"] },
+        { "label": { "en": "noun, n-Deklination", "es": "sustantivo, n-Deklination", "it": "nome, n-Deklination", "fr": "nom, n-Deklination", "pt": "substantivo, n-Deklination" }, "cells": ["Student**en**", "–", "–", "Student**en**"] },
+        { "label": { "en": "relative pronoun", "es": "pron. relativo", "it": "pronome relativo", "fr": "pronom relatif", "pt": "pronome relativo" }, "cells": ["d**essen**", "d**eren**", "d**essen**", "d**eren**"] }
+      ],
+      "example": "Die Farbe d**es** neu**en** Teppich**s** passt gut zum Sofa.",
+      "translation": {
+        "en": "The colour of the new carpet goes well with the sofa.",
+        "es": "El color de la alfombra nueva combina bien con el sofá.",
+        "it": "Il colore del nuovo tappeto sta bene con il divano.",
+        "fr": "La couleur du nouveau tapis va bien avec le canapé.",
+        "pt": "A cor do tapete novo combina bem com o sofá."
       }
     }
   ],

@@ -50,6 +50,7 @@
     let url;
     try { url = new URL(a.getAttribute("href"), location.href); } catch (err) { e.preventDefault(); return; }
     if (url.origin === location.origin && (url.protocol === location.protocol)) return;   // in-app link
+    if (url.protocol === "blob:" && url.origin === location.origin && a.hasAttribute("download")) return;   // "Export progress": file made by the app itself, only saved, never opened
     if (!/^(https?|mailto):$/.test(url.protocol)) { e.preventDefault(); console.warn("[platform] blocked link", url.protocol); return; }
     a.target = "_blank";
     a.rel = "noopener noreferrer";
