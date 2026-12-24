@@ -153,8 +153,8 @@
       window.audioSources = function (item) {
         return orig(item).map(src => (blobs[src.url] ? { url: blobs[src.url], label: src.label } : src));
       };
-      const urls = [...new Set(window.EXERCISE_DB.listening.map(i => i.audioSrc).filter(u => u && !String(u).startsWith("data:")))];
-      urls.reduce((chain, u) => chain.then(() => fetch(u).then(r => (r.ok ? r.blob() : null)).then(b => { if (b) blobs[u] = URL.createObjectURL(b); }).catch(() => {})), Promise.resolve());
+      const urls = [...new Set(window.EXERCISE_DB.listening.map(i => i.audioSrc).concat(typeof speakingAudioFiles === "function" ? speakingAudioFiles() : []).concat(typeof mockList === "function" ? mockList().flatMap(m => mockAudioFiles(m).sprechen) : []).filter(u => u && !String(u).startsWith("data:")))];
+      urls.reduce((chain, u) => chain.then(() => fetch(u).then(r => (r.ok ? r.blob() : null)).then(b => { if (b && /^audio\//.test(b.type)) blobs[u] = URL.createObjectURL(b); }).catch(() => {})), Promise.resolve());
     }
   }
 })();

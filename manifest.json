@@ -2,7 +2,7 @@
   "id": "./",
   "name": "German B1 Trainer",
   "short_name": "B1 Trainer",
-  "description": "Offline German B1 practice (Goethe / ÖSD / EOI): grammar, vocabulary, listening and writing.",
+  "description": "Offline German B1 practice (Goethe / ÖSD / EOI): grammar, vocabulary, listening, reading, writing and speaking.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "./",

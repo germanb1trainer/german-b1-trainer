@@ -44,6 +44,9 @@
    ORDER answers are written with full German punctuation ("Ich glaube,
    dass er kommt."). Commas and final marks are ignored when checking, so
    they are never tiles, but the feedback always shows the punctuated sentence.
+   List EVERY correct answer in "answers" (every natural word order; every word that fits the gap
+   and agrees with the article before it). The first one is the model answer: the translation
+   belongs to it. If the question allows too many answers, add a hint in brackets instead.
 
    DECLENSIONS item schema (tab "Declensions"; ids dc-001, dc-002 …)
    Same fields as GRAMMAR (id, topic, difficulty, instruction, question, answers / options + correct,
@@ -121,6 +124,27 @@
    Short answers use the same tolerant check as grammar gaps (case / umlaut slips accepted with a note).
    The task line above the text is generated from the question types (I18N "rd.task.<type>").
 
+   SPEAKING item schema (tab "Speaking")
+   Part 1, plan something together (ids sp-001, sp-002 …)
+   {
+     "id", "part": 1, "topic": topic id, "difficulty", "title": { "en": "…", … },
+     "situation": "German task", "situationT": { "en": "…", … }, "points": ["German prompts"],
+     "starts": "partner" | "you", "partner": { "name": "Elif", "gender": "female" | "male" },
+     "turns": [{ "text": "German partner line", "audioSrc": "audio/sp-001-1.mp3", "model": "German model reply" }],
+                 with "starts": "you" the first turn has only "model"
+     "closing": { "text": "German", "audioSrc": "audio/sp-001-end.mp3" }
+   }
+   Parts 2 and 3, give a talk and discuss it (ids sp-101, sp-102 …)
+   {
+     "id", "part": 2, "topic", "difficulty", "partner": { … },
+     "themes": [{ "key": "a" | "b", "title": "German", "titleT": { … }, "ideas": [3 German prompts, slides 2 to 4],
+                  "model": [5 German texts, one per slide],
+                  "questions": [{ "from": "partner" | "examiner", "text", "audioSrc", "model" }] }],
+     "talk": { "title", "titleT", "text": "the partner's short talk", "audioSrc", "feedback": "German model", "question": "German model" }
+   }
+   Missing MP3s are fine: a German voice of the device reads the line, or its text is shown.
+   "speakingPhrases": useful phrases per part, shown under the notes.
+
    RESOURCES item schema
    {
      "id", "title", "practiceTopic": "grammar topic id; enables the Practice button",
@@ -143,7 +167,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit „weil“.",
       "words": ["Ich", "lerne", "Deutsch", "weil", "ich", "in", "Wien", "arbeiten", "möchte"],
-      "answers": ["Ich lerne Deutsch, weil ich in Wien arbeiten möchte.", "Weil ich in Wien arbeiten möchte, lerne ich Deutsch."],
+      "answers": [
+        "Ich lerne Deutsch, weil ich in Wien arbeiten möchte.",
+        "Weil ich in Wien arbeiten möchte, lerne ich Deutsch.",
+        "Ich möchte in Wien arbeiten, weil ich Deutsch lerne.",
+        "Weil ich Deutsch lerne, möchte ich in Wien arbeiten."
+      ],
       "explanation": {
         "en": "**weil** sends the conjugated verb to the **end** of its clause. With a modal verb the infinitive stands right before the conjugated modal: *…, weil ich in Wien arbeiten **möchte**.* If the weil-clause comes first, it counts as position 1, so the main clause starts with its verb: *Weil …möchte, **lerne** ich Deutsch.*",
         "es": "**weil** manda el verbo conjugado al **final** de su oración. Con un verbo modal, el infinitivo va justo antes del modal conjugado: *…, weil ich in Wien arbeiten **möchte**.* Si la oración con weil va primero, cuenta como posición 1, así que la oración principal empieza por su verbo: *Weil …möchte, **lerne** ich Deutsch.*",
@@ -189,7 +218,7 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit „obwohl“. Beginne mit dem Nebensatz.",
       "words": ["Obwohl", "es", "regnet", "gehen", "wir", "spazieren"],
-      "answers": ["Obwohl es regnet, gehen wir spazieren.", "Wir gehen spazieren, obwohl es regnet."],
+      "answers": ["Obwohl es regnet, gehen wir spazieren."],
       "explanation": {
         "en": "**obwohl** (although) is a subordinating conjunction → verb at the end: *obwohl es **regnet***. When the subordinate clause comes first, the main clause begins with the conjugated verb (*verb, verb* pattern): *Obwohl es regnet, **gehen** wir spazieren.*",
         "es": "**obwohl** (aunque) es una conjunción subordinante → verbo al final: *obwohl es **regnet***. Cuando la subordinada va primero, la principal empieza con el verbo conjugado (patrón *verbo, verbo*): *Obwohl es regnet, **gehen** wir spazieren.*",
@@ -305,7 +334,7 @@ window.EXERCISE_DB = {
       "topic": "subordinate-clauses",
       "difficulty": "medium",
       "type": "mc",
-      "question": "Es regnet stark. ___ fahren wir heute mit dem Auto.",
+      "question": "Es regnet stark. ___ fahren wir heute mit dem Auto. (= aus diesem Grund)",
       "options": ["Weil", "Deshalb", "Obwohl", "Trotzdem"],
       "correct": 1,
       "explanation": {
@@ -329,7 +358,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Ich war sehr müde. ___ habe ich bis Mitternacht gelernt.",
-      "answers": ["Trotzdem", "Dennoch"],
+      "answers": ["Trotzdem", "Dennoch", "Jedoch", "Nichtsdestotrotz", "Nichtsdestoweniger"],
       "explanation": {
         "en": "**trotzdem** = nevertheless/still (contrast). It is an adverb in position 1, so the verb follows immediately: *Trotzdem **habe** ich …*. The more formal **dennoch** is also correct. Compare: *Obwohl ich müde war, habe ich gelernt.* (same meaning, but subordinate clause).",
         "es": "**trotzdem** = aun así / sin embargo (contraste). Es un adverbio en posición 1, así que el verbo va justo después: *Trotzdem **habe** ich …*. También es correcto **dennoch**, más formal. Compara: *Obwohl ich müde war, habe ich gelernt.* (mismo significado, pero con subordinada).",
@@ -684,7 +713,7 @@ window.EXERCISE_DB = {
       "topic": "perfekt-praeteritum",
       "difficulty": "easy",
       "type": "gap",
-      "question": "Gestern ___ ich mit dem Zug nach Berlin gefahren.",
+      "question": "Gestern ___ ich mit dem Zug nach Berlin gefahren. (Perfekt)",
       "answers": ["bin"],
       "explanation": {
         "en": "Verbs of **movement from A to B** (fahren, gehen, fliegen, kommen) and change of state (aufstehen, einschlafen) form the Perfekt with **sein**: *Ich **bin** gefahren.*",
@@ -795,7 +824,7 @@ window.EXERCISE_DB = {
       "topic": "perfekt-praeteritum",
       "difficulty": "easy",
       "type": "mc",
-      "question": "Was ___ du gestern Abend gemacht?",
+      "question": "Was ___ du gestern Abend gemacht? (Perfekt)",
       "options": ["bist", "hast", "hattest", "warst"],
       "correct": 1,
       "explanation": {
@@ -862,7 +891,7 @@ window.EXERCISE_DB = {
       "topic": "konjunktiv-ii",
       "difficulty": "easy",
       "type": "mc",
-      "question": "___ Sie mir bitte kurz helfen?",
+      "question": "___ Sie mir bitte kurz helfen? (Konjunktiv II)",
       "options": ["Könnten", "Können", "Konnten", "Kannst"],
       "correct": 0,
       "explanation": {
@@ -976,7 +1005,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Die Frau, ___ dort am Fenster steht, ist meine Chefin.",
-      "answers": ["die"],
+      "answers": ["die", "welche"],
       "explanation": {
         "en": "*die Frau* (fem.) is the **subject** of the relative clause (*sie steht dort*) → nominative **die**. The verb (*steht*) goes to the end.",
         "es": "*die Frau* (fem.) es el **sujeto** de la oración relativa (*sie steht dort*) → nominativo **die**. El verbo (*steht*) va al final.",
@@ -998,7 +1027,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Das Buch, ___ ich gerade lese, ist sehr spannend.",
-      "answers": ["das"],
+      "answers": ["das", "welches"],
       "explanation": {
         "en": "*das Buch* is neuter and the **object** of *lese* (accusative). Neuter accusative = **das**.",
         "es": "*das Buch* es neutro y es el **objeto** de *lese* (acusativo). Neutro acusativo = **das**.",
@@ -1251,13 +1280,13 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Ich möchte mich ___ die Stelle als Krankenpfleger bewerben.",
-      "answers": ["um"],
+      "answers": ["um", "auf"],
       "explanation": {
-        "en": "**sich bewerben um + Akk.** = apply for (a job). *Ich bewerbe mich **um** die Stelle.* Also: *sich bei einer Firma bewerben* (at a company).",
-        "es": "**sich bewerben um + Akk.** = solicitar (un puesto de trabajo). *Ich bewerbe mich **um** die Stelle.* También: *sich bei einer Firma bewerben* (en una empresa).",
-        "it": "**sich bewerben um + Akk.** = candidarsi per (un posto di lavoro). *Ich bewerbe mich **um** die Stelle.* Anche: *sich bei einer Firma bewerben* (presso un'azienda).",
-        "fr": "**sich bewerben um + Akk.** = postuler à (un poste). *Ich bewerbe mich **um** die Stelle.* Aussi : *sich bei einer Firma bewerben* (auprès d'une entreprise).",
-        "pt": "**sich bewerben um + Akk.** = candidatar-se a (um emprego). *Ich bewerbe mich **um** die Stelle.* Também: *sich bei einer Firma bewerben* (a uma empresa)."
+        "en": "**sich bewerben um + Akk.** = apply for (a job). *Ich bewerbe mich **um** die Stelle.* Also: *sich bei einer Firma bewerben* (at a company). *sich **auf** eine Stelle bewerben* is also common.",
+        "es": "**sich bewerben um + Akk.** = solicitar (un puesto de trabajo). *Ich bewerbe mich **um** die Stelle.* También: *sich bei einer Firma bewerben* (en una empresa). También es habitual *sich **auf** eine Stelle bewerben*.",
+        "it": "**sich bewerben um + Akk.** = candidarsi per (un posto di lavoro). *Ich bewerbe mich **um** die Stelle.* Anche: *sich bei einer Firma bewerben* (presso un'azienda). È comune anche *sich **auf** eine Stelle bewerben*.",
+        "fr": "**sich bewerben um + Akk.** = postuler à (un poste). *Ich bewerbe mich **um** die Stelle.* Aussi : *sich bei einer Firma bewerben* (auprès d'une entreprise). *sich **auf** eine Stelle bewerben* est aussi courant.",
+        "pt": "**sich bewerben um + Akk.** = candidatar-se a (um emprego). *Ich bewerbe mich **um** die Stelle.* Também: *sich bei einer Firma bewerben* (a uma empresa). Também é comum *sich **auf** eine Stelle bewerben*."
       },
       "translation": {
         "en": "I'd like to apply for the job as a nurse.",
@@ -1339,7 +1368,7 @@ window.EXERCISE_DB = {
       "topic": "konjunktiv-ii",
       "difficulty": "easy",
       "type": "mc",
-      "question": "Du siehst sehr müde aus. Du ___ heute früher ins Bett gehen.",
+      "question": "Du siehst sehr müde aus. Du ___ heute früher ins Bett gehen. (Rat)",
       "options": ["solltest", "sollst", "solltet", "gesollt"],
       "correct": 0,
       "explanation": {
@@ -1407,7 +1436,7 @@ window.EXERCISE_DB = {
       "topic": "konjunktiv-ii",
       "difficulty": "easy",
       "type": "mc",
-      "question": "___ du mir bitte das Salz geben?",
+      "question": "___ du mir bitte das Salz geben? (Konjunktiv II)",
       "options": ["Würdest", "Wirst", "Wurdest", "Würde"],
       "correct": 0,
       "explanation": {
@@ -1475,7 +1504,7 @@ window.EXERCISE_DB = {
       "topic": "konjunktiv-ii",
       "difficulty": "easy",
       "type": "gap",
-      "question": "Wir ___ am Samstag zusammen ins Kino gehen. Hast du Lust? (können – Vorschlag)",
+      "question": "Wir ___ am Samstag zusammen ins Kino gehen. Hast du Lust? (können, Konjunktiv II)",
       "answers": ["könnten"],
       "explanation": {
         "en": "Use **Wir könnten …** to make a friendly suggestion (very useful in Sprechen Teil 1 and Schreiben Teil 1). *können* → Konjunktiv II **könnten**, with an umlaut. Without the umlaut, *konnten* is just Präteritum.",
@@ -1522,7 +1551,11 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Frag höflich nach dem Weg.",
       "words": ["Könnten", "Sie", "mir", "bitte", "sagen", "wo", "der", "Bahnhof", "ist"],
-      "answers": ["Könnten Sie mir bitte sagen, wo der Bahnhof ist?"],
+      "answers": [
+        "Könnten Sie mir bitte sagen, wo der Bahnhof ist?",
+        "Könnten Sie mir sagen, wo der Bahnhof ist, bitte?",
+        "Bitte, könnten Sie mir sagen, wo der Bahnhof ist?"
+      ],
       "explanation": {
         "en": "There are two B1 structures here. **Könnten Sie …?** makes the request polite. **wo der Bahnhof ist** is an indirect question: after a question word inside a sentence, the verb goes to the **end** (*Wo ist der Bahnhof?* → *…, wo der Bahnhof **ist***).",
         "es": "Aquí hay dos estructuras de B1. **Könnten Sie …?** hace la petición educada. **wo der Bahnhof ist** es una pregunta indirecta: después de una palabra interrogativa dentro de una frase, el verbo va al **final** (*Wo ist der Bahnhof?* → *…, wo der Bahnhof **ist***).",
@@ -1588,7 +1621,7 @@ window.EXERCISE_DB = {
       "topic": "konjunktiv-ii",
       "difficulty": "easy",
       "type": "gap",
-      "question": "Entschuldigung, ___ Sie vielleicht kurz Zeit für mich? (haben)",
+      "question": "Entschuldigung, ___ Sie vielleicht kurz Zeit für mich? (haben, Konjunktiv II)",
       "answers": ["Hätten"],
       "explanation": {
         "en": "**Hätten Sie (kurz) Zeit?** is the polite form of *Haben Sie Zeit?* With *Sie*, the form is **hätten**. It comes first because it is a yes/no question, so it is capitalized.",
@@ -1635,7 +1668,11 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Mach einen Vorschlag mit „Es wäre besser, wenn …“.",
       "words": ["Es", "wäre", "besser", "wenn", "wir", "den", "Zug", "nehmen", "würden"],
-      "answers": ["Es wäre besser, wenn wir den Zug nehmen würden.", "Wenn wir den Zug nehmen würden, wäre es besser."],
+      "answers": [
+        "Es wäre besser, wenn wir den Zug nehmen würden.",
+        "Wenn wir den Zug nehmen würden, wäre es besser.",
+        "Besser wäre es, wenn wir den Zug nehmen würden."
+      ],
       "explanation": {
         "en": "**Es wäre besser, wenn …** is a polite way to suggest an alternative. In the wenn-clause, the Konjunktiv II *würden* goes to the **end**, after the infinitive: *…, wenn wir den Zug **nehmen würden***.",
         "es": "**Es wäre besser, wenn …** es una forma educada de proponer una alternativa. En la oración con wenn, el Konjunktiv II *würden* va al **final**, después del infinitivo: *…, wenn wir den Zug **nehmen würden***.",
@@ -1996,7 +2033,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Der Mann, ___ neben mir wohnt, arbeitet bei der Post.",
-      "answers": ["der"],
+      "answers": ["der", "welcher"],
       "explanation": {
         "en": "*der Mann* is masculine and the **subject** of the relative clause (*er wohnt neben mir*), so use nominative **der**. The verb *wohnt* goes to the end of the relative clause.",
         "es": "*der Mann* es masculino y es el **sujeto** de la oración relativa (*er wohnt neben mir*), así que se usa el nominativo **der**. El verbo *wohnt* va al final de la relativa.",
@@ -2018,7 +2055,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Das ist der Film, ___ ich dir letzte Woche empfohlen habe.",
-      "answers": ["den"],
+      "answers": ["den", "welchen"],
       "explanation": {
         "en": "*der Film* is masculine, and inside the relative clause it is the **direct object** of *empfehlen* (*ich habe dir den Film empfohlen*), so use **accusative den**. Only the masculine form changes from nominative to accusative.",
         "es": "*der Film* es masculino y, dentro de la oración relativa, es el **complemento directo** de *empfehlen* (*ich habe dir den Film empfohlen*), así que se usa el **acusativo den**. Solo la forma masculina cambia del nominativo al acusativo.",
@@ -2086,7 +2123,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Wie heißt das Hotel, in ___ ihr letzten Sommer gewohnt habt?",
-      "answers": ["dem"],
+      "answers": ["dem", "welchem"],
       "explanation": {
         "en": "*in* is a two-way preposition. *wohnen* describes a location (**Wo?**), so use the **dative**. *das Hotel* is neuter, so the dative is **dem**: *in dem* ihr gewohnt habt. (In everyday speech you will also hear *wo*.)",
         "es": "*in* es una preposición de doble caso. *wohnen* describe un lugar (**Wo?**), así que se usa el **dativo**. *das Hotel* es neutro, así que el dativo es **dem**: *in dem* ihr gewohnt habt. (En el habla cotidiana también se oye *wo*.)",
@@ -2109,7 +2146,10 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit Relativsatz (Präposition + Relativpronomen).",
       "words": ["Die", "Stadt", "in", "der", "ich", "geboren", "bin", "liegt", "am", "Meer"],
-      "answers": ["Die Stadt, in der ich geboren bin, liegt am Meer."],
+      "answers": [
+        "Die Stadt, in der ich geboren bin, liegt am Meer.",
+        "Am Meer liegt die Stadt, in der ich geboren bin."
+      ],
       "explanation": {
         "en": "The relative clause is placed **right after the noun** it describes, even in the middle of the sentence: *Die Stadt, **in der** ich geboren **bin**, liegt am Meer.* Its verb goes to the end, then the main clause continues with its verb (*liegt*).",
         "es": "La oración relativa se coloca **justo después del sustantivo** que describe, aunque sea en medio de la frase: *Die Stadt, **in der** ich geboren **bin**, liegt am Meer.* Su verbo va al final, y luego la principal continúa con su verbo (*liegt*).",
@@ -2154,7 +2194,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Kennst du die Leute, ___ dort drüben am Tisch sitzen?",
-      "answers": ["die"],
+      "answers": ["die", "welche"],
       "explanation": {
         "en": "*die Leute* is plural and the **subject** of the relative clause, so use nominative plural **die**. The verb agrees with the plural: *sitzen*.",
         "es": "*die Leute* es plural y es el **sujeto** de la oración relativa, así que se usa el nominativo plural **die**. El verbo concuerda en plural: *sitzen*.",
@@ -2222,7 +2262,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Umweltschutz ist ein Thema, für ___ ich mich sehr interessiere.",
-      "answers": ["das"],
+      "answers": ["das", "welches"],
       "explanation": {
         "en": "The verb with a fixed preposition is **sich interessieren für + Akkusativ**. *ein Thema* is neuter, and the neuter accusative is **das**: *für **das** ich mich interessiere*.",
         "es": "El verbo con preposición fija es **sich interessieren für + Akkusativ**. *ein Thema* es neutro, y el acusativo neutro es **das**: *für **das** ich mich interessiere*.",
@@ -2267,7 +2307,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Gibt es in deinem Viertel ein Geschäft, ___ auch sonntags geöffnet hat?",
-      "answers": ["das"],
+      "answers": ["das", "welches"],
       "explanation": {
         "en": "*ein Geschäft* is neuter and the **subject** of the relative clause (*es hat sonntags geöffnet*), so use nominative **das**. Remember the comma before the relative pronoun.",
         "es": "*ein Geschäft* es neutro y es el **sujeto** de la oración relativa (*es hat sonntags geöffnet*), así que se usa el nominativo **das**. Recuerda la coma delante del pronombre relativo.",
@@ -2986,7 +3026,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "decl",
       "question": "Dieses Jahr sind wir ohne ___ Kinder in den Urlaub gefahren. (unsere)",
-      "answers": ["unsere"],
+      "answers": ["unsere", "unsre"],
       "explanation": {
         "en": "**ohne** always takes the **accusative**. *die Kinder* is plural, and the plural accusative is the same as the nominative: **unsere**. (*in den Urlaub* is accusative too: Wohin?)",
         "es": "**ohne** rige siempre **acusativo**. *die Kinder* es plural, y el acusativo plural es igual que el nominativo: **unsere**. (*in den Urlaub* también es acusativo: Wohin?)",
@@ -3305,7 +3345,9 @@ window.EXERCISE_DB = {
       "answers": [
         "Wegen des Streiks fahren heute keine Züge.",
         "Heute fahren wegen des Streiks keine Züge.",
-        "Heute fahren keine Züge wegen des Streiks."
+        "Heute fahren keine Züge wegen des Streiks.",
+        "Wegen des Streiks fahren keine Züge heute.",
+        "Keine Züge fahren heute wegen des Streiks."
       ],
       "explanation": {
         "en": "A genitive phrase like *wegen des Streiks* works as **one unit**. If it comes first, the verb (*fahren*) follows in **position 2**: *Wegen des Streiks **fahren** heute keine Züge.* *der Streik* is masculine, so the genitive is *des Streik**s***.",
@@ -3374,7 +3416,10 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit „bevor“. Beginne mit dem Nebensatz.",
       "words": ["Bevor", "ich", "zur", "Arbeit", "gehe", "trinke", "ich", "einen", "Kaffee"],
-      "answers": ["Bevor ich zur Arbeit gehe, trinke ich einen Kaffee.", "Ich trinke einen Kaffee, bevor ich zur Arbeit gehe."],
+      "answers": [
+        "Bevor ich zur Arbeit gehe, trinke ich einen Kaffee.",
+        "Bevor ich einen Kaffee trinke, gehe ich zur Arbeit."
+      ],
       "explanation": {
         "en": "**bevor** (before) is a subordinating conjunction, so the verb goes to the **end**: *bevor ich zur Arbeit **gehe***. When the bevor-clause comes first, the main clause starts with its verb: *…, **trinke** ich einen Kaffee.*",
         "es": "**bevor** (antes de que) es una conjunción subordinante, así que el verbo va al **final**: *bevor ich zur Arbeit **gehe***. Cuando la oración con bevor va primero, la principal empieza con su verbo: *…, **trinke** ich einen Kaffee.*",
@@ -3423,7 +3468,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit „während“ (gleichzeitig).",
       "words": ["Während", "ich", "koche", "hört", "mein", "Mann", "Musik"],
-      "answers": ["Während ich koche, hört mein Mann Musik.", "Mein Mann hört Musik, während ich koche."],
+      "answers": [
+        "Während ich koche, hört mein Mann Musik.",
+        "Mein Mann hört Musik, während ich koche.",
+        "Während mein Mann Musik hört, koche ich.",
+        "Ich koche, während mein Mann Musik hört."
+      ],
       "explanation": {
         "en": "As a conjunction, **während** (while) links two actions that happen **at the same time**, and the verb goes to the **end**: *während ich **koche***. Then the main clause starts with its verb: ***hört** mein Mann Musik*.",
         "es": "Como conjunción, **während** (mientras) une dos acciones que ocurren **al mismo tiempo**, y el verbo va al **final**: *während ich **koche***. Luego la principal empieza con su verbo: ***hört** mein Mann Musik*.",
@@ -3469,7 +3519,7 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit „dass“ (trennbares Verb: zurückkommen).",
       "words": ["Ich", "hoffe", "dass", "du", "bald", "zurückkommst"],
-      "answers": ["Ich hoffe, dass du bald zurückkommst."],
+      "answers": ["Ich hoffe, dass du bald zurückkommst.", "Dass du bald zurückkommst, hoffe ich."],
       "explanation": {
         "en": "In a subordinate clause, a separable verb is **not separated**. It goes to the end as one word: *du kommst bald zurück* → *dass du bald **zurückkommst***.",
         "es": "En una oración subordinada, un verbo separable **no se separa**. Va al final en una sola palabra: *du kommst bald zurück* → *dass du bald **zurückkommst***.",
@@ -3513,7 +3563,7 @@ window.EXERCISE_DB = {
       "topic": "subordinate-clauses",
       "difficulty": "easy",
       "type": "mc",
-      "question": "Ich lerne jeden Abend, ___ ich die Prüfung bestehe.",
+      "question": "Ich lerne jeden Abend, ___ ich die Prüfung bestehe. (= Ziel)",
       "options": ["damit", "weil", "obwohl", "ob"],
       "correct": 0,
       "explanation": {
@@ -3604,7 +3654,7 @@ window.EXERCISE_DB = {
       "topic": "subordinate-clauses",
       "difficulty": "easy",
       "type": "gap",
-      "question": "Wir bleiben morgen zu Hause, ___ das Wetter schlecht ist.",
+      "question": "Wir bleiben morgen zu Hause, ___ das Wetter schlecht ist. (= Bedingung)",
       "answers": ["wenn", "falls"],
       "explanation": {
         "en": "This is a **condition** (if), so use **wenn** or **falls** (in case). Both send the verb to the end: *…, wenn das Wetter schlecht **ist***.",
@@ -3742,7 +3792,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit „anstatt … zu“.",
       "words": ["Anstatt", "zu", "lernen", "sieht", "er", "den", "ganzen", "Abend", "fern"],
-      "answers": ["Anstatt zu lernen, sieht er den ganzen Abend fern.", "Er sieht den ganzen Abend fern, anstatt zu lernen."],
+      "answers": [
+        "Anstatt zu lernen, sieht er den ganzen Abend fern.",
+        "Er sieht den ganzen Abend fern, anstatt zu lernen.",
+        "Den ganzen Abend sieht er fern, anstatt zu lernen.",
+        "Er sieht, anstatt zu lernen, den ganzen Abend fern."
+      ],
       "explanation": {
         "en": "**anstatt … zu + infinitive** = instead of doing something. When the zu-phrase comes first, it counts as position 1, so the verb follows immediately: ***sieht** er … fern*. The separable prefix *fern* goes to the end of the main clause.",
         "es": "**anstatt … zu + infinitivo** = en lugar de hacer algo. Cuando el grupo con zu va primero, cuenta como posición 1, así que el verbo va justo después: ***sieht** er … fern*. El prefijo separable *fern* va al final de la oración principal.",
@@ -4198,7 +4253,10 @@ window.EXERCISE_DB = {
       "answers": [
         "Entweder wir fahren mit dem Zug oder wir nehmen das Auto.",
         "Entweder fahren wir mit dem Zug oder wir nehmen das Auto.",
-        "Wir fahren entweder mit dem Zug oder wir nehmen das Auto."
+        "Wir fahren entweder mit dem Zug oder wir nehmen das Auto.",
+        "Entweder wir nehmen das Auto oder wir fahren mit dem Zug.",
+        "Entweder nehmen wir das Auto oder wir fahren mit dem Zug.",
+        "Wir nehmen entweder das Auto oder wir fahren mit dem Zug."
       ],
       "explanation": {
         "en": "After **entweder** at the start, both word orders are correct (*entweder wir fahren* / *entweder fahren wir*). *entweder* can also come after the verb: *Wir fahren entweder mit dem Zug oder …*. **oder** is in position 0, so the second clause keeps normal order: *oder wir **nehmen** das Auto*.",
@@ -4225,7 +4283,24 @@ window.EXERCISE_DB = {
       "answers": [
         "Das Hotel war zwar teuer, aber das Essen war sehr gut.",
         "Zwar war das Hotel teuer, aber das Essen war sehr gut.",
-        "Das Hotel war zwar teuer, das Essen war aber sehr gut."
+        "Das Hotel war zwar teuer, das Essen war aber sehr gut.",
+        "Das Hotel war zwar teuer, das Essen aber war sehr gut.",
+        "Zwar war das Hotel teuer, das Essen war aber sehr gut.",
+        "Das Hotel war zwar sehr gut, aber das Essen war teuer.",
+        "Zwar war das Hotel sehr gut, aber das Essen war teuer.",
+        "Das Hotel war zwar sehr gut, das Essen war aber teuer.",
+        "Das Hotel war zwar sehr gut, das Essen aber war teuer.",
+        "Zwar war das Hotel sehr gut, das Essen war aber teuer.",
+        "Das Essen war zwar teuer, aber das Hotel war sehr gut.",
+        "Zwar war das Essen teuer, aber das Hotel war sehr gut.",
+        "Das Essen war zwar teuer, das Hotel war aber sehr gut.",
+        "Das Essen war zwar teuer, das Hotel aber war sehr gut.",
+        "Zwar war das Essen teuer, das Hotel war aber sehr gut.",
+        "Das Essen war zwar sehr gut, aber das Hotel war teuer.",
+        "Zwar war das Essen sehr gut, aber das Hotel war teuer.",
+        "Das Essen war zwar sehr gut, das Hotel war aber teuer.",
+        "Das Essen war zwar sehr gut, das Hotel aber war teuer.",
+        "Zwar war das Essen sehr gut, das Hotel war aber teuer."
       ],
       "explanation": {
         "en": "*zwar* usually comes **after the verb** (*Das Hotel war **zwar** teuer*). If *zwar* starts the sentence, it takes position 1 and the verb follows: *Zwar **war** das Hotel teuer*. *aber* can stand at the start of the second clause or after its verb.",
@@ -4249,7 +4324,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit „weder … noch“.",
       "words": ["Er", "trinkt", "weder", "Kaffee", "noch", "Tee"],
-      "answers": ["Er trinkt weder Kaffee noch Tee.", "Er trinkt weder Tee noch Kaffee."],
+      "answers": [
+        "Er trinkt weder Kaffee noch Tee.",
+        "Er trinkt weder Tee noch Kaffee.",
+        "Weder Kaffee noch Tee trinkt er.",
+        "Weder Tee noch Kaffee trinkt er."
+      ],
       "explanation": {
         "en": "**weder** comes before the first element and **noch** before the second: *weder Kaffee **noch** Tee*. The sentence is already negative, so there's no extra *nicht*.",
         "es": "**weder** va delante del primer elemento y **noch** delante del segundo: *weder Kaffee **noch** Tee*. La frase ya es negativa, así que no se añade *nicht*.",
@@ -4293,7 +4373,7 @@ window.EXERCISE_DB = {
       "topic": "two-part-connectors",
       "difficulty": "easy",
       "type": "gap",
-      "question": "Du kannst ___ heute oder morgen vorbeikommen. Beides passt mir gut.",
+      "question": "Du kannst ___ heute oder morgen vorbeikommen. Beides passt mir gut. (Doppelkonnektor)",
       "answers": ["entweder"],
       "explanation": {
         "en": "*oder* plus a choice between two options → **entweder … oder** (either … or).",
@@ -4428,7 +4508,7 @@ window.EXERCISE_DB = {
       "topic": "perfekt-praeteritum",
       "difficulty": "easy",
       "type": "gap",
-      "question": "Wann ___ du heute Morgen aufgestanden?",
+      "question": "Wann ___ du heute Morgen aufgestanden? (Perfekt)",
       "answers": ["bist"],
       "explanation": {
         "en": "**aufstehen** expresses a **change of state** (from lying to standing), so its Perfekt uses **sein**: *du **bist** aufgestanden*. Other verbs like this: *einschlafen, aufwachen, werden, sterben*.",
@@ -4562,7 +4642,7 @@ window.EXERCISE_DB = {
       "topic": "perfekt-praeteritum",
       "difficulty": "easy",
       "type": "mc",
-      "question": "Ich ___ dir gestern eine E-Mail geschickt. Hast du sie bekommen?",
+      "question": "Ich ___ dir gestern eine E-Mail geschickt. Hast du sie bekommen? (Perfekt)",
       "options": ["habe", "bin", "hatte", "war"],
       "correct": 0,
       "explanation": {
@@ -4587,7 +4667,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz im Perfekt (einschlafen).",
       "words": ["Ich", "bin", "gestern", "um", "elf", "Uhr", "eingeschlafen"],
-      "answers": ["Ich bin gestern um elf Uhr eingeschlafen.", "Gestern bin ich um elf Uhr eingeschlafen."],
+      "answers": [
+        "Ich bin gestern um elf Uhr eingeschlafen.",
+        "Gestern bin ich um elf Uhr eingeschlafen.",
+        "Um elf Uhr bin ich gestern eingeschlafen.",
+        "Gestern um elf Uhr bin ich eingeschlafen."
+      ],
       "explanation": {
         "en": "**einschlafen** (change of state) uses **sein**. The auxiliary *bin* is in **position 2**, and the participle *ein**ge**schlafen* goes to the **end**.",
         "es": "**einschlafen** (cambio de estado) va con **sein**. El auxiliar *bin* está en **posición 2** y el participio *ein**ge**schlafen* va al **final**.",
@@ -4724,7 +4809,7 @@ window.EXERCISE_DB = {
       "topic": "plusquamperfekt",
       "difficulty": "easy",
       "type": "gap",
-      "question": "Nachdem ich gefrühstückt ___, bin ich zur Arbeit gefahren. (haben)",
+      "question": "Nachdem ich gefrühstückt ___, bin ich zur Arbeit gefahren. (haben, Plusquamperfekt)",
       "answers": ["hatte"],
       "explanation": {
         "en": "Plusquamperfekt = **hatte/war + Partizip II**. It marks the action that happened **first**. *frühstücken* uses *haben* → **hatte**, placed at the end of the nachdem-clause.",
@@ -4746,7 +4831,7 @@ window.EXERCISE_DB = {
       "topic": "plusquamperfekt",
       "difficulty": "medium",
       "type": "gap",
-      "question": "Nachdem der Zug abgefahren ___, kamen wir endlich am Bahnhof an. (sein)",
+      "question": "Nachdem der Zug abgefahren ___, kamen wir endlich am Bahnhof an. (sein, Plusquamperfekt)",
       "answers": ["war"],
       "explanation": {
         "en": "*abfahren* is a movement verb, so it uses **sein**. In the Plusquamperfekt that becomes **war**: *nachdem der Zug abgefahren **war***. We arrived *after* the train had left.",
@@ -5024,7 +5109,7 @@ window.EXERCISE_DB = {
       "topic": "plusquamperfekt",
       "difficulty": "hard",
       "type": "gap",
-      "question": "Sie ___ noch nie in Japan gewesen, bevor sie dort 2019 einen Job bekam. (sein)",
+      "question": "Sie ___ noch nie in Japan gewesen, bevor sie dort 2019 einen Job bekam. (sein, Plusquamperfekt)",
       "answers": ["war"],
       "explanation": {
         "en": "The Plusquamperfekt of *sein* is **war … gewesen**. It describes the situation **before** the past event (*bekam*). *noch nie* (never before) is a typical signal.",
@@ -5454,7 +5539,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Ich arbeite nur 20 Stunden pro Woche, also ___. (≠ Vollzeit)",
-      "answers": ["Teilzeit", "in Teilzeit"],
+      "answers": ["Teilzeit", "in Teilzeit", "halbtags"],
       "explanation": {
         "en": "**Teilzeit arbeiten** = to work part-time; the opposite is **Vollzeit arbeiten** (full-time). Both are nouns, so they're written with a capital letter.",
         "es": "**Teilzeit arbeiten** = trabajar a tiempo parcial; lo contrario es **Vollzeit arbeiten** (a jornada completa). Los dos son sustantivos, así que se escriben con mayúscula.",
@@ -5499,7 +5584,16 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Mein ___ liegt bei 2.100 Euro brutto im Monat. (= das Geld, das ich für meine Arbeit bekomme)",
-      "answers": ["Gehalt", "Lohn"],
+      "answers": [
+        "Gehalt",
+        "Lohn",
+        "Verdienst",
+        "Einkommen",
+        "Monatsgehalt",
+        "Monatslohn",
+        "Bruttogehalt",
+        "Bruttolohn"
+      ],
       "explanation": {
         "en": "**das Gehalt** = salary (usually monthly, office jobs); **der Lohn** = wage (often hourly or for manual work). Collocations: *ein gutes Gehalt **verdienen***, *das Gehalt **bekommen***. *brutto* = before tax, *netto* = after tax.",
         "es": "**das Gehalt** = sueldo (normalmente mensual, trabajos de oficina); **der Lohn** = salario (a menudo por horas o por trabajo manual). Colocaciones: *ein gutes Gehalt **verdienen***, *das Gehalt **bekommen***. *brutto* = antes de impuestos, *netto* = después de impuestos.",
@@ -5521,7 +5615,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Frau Weber ist diese Woche nicht im Büro, sie ist ___ in Hamburg. (= wegen der Arbeit, nicht privat)",
-      "answers": ["geschäftlich", "beruflich"],
+      "answers": ["geschäftlich", "beruflich", "dienstlich", "auf Geschäftsreise", "auf Dienstreise"],
       "explanation": {
         "en": "**geschäftlich** (or **beruflich**) = on business, for work. *Sie ist geschäftlich unterwegs* = she is travelling on business. The opposite is **privat**: *Ich bin privat hier.*",
         "es": "**geschäftlich** (o **beruflich**) = por trabajo, por negocios. *Sie ist geschäftlich unterwegs* = está de viaje de negocios. Lo contrario es **privat**: *Ich bin privat hier.*",
@@ -5612,7 +5706,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Bewerbung).",
       "words": ["Ich", "habe", "meine", "Bewerbung", "per", "E-Mail", "geschickt"],
-      "answers": ["Ich habe meine Bewerbung per E-Mail geschickt."],
+      "answers": [
+        "Ich habe meine Bewerbung per E-Mail geschickt.",
+        "Meine Bewerbung habe ich per E-Mail geschickt.",
+        "Per E-Mail habe ich meine Bewerbung geschickt.",
+        "Ich habe per E-Mail meine Bewerbung geschickt."
+      ],
       "explanation": {
         "en": "**die Bewerbung** = job application. Collocations: *eine Bewerbung **schreiben / schicken***. *per E-Mail* = by email (also *per Post*). Perfekt: *habe* in position 2, the participle *geschickt* at the end.",
         "es": "**die Bewerbung** = solicitud de empleo, candidatura. Colocaciones: *eine Bewerbung **schreiben / schicken***. *per E-Mail* = por correo electrónico (también *per Post*). Perfekt: *habe* en posición 2 y el participio *geschickt* al final.",
@@ -5680,7 +5779,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Die Wohnung kostet 800 Euro kalt, plus 150 Euro ___ für Heizung und Wasser.",
-      "answers": ["Nebenkosten"],
+      "answers": ["Nebenkosten", "Betriebskosten"],
       "explanation": {
         "en": "**die Nebenkosten** (plural) = additional costs (heating, water, rubbish…). *kalt* = rent without these costs; *warm* = rent including them: *800 Euro kalt, 950 Euro warm*.",
         "es": "**die Nebenkosten** (plural) = gastos adicionales (calefacción, agua, basuras…). *kalt* = alquiler sin estos gastos; *warm* = alquiler con ellos incluidos: *800 Euro kalt, 950 Euro warm*.",
@@ -5725,7 +5824,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Die Wohnung liegt im vierten ___, aber leider gibt es keinen Aufzug. (= Etage)",
-      "answers": ["Stock", "Stockwerk"],
+      "answers": ["Stock", "Stockwerk", "Obergeschoss", "Geschoss"],
       "explanation": {
         "en": "**im vierten Stock** = on the fourth floor (also *in der vierten Etage*). Note: *das Erdgeschoss* is the ground floor, so *der erste Stock* is the floor above it.",
         "es": "**im vierten Stock** = en el cuarto piso (también *in der vierten Etage*). Ojo: *das Erdgeschoss* es la planta baja, así que *der erste Stock* es la planta de encima.",
@@ -5770,7 +5869,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Die Nachbarn feiern jeden Abend. Der ___ ist so laut, dass ich nicht schlafen kann. (= unangenehme, laute Geräusche)",
-      "answers": ["Lärm", "Krach"],
+      "answers": ["Lärm", "Krach", "Radau"],
       "explanation": {
         "en": "**der Lärm** (colloquially also **der Krach**) = (unpleasant) noise. Collocations: *Lärm **machen***, *sich über den Lärm **beschweren***. Adjective: *laut*; the quiet period at night is *die Nachtruhe*.",
         "es": "**der Lärm** (coloquialmente también **der Krach**) = ruido (molesto). Colocaciones: *Lärm **machen***, *sich über den Lärm **beschweren***. Adjetivo: *laut*; las horas de silencio nocturno son *die Nachtruhe*.",
@@ -5841,7 +5940,8 @@ window.EXERCISE_DB = {
       "answers": [
         "Ich verstehe mich gut mit meinen Nachbarn.",
         "Mit meinen Nachbarn verstehe ich mich gut.",
-        "Ich verstehe mich mit meinen Nachbarn gut."
+        "Ich verstehe mich mit meinen Nachbarn gut.",
+        "Gut verstehe ich mich mit meinen Nachbarn."
       ],
       "explanation": {
         "en": "**sich gut mit jemandem verstehen** = to get on well with someone (*mit* + dative: *meinen Nachbarn*, dative plural with **-n**). The reflexive pronoun *mich* comes right after the verb, and *gut* can stand before or after *mit meinen Nachbarn*.",
@@ -6000,7 +6100,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Zu viel Zucker ist ___ für die Gesundheit. (≠ gesund)",
-      "answers": ["ungesund", "schädlich", "schlecht"],
+      "answers": ["ungesund", "schädlich", "schlecht", "gefährlich", "nicht gut"],
       "explanation": {
         "en": "**ungesund** = unhealthy; **schädlich für + Akk.** = harmful to. *Rauchen ist schädlich für die Gesundheit.* Positive: *gesund leben*, *sich gesund ernähren* (eat healthily).",
         "es": "**ungesund** = poco saludable; **schädlich für + Akk.** = perjudicial para. *Rauchen ist schädlich für die Gesundheit.* En positivo: *gesund leben*, *sich gesund ernähren* (comer sano).",
@@ -6181,7 +6281,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Am Schalter müssen wir unser ___ aufgeben: zwei Koffer und eine große Tasche. (= alle Koffer und Taschen zusammen)",
-      "answers": ["Gepäck"],
+      "answers": ["Gepäck", "Reisegepäck"],
       "explanation": {
         "en": "**das Gepäck** = luggage (uncountable, always singular). Collocations: *das Gepäck **aufgeben*** (check in) / *abholen*; *das Handgepäck* = hand luggage. One item: *ein Koffer, ein Gepäckstück*.",
         "es": "**das Gepäck** = equipaje (incontable, siempre singular). Colocaciones: *das Gepäck **aufgeben*** (facturar) / *abholen*; *das Handgepäck* = equipaje de mano. Un bulto: *ein Koffer, ein Gepäckstück*.",
@@ -6271,7 +6371,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Ich brauche eine Fahrkarte nach Köln für die Hin- und ___. (= nach Köln und wieder zurück)",
-      "answers": ["Rückfahrt"],
+      "answers": ["Rückfahrt", "Rückreise"],
       "explanation": {
         "en": "**Hin- und Rückfahrt** = return trip (there and back). *Einfach oder hin und zurück?* is the classic question at the ticket counter. For flights: *Hin- und Rückflug*.",
         "es": "**Hin- und Rückfahrt** = ida y vuelta. *Einfach oder hin und zurück?* (¿Solo ida o ida y vuelta?) es la pregunta clásica en la taquilla. Para vuelos: *Hin- und Rückflug*.",
@@ -6316,7 +6416,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "In Deutschland muss man den Müll ___: Papier, Glas und Plastik kommen in verschiedene Tonnen.",
-      "answers": ["trennen"],
+      "answers": ["trennen", "sortieren"],
       "explanation": {
         "en": "**den Müll trennen** = to separate/sort the rubbish. Related: *die Mülltonne* (bin), *recyceln*, *der Biomüll* (organic waste), *das Altpapier* (waste paper).",
         "es": "**den Müll trennen** = separar la basura (reciclar). Relacionados: *die Mülltonne* (cubo/contenedor), *recyceln*, *der Biomüll* (residuos orgánicos), *das Altpapier* (papel usado).",
@@ -6520,7 +6620,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Umwelt).",
       "words": ["Wir", "sollten", "im", "Alltag", "weniger", "Plastik", "benutzen"],
-      "answers": ["Wir sollten im Alltag weniger Plastik benutzen.", "Im Alltag sollten wir weniger Plastik benutzen."],
+      "answers": [
+        "Wir sollten im Alltag weniger Plastik benutzen.",
+        "Im Alltag sollten wir weniger Plastik benutzen.",
+        "Wir sollten weniger Plastik im Alltag benutzen.",
+        "Weniger Plastik sollten wir im Alltag benutzen."
+      ],
       "explanation": {
         "en": "**weniger Plastik benutzen** = to use less plastic (*Plastik* has no article here: uncountable). *im Alltag* = in everyday life. Advice with **sollten** + infinitive at the end.",
         "es": "**weniger Plastik benutzen** = usar menos plástico (*Plastik* va sin artículo: es incontable). *im Alltag* = en el día a día. Consejo con **sollten** + infinitivo al final.",
@@ -6588,7 +6693,10 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Stelle eine indirekte Frage mit „ob“.",
       "words": ["Weißt", "du", "ob", "der", "Supermarkt", "heute", "geöffnet", "hat"],
-      "answers": ["Weißt du, ob der Supermarkt heute geöffnet hat?"],
+      "answers": [
+        "Weißt du, ob der Supermarkt heute geöffnet hat?",
+        "Weißt du, ob heute der Supermarkt geöffnet hat?"
+      ],
       "explanation": {
         "en": "A yes/no question becomes indirect with **ob**; the verb goes to the end: *…, ob der Supermarkt heute geöffnet **hat**?* Always a comma before *ob*.",
         "es": "Una pregunta de sí/no se vuelve indirecta con **ob**; el verbo va al final: *…, ob der Supermarkt heute geöffnet **hat**?* Siempre coma antes de *ob*.",
@@ -6927,7 +7035,7 @@ window.EXERCISE_DB = {
       "difficulty": "hard",
       "type": "gap",
       "question": "Im Sommer fahren wir mit dem Zug ___ Schweiz.",
-      "answers": ["in die"],
+      "answers": ["in die", "durch die"],
       "explanation": {
         "en": "Most countries take *nach* (*nach Spanien*), but countries **with an article** take **in** + accusative: *in **die** Schweiz*, *in die Türkei*, *in die USA*.",
         "es": "La mayoría de países van con *nach* (*nach Spanien*), pero los países **con artículo** llevan **in** + acusativo: *in **die** Schweiz*, *in die Türkei*, *in die USA*.",
@@ -6948,7 +7056,7 @@ window.EXERCISE_DB = {
       "topic": "perfekt-praeteritum",
       "difficulty": "easy",
       "type": "gap",
-      "question": "Gestern ___ ich lange geschlafen. (haben)",
+      "question": "Gestern ___ ich lange geschlafen. (Perfekt mit „haben“)",
       "answers": ["habe"],
       "explanation": {
         "en": "*schlafen* forms the Perfekt with **haben**: *ich **habe** … geschlafen*. In position 2 after *Gestern*.",
@@ -6970,7 +7078,7 @@ window.EXERCISE_DB = {
       "topic": "perfekt-praeteritum",
       "difficulty": "medium",
       "type": "gap",
-      "question": "Letzten Sommer ___ wir nach Italien gefahren. (sein)",
+      "question": "Letzten Sommer ___ wir nach Italien gefahren. (Perfekt mit „sein“)",
       "answers": ["sind"],
       "explanation": {
         "en": "Verbs of movement from A to B (*fahren, gehen, fliegen*) use **sein** in the Perfekt: *wir **sind** … gefahren*.",
@@ -7064,7 +7172,7 @@ window.EXERCISE_DB = {
       "topic": "konjunktiv-ii",
       "difficulty": "easy",
       "type": "gap",
-      "question": "___ ich bitte das Fenster aufmachen? Hier drin ist es sehr warm. (dürfen)",
+      "question": "___ ich bitte das Fenster aufmachen? Hier drin ist es sehr warm. (dürfen, Konjunktiv II)",
       "answers": ["Dürfte"],
       "explanation": {
         "en": "Konjunktiv II of *dürfen* = **dürfte**: a very polite way to ask for permission. *Darf ich …?* is also correct, but less polite.",
@@ -7109,7 +7217,7 @@ window.EXERCISE_DB = {
       "topic": "konjunktiv-ii",
       "difficulty": "medium",
       "type": "gap",
-      "question": "Ich ___ dir wirklich gern helfen, aber ich habe heute leider keine Zeit.",
+      "question": "Ich ___ dir wirklich gern helfen, aber ich habe heute leider keine Zeit. (werden, Konjunktiv II)",
       "answers": ["würde"],
       "explanation": {
         "en": "**würde** + infinitive for something you would do but can't: *Ich **würde** dir gern helfen, aber …* The infinitive *helfen* stays at the end.",
@@ -7135,7 +7243,8 @@ window.EXERCISE_DB = {
       "words": ["Wenn", "ich", "nicht", "arbeiten", "müsste", "würde", "ich", "jeden", "Tag", "schwimmen", "gehen"],
       "answers": [
         "Wenn ich nicht arbeiten müsste, würde ich jeden Tag schwimmen gehen.",
-        "Ich würde jeden Tag schwimmen gehen, wenn ich nicht arbeiten müsste."
+        "Ich würde jeden Tag schwimmen gehen, wenn ich nicht arbeiten müsste.",
+        "Jeden Tag würde ich schwimmen gehen, wenn ich nicht arbeiten müsste."
       ],
       "explanation": {
         "en": "Konjunktiv II of *müssen* = **müsste** (at the end of the wenn-clause). The main clause uses **würde** + infinitive and starts with the verb after the wenn-clause.",
@@ -7181,7 +7290,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Wo ist die Tasche, ___ gestern noch hier auf dem Stuhl lag?",
-      "answers": ["die"],
+      "answers": ["die", "welche"],
       "explanation": {
         "en": "*die Tasche* is feminine and the **subject** of the relative clause (it was lying there) → nominative **die**. The verb *lag* goes to the end.",
         "es": "*die Tasche* es femenino y es el **sujeto** de la relativa (estaba ahí) → nominativo **die**. El verbo *lag* va al final.",
@@ -7203,7 +7312,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Das ist die Firma, für ___ mein Vater seit zwanzig Jahren arbeitet.",
-      "answers": ["die"],
+      "answers": ["die", "welche"],
       "explanation": {
         "en": "The preposition comes first: *für* + **accusative**. *die Firma* is feminine → *für **die***. The verb *arbeitet* goes to the end.",
         "es": "La preposición va delante: *für* + **acusativo**. *die Firma* es femenino → *für **die***. El verbo *arbeitet* va al final.",
@@ -7272,7 +7381,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit einem Relativsatz in der Mitte.",
       "words": ["Das", "Handy", "das", "ich", "letzte", "Woche", "gekauft", "habe", "war", "ziemlich", "teuer"],
-      "answers": ["Das Handy, das ich letzte Woche gekauft habe, war ziemlich teuer."],
+      "answers": [
+        "Das Handy, das ich letzte Woche gekauft habe, war ziemlich teuer.",
+        "Ziemlich teuer war das Handy, das ich letzte Woche gekauft habe.",
+        "Das Handy, das ich gekauft habe, war letzte Woche ziemlich teuer.",
+        "Letzte Woche war das Handy, das ich gekauft habe, ziemlich teuer."
+      ],
       "explanation": {
         "en": "The relative clause comes right after the noun and is closed off by **two commas**. *das* is accusative (I bought *the phone*); *habe* goes to the end of the relative clause, then the main clause continues with *war*.",
         "es": "La relativa va justo después del sustantivo, entre **dos comas**. *das* es acusativo (compré *el móvil*); *habe* va al final de la relativa y la principal sigue con *war*.",
@@ -7384,7 +7498,19 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit „beschließen“ + zu (Perfekt).",
       "words": ["Ich", "habe", "beschlossen", "im", "Sommer", "einen", "Sprachkurs", "in", "Leipzig", "zu", "machen"],
-      "answers": ["Ich habe beschlossen, im Sommer einen Sprachkurs in Leipzig zu machen."],
+      "answers": [
+        "Ich habe beschlossen, im Sommer einen Sprachkurs in Leipzig zu machen.",
+        "Ich habe beschlossen, im Sommer in Leipzig einen Sprachkurs zu machen.",
+        "Ich habe beschlossen, in Leipzig im Sommer einen Sprachkurs zu machen.",
+        "Ich habe beschlossen, einen Sprachkurs im Sommer in Leipzig zu machen.",
+        "Ich habe beschlossen, einen Sprachkurs in Leipzig im Sommer zu machen.",
+        "Im Sommer habe ich beschlossen, einen Sprachkurs in Leipzig zu machen.",
+        "Im Sommer habe ich beschlossen, in Leipzig einen Sprachkurs zu machen.",
+        "Ich habe im Sommer beschlossen, einen Sprachkurs in Leipzig zu machen.",
+        "Ich habe im Sommer beschlossen, in Leipzig einen Sprachkurs zu machen.",
+        "Ich habe in Leipzig beschlossen, im Sommer einen Sprachkurs zu machen.",
+        "In Leipzig habe ich beschlossen, im Sommer einen Sprachkurs zu machen."
+      ],
       "explanation": {
         "en": "Main clause in the Perfekt (*habe … beschlossen*) closes first; then comes a **comma** and the infinitive clause with **zu machen** at the very end.",
         "es": "La principal en Perfekt (*habe … beschlossen*) se cierra primero; luego va una **coma** y la oración de infinitivo con **zu machen** al final del todo.",
@@ -7499,7 +7625,8 @@ window.EXERCISE_DB = {
       "words": ["Das", "Medikament", "darf", "nicht", "mit", "Alkohol", "genommen", "werden"],
       "answers": [
         "Das Medikament darf nicht mit Alkohol genommen werden.",
-        "Mit Alkohol darf das Medikament nicht genommen werden."
+        "Mit Alkohol darf das Medikament nicht genommen werden.",
+        "Das Medikament darf mit Alkohol nicht genommen werden."
       ],
       "explanation": {
         "en": "Modal verb in position 2 (*darf*), **participle + werden** at the end (*genommen werden*). *nicht dürfen* = must not.",
@@ -7588,7 +7715,7 @@ window.EXERCISE_DB = {
       "difficulty": "hard",
       "type": "decl",
       "question": "Der Garten ___ Nachbarn ist im Sommer wunderschön. (unser, Plural)",
-      "answers": ["unserer"],
+      "answers": ["unserer", "unsrer"],
       "explanation": {
         "en": "Genitive plural: the possessive takes **-er**: *der Garten **unserer** Nachbarn* (= of our neighbours). Plural nouns get no extra *-s*.",
         "es": "Genitivo plural: el posesivo lleva **-er**: *der Garten **unserer** Nachbarn* (= de nuestros vecinos). Los sustantivos en plural no añaden *-s*.",
@@ -7633,7 +7760,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Ich spiele sowohl Gitarre ___ Klavier.",
-      "answers": ["als auch"],
+      "answers": ["als auch", "wie auch", "wie"],
       "explanation": {
         "en": "**sowohl … als auch** = both … and: *sowohl Gitarre **als auch** Klavier*.",
         "es": "**sowohl … als auch** = tanto … como: *sowohl Gitarre **als auch** Klavier*.",
@@ -7724,7 +7851,13 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit „nicht nur … sondern auch“.",
       "words": ["Das", "Hotel", "war", "nicht", "nur", "günstig", "sondern", "auch", "sehr", "sauber"],
-      "answers": ["Das Hotel war nicht nur günstig, sondern auch sehr sauber."],
+      "answers": [
+        "Das Hotel war nicht nur günstig, sondern auch sehr sauber.",
+        "Das Hotel war nicht nur sehr sauber, sondern auch günstig.",
+        "Das Hotel war nicht nur sauber, sondern auch sehr günstig.",
+        "Das Hotel war nicht nur sehr günstig, sondern auch sauber.",
+        "Nicht nur günstig war das Hotel, sondern auch sehr sauber."
+      ],
       "explanation": {
         "en": "**nicht nur … sondern auch** = not only … but also. Always put a **comma** before *sondern*.",
         "es": "**nicht nur … sondern auch** = no solo … sino también. Siempre va **coma** antes de *sondern*.",
@@ -7767,7 +7900,7 @@ window.EXERCISE_DB = {
       "topic": "plusquamperfekt",
       "difficulty": "medium",
       "type": "gap",
-      "question": "Als die Polizei kam, ___ der Dieb schon weggelaufen. (sein)",
+      "question": "Als die Polizei kam, ___ der Dieb schon weggelaufen. (sein, Plusquamperfekt)",
       "answers": ["war"],
       "explanation": {
         "en": "*weglaufen* is a verb of movement → Perfekt with *sein*, so the Plusquamperfekt uses **war**: *der Dieb **war** schon weggelaufen*.",
@@ -7839,7 +7972,10 @@ window.EXERCISE_DB = {
       "words": ["Nachdem", "er", "die", "E-Mail", "gelesen", "hatte", "rief", "er", "sofort", "zurück"],
       "answers": [
         "Nachdem er die E-Mail gelesen hatte, rief er sofort zurück.",
-        "Er rief sofort zurück, nachdem er die E-Mail gelesen hatte."
+        "Er rief sofort zurück, nachdem er die E-Mail gelesen hatte.",
+        "Sofort rief er zurück, nachdem er die E-Mail gelesen hatte.",
+        "Sofort nachdem er die E-Mail gelesen hatte, rief er zurück.",
+        "Er rief zurück, sofort nachdem er die E-Mail gelesen hatte."
       ],
       "explanation": {
         "en": "The *nachdem*-clause (Plusquamperfekt) ends with *hatte*; after the comma the main clause starts with the verb **rief** (Präteritum of *zurückrufen*), and the prefix *zurück* goes to the end.",
@@ -7973,7 +8109,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Der Eimer in der Küche ist voll. Kannst du bitte den ___ runterbringen?",
-      "answers": ["Müll", "Abfall"],
+      "answers": ["Müll", "Abfall", "Mülleimer", "Eimer", "Abfalleimer", "Müllbeutel", "Müllsack"],
       "explanation": {
         "en": "**der Müll** (also *der Abfall*) = rubbish / trash. *den Müll runterbringen / rausbringen* = take the rubbish out.",
         "es": "**der Müll** (también *der Abfall*) = la basura. *den Müll runterbringen / rausbringen* = bajar / sacar la basura.",
@@ -8018,7 +8154,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Ich bin zu spät gekommen, weil ich den Bus ___ habe. (= nicht mehr bekommen)",
-      "answers": ["verpasst"],
+      "answers": ["verpasst", "versäumt"],
       "explanation": {
         "en": "**verpassen** = to miss (a bus, train, appointment). Participle without *ge-*: **verpasst**.",
         "es": "**verpassen** = perder (un autobús, un tren, una cita). Participio sin *ge-*: **verpasst**.",
@@ -8089,7 +8225,17 @@ window.EXERCISE_DB = {
       "answers": [
         "Ich muss den Termin am Montag leider absagen.",
         "Leider muss ich den Termin am Montag absagen.",
-        "Ich muss leider den Termin am Montag absagen."
+        "Ich muss leider den Termin am Montag absagen.",
+        "Ich muss den Termin leider am Montag absagen.",
+        "Ich muss leider am Montag den Termin absagen.",
+        "Ich muss am Montag leider den Termin absagen.",
+        "Ich muss am Montag den Termin leider absagen.",
+        "Am Montag muss ich leider den Termin absagen.",
+        "Am Montag muss ich den Termin leider absagen.",
+        "Leider muss ich am Montag den Termin absagen.",
+        "Den Termin am Montag muss ich leider absagen.",
+        "Den Termin muss ich leider am Montag absagen.",
+        "Den Termin muss ich am Montag leider absagen."
       ],
       "explanation": {
         "en": "**einen Termin absagen** = to cancel an appointment. Modal verb *muss* in position 2, infinitive *absagen* at the end.",
@@ -8203,7 +8349,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Homeoffice).",
       "words": ["Ich", "arbeite", "seit", "zwei", "Jahren", "im", "Homeoffice"],
-      "answers": ["Ich arbeite seit zwei Jahren im Homeoffice.", "Seit zwei Jahren arbeite ich im Homeoffice."],
+      "answers": [
+        "Ich arbeite seit zwei Jahren im Homeoffice.",
+        "Seit zwei Jahren arbeite ich im Homeoffice.",
+        "Im Homeoffice arbeite ich seit zwei Jahren.",
+        "Ich arbeite im Homeoffice seit zwei Jahren."
+      ],
       "explanation": {
         "en": "*im Homeoffice arbeiten* = to work from home. *seit* + dative (*seit zwei Jahr**en***) with the present tense for something that is still going on.",
         "es": "*im Homeoffice arbeiten* = teletrabajar. *seit* + dativo (*seit zwei Jahr**en***) con presente para algo que todavía continúa.",
@@ -8224,8 +8375,8 @@ window.EXERCISE_DB = {
       "topic": "vocab-housing",
       "difficulty": "medium",
       "type": "gap",
-      "question": "Das WG-Zimmer kostet 420 Euro ___, also inklusive Heizung und Nebenkosten.",
-      "answers": ["warm"],
+      "question": "Das WG-Zimmer kostet 420 Euro ___ (≠ kalt), also inklusive Heizung und Nebenkosten.",
+      "answers": ["warm", "Warmmiete"],
       "explanation": {
         "en": "German rents: **kalt** = without extra costs, **warm** = including heating and other *Nebenkosten*.",
         "es": "Alquileres en Alemania: **kalt** = sin gastos, **warm** = con calefacción y otros *Nebenkosten*.",
@@ -8315,7 +8466,7 @@ window.EXERCISE_DB = {
       "difficulty": "hard",
       "type": "gap",
       "question": "Ich habe noch keine Möbel, deshalb suche ich ein ___ Zimmer. (= mit Bett, Schrank und Tisch)",
-      "answers": ["möbliertes"],
+      "answers": ["möbliertes", "vollmöbliertes", "voll möbliertes"],
       "explanation": {
         "en": "**möbliert** = furnished. Here it needs an adjective ending: *ein möbliert**es** Zimmer* (neuter, accusative after *ein*).",
         "es": "**möbliert** = amueblado. Aquí necesita terminación: *ein möbliert**es** Zimmer* (neutro, acusativo tras *ein*).",
@@ -8337,7 +8488,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Mir ist schlecht und mein Bauch tut weh. Ich habe starke ___.",
-      "answers": ["Bauchschmerzen"],
+      "answers": ["Bauchschmerzen", "Magenschmerzen", "Schmerzen", "Krämpfe", "Bauchkrämpfe", "Magenkrämpfe"],
       "explanation": {
         "en": "Body part + **-schmerzen** (plural): *Bauchschmerzen*, *Kopfschmerzen*, *Zahnschmerzen*. *Mein Bauch tut weh* means the same.",
         "es": "Parte del cuerpo + **-schmerzen** (plural): *Bauchschmerzen*, *Kopfschmerzen*, *Zahnschmerzen*. *Mein Bauch tut weh* significa lo mismo.",
@@ -8404,7 +8555,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Nach der Grippe brauchst du ein paar ruhige Tage, um dich richtig zu ___.",
-      "answers": ["erholen"],
+      "answers": ["erholen", "entspannen"],
       "explanation": {
         "en": "**sich erholen** = to recover / get your strength back: *um dich zu **erholen***. (*die Erholung* = rest, recovery)",
         "es": "**sich erholen** = recuperarse: *um dich zu **erholen***. (*die Erholung* = descanso, recuperación)",
@@ -8472,7 +8623,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Unser Hotelzimmer war klein, aber wir hatten einen tollen ___ auf das Meer.",
-      "answers": ["Blick"],
+      "answers": ["Blick", "Ausblick"],
       "explanation": {
         "en": "**der Blick auf** + accusative = view of: *einen tollen Blick auf das Meer*. (*die Aussicht* is a synonym.)",
         "es": "**der Blick auf** + acusativo = vista a: *einen tollen Blick auf das Meer*. (*die Aussicht* es sinónimo.)",
@@ -8517,7 +8668,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Am Sonntag machen wir einen ___ an den See: Wir fahren morgens hin und abends zurück.",
-      "answers": ["Ausflug", "Tagesausflug"],
+      "answers": ["Ausflug", "Tagesausflug", "Trip", "Kurztrip", "Tagestrip"],
       "explanation": {
         "en": "**der Ausflug** = day trip / outing: *einen Ausflug machen*. A *Reise* or *Urlaub* lasts longer.",
         "es": "**der Ausflug** = excursión: *einen Ausflug machen*. Una *Reise* o unas vacaciones (*Urlaub*) duran más.",
@@ -8540,7 +8691,13 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Übernachtung).",
       "words": ["Wir", "übernachten", "in", "einer", "kleinen", "Pension", "am", "See"],
-      "answers": ["Wir übernachten in einer kleinen Pension am See.", "Am See übernachten wir in einer kleinen Pension."],
+      "answers": [
+        "Wir übernachten in einer kleinen Pension am See.",
+        "Am See übernachten wir in einer kleinen Pension.",
+        "Wir übernachten am See in einer kleinen Pension.",
+        "In einer kleinen Pension am See übernachten wir.",
+        "In einer kleinen Pension übernachten wir am See."
+      ],
       "explanation": {
         "en": "**übernachten** = to stay overnight. *die Pension* = small, simple guesthouse. *in* + dative (Wo?) → *in einer kleinen Pension*.",
         "es": "**übernachten** = pasar la noche. *die Pension* = hostal pequeño y sencillo. *in* + dativo (¿dónde?) → *in einer kleinen Pension*.",
@@ -8630,7 +8787,7 @@ window.EXERCISE_DB = {
       "difficulty": "hard",
       "type": "gap",
       "question": "Mein Laptop ist gestern ___. Jetzt muss ich ihn reparieren lassen. (= funktioniert nicht mehr)",
-      "answers": ["kaputtgegangen", "kaputt gegangen"],
+      "answers": ["kaputtgegangen", "kaputt gegangen", "ausgefallen"],
       "explanation": {
         "en": "**kaputtgehen** = to break (stop working). It forms the Perfekt with *sein*: *Mein Laptop ist **kaputtgegangen**.*",
         "es": "**kaputtgehen** = romperse, estropearse. Forma el Perfekt con *sein*: *Mein Laptop ist **kaputtgegangen**.*",
@@ -8656,7 +8813,16 @@ window.EXERCISE_DB = {
       "answers": [
         "Ich schaue mir die Nachrichten meistens am Abend an.",
         "Am Abend schaue ich mir die Nachrichten meistens an.",
-        "Meistens schaue ich mir die Nachrichten am Abend an."
+        "Meistens schaue ich mir die Nachrichten am Abend an.",
+        "Ich schaue mir meistens am Abend die Nachrichten an.",
+        "Ich schaue mir am Abend meistens die Nachrichten an.",
+        "Ich schaue mir die Nachrichten am Abend meistens an.",
+        "Ich schaue mir meistens die Nachrichten am Abend an.",
+        "Am Abend schaue ich mir meistens die Nachrichten an.",
+        "Meistens schaue ich mir am Abend die Nachrichten an.",
+        "Meistens am Abend schaue ich mir die Nachrichten an.",
+        "Die Nachrichten schaue ich mir meistens am Abend an.",
+        "Die Nachrichten schaue ich mir am Abend meistens an."
       ],
       "explanation": {
         "en": "**sich etwas anschauen** (separable): *schaue* in position 2, prefix **an** at the very end. *die Nachrichten* = the news.",
@@ -8746,7 +8912,7 @@ window.EXERCISE_DB = {
       "difficulty": "hard",
       "type": "gap",
       "question": "Es hat die ganze Nacht stark geschneit, ___ die Schulen heute geschlossen sind.",
-      "answers": ["sodass", "so dass"],
+      "answers": ["sodass", "so dass", "weshalb", "weswegen"],
       "explanation": {
         "en": "**sodass** (also *so dass*) = so that / with the result that: it introduces a **consequence** and sends the verb to the end (*sind*).",
         "es": "**sodass** (también *so dass*) = de modo que: introduce una **consecuencia** y manda el verbo al final (*sind*).",
@@ -8771,7 +8937,8 @@ window.EXERCISE_DB = {
       "words": ["Falls", "du", "Hilfe", "brauchst", "kannst", "du", "mich", "jederzeit", "anrufen"],
       "answers": [
         "Falls du Hilfe brauchst, kannst du mich jederzeit anrufen.",
-        "Du kannst mich jederzeit anrufen, falls du Hilfe brauchst."
+        "Du kannst mich jederzeit anrufen, falls du Hilfe brauchst.",
+        "Jederzeit kannst du mich anrufen, falls du Hilfe brauchst."
       ],
       "explanation": {
         "en": "**falls** (= in case / if) works like *wenn*: verb at the end (*brauchst*). After the falls-clause, the main clause starts with the verb (*kannst*).",
@@ -8996,7 +9163,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Fahren Sie bis zur Kreuzung und biegen Sie ___ der Ampel links ab.",
-      "answers": ["an"],
+      "answers": ["an", "nach", "hinter", "vor", "bei"],
       "explanation": {
         "en": "*an der Ampel* = at the traffic lights. *an* + dative (Wo?): *an **der** Ampel*.",
         "es": "*an der Ampel* = en el semáforo. *an* + dativo (¿dónde?): *an **der** Ampel*.",
@@ -9128,7 +9295,7 @@ window.EXERCISE_DB = {
       "topic": "perfekt-praeteritum",
       "difficulty": "medium",
       "type": "mc",
-      "question": "Wohin ___ ihr in den Sommerferien gefahren?",
+      "question": "Wohin ___ ihr in den Sommerferien gefahren? (Perfekt)",
       "options": ["seid", "habt", "wart", "sind"],
       "correct": 0,
       "explanation": {
@@ -9175,7 +9342,11 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz im Perfekt (sich kaufen).",
       "words": ["Ich", "habe", "mir", "gestern", "einen", "neuen", "Laptop", "gekauft"],
-      "answers": ["Ich habe mir gestern einen neuen Laptop gekauft.", "Gestern habe ich mir einen neuen Laptop gekauft."],
+      "answers": [
+        "Ich habe mir gestern einen neuen Laptop gekauft.",
+        "Gestern habe ich mir einen neuen Laptop gekauft.",
+        "Einen neuen Laptop habe ich mir gestern gekauft."
+      ],
       "explanation": {
         "en": "Perfekt: *habe* in position 2, participle *gekauft* at the end. *mir* (dative) = for myself.",
         "es": "Perfekt: *habe* en la posición 2, participio *gekauft* al final. *mir* (dativo) = para mí.",
@@ -9241,7 +9412,7 @@ window.EXERCISE_DB = {
       "topic": "konjunktiv-ii",
       "difficulty": "medium",
       "type": "gap",
-      "question": "___ du mir bitte kurz dein Handy leihen? Mein Akku ist leer. (können)",
+      "question": "___ du mir bitte kurz dein Handy leihen? Mein Akku ist leer. (können, Konjunktiv II)",
       "answers": ["Könntest"],
       "explanation": {
         "en": "Polite request to a friend: Konjunktiv II of *können* for *du* = **Könntest** du …?",
@@ -9267,7 +9438,8 @@ window.EXERCISE_DB = {
       "words": ["Es", "wäre", "schön", "wenn", "wir", "uns", "bald", "wiedersehen", "könnten"],
       "answers": [
         "Es wäre schön, wenn wir uns bald wiedersehen könnten.",
-        "Wenn wir uns bald wiedersehen könnten, wäre es schön."
+        "Wenn wir uns bald wiedersehen könnten, wäre es schön.",
+        "Schön wäre es, wenn wir uns bald wiedersehen könnten."
       ],
       "explanation": {
         "en": "*wäre* in the main clause; in the wenn-clause the modal **könnten** comes last, after the infinitive *wiedersehen*.",
@@ -9313,7 +9485,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Das ist das Fahrrad, ___ ich zum Geburtstag bekommen habe.",
-      "answers": ["das"],
+      "answers": ["das", "welches"],
       "explanation": {
         "en": "*das Fahrrad* (neuter) is the object of *bekommen* → accusative **das**.",
         "es": "*das Fahrrad* (neutro) es el objeto de *bekommen* → acusativo **das**.",
@@ -9358,7 +9530,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Das sind die Schuhe, ___ ich mir gestern gekauft habe.",
-      "answers": ["die"],
+      "answers": ["die", "welche"],
       "explanation": {
         "en": "Plural, accusative (I bought *them*) → relative pronoun **die**.",
         "es": "Plural, acusativo (*los* compré) → pronombre relativo **die**.",
@@ -9404,7 +9576,10 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit Präposition + Relativpronomen.",
       "words": ["Die", "Freundin", "mit", "der", "ich", "in", "Urlaub", "fahre", "heißt", "Lena"],
-      "answers": ["Die Freundin, mit der ich in Urlaub fahre, heißt Lena."],
+      "answers": [
+        "Die Freundin, mit der ich in Urlaub fahre, heißt Lena.",
+        "Lena heißt die Freundin, mit der ich in Urlaub fahre."
+      ],
       "explanation": {
         "en": "*mit* + dative, *die Freundin* is feminine → *mit **der***. The relative clause sits between commas; *fahre* at its end, then *heißt*.",
         "es": "*mit* + dativo, *die Freundin* es femenino → *mit **der***. La relativa va entre comas; *fahre* al final, luego *heißt*.",
@@ -9519,7 +9694,11 @@ window.EXERCISE_DB = {
       "words": ["Statt", "den", "ganzen", "Tag", "fernzusehen", "solltest", "du", "lieber", "spazieren", "gehen"],
       "answers": [
         "Statt den ganzen Tag fernzusehen, solltest du lieber spazieren gehen.",
-        "Du solltest lieber spazieren gehen, statt den ganzen Tag fernzusehen."
+        "Du solltest lieber spazieren gehen, statt den ganzen Tag fernzusehen.",
+        "Du solltest, statt den ganzen Tag fernzusehen, lieber spazieren gehen.",
+        "Lieber solltest du spazieren gehen, statt den ganzen Tag fernzusehen.",
+        "Statt fernzusehen, solltest du lieber den ganzen Tag spazieren gehen.",
+        "Du solltest lieber den ganzen Tag spazieren gehen, statt fernzusehen."
       ],
       "explanation": {
         "en": "**statt … zu** = instead of. *fernsehen* is separable → **fernzusehen**. If the statt-part comes first, the main clause starts with the verb (*solltest*).",
@@ -9633,7 +9812,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Passivsatz (Präsens).",
       "words": ["Im", "Kurs", "wird", "nur", "Deutsch", "gesprochen"],
-      "answers": ["Im Kurs wird nur Deutsch gesprochen."],
+      "answers": [
+        "Im Kurs wird nur Deutsch gesprochen.",
+        "Nur Deutsch wird im Kurs gesprochen.",
+        "Nur im Kurs wird Deutsch gesprochen.",
+        "Deutsch wird nur im Kurs gesprochen."
+      ],
       "explanation": {
         "en": "*wird* in position 2, participle *gesprochen* at the end. Who speaks isn't important, so the passive is used.",
         "es": "*wird* en la posición 2, participio *gesprochen* al final. No importa quién habla, por eso se usa la pasiva.",
@@ -9746,7 +9930,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit „während“ + Genitiv.",
       "words": ["Während", "der", "Fahrt", "hat", "sie", "ein", "Buch", "gelesen"],
-      "answers": ["Während der Fahrt hat sie ein Buch gelesen.", "Sie hat während der Fahrt ein Buch gelesen."],
+      "answers": [
+        "Während der Fahrt hat sie ein Buch gelesen.",
+        "Sie hat während der Fahrt ein Buch gelesen.",
+        "Sie hat ein Buch während der Fahrt gelesen.",
+        "Ein Buch hat sie während der Fahrt gelesen."
+      ],
       "explanation": {
         "en": "Here **während** is a preposition + genitive (*der Fahrt*), not a conjunction, so the verb stays in position 2 (*hat*).",
         "es": "Aquí **während** es preposición + genitivo (*der Fahrt*), no conjunción, así que el verbo sigue en la posición 2 (*hat*).",
@@ -9790,7 +9979,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Sowohl im Sommer ___ im Winter kommen viele Touristen in unsere Stadt.",
-      "answers": ["als auch"],
+      "answers": ["als auch", "wie auch", "wie"],
       "explanation": {
         "en": "**sowohl … als auch** = both … and. It can also connect two time phrases at the start of the sentence.",
         "es": "**sowohl … als auch** = tanto … como. También puede unir dos expresiones de tiempo al principio de la frase.",
@@ -9860,7 +10049,11 @@ window.EXERCISE_DB = {
       "words": ["Entweder", "du", "rufst", "sie", "an", "oder", "du", "schreibst", "ihr", "eine", "Nachricht"],
       "answers": [
         "Entweder du rufst sie an oder du schreibst ihr eine Nachricht.",
-        "Entweder rufst du sie an oder du schreibst ihr eine Nachricht."
+        "Entweder rufst du sie an oder du schreibst ihr eine Nachricht.",
+        "Du rufst sie entweder an oder du schreibst ihr eine Nachricht.",
+        "Entweder du schreibst ihr eine Nachricht oder du rufst sie an.",
+        "Entweder schreibst du ihr eine Nachricht oder du rufst sie an.",
+        "Du schreibst ihr entweder eine Nachricht oder du rufst sie an."
       ],
       "explanation": {
         "en": "After *Entweder* both orders are possible (*du rufst* / *rufst du*). *oder* is in position 0, so normal order follows: *oder du schreibst*. No comma before *oder*.",
@@ -9882,7 +10075,7 @@ window.EXERCISE_DB = {
       "topic": "plusquamperfekt",
       "difficulty": "easy",
       "type": "gap",
-      "question": "Nachdem wir gegessen ___, haben wir einen Spaziergang gemacht. (haben)",
+      "question": "Nachdem wir gegessen ___, haben wir einen Spaziergang gemacht. (haben, Plusquamperfekt)",
       "answers": ["hatten"],
       "explanation": {
         "en": "Earlier action after *nachdem* → Plusquamperfekt: *wir **hatten** gegessen*.",
@@ -9976,7 +10169,10 @@ window.EXERCISE_DB = {
       "words": ["Nachdem", "sie", "in", "Wien", "angekommen", "war", "suchte", "sie", "sofort", "ein", "Hotel"],
       "answers": [
         "Nachdem sie in Wien angekommen war, suchte sie sofort ein Hotel.",
-        "Sie suchte sofort ein Hotel, nachdem sie in Wien angekommen war."
+        "Sie suchte sofort ein Hotel, nachdem sie in Wien angekommen war.",
+        "Sofort suchte sie ein Hotel, nachdem sie in Wien angekommen war.",
+        "Sofort nachdem sie in Wien angekommen war, suchte sie ein Hotel.",
+        "Sie suchte ein Hotel, sofort nachdem sie in Wien angekommen war."
       ],
       "explanation": {
         "en": "*ankommen* → Plusquamperfekt with *sein*: *angekommen **war*** (at the end). Main clause in the Präteritum: *suchte*.",
@@ -10179,7 +10375,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Nach dem Essen muss noch jemand das Geschirr ___. (= sauber machen)",
-      "answers": ["spülen", "abwaschen"],
+      "answers": ["spülen", "abwaschen", "abspülen", "waschen"],
       "explanation": {
         "en": "*das Geschirr **spülen*** (or *abwaschen*) = to do the dishes. *die Spülmaschine* = dishwasher.",
         "es": "*das Geschirr **spülen*** (o *abwaschen*) = fregar los platos. *die Spülmaschine* = lavavajillas.",
@@ -10224,7 +10420,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Einkauf).",
       "words": ["Ich", "gehe", "kurz", "zum", "Bäcker", "und", "hole", "frische", "Brötchen"],
-      "answers": ["Ich gehe kurz zum Bäcker und hole frische Brötchen."],
+      "answers": [
+        "Ich gehe kurz zum Bäcker und hole frische Brötchen.",
+        "Ich gehe zum Bäcker und hole kurz frische Brötchen.",
+        "Kurz gehe ich zum Bäcker und hole frische Brötchen.",
+        "Ich hole frische Brötchen und gehe kurz zum Bäcker."
+      ],
       "explanation": {
         "en": "*zum Bäcker gehen* (*zu* + person/shop). After **und** the second clause keeps normal order with the verb (*hole*) first; the subject *ich* is not repeated.",
         "es": "*zum Bäcker gehen* (*zu* + persona/tienda). Tras **und** la segunda parte mantiene el orden normal con el verbo (*hole*) primero; no se repite *ich*.",
@@ -10269,7 +10470,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Mein Vertrag endet im Juni. Ich suche eine neue ___ als Köchin. (= Arbeitsplatz)",
-      "answers": ["Stelle", "Arbeitsstelle"],
+      "answers": ["Stelle", "Arbeitsstelle", "Arbeit", "Anstellung", "Position", "Beschäftigung"],
       "explanation": {
         "en": "**die Stelle** = job / position: *eine Stelle suchen / finden / bekommen*.",
         "es": "**die Stelle** = puesto de trabajo: *eine Stelle suchen / finden / bekommen*.",
@@ -10314,7 +10515,15 @@ window.EXERCISE_DB = {
       "difficulty": "hard",
       "type": "gap",
       "question": "Die Firma sucht neue Mitarbeiter. Ich habe die ___ gestern im Internet gesehen. (= Text, der eine freie Stelle beschreibt)",
-      "answers": ["Stellenanzeige", "Anzeige"],
+      "answers": [
+        "Stellenanzeige",
+        "Anzeige",
+        "Stellenausschreibung",
+        "Ausschreibung",
+        "Annonce",
+        "Stellenannonce",
+        "Jobanzeige"
+      ],
       "explanation": {
         "en": "**die Stellenanzeige** = job advert. You answer it with a *Bewerbung*.",
         "es": "**die Stellenanzeige** = oferta de empleo (anuncio). Se responde con una *Bewerbung*.",
@@ -10337,7 +10546,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Ausbildung).",
       "words": ["Ich", "mache", "gerade", "eine", "Ausbildung", "als", "Elektriker"],
-      "answers": ["Ich mache gerade eine Ausbildung als Elektriker.", "Gerade mache ich eine Ausbildung als Elektriker."],
+      "answers": [
+        "Ich mache gerade eine Ausbildung als Elektriker.",
+        "Gerade mache ich eine Ausbildung als Elektriker.",
+        "Eine Ausbildung als Elektriker mache ich gerade.",
+        "Als Elektriker mache ich gerade eine Ausbildung."
+      ],
       "explanation": {
         "en": "*eine Ausbildung machen als* + job = to do vocational training as … (no article before the job).",
         "es": "*eine Ausbildung machen als* + profesión = hacer una formación profesional de … (sin artículo).",
@@ -10382,13 +10596,13 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Die Lampe im Treppenhaus ist schon wieder kaputt. Ich rufe gleich den ___ an. (= Person, die sich um das Haus kümmert)",
-      "answers": ["Hausmeister", "Hausmeisterin"],
+      "answers": ["Hausmeister", "Hauswart", "Hausverwalter", "Hausbesorger"],
       "explanation": {
-        "en": "**der Hausmeister / die Hausmeisterin** = caretaker: repairs small things and looks after the building.",
-        "es": "**der Hausmeister / die Hausmeisterin** = conserje, portero: arregla cosas pequeñas y cuida el edificio.",
-        "it": "**der Hausmeister / die Hausmeisterin** = custode, portinaio: ripara piccole cose e si occupa dell'edificio.",
-        "fr": "**der Hausmeister / die Hausmeisterin** = gardien, concierge : répare les petites choses et s'occupe de l'immeuble.",
-        "pt": "**der Hausmeister / die Hausmeisterin** = porteiro, zelador: repara pequenas coisas e cuida do prédio."
+        "en": "**der Hausmeister / die Hausmeisterin** = caretaker: repairs small things and looks after the building. *den* is masculine here: **den** Hausmeister, but **die** Hausmeisterin.",
+        "es": "**der Hausmeister / die Hausmeisterin** = conserje, portero: arregla cosas pequeñas y cuida el edificio. Aquí *den* es masculino: **den** Hausmeister, pero **die** Hausmeisterin.",
+        "it": "**der Hausmeister / die Hausmeisterin** = custode, portinaio: ripara piccole cose e si occupa dell'edificio. Qui *den* è maschile: **den** Hausmeister, ma **die** Hausmeisterin.",
+        "fr": "**der Hausmeister / die Hausmeisterin** = gardien, concierge : répare les petites choses et s'occupe de l'immeuble. Ici, *den* est masculin : **den** Hausmeister, mais **die** Hausmeisterin.",
+        "pt": "**der Hausmeister / die Hausmeisterin** = porteiro, zelador: repara pequenas coisas e cuida do prédio. Aqui *den* é masculino: **den** Hausmeister, mas **die** Hausmeisterin."
       },
       "translation": {
         "en": "The light in the stairwell is broken again. I'll call the caretaker right away.",
@@ -10450,7 +10664,7 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Wohnungssuche).",
       "words": ["Wir", "suchen", "eine", "helle", "Wohnung", "mit", "Balkon"],
-      "answers": ["Wir suchen eine helle Wohnung mit Balkon."],
+      "answers": ["Wir suchen eine helle Wohnung mit Balkon.", "Eine helle Wohnung mit Balkon suchen wir."],
       "explanation": {
         "en": "*hell* = bright, full of light. *mit Balkon* without an article is the usual way to list features.",
         "es": "*hell* = luminoso. *mit Balkon* sin artículo es lo habitual para enumerar características.",
@@ -10517,7 +10731,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Bitte nehmen Sie noch kurz im ___ Platz. Die Ärztin ruft Sie gleich auf.",
-      "answers": ["Wartezimmer"],
+      "answers": ["Wartezimmer", "Wartebereich", "Warteraum"],
       "explanation": {
         "en": "**das Wartezimmer** = waiting room (at the doctor's).",
         "es": "**das Wartezimmer** = sala de espera (en la consulta).",
@@ -10563,7 +10777,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Medikament).",
       "words": ["Sie", "müssen", "die", "Tabletten", "zweimal", "am", "Tag", "nehmen"],
-      "answers": ["Sie müssen die Tabletten zweimal am Tag nehmen.", "Zweimal am Tag müssen Sie die Tabletten nehmen."],
+      "answers": [
+        "Sie müssen die Tabletten zweimal am Tag nehmen.",
+        "Zweimal am Tag müssen Sie die Tabletten nehmen.",
+        "Sie müssen zweimal am Tag die Tabletten nehmen.",
+        "Die Tabletten müssen Sie zweimal am Tag nehmen."
+      ],
       "explanation": {
         "en": "*Tabletten nehmen* = to take pills. Modal *müssen* in position 2, *nehmen* at the end.",
         "es": "*Tabletten nehmen* = tomar pastillas. Modal *müssen* en la posición 2, *nehmen* al final.",
@@ -10676,7 +10895,7 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Stelle eine Frage (Ankunft).",
       "words": ["Wann", "kommt", "unser", "Zug", "in", "München", "an"],
-      "answers": ["Wann kommt unser Zug in München an?"],
+      "answers": ["Wann kommt unser Zug in München an?", "Wann kommt in München unser Zug an?"],
       "explanation": {
         "en": "*ankommen* is separable: *kommt* after the question word, prefix **an** at the end.",
         "es": "*ankommen* es separable: *kommt* tras la palabra interrogativa, el prefijo **an** al final.",
@@ -10698,7 +10917,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Ich lese jeden Morgen die ___, damit ich weiß, was in der Welt passiert.",
-      "answers": ["Zeitung", "Nachrichten"],
+      "answers": ["Zeitung", "Nachrichten", "Tageszeitung", "News"],
       "explanation": {
         "en": "**die Zeitung** = newspaper (also *die Nachrichten* = the news).",
         "es": "**die Zeitung** = periódico (también *die Nachrichten* = las noticias).",
@@ -10791,7 +11010,10 @@ window.EXERCISE_DB = {
       "words": ["Wir", "fahren", "öfter", "mit", "dem", "Fahrrad", "um", "die", "Umwelt", "zu", "schützen"],
       "answers": [
         "Wir fahren öfter mit dem Fahrrad, um die Umwelt zu schützen.",
-        "Um die Umwelt zu schützen, fahren wir öfter mit dem Fahrrad."
+        "Um die Umwelt zu schützen, fahren wir öfter mit dem Fahrrad.",
+        "Öfter fahren wir mit dem Fahrrad, um die Umwelt zu schützen.",
+        "Mit dem Fahrrad fahren wir öfter, um die Umwelt zu schützen.",
+        "Wir fahren, um die Umwelt zu schützen, öfter mit dem Fahrrad."
       ],
       "explanation": {
         "en": "*die Umwelt schützen* = to protect the environment. *um … zu* expresses the purpose; comma before *um*.",
@@ -10814,7 +11036,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Ich bin so froh, ___ du wieder gesund bist!",
-      "answers": ["dass"],
+      "answers": ["dass", "weil"],
       "explanation": {
         "en": "Feelings + **dass**: *Ich bin froh, dass …* The verb goes to the end (*bist*).",
         "es": "Sentimientos + **dass**: *Ich bin froh, dass …* El verbo va al final (*bist*).",
@@ -10905,7 +11127,10 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Stelle eine indirekte Frage mit „warum“.",
       "words": ["Ich", "weiß", "nicht", "warum", "er", "heute", "so", "schlechte", "Laune", "hat"],
-      "answers": ["Ich weiß nicht, warum er heute so schlechte Laune hat."],
+      "answers": [
+        "Ich weiß nicht, warum er heute so schlechte Laune hat.",
+        "Warum er heute so schlechte Laune hat, weiß ich nicht."
+      ],
       "explanation": {
         "en": "Indirect question: comma + *warum* + verb at the end (*hat*). *schlechte Laune haben* = to be in a bad mood.",
         "es": "Pregunta indirecta: coma + *warum* + verbo al final (*hat*). *schlechte Laune haben* = estar de mal humor.",
@@ -10930,7 +11155,9 @@ window.EXERCISE_DB = {
       "words": ["Wenn", "du", "willst", "können", "wir", "heute", "Abend", "zusammen", "kochen"],
       "answers": [
         "Wenn du willst, können wir heute Abend zusammen kochen.",
-        "Wir können heute Abend zusammen kochen, wenn du willst."
+        "Wir können heute Abend zusammen kochen, wenn du willst.",
+        "Heute Abend können wir zusammen kochen, wenn du willst.",
+        "Wenn du heute Abend willst, können wir zusammen kochen."
       ],
       "explanation": {
         "en": "*wenn du willst* (verb at the end). Then the main clause starts with the modal *können*, and *kochen* goes to the very end.",
@@ -11200,7 +11427,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Dieser Zug fährt nur ___ Frankfurt. Dort müssen wir umsteigen.",
-      "answers": ["bis"],
+      "answers": ["bis", "nach", "bis nach"],
       "explanation": {
         "en": "**bis** = as far as / until: *bis Frankfurt*. With an article it's *bis zum / bis zur* (*bis zum Bahnhof*).",
         "es": "**bis** = hasta: *bis Frankfurt*. Con artículo: *bis zum / bis zur* (*bis zum Bahnhof*).",
@@ -11312,7 +11539,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz im Perfekt (nach Hause kommen).",
       "words": ["Sie", "ist", "gestern", "Abend", "sehr", "spät", "nach", "Hause", "gekommen"],
-      "answers": ["Sie ist gestern Abend sehr spät nach Hause gekommen.", "Gestern Abend ist sie sehr spät nach Hause gekommen."],
+      "answers": [
+        "Sie ist gestern Abend sehr spät nach Hause gekommen.",
+        "Gestern Abend ist sie sehr spät nach Hause gekommen.",
+        "Sehr spät ist sie gestern Abend nach Hause gekommen.",
+        "Nach Hause ist sie gestern Abend sehr spät gekommen."
+      ],
       "explanation": {
         "en": "*kommen* → Perfekt with *sein*: *ist … gekommen*. Order in the middle: time (*gestern Abend*) – manner (*sehr spät*) – place (*nach Hause*).",
         "es": "*kommen* → Perfekt con *sein*: *ist … gekommen*. Orden en el medio: tiempo (*gestern Abend*) – modo (*sehr spät*) – lugar (*nach Hause*).",
@@ -11402,7 +11634,11 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bitte höflich um eine Erklärung.",
       "words": ["Könntest", "du", "mir", "bitte", "erklären", "wie", "das", "funktioniert"],
-      "answers": ["Könntest du mir bitte erklären, wie das funktioniert?"],
+      "answers": [
+        "Könntest du mir bitte erklären, wie das funktioniert?",
+        "Könntest du mir erklären, wie das funktioniert, bitte?",
+        "Bitte, könntest du mir erklären, wie das funktioniert?"
+      ],
       "explanation": {
         "en": "Polite request: *Könntest du …* + infinitive *erklären*; then an indirect question with *wie* and the verb at the end.",
         "es": "Petición educada: *Könntest du …* + infinitivo *erklären*; luego pregunta indirecta con *wie* y el verbo al final.",
@@ -11447,7 +11683,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Wie heißt der Film, ___ heute Abend im Fernsehen läuft?",
-      "answers": ["der"],
+      "answers": ["der", "welcher"],
       "explanation": {
         "en": "*der Film* is the subject of the relative clause → nominative masculine **der**.",
         "es": "*der Film* es el sujeto de la relativa → nominativo masculino **der**.",
@@ -11492,7 +11728,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Das sind die Nachbarn, mit ___ wir im Sommer oft grillen.",
-      "answers": ["denen"],
+      "answers": ["denen", "welchen"],
       "explanation": {
         "en": "*mit* + dative **plural** → relative pronoun **denen** (not *den*).",
         "es": "*mit* + dativo **plural** → pronombre relativo **denen** (no *den*).",
@@ -11538,7 +11774,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit „in der“.",
       "words": ["Die", "Wohnung", "in", "der", "wir", "jetzt", "wohnen", "ist", "viel", "größer"],
-      "answers": ["Die Wohnung, in der wir jetzt wohnen, ist viel größer."],
+      "answers": [
+        "Die Wohnung, in der wir jetzt wohnen, ist viel größer.",
+        "Viel größer ist die Wohnung, in der wir jetzt wohnen.",
+        "Die Wohnung, in der wir wohnen, ist jetzt viel größer.",
+        "Jetzt ist die Wohnung, in der wir wohnen, viel größer."
+      ],
       "explanation": {
         "en": "*in* + dative (Wo?), *die Wohnung* → *in **der***. The relative clause between commas ends with *wohnen*.",
         "es": "*in* + dativo (¿dónde?), *die Wohnung* → *in **der***. La relativa, entre comas, termina en *wohnen*.",
@@ -11650,7 +11891,11 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit „Es ist mir wichtig, … zu …“.",
       "words": ["Es", "ist", "mir", "wichtig", "pünktlich", "zur", "Arbeit", "zu", "kommen"],
-      "answers": ["Es ist mir wichtig, pünktlich zur Arbeit zu kommen."],
+      "answers": [
+        "Es ist mir wichtig, pünktlich zur Arbeit zu kommen.",
+        "Mir ist es wichtig, pünktlich zur Arbeit zu kommen.",
+        "Wichtig ist es mir, pünktlich zur Arbeit zu kommen."
+      ],
       "explanation": {
         "en": "*Es ist mir wichtig* + comma + infinitive clause with **zu kommen** at the end.",
         "es": "*Es ist mir wichtig* + coma + oración de infinitivo con **zu kommen** al final.",
@@ -11715,7 +11960,7 @@ window.EXERCISE_DB = {
       "topic": "passive",
       "difficulty": "medium",
       "type": "mc",
-      "question": "Von wem ___ dieses Bild gemalt?",
+      "question": "Von wem ___ dieses Bild gemalt? (Präteritum Passiv)",
       "options": ["wurde", "hat", "ist", "war"],
       "correct": 0,
       "explanation": {
@@ -11763,7 +12008,7 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Passivsatz mit „müssen“.",
       "words": ["Das", "Auto", "muss", "dringend", "repariert", "werden"],
-      "answers": ["Das Auto muss dringend repariert werden."],
+      "answers": ["Das Auto muss dringend repariert werden.", "Dringend muss das Auto repariert werden."],
       "explanation": {
         "en": "Modal in position 2 (*muss*), **participle + werden** at the end (*repariert werden*).",
         "es": "Modal en la posición 2 (*muss*), **participio + werden** al final (*repariert werden*).",
@@ -11785,7 +12030,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "decl",
       "question": "Die Zimmer ___ Hotels sind alle sehr modern. (unser)",
-      "answers": ["unseres"],
+      "answers": ["unseres", "unsres", "unsers"],
       "explanation": {
         "en": "Genitive neuter: *unser* → **unseres**, and the noun gets **-s**: *unseres Hotels*.",
         "es": "Genitivo neutro: *unser* → **unseres**, y el sustantivo lleva **-s**: *unseres Hotels*.",
@@ -11852,7 +12097,7 @@ window.EXERCISE_DB = {
       "difficulty": "hard",
       "type": "mc",
       "question": "___ Auto steht vor unserer Garage? – Das ist das Auto von Herrn Schulz.",
-      "options": ["Wessen", "Wem", "Wen", "Welches"],
+      "options": ["Wessen", "Wem", "Wen", "Wer"],
       "correct": 0,
       "explanation": {
         "en": "To ask about the **owner** → **Wessen** (genitive question word) + noun without article: *Wessen Auto …?*",
@@ -11878,7 +12123,10 @@ window.EXERCISE_DB = {
       "words": ["Der", "Bruder", "meiner", "Mutter", "wohnt", "seit", "Jahren", "in", "Kanada"],
       "answers": [
         "Der Bruder meiner Mutter wohnt seit Jahren in Kanada.",
-        "Seit Jahren wohnt der Bruder meiner Mutter in Kanada."
+        "Seit Jahren wohnt der Bruder meiner Mutter in Kanada.",
+        "Der Bruder meiner Mutter wohnt in Kanada seit Jahren.",
+        "In Kanada wohnt der Bruder meiner Mutter seit Jahren.",
+        "In Kanada wohnt seit Jahren der Bruder meiner Mutter."
       ],
       "explanation": {
         "en": "The genitive comes **after** the noun it belongs to: *der Bruder **meiner Mutter*** (= my uncle).",
@@ -11946,7 +12194,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Sowohl Kinder ___ Erwachsene haben viel Spaß an diesem Spiel.",
-      "answers": ["als auch"],
+      "answers": ["als auch", "wie auch", "wie"],
       "explanation": {
         "en": "**sowohl … als auch** joins two subjects; the verb is then plural (*haben*).",
         "es": "**sowohl … als auch** une dos sujetos; el verbo va en plural (*haben*).",
@@ -11992,7 +12240,16 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit „entweder … oder“ (Verkehrsmittel).",
       "words": ["Wir", "fahren", "entweder", "mit", "dem", "Zug", "oder", "mit", "dem", "Bus"],
-      "answers": ["Wir fahren entweder mit dem Zug oder mit dem Bus.", "Entweder fahren wir mit dem Zug oder mit dem Bus."],
+      "answers": [
+        "Wir fahren entweder mit dem Zug oder mit dem Bus.",
+        "Entweder fahren wir mit dem Zug oder mit dem Bus.",
+        "Wir fahren entweder mit dem Bus oder mit dem Zug.",
+        "Entweder fahren wir mit dem Bus oder mit dem Zug.",
+        "Entweder wir fahren mit dem Zug oder mit dem Bus.",
+        "Entweder wir fahren mit dem Bus oder mit dem Zug.",
+        "Entweder mit dem Zug oder mit dem Bus fahren wir.",
+        "Entweder mit dem Bus oder mit dem Zug fahren wir."
+      ],
       "explanation": {
         "en": "**entweder … oder** can join two phrases (*mit dem Zug / mit dem Bus*). If *Entweder* starts the sentence, the verb usually follows it.",
         "es": "**entweder … oder** puede unir dos complementos (*mit dem Zug / mit dem Bus*). Si *Entweder* abre la frase, el verbo suele ir detrás.",
@@ -12013,7 +12270,7 @@ window.EXERCISE_DB = {
       "topic": "plusquamperfekt",
       "difficulty": "easy",
       "type": "gap",
-      "question": "Als ich ins Büro kam, ___ meine Kollegen schon nach Hause gegangen. (sein)",
+      "question": "Als ich ins Büro kam, ___ meine Kollegen schon nach Hause gegangen. (sein, Plusquamperfekt)",
       "answers": ["waren"],
       "explanation": {
         "en": "*gehen* → Plusquamperfekt with *sein*; plural → **waren** … gegangen.",
@@ -12105,7 +12362,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz im Plusquamperfekt mit „deshalb“.",
       "words": ["Ich", "hatte", "den", "Film", "schon", "gesehen", "deshalb", "bin", "ich", "nicht", "mitgekommen"],
-      "answers": ["Ich hatte den Film schon gesehen, deshalb bin ich nicht mitgekommen."],
+      "answers": [
+        "Ich hatte den Film schon gesehen, deshalb bin ich nicht mitgekommen.",
+        "Ich hatte schon den Film gesehen, deshalb bin ich nicht mitgekommen.",
+        "Den Film hatte ich schon gesehen, deshalb bin ich nicht mitgekommen.",
+        "Ich hatte den Film schon gesehen, ich bin deshalb nicht mitgekommen."
+      ],
       "explanation": {
         "en": "Plusquamperfekt for the earlier event (*hatte … gesehen*). *deshalb* takes position 1, so the verb follows directly: *deshalb **bin** ich …*",
         "es": "Plusquamperfekt para lo anterior (*hatte … gesehen*). *deshalb* ocupa la posición 1, así que el verbo va justo detrás: *deshalb **bin** ich …*",
@@ -12127,7 +12389,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Meine Oma erzählt gern ___ ihrer Kindheit auf dem Bauernhof.",
-      "answers": ["von"],
+      "answers": ["von", "aus"],
       "explanation": {
         "en": "**erzählen von** + dative = to tell about.",
         "es": "**erzählen von** + dativo = contar sobre / hablar de.",
@@ -12262,7 +12524,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Draußen sind es nur zwei Grad. Zieh dir eine warme ___ an!",
-      "answers": ["Jacke"],
+      "answers": ["Jacke", "Winterjacke", "Hose", "Strickjacke", "Daunenjacke", "Weste"],
       "explanation": {
         "en": "**die Jacke** = jacket. *sich etwas anziehen* = to put something on.",
         "es": "**die Jacke** = chaqueta. *sich etwas anziehen* = ponerse algo.",
@@ -12329,7 +12591,7 @@ window.EXERCISE_DB = {
       "difficulty": "hard",
       "type": "gap",
       "question": "Heute habe ich keine Zeit. Können wir unser Treffen auf Donnerstag ___? (= auf später legen)",
-      "answers": ["verschieben"],
+      "answers": ["verschieben", "verlegen"],
       "explanation": {
         "en": "**verschieben** (auf + accusative) = to postpone / move to a later date.",
         "es": "**verschieben** (auf + acusativo) = aplazar, cambiar a otra fecha.",
@@ -12354,7 +12616,13 @@ window.EXERCISE_DB = {
       "words": ["Am", "Wochenende", "besuche", "ich", "meine", "Großeltern", "auf", "dem", "Land"],
       "answers": [
         "Am Wochenende besuche ich meine Großeltern auf dem Land.",
-        "Ich besuche am Wochenende meine Großeltern auf dem Land."
+        "Ich besuche am Wochenende meine Großeltern auf dem Land.",
+        "Am Wochenende besuche ich auf dem Land meine Großeltern.",
+        "Ich besuche meine Großeltern am Wochenende auf dem Land.",
+        "Ich besuche meine Großeltern auf dem Land am Wochenende.",
+        "Meine Großeltern besuche ich am Wochenende auf dem Land.",
+        "Meine Großeltern auf dem Land besuche ich am Wochenende.",
+        "Auf dem Land besuche ich am Wochenende meine Großeltern."
       ],
       "explanation": {
         "en": "*auf dem Land* = in the countryside. Verb in position 2 (*besuche*).",
@@ -12445,7 +12713,15 @@ window.EXERCISE_DB = {
       "difficulty": "hard",
       "type": "gap",
       "question": "Unsere Firma ist nicht sehr groß. Sie hat nur 40 ___. (= Personen, die dort arbeiten)",
-      "answers": ["Mitarbeiter", "Angestellte", "Mitarbeiterinnen"],
+      "answers": [
+        "Mitarbeiter",
+        "Angestellte",
+        "Mitarbeiterinnen",
+        "Beschäftigte",
+        "Mitarbeitende",
+        "Arbeitnehmer",
+        "Arbeitskräfte"
+      ],
       "explanation": {
         "en": "**die Mitarbeiter** (plural) = employees, staff. *der/die Angestellte* = employee.",
         "es": "**die Mitarbeiter** (plural) = empleados, plantilla. *der/die Angestellte* = empleado/a.",
@@ -12468,7 +12744,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Arbeitszeit).",
       "words": ["Ich", "arbeite", "von", "Montag", "bis", "Freitag", "im", "Büro"],
-      "answers": ["Ich arbeite von Montag bis Freitag im Büro.", "Von Montag bis Freitag arbeite ich im Büro."],
+      "answers": [
+        "Ich arbeite von Montag bis Freitag im Büro.",
+        "Von Montag bis Freitag arbeite ich im Büro.",
+        "Ich arbeite im Büro von Montag bis Freitag.",
+        "Im Büro arbeite ich von Montag bis Freitag."
+      ],
       "explanation": {
         "en": "*von … bis …* = from … to …: *von Montag bis Freitag*. Time before place.",
         "es": "*von … bis …* = de … a …: *von Montag bis Freitag*. El tiempo va antes del lugar.",
@@ -12581,7 +12862,13 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Küche).",
       "words": ["Unsere", "Küche", "ist", "klein", "aber", "sehr", "praktisch"],
-      "answers": ["Unsere Küche ist klein, aber sehr praktisch."],
+      "answers": [
+        "Unsere Küche ist klein, aber sehr praktisch.",
+        "Unsere Küche ist sehr klein, aber praktisch.",
+        "Unsere Küche ist praktisch, aber sehr klein.",
+        "Unsere Küche ist sehr praktisch, aber klein.",
+        "Klein ist unsere Küche, aber sehr praktisch."
+      ],
       "explanation": {
         "en": "**aber** joins two contrasting ideas; always a comma before *aber*.",
         "es": "**aber** une dos ideas opuestas; siempre coma antes de *aber*.",
@@ -12626,7 +12913,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Ich habe heute keinen Appetit, mir ist ein bisschen ___. (≠ gut)",
-      "answers": ["schlecht"],
+      "answers": ["schlecht", "übel", "unwohl", "flau"],
       "explanation": {
         "en": "*Mir ist **schlecht*** = I feel sick (nauseous). Note the dative *mir*.",
         "es": "*Mir ist **schlecht*** = me encuentro mal (tengo náuseas). Ojo al dativo *mir*.",
@@ -12695,7 +12982,15 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Zahnarzt).",
       "words": ["Ich", "gehe", "einmal", "im", "Jahr", "zur", "Kontrolle", "zum", "Zahnarzt"],
-      "answers": ["Ich gehe einmal im Jahr zur Kontrolle zum Zahnarzt.", "Einmal im Jahr gehe ich zur Kontrolle zum Zahnarzt."],
+      "answers": [
+        "Ich gehe einmal im Jahr zur Kontrolle zum Zahnarzt.",
+        "Einmal im Jahr gehe ich zur Kontrolle zum Zahnarzt.",
+        "Ich gehe einmal im Jahr zum Zahnarzt zur Kontrolle.",
+        "Ich gehe zur Kontrolle einmal im Jahr zum Zahnarzt.",
+        "Einmal im Jahr gehe ich zum Zahnarzt zur Kontrolle.",
+        "Zur Kontrolle gehe ich einmal im Jahr zum Zahnarzt.",
+        "Zum Zahnarzt gehe ich einmal im Jahr zur Kontrolle."
+      ],
       "explanation": {
         "en": "*zur Kontrolle* = for a check-up. *einmal im Jahr* = once a year.",
         "es": "*zur Kontrolle* = a una revisión. *einmal im Jahr* = una vez al año.",
@@ -12785,7 +13080,7 @@ window.EXERCISE_DB = {
       "difficulty": "hard",
       "type": "gap",
       "question": "Für diese Reise brauchen Sie kein ___. Ein gültiger Reisepass reicht. (= Erlaubnis, in ein Land einzureisen)",
-      "answers": ["Visum"],
+      "answers": ["Visum", "Einreisevisum", "Touristenvisum"],
       "explanation": {
         "en": "**das Visum** = visa (permission to enter a country).",
         "es": "**das Visum** = visado.",
@@ -12808,7 +13103,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz im Perfekt (Reise).",
       "words": ["Wir", "sind", "mit", "dem", "Nachtzug", "nach", "Wien", "gefahren"],
-      "answers": ["Wir sind mit dem Nachtzug nach Wien gefahren."],
+      "answers": [
+        "Wir sind mit dem Nachtzug nach Wien gefahren.",
+        "Mit dem Nachtzug sind wir nach Wien gefahren.",
+        "Nach Wien sind wir mit dem Nachtzug gefahren.",
+        "Wir sind nach Wien mit dem Nachtzug gefahren."
+      ],
       "explanation": {
         "en": "*fahren* → Perfekt with *sein*. *der Nachtzug* = night train; means of transport (*mit dem …*) before the destination (*nach Wien*).",
         "es": "*fahren* → Perfekt con *sein*. *der Nachtzug* = tren nocturno; el medio (*mit dem …*) antes del destino (*nach Wien*).",
@@ -12921,7 +13221,13 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Fernsehen).",
       "words": ["Meine", "Kinder", "dürfen", "nur", "eine", "Stunde", "am", "Tag", "fernsehen"],
-      "answers": ["Meine Kinder dürfen nur eine Stunde am Tag fernsehen."],
+      "answers": [
+        "Meine Kinder dürfen nur eine Stunde am Tag fernsehen.",
+        "Meine Kinder dürfen am Tag nur eine Stunde fernsehen.",
+        "Nur eine Stunde am Tag dürfen meine Kinder fernsehen.",
+        "Am Tag dürfen meine Kinder nur eine Stunde fernsehen.",
+        "Nur meine Kinder dürfen eine Stunde am Tag fernsehen."
+      ],
       "explanation": {
         "en": "Modal *dürfen* in position 2, infinitive *fernsehen* (not separated) at the end.",
         "es": "Modal *dürfen* en la posición 2, infinitivo *fernsehen* (sin separar) al final.",
@@ -13034,7 +13340,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit „glauben, dass“.",
       "words": ["Ich", "glaube", "dass", "wir", "den", "Zug", "noch", "schaffen"],
-      "answers": ["Ich glaube, dass wir den Zug noch schaffen."],
+      "answers": [
+        "Ich glaube, dass wir den Zug noch schaffen.",
+        "Ich glaube, dass wir noch den Zug schaffen.",
+        "Dass wir den Zug noch schaffen, glaube ich.",
+        "Dass wir noch den Zug schaffen, glaube ich."
+      ],
       "explanation": {
         "en": "*Ich glaube, dass …* + verb at the end (*schaffen*). *den Zug schaffen* = to make / catch the train.",
         "es": "*Ich glaube, dass …* + verbo al final (*schaffen*). *den Zug schaffen* = llegar a tiempo al tren.",
@@ -13059,7 +13370,8 @@ window.EXERCISE_DB = {
       "words": ["Obwohl", "ich", "wenig", "Zeit", "habe", "mache", "ich", "jeden", "Tag", "Sport"],
       "answers": [
         "Obwohl ich wenig Zeit habe, mache ich jeden Tag Sport.",
-        "Ich mache jeden Tag Sport, obwohl ich wenig Zeit habe."
+        "Ich mache jeden Tag Sport, obwohl ich wenig Zeit habe.",
+        "Jeden Tag mache ich Sport, obwohl ich wenig Zeit habe."
       ],
       "explanation": {
         "en": "*obwohl* + verb at the end (*habe*). If the obwohl-clause comes first, the main clause starts with the verb (*mache*).",
@@ -13350,7 +13662,7 @@ window.EXERCISE_DB = {
       "topic": "perfekt-praeteritum",
       "difficulty": "easy",
       "type": "gap",
-      "question": "Gestern Abend ___ ich lange mit meiner Schwester telefoniert. (haben)",
+      "question": "Gestern Abend ___ ich lange mit meiner Schwester telefoniert. (Perfekt mit „haben“)",
       "answers": ["habe"],
       "explanation": {
         "en": "*telefonieren* → Perfekt with **haben**: *ich habe telefoniert* (no *ge-* for verbs ending in *-ieren*).",
@@ -13395,7 +13707,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "mc",
       "question": "Gestern Abend ___ es sehr kalt, deshalb sind wir zu Hause geblieben.",
-      "options": ["war", "ist", "hat", "wurde"],
+      "options": ["war", "ist", "hat", "hatte"],
       "correct": 0,
       "explanation": {
         "en": "*sein* in the past → Präteritum **war** (more common than *ist gewesen*).",
@@ -13441,7 +13753,7 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Stelle eine Frage im Perfekt.",
       "words": ["Hast", "du", "deine", "Hausaufgaben", "schon", "gemacht"],
-      "answers": ["Hast du deine Hausaufgaben schon gemacht?"],
+      "answers": ["Hast du deine Hausaufgaben schon gemacht?", "Hast du schon deine Hausaufgaben gemacht?"],
       "explanation": {
         "en": "Yes/no question: *Hast* first, participle *gemacht* at the end.",
         "es": "Pregunta de sí/no: *Hast* primero, participio *gemacht* al final.",
@@ -13534,7 +13846,8 @@ window.EXERCISE_DB = {
       "words": ["Ich", "würde", "gern", "mehr", "reisen", "wenn", "ich", "mehr", "Urlaub", "hätte"],
       "answers": [
         "Ich würde gern mehr reisen, wenn ich mehr Urlaub hätte.",
-        "Wenn ich mehr Urlaub hätte, würde ich gern mehr reisen."
+        "Wenn ich mehr Urlaub hätte, würde ich gern mehr reisen.",
+        "Gern würde ich mehr reisen, wenn ich mehr Urlaub hätte."
       ],
       "explanation": {
         "en": "Main clause with *würde … reisen*; wenn-clause with **hätte** at the end.",
@@ -13580,7 +13893,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Ich habe eine Schwester, ___ in Hamburg Medizin studiert.",
-      "answers": ["die"],
+      "answers": ["die", "welche"],
       "explanation": {
         "en": "Feminine subject → nominative **die**.",
         "es": "Sujeto femenino → nominativo **die**.",
@@ -13602,7 +13915,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Der Pullover, ___ du mir zum Geburtstag geschenkt hast, ist wunderbar warm.",
-      "answers": ["den"],
+      "answers": ["den", "welchen"],
       "explanation": {
         "en": "*der Pullover* is the object of *schenken* → accusative masculine **den**.",
         "es": "*der Pullover* es el objeto de *schenken* → acusativo masculino **den**.",
@@ -13647,7 +13960,7 @@ window.EXERCISE_DB = {
       "difficulty": "hard",
       "type": "mc",
       "question": "Das Beste, ___ du jetzt tun kannst, ist ein bisschen zu schlafen.",
-      "options": ["was", "das", "dass", "wo"],
+      "options": ["was", "die", "dass", "wo"],
       "correct": 0,
       "explanation": {
         "en": "After a superlative used as a noun (*das Beste*) the relative pronoun is **was**.",
@@ -13783,7 +14096,11 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit „anfangen“ + zu (Perfekt).",
       "words": ["Er", "hat", "letztes", "Jahr", "angefangen", "Spanisch", "zu", "lernen"],
-      "answers": ["Er hat letztes Jahr angefangen, Spanisch zu lernen.", "Letztes Jahr hat er angefangen, Spanisch zu lernen."],
+      "answers": [
+        "Er hat letztes Jahr angefangen, Spanisch zu lernen.",
+        "Letztes Jahr hat er angefangen, Spanisch zu lernen.",
+        "Spanisch zu lernen, hat er letztes Jahr angefangen."
+      ],
       "explanation": {
         "en": "Main clause in the Perfekt closes with *angefangen*; then comma + *Spanisch zu lernen*.",
         "es": "La principal en Perfekt se cierra con *angefangen*; luego coma + *Spanisch zu lernen*.",
@@ -14011,7 +14328,11 @@ window.EXERCISE_DB = {
       "words": ["Wegen", "des", "Feiertags", "sind", "heute", "alle", "Geschäfte", "geschlossen"],
       "answers": [
         "Wegen des Feiertags sind heute alle Geschäfte geschlossen.",
-        "Heute sind wegen des Feiertags alle Geschäfte geschlossen."
+        "Heute sind wegen des Feiertags alle Geschäfte geschlossen.",
+        "Wegen des Feiertags sind alle Geschäfte heute geschlossen.",
+        "Heute sind alle Geschäfte wegen des Feiertags geschlossen.",
+        "Alle Geschäfte sind heute wegen des Feiertags geschlossen.",
+        "Alle Geschäfte sind wegen des Feiertags heute geschlossen."
       ],
       "explanation": {
         "en": "*wegen des Feiertags* (genitive, *-s*) can open the sentence; the verb *sind* stays in position 2.",
@@ -14078,7 +14399,7 @@ window.EXERCISE_DB = {
       "topic": "two-part-connectors",
       "difficulty": "medium",
       "type": "gap",
-      "question": "Das Restaurant ist ___ teuer, aber das Essen ist fantastisch.",
+      "question": "Das Restaurant ist ___ teuer, aber das Essen ist fantastisch. (Doppelkonnektor)",
       "answers": ["zwar"],
       "explanation": {
         "en": "**zwar … aber** = admittedly … but.",
@@ -14125,7 +14446,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit „weder … noch“ (zwei Personen).",
       "words": ["Weder", "mein", "Mann", "noch", "ich", "können", "gut", "kochen"],
-      "answers": ["Weder mein Mann noch ich können gut kochen."],
+      "answers": [
+        "Weder mein Mann noch ich können gut kochen.",
+        "Weder ich noch mein Mann können gut kochen.",
+        "Gut kochen können weder mein Mann noch ich.",
+        "Gut kochen können weder ich noch mein Mann."
+      ],
       "explanation": {
         "en": "*Weder … noch …* joins two subjects at the start; the verb (*können*) follows in position 2.",
         "es": "*Weder … noch …* une dos sujetos al principio; el verbo (*können*) va en la posición 2.",
@@ -14146,7 +14472,7 @@ window.EXERCISE_DB = {
       "topic": "plusquamperfekt",
       "difficulty": "easy",
       "type": "gap",
-      "question": "Ich ___ den Schlüssel schon gefunden, als du angerufen hast. (haben)",
+      "question": "Ich ___ den Schlüssel schon gefunden, als du angerufen hast. (haben, Plusquamperfekt)",
       "answers": ["hatte"],
       "explanation": {
         "en": "Earlier action → Plusquamperfekt: **hatte** … gefunden.",
@@ -14398,7 +14724,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Draußen regnet es stark. Nimm lieber einen ___ mit!",
-      "answers": ["Regenschirm", "Schirm"],
+      "answers": ["Regenschirm", "Schirm", "Regenmantel"],
       "explanation": {
         "en": "**der Regenschirm** (short: *Schirm*) = umbrella.",
         "es": "**der Regenschirm** (corto: *Schirm*) = paraguas.",
@@ -14443,7 +14769,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Nach dem Abendessen gehe ich meistens noch eine halbe Stunde mit dem Hund ___.",
-      "answers": ["spazieren", "raus"],
+      "answers": ["spazieren", "raus", "Gassi", "nach draußen", "laufen"],
       "explanation": {
         "en": "*spazieren gehen* = to go for a walk.",
         "es": "*spazieren gehen* = salir a pasear.",
@@ -14489,7 +14815,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bitte jemanden um Hilfe (Essen).",
       "words": ["Kannst", "du", "bitte", "den", "Tisch", "decken"],
-      "answers": ["Kannst du bitte den Tisch decken?"],
+      "answers": [
+        "Kannst du bitte den Tisch decken?",
+        "Kannst du den Tisch bitte decken?",
+        "Kannst du den Tisch decken, bitte?",
+        "Bitte, kannst du den Tisch decken?"
+      ],
       "explanation": {
         "en": "*den Tisch decken* = to lay / set the table.",
         "es": "*den Tisch decken* = poner la mesa.",
@@ -14510,7 +14841,7 @@ window.EXERCISE_DB = {
       "topic": "vocab-work",
       "difficulty": "easy",
       "type": "gap",
-      "question": "Ich bin heute krank und kann leider nicht zur ___ gehen.",
+      "question": "Ich bin heute krank und kann leider nicht zur ___ gehen. (= Job)",
       "answers": ["Arbeit"],
       "explanation": {
         "en": "*zur **Arbeit** gehen* = to go to work.",
@@ -14602,7 +14933,13 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Kunden).",
       "words": ["Ich", "telefoniere", "jeden", "Tag", "mit", "Kunden", "aus", "Spanien"],
-      "answers": ["Ich telefoniere jeden Tag mit Kunden aus Spanien.", "Jeden Tag telefoniere ich mit Kunden aus Spanien."],
+      "answers": [
+        "Ich telefoniere jeden Tag mit Kunden aus Spanien.",
+        "Jeden Tag telefoniere ich mit Kunden aus Spanien.",
+        "Mit Kunden aus Spanien telefoniere ich jeden Tag.",
+        "Ich telefoniere mit Kunden aus Spanien jeden Tag.",
+        "Aus Spanien telefoniere ich jeden Tag mit Kunden."
+      ],
       "explanation": {
         "en": "*telefonieren mit* + dative. Time (*jeden Tag*) before the rest.",
         "es": "*telefonieren mit* + dativo. El tiempo (*jeden Tag*) antes del resto.",
@@ -14647,7 +14984,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Die Waschmaschine steht nicht in der Wohnung, sondern unten im ___. (= Raum unter dem Haus)",
-      "answers": ["Keller"],
+      "answers": ["Keller", "Waschkeller", "Untergeschoss"],
       "explanation": {
         "en": "**der Keller** = cellar / basement.",
         "es": "**der Keller** = sótano.",
@@ -14692,7 +15029,7 @@ window.EXERCISE_DB = {
       "difficulty": "hard",
       "type": "gap",
       "question": "Schade, die Wohnung ist leider schon ___. Ein anderer Interessent hat den Vertrag unterschrieben.",
-      "answers": ["vermietet", "weg"],
+      "answers": ["vermietet", "weg", "vergeben"],
       "explanation": {
         "en": "**vermietet** = already let/rented to someone (*vermieten* = to rent out).",
         "es": "**vermietet** = ya alquilada a otra persona (*vermieten* = alquilar a otros).",
@@ -14715,7 +15052,7 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Lage der Wohnung).",
       "words": ["Die", "Wohnung", "liegt", "in", "einer", "ruhigen", "Straße"],
-      "answers": ["Die Wohnung liegt in einer ruhigen Straße."],
+      "answers": ["Die Wohnung liegt in einer ruhigen Straße.", "In einer ruhigen Straße liegt die Wohnung."],
       "explanation": {
         "en": "*liegen* = to be located. *in einer ruhigen Straße* (dative, *-en*).",
         "es": "*liegen* = estar situado. *in einer ruhigen Straße* (dativo, *-en*).",
@@ -14804,7 +15141,7 @@ window.EXERCISE_DB = {
       "difficulty": "hard",
       "type": "gap",
       "question": "Ich esse viel Obst und Gemüse, weil ich mich gesund ___ möchte.",
-      "answers": ["ernähren"],
+      "answers": ["ernähren", "halten"],
       "explanation": {
         "en": "*sich gesund **ernähren*** = to eat healthily (*die Ernährung* = diet, nutrition).",
         "es": "*sich gesund **ernähren*** = alimentarse de forma sana (*die Ernährung* = alimentación).",
@@ -14827,7 +15164,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Fieber).",
       "words": ["Mein", "Sohn", "hat", "seit", "gestern", "hohes", "Fieber"],
-      "answers": ["Mein Sohn hat seit gestern hohes Fieber.", "Seit gestern hat mein Sohn hohes Fieber."],
+      "answers": [
+        "Mein Sohn hat seit gestern hohes Fieber.",
+        "Seit gestern hat mein Sohn hohes Fieber.",
+        "Mein Sohn hat hohes Fieber seit gestern.",
+        "Hohes Fieber hat mein Sohn seit gestern."
+      ],
       "explanation": {
         "en": "*hohes Fieber* = a high temperature. *seit* + present tense for something that is still true.",
         "es": "*hohes Fieber* = fiebre alta. *seit* + presente para algo que sigue siendo verdad.",
@@ -14872,7 +15214,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Letzten Sommer haben wir zwei Wochen ___ am Meer gemacht.",
-      "answers": ["Urlaub", "Ferien"],
+      "answers": ["Urlaub", "Ferien", "Strandurlaub", "Badeurlaub", "Camping"],
       "explanation": {
         "en": "*Urlaub machen* = to go on holiday.",
         "es": "*Urlaub machen* = irse de vacaciones.",
@@ -14940,7 +15282,11 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Flughafen).",
       "words": ["Der", "Flug", "nach", "Lissabon", "hat", "zwei", "Stunden", "Verspätung"],
-      "answers": ["Der Flug nach Lissabon hat zwei Stunden Verspätung."],
+      "answers": [
+        "Der Flug nach Lissabon hat zwei Stunden Verspätung.",
+        "Zwei Stunden Verspätung hat der Flug nach Lissabon.",
+        "Nach Lissabon hat der Flug zwei Stunden Verspätung."
+      ],
       "explanation": {
         "en": "*Verspätung haben* = to be late / delayed.",
         "es": "*Verspätung haben* = llevar retraso.",
@@ -15053,7 +15399,13 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Nachricht).",
       "words": ["Ich", "habe", "deine", "Nachricht", "leider", "zu", "spät", "gelesen"],
-      "answers": ["Ich habe deine Nachricht leider zu spät gelesen.", "Leider habe ich deine Nachricht zu spät gelesen."],
+      "answers": [
+        "Ich habe deine Nachricht leider zu spät gelesen.",
+        "Leider habe ich deine Nachricht zu spät gelesen.",
+        "Ich habe leider deine Nachricht zu spät gelesen.",
+        "Deine Nachricht habe ich leider zu spät gelesen.",
+        "Leider zu spät habe ich deine Nachricht gelesen."
+      ],
       "explanation": {
         "en": "Perfekt: *habe* in position 2, *gelesen* at the end. *zu spät* = too late.",
         "es": "Perfekt: *habe* en la posición 2, *gelesen* al final. *zu spät* = demasiado tarde.",
@@ -15074,7 +15426,7 @@ window.EXERCISE_DB = {
       "topic": "subordinate-clauses",
       "difficulty": "easy",
       "type": "gap",
-      "question": "Kannst du mir sagen, ___ das Museum montags geöffnet ist?",
+      "question": "Kannst du mir sagen, ___ das Museum montags geöffnet ist? (Ja/Nein-Frage)",
       "answers": ["ob"],
       "explanation": {
         "en": "Yes/no question made indirect → **ob** + verb at the end (*ist*).",
@@ -15120,7 +15472,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Ich hatte großen Hunger, ___ habe ich mir schnell ein Brot gemacht.",
-      "answers": ["deshalb", "deswegen", "darum", "daher"],
+      "answers": ["deshalb", "deswegen", "darum", "daher", "also", "folglich", "somit"],
       "explanation": {
         "en": "A consequence adverb (**deshalb** / *deswegen* / *darum*) takes position 1, so the verb follows directly: *deshalb **habe** ich …* (not a subordinate clause!).",
         "es": "Un adverbio de consecuencia (**deshalb** / *deswegen* / *darum*) ocupa la posición 1 y el verbo va justo detrás: *deshalb **habe** ich …* (¡no es una subordinada!).",
@@ -15456,7 +15808,7 @@ window.EXERCISE_DB = {
       "topic": "prepositions-cases",
       "difficulty": "hard",
       "type": "mc",
-      "question": "Ich komme ___ acht Uhr, vielleicht auch ein bisschen später.",
+      "question": "Ich komme ___ acht Uhr, vielleicht auch ein bisschen später. (= ungefähr)",
       "options": ["gegen", "seit", "vor", "ab"],
       "correct": 0,
       "explanation": {
@@ -15479,7 +15831,7 @@ window.EXERCISE_DB = {
       "topic": "perfekt-praeteritum",
       "difficulty": "easy",
       "type": "gap",
-      "question": "Wir ___ letzte Woche einen Ausflug nach Potsdam gemacht. (haben)",
+      "question": "Wir ___ letzte Woche einen Ausflug nach Potsdam gemacht. (Perfekt mit „haben“)",
       "answers": ["haben"],
       "explanation": {
         "en": "*machen* → Perfekt with *haben*; *wir* → **haben**.",
@@ -15570,7 +15922,11 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz im Perfekt (sich erholen).",
       "words": ["Wir", "haben", "uns", "im", "Urlaub", "sehr", "gut", "erholt"],
-      "answers": ["Wir haben uns im Urlaub sehr gut erholt.", "Im Urlaub haben wir uns sehr gut erholt."],
+      "answers": [
+        "Wir haben uns im Urlaub sehr gut erholt.",
+        "Im Urlaub haben wir uns sehr gut erholt.",
+        "Sehr gut haben wir uns im Urlaub erholt."
+      ],
       "explanation": {
         "en": "Reflexive verbs use *haben*; the pronoun *uns* comes right after the verb or subject.",
         "es": "Los verbos reflexivos usan *haben*; el pronombre *uns* va justo después del verbo o del sujeto.",
@@ -15660,7 +16016,7 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bitte höflich um Erlaubnis.",
       "words": ["Dürfte", "ich", "kurz", "Ihr", "Telefon", "benutzen"],
-      "answers": ["Dürfte ich kurz Ihr Telefon benutzen?"],
+      "answers": ["Dürfte ich kurz Ihr Telefon benutzen?", "Dürfte ich Ihr Telefon kurz benutzen?"],
       "explanation": {
         "en": "*Dürfte ich …?* = very polite request for permission; infinitive at the end.",
         "es": "*Dürfte ich …?* = petición de permiso muy educada; infinitivo al final.",
@@ -15704,7 +16060,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Das ist der Bus, ___ direkt zum Flughafen fährt.",
-      "answers": ["der"],
+      "answers": ["der", "welcher"],
       "explanation": {
         "en": "Masculine subject → **der**.",
         "es": "Sujeto masculino → **der**.",
@@ -15749,7 +16105,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Frau Dr. Lang ist die Ärztin, zu ___ ich seit Jahren gehe.",
-      "answers": ["der"],
+      "answers": ["der", "welcher"],
       "explanation": {
         "en": "*zu* + dative; *die Ärztin* → **der**.",
         "es": "*zu* + dativo; *die Ärztin* → **der**.",
@@ -15771,14 +16127,14 @@ window.EXERCISE_DB = {
       "difficulty": "hard",
       "type": "mc",
       "question": "Ich habe etwas gefunden, ___ dir bestimmt gefällt.",
-      "options": ["was", "das", "dass", "welches"],
+      "options": ["was", "den", "dass", "wo"],
       "correct": 0,
       "explanation": {
-        "en": "After *etwas* the relative pronoun is **was**.",
-        "es": "Después de *etwas* el pronombre relativo es **was**.",
-        "it": "Dopo *etwas* il pronome relativo è **was**.",
-        "fr": "Après *etwas*, le pronom relatif est **was**.",
-        "pt": "Depois de *etwas* o pronome relativo é **was**."
+        "en": "After *etwas* the relative pronoun is **was**. (*etwas, das* is also possible.)",
+        "es": "Después de *etwas* el pronombre relativo es **was**. (También es posible *etwas, das*.)",
+        "it": "Dopo *etwas* il pronome relativo è **was**. (È possibile anche *etwas, das*.)",
+        "fr": "Après *etwas*, le pronom relatif est **was**. (*etwas, das* est aussi possible.)",
+        "pt": "Depois de *etwas* o pronome relativo é **was**. (Também é possível *etwas, das*.)"
       },
       "translation": {
         "en": "I've found something that you're sure to like.",
@@ -15795,7 +16151,10 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit „in dem“.",
       "words": ["Das", "Hotel", "in", "dem", "wir", "übernachtet", "haben", "war", "sehr", "sauber"],
-      "answers": ["Das Hotel, in dem wir übernachtet haben, war sehr sauber."],
+      "answers": [
+        "Das Hotel, in dem wir übernachtet haben, war sehr sauber.",
+        "Sehr sauber war das Hotel, in dem wir übernachtet haben."
+      ],
       "explanation": {
         "en": "*in* + dative, *das Hotel* → *in **dem***. The relative clause between commas ends with *haben*.",
         "es": "*in* + dativo, *das Hotel* → *in **dem***. La relativa entre comas termina en *haben*.",
@@ -15883,7 +16242,7 @@ window.EXERCISE_DB = {
       "topic": "infinitive-zu",
       "difficulty": "hard",
       "type": "mc",
-      "question": "Anstatt auf den Bus zu warten, ___ wir zu Fuß gegangen.",
+      "question": "Anstatt auf den Bus zu warten, ___ wir zu Fuß gegangen. (Perfekt)",
       "options": ["sind", "haben", "gehen", "waren"],
       "correct": 0,
       "explanation": {
@@ -15908,7 +16267,10 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit „vergessen“ + zu (Perfekt).",
       "words": ["Ich", "habe", "vergessen", "dir", "eine", "Nachricht", "zu", "schicken"],
-      "answers": ["Ich habe vergessen, dir eine Nachricht zu schicken."],
+      "answers": [
+        "Ich habe vergessen, dir eine Nachricht zu schicken.",
+        "Dir eine Nachricht zu schicken, habe ich vergessen."
+      ],
       "explanation": {
         "en": "*habe vergessen* + comma + infinitive clause ending in *zu schicken*.",
         "es": "*habe vergessen* + coma + oración de infinitivo que termina en *zu schicken*.",
@@ -16043,7 +16405,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "decl",
       "question": "Das Fahrrad ___ Nachbarin steht immer im Hof. (unsere)",
-      "answers": ["unserer"],
+      "answers": ["unserer", "unsrer"],
       "explanation": {
         "en": "Genitive feminine: *unsere* → **unserer**.",
         "es": "Genitivo femenino: *unsere* → **unserer**.",
@@ -16246,7 +16608,16 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit „zwar … aber“ (Zimmer).",
       "words": ["Das", "Zimmer", "ist", "zwar", "klein", "aber", "sehr", "hell"],
-      "answers": ["Das Zimmer ist zwar klein, aber sehr hell.", "Zwar ist das Zimmer klein, aber sehr hell."],
+      "answers": [
+        "Das Zimmer ist zwar klein, aber sehr hell.",
+        "Zwar ist das Zimmer klein, aber sehr hell.",
+        "Das Zimmer ist zwar sehr hell, aber klein.",
+        "Das Zimmer ist zwar hell, aber sehr klein.",
+        "Das Zimmer ist zwar sehr klein, aber hell.",
+        "Zwar ist das Zimmer sehr hell, aber klein.",
+        "Zwar ist das Zimmer hell, aber sehr klein.",
+        "Zwar ist das Zimmer sehr klein, aber hell."
+      ],
       "explanation": {
         "en": "*zwar* usually comes after the verb; comma before *aber*.",
         "es": "*zwar* suele ir después del verbo; coma antes de *aber*.",
@@ -16289,7 +16660,7 @@ window.EXERCISE_DB = {
       "topic": "plusquamperfekt",
       "difficulty": "medium",
       "type": "gap",
-      "question": "Als der Film zu Ende war, ___ die Kinder schon eingeschlafen. (sein)",
+      "question": "Als der Film zu Ende war, ___ die Kinder schon eingeschlafen. (sein, Plusquamperfekt)",
       "answers": ["waren"],
       "explanation": {
         "en": "*einschlafen* → *sein*; plural → **waren** … eingeschlafen.",
@@ -16359,7 +16730,11 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz im Plusquamperfekt mit „deshalb“ (Bus).",
       "words": ["Sie", "hatte", "den", "Bus", "verpasst", "deshalb", "kam", "sie", "zu", "spät"],
-      "answers": ["Sie hatte den Bus verpasst, deshalb kam sie zu spät."],
+      "answers": [
+        "Sie hatte den Bus verpasst, deshalb kam sie zu spät.",
+        "Den Bus hatte sie verpasst, deshalb kam sie zu spät.",
+        "Sie hatte den Bus verpasst, sie kam deshalb zu spät."
+      ],
       "explanation": {
         "en": "Earlier event in the Plusquamperfekt; after *deshalb* the verb (*kam*) comes first.",
         "es": "Hecho anterior en Plusquamperfekt; tras *deshalb* va primero el verbo (*kam*).",
@@ -16381,7 +16756,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Kannst du mir heute Abend ___ meinen Hausaufgaben helfen?",
-      "answers": ["bei"],
+      "answers": ["bei", "mit"],
       "explanation": {
         "en": "**helfen bei** + dative = to help with.",
         "es": "**helfen bei** + dativo = ayudar con.",
@@ -16560,7 +16935,7 @@ window.EXERCISE_DB = {
       "topic": "vocab-everyday",
       "difficulty": "medium",
       "type": "gap",
-      "question": "Gestern war ich beim Friseur und habe mir die Haare ___ lassen.",
+      "question": "Gestern war ich beim Friseur und habe mir die Haare ___ lassen. (= kürzer machen)",
       "answers": ["schneiden"],
       "explanation": {
         "en": "*sich die Haare schneiden lassen* = to have your hair cut (*lassen* + infinitive).",
@@ -16583,7 +16958,7 @@ window.EXERCISE_DB = {
       "difficulty": "hard",
       "type": "gap",
       "question": "Mein Reisepass ist nur noch bis März gültig. Ich muss ihn ___ lassen. (= länger gültig machen)",
-      "answers": ["verlängern"],
+      "answers": ["verlängern", "erneuern"],
       "explanation": {
         "en": "**verlängern** = to extend / renew (a passport, a contract).",
         "es": "**verlängern** = renovar / prolongar (un pasaporte, un contrato).",
@@ -16606,7 +16981,11 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Alltag).",
       "words": ["Ich", "stehe", "jeden", "Morgen", "um", "halb", "sieben", "auf"],
-      "answers": ["Ich stehe jeden Morgen um halb sieben auf.", "Jeden Morgen stehe ich um halb sieben auf."],
+      "answers": [
+        "Ich stehe jeden Morgen um halb sieben auf.",
+        "Jeden Morgen stehe ich um halb sieben auf.",
+        "Um halb sieben stehe ich jeden Morgen auf."
+      ],
       "explanation": {
         "en": "*aufstehen* is separable: *stehe … auf*. *halb sieben* = 6:30.",
         "es": "*aufstehen* es separable: *stehe … auf*. *halb sieben* = las 6:30.",
@@ -16628,7 +17007,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Ich arbeite im Büro und sitze fast den ganzen Tag am ___.",
-      "answers": ["Computer", "Schreibtisch"],
+      "answers": ["Computer", "Schreibtisch", "PC", "Rechner", "Laptop", "Bildschirm", "Tisch", "Arbeitsplatz"],
       "explanation": {
         "en": "*am Computer / am Schreibtisch sitzen* = to sit at the computer / desk.",
         "es": "*am Computer / am Schreibtisch sitzen* = estar sentado delante del ordenador / en el escritorio.",
@@ -16673,7 +17052,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Morgen um zehn habe ich ein wichtiges ___ mit einem neuen Kunden.",
-      "answers": ["Gespräch", "Treffen", "Meeting"],
+      "answers": ["Gespräch", "Treffen", "Meeting", "Telefonat", "Kundengespräch", "Geschäftstreffen"],
       "explanation": {
         "en": "**das Gespräch** (also *Treffen*, *Meeting*) = meeting / talk.",
         "es": "**das Gespräch** (también *Treffen*, *Meeting*) = reunión / conversación.",
@@ -16719,7 +17098,11 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Arbeit).",
       "words": ["Ich", "muss", "heute", "länger", "arbeiten"],
-      "answers": ["Ich muss heute länger arbeiten.", "Heute muss ich länger arbeiten."],
+      "answers": [
+        "Ich muss heute länger arbeiten.",
+        "Heute muss ich länger arbeiten.",
+        "Länger arbeiten muss ich heute."
+      ],
       "explanation": {
         "en": "Modal *muss* in position 2, *arbeiten* at the end. *länger* = longer (later than usual).",
         "es": "Modal *muss* en la posición 2, *arbeiten* al final. *länger* = más tiempo.",
@@ -16764,7 +17147,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Unsere Wohnung ist sehr ___: Die Sonne scheint den ganzen Tag hinein. (≠ dunkel)",
-      "answers": ["hell"],
+      "answers": ["hell", "sonnig"],
       "explanation": {
         "en": "**hell** = bright, full of light (opposite: *dunkel*).",
         "es": "**hell** = luminoso (contrario: *dunkel*).",
@@ -16809,7 +17192,7 @@ window.EXERCISE_DB = {
       "difficulty": "hard",
       "type": "gap",
       "question": "Im ___ dürfen keine Fahrräder stehen. (= Bereich mit den Treppen im Haus)",
-      "answers": ["Treppenhaus"],
+      "answers": ["Treppenhaus", "Hausflur", "Flur", "Treppenflur", "Stiegenhaus"],
       "explanation": {
         "en": "**das Treppenhaus** = stairwell.",
         "es": "**das Treppenhaus** = escalera (zona común).",
@@ -16832,7 +17215,11 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Umzug).",
       "words": ["Wir", "ziehen", "nächsten", "Monat", "in", "eine", "größere", "Wohnung"],
-      "answers": ["Wir ziehen nächsten Monat in eine größere Wohnung.", "Nächsten Monat ziehen wir in eine größere Wohnung."],
+      "answers": [
+        "Wir ziehen nächsten Monat in eine größere Wohnung.",
+        "Nächsten Monat ziehen wir in eine größere Wohnung.",
+        "In eine größere Wohnung ziehen wir nächsten Monat."
+      ],
       "explanation": {
         "en": "*ziehen in* + accusative = to move into.",
         "es": "*ziehen in* + acusativo = mudarse a.",
@@ -16854,13 +17241,13 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Meine Zähne tun weh. Ich muss zum ___.",
-      "answers": ["Zahnarzt", "Zahnärztin"],
+      "answers": ["Zahnarzt", "Arzt", "Doktor"],
       "explanation": {
-        "en": "**der Zahnarzt / die Zahnärztin** = dentist.",
-        "es": "**der Zahnarzt / die Zahnärztin** = dentista.",
-        "it": "**der Zahnarzt / die Zahnärztin** = dentista.",
-        "fr": "**der Zahnarzt / die Zahnärztin** = dentiste.",
-        "pt": "**der Zahnarzt / die Zahnärztin** = dentista."
+        "en": "**der Zahnarzt / die Zahnärztin** = dentist. *zum* is masculine here: **zum** Zahnarzt, but **zur** Zahnärztin.",
+        "es": "**der Zahnarzt / die Zahnärztin** = dentista. Aquí *zum* es masculino: **zum** Zahnarzt, pero **zur** Zahnärztin.",
+        "it": "**der Zahnarzt / die Zahnärztin** = dentista. Qui *zum* è maschile: **zum** Zahnarzt, ma **zur** Zahnärztin.",
+        "fr": "**der Zahnarzt / die Zahnärztin** = dentiste. Ici, *zum* est masculin : **zum** Zahnarzt, mais **zur** Zahnärztin.",
+        "pt": "**der Zahnarzt / die Zahnärztin** = dentista. Aqui *zum* é masculino: **zum** Zahnarzt, mas **zur** Zahnärztin."
       },
       "translation": {
         "en": "My teeth hurt. I have to go to the dentist.",
@@ -16945,7 +17332,11 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Husten).",
       "words": ["Ich", "huste", "schon", "seit", "einer", "Woche"],
-      "answers": ["Ich huste schon seit einer Woche.", "Seit einer Woche huste ich schon."],
+      "answers": [
+        "Ich huste schon seit einer Woche.",
+        "Seit einer Woche huste ich schon.",
+        "Schon seit einer Woche huste ich."
+      ],
       "explanation": {
         "en": "*seit* + dative (*einer Woche*) + present tense.",
         "es": "*seit* + dativo (*einer Woche*) + presente.",
@@ -17035,7 +17426,7 @@ window.EXERCISE_DB = {
       "difficulty": "hard",
       "type": "gap",
       "question": "Ich bin krank und möchte meine Reise leider ___. (= nicht machen)",
-      "answers": ["absagen", "stornieren"],
+      "answers": ["absagen", "stornieren", "canceln"],
       "explanation": {
         "en": "*eine Reise **absagen*** = to cancel a trip.",
         "es": "*eine Reise **absagen*** = cancelar un viaje.",
@@ -17079,7 +17470,7 @@ window.EXERCISE_DB = {
       "topic": "vocab-environment-media",
       "difficulty": "easy",
       "type": "gap",
-      "question": "Am Abend schaue ich gern Filme im ___.",
+      "question": "Am Abend schaue ich gern Filme im ___. (= TV)",
       "answers": ["Fernsehen", "Fernseher"],
       "explanation": {
         "en": "*im Fernsehen* = on TV.",
@@ -17171,7 +17562,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Papier sparen).",
       "words": ["Wir", "benutzen", "im", "Büro", "kein", "Papier", "mehr"],
-      "answers": ["Wir benutzen im Büro kein Papier mehr.", "Im Büro benutzen wir kein Papier mehr."],
+      "answers": [
+        "Wir benutzen im Büro kein Papier mehr.",
+        "Im Büro benutzen wir kein Papier mehr.",
+        "Wir benutzen kein Papier mehr im Büro.",
+        "Kein Papier mehr benutzen wir im Büro."
+      ],
       "explanation": {
         "en": "*kein … mehr* = no more / not any longer.",
         "es": "*kein … mehr* = ya no / ningún … más.",
@@ -17193,7 +17589,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Ich bleibe gern noch ein bisschen, ___ du nichts dagegen hast.",
-      "answers": ["wenn", "falls"],
+      "answers": ["wenn", "falls", "sofern", "solange"],
       "explanation": {
         "en": "Condition → **wenn** / **falls**; verb at the end (*hast*).",
         "es": "Condición → **wenn** / **falls**; verbo al final (*hast*).",
@@ -17238,7 +17634,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "___ der Film zu Ende war, sind wir noch etwas trinken gegangen.",
-      "answers": ["Als", "Nachdem"],
+      "answers": ["Als", "Nachdem", "Sobald", "Da"],
       "explanation": {
         "en": "One past event → **Als** (or **Nachdem** = after). The main clause then starts with the verb (*sind*).",
         "es": "Un hecho pasado → **Als** (o **Nachdem** = después de que). La principal empieza luego por el verbo (*sind*).",
@@ -17307,7 +17703,13 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit „als“ (Präteritum).",
       "words": ["Als", "ich", "in", "Wien", "wohnte", "ging", "ich", "oft", "ins", "Theater"],
-      "answers": ["Als ich in Wien wohnte, ging ich oft ins Theater.", "Ich ging oft ins Theater, als ich in Wien wohnte."],
+      "answers": [
+        "Als ich in Wien wohnte, ging ich oft ins Theater.",
+        "Ich ging oft ins Theater, als ich in Wien wohnte.",
+        "Als ich oft ins Theater ging, wohnte ich in Wien.",
+        "Ich wohnte in Wien, als ich oft ins Theater ging.",
+        "Oft ging ich ins Theater, als ich in Wien wohnte."
+      ],
       "explanation": {
         "en": "*als* for a period in the past; verb at the end (*wohnte*), then the main clause starts with *ging*.",
         "es": "*als* para una época del pasado; verbo al final (*wohnte*), luego la principal empieza por *ging*.",
@@ -17688,7 +18090,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz im Perfekt (Ski fahren).",
       "words": ["Ich", "bin", "letztes", "Jahr", "zum", "ersten", "Mal", "Ski", "gefahren"],
-      "answers": ["Ich bin letztes Jahr zum ersten Mal Ski gefahren.", "Letztes Jahr bin ich zum ersten Mal Ski gefahren."],
+      "answers": [
+        "Ich bin letztes Jahr zum ersten Mal Ski gefahren.",
+        "Letztes Jahr bin ich zum ersten Mal Ski gefahren.",
+        "Ich bin zum ersten Mal letztes Jahr Ski gefahren.",
+        "Zum ersten Mal bin ich letztes Jahr Ski gefahren."
+      ],
       "explanation": {
         "en": "*fahren* → *sein*. *zum ersten Mal* = for the first time.",
         "es": "*fahren* → *sein*. *zum ersten Mal* = por primera vez.",
@@ -17709,7 +18116,7 @@ window.EXERCISE_DB = {
       "topic": "konjunktiv-ii",
       "difficulty": "easy",
       "type": "gap",
-      "question": "Entschuldigung, ___ Sie mir bitte die Rechnung bringen? (können, höflich)",
+      "question": "Entschuldigung, ___ Sie mir bitte die Rechnung bringen? (können, Konjunktiv II)",
       "answers": ["Könnten"],
       "explanation": {
         "en": "Polite: Konjunktiv II **Könnten** Sie …?",
@@ -17802,7 +18209,7 @@ window.EXERCISE_DB = {
       "topic": "konjunktiv-ii",
       "difficulty": "hard",
       "type": "mc",
-      "question": "Ich hätte das Buch gern gelesen, aber leider ___ ich keine Zeit.",
+      "question": "Ich hätte das Buch gern gelesen, aber leider ___ ich keine Zeit. (Präteritum)",
       "options": ["hatte", "hätte", "habe", "wäre"],
       "correct": 0,
       "explanation": {
@@ -17826,7 +18233,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Das Kind, ___ wir gestern im Park getroffen haben, ist mein Neffe.",
-      "answers": ["das"],
+      "answers": ["das", "welches"],
       "explanation": {
         "en": "Neuter accusative object (*wir haben das Kind getroffen*) → **das**.",
         "es": "Objeto neutro en acusativo (*wir haben das Kind getroffen*) → **das**.",
@@ -17848,7 +18255,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Herr Yilmaz ist der Kollege, mit ___ ich mir das Büro teile.",
-      "answers": ["dem"],
+      "answers": ["dem", "welchem"],
       "explanation": {
         "en": "*mit* + dative, masculine → **dem**.",
         "es": "*mit* + dativo, masculino → **dem**.",
@@ -18030,7 +18437,11 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Frag nach einem gemeinsamen Plan (Lust haben + zu).",
       "words": ["Hast", "du", "Lust", "am", "Samstag", "mit", "mir", "einkaufen", "zu", "gehen"],
-      "answers": ["Hast du Lust, am Samstag mit mir einkaufen zu gehen?"],
+      "answers": [
+        "Hast du Lust, am Samstag mit mir einkaufen zu gehen?",
+        "Hast du Lust, mit mir am Samstag einkaufen zu gehen?",
+        "Hast du am Samstag Lust, mit mir einkaufen zu gehen?"
+      ],
       "explanation": {
         "en": "*einkaufen gehen* + zu → *einkaufen **zu gehen*** (*zu* before the last verb).",
         "es": "*einkaufen gehen* + zu → *einkaufen **zu gehen*** (*zu* delante del último verbo).",
@@ -18256,7 +18667,10 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit Genitiv (Beruf).",
       "words": ["Die", "Mutter", "meines", "Freundes", "arbeitet", "als", "Ärztin"],
-      "answers": ["Die Mutter meines Freundes arbeitet als Ärztin."],
+      "answers": [
+        "Die Mutter meines Freundes arbeitet als Ärztin.",
+        "Als Ärztin arbeitet die Mutter meines Freundes."
+      ],
       "explanation": {
         "en": "Genitive after the noun: *die Mutter **meines Freundes***.",
         "es": "Genitivo detrás del sustantivo: *die Mutter **meines Freundes***.",
@@ -18278,7 +18692,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Ich trinke Kaffee sowohl morgens ___ nachmittags.",
-      "answers": ["als auch"],
+      "answers": ["als auch", "wie auch", "wie"],
       "explanation": {
         "en": "**sowohl … als auch** = both … and.",
         "es": "**sowohl … als auch** = tanto … como.",
@@ -18374,7 +18788,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz mit „sowohl … als auch“ (Eltern).",
       "words": ["Sowohl", "mein", "Vater", "als", "auch", "meine", "Mutter", "arbeiten", "im", "Krankenhaus"],
-      "answers": ["Sowohl mein Vater als auch meine Mutter arbeiten im Krankenhaus."],
+      "answers": [
+        "Sowohl mein Vater als auch meine Mutter arbeiten im Krankenhaus.",
+        "Sowohl meine Mutter als auch mein Vater arbeiten im Krankenhaus.",
+        "Im Krankenhaus arbeiten sowohl mein Vater als auch meine Mutter.",
+        "Im Krankenhaus arbeiten sowohl meine Mutter als auch mein Vater."
+      ],
       "explanation": {
         "en": "Two subjects joined with *sowohl … als auch* → plural verb (*arbeiten*) in position 2.",
         "es": "Dos sujetos unidos con *sowohl … als auch* → verbo en plural (*arbeiten*) en la posición 2.",
@@ -18417,7 +18836,7 @@ window.EXERCISE_DB = {
       "topic": "plusquamperfekt",
       "difficulty": "medium",
       "type": "gap",
-      "question": "Ich ___ schon gegessen, als meine Freunde zum Abendessen kamen. (haben)",
+      "question": "Ich ___ schon gegessen, als meine Freunde zum Abendessen kamen. (haben, Plusquamperfekt)",
       "answers": ["hatte"],
       "explanation": {
         "en": "Eating happened before they came → **hatte** gegessen.",
@@ -18439,7 +18858,7 @@ window.EXERCISE_DB = {
       "topic": "plusquamperfekt",
       "difficulty": "medium",
       "type": "mc",
-      "question": "Als ich den Brief öffnete, wusste ich schon, was passiert ___.",
+      "question": "Als ich den Brief öffnete, wusste ich schon, was passiert ___. (Plusquamperfekt)",
       "options": ["war", "hatte", "ist", "wurde"],
       "correct": 0,
       "explanation": {
@@ -18487,7 +18906,11 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz im Plusquamperfekt (sich sehen).",
       "words": ["Wir", "hatten", "uns", "schon", "lange", "nicht", "mehr", "gesehen"],
-      "answers": ["Wir hatten uns schon lange nicht mehr gesehen."],
+      "answers": [
+        "Wir hatten uns schon lange nicht mehr gesehen.",
+        "Schon lange hatten wir uns nicht mehr gesehen.",
+        "Wir hatten uns lange schon nicht mehr gesehen."
+      ],
       "explanation": {
         "en": "*hatten* in position 2, *gesehen* at the end; *nicht mehr* = not any more.",
         "es": "*hatten* en la posición 2, *gesehen* al final; *nicht mehr* = ya no.",
@@ -18554,13 +18977,13 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Bis Freitag muss ich mich noch ___ den Sprachkurs anmelden.",
-      "answers": ["für", "zu"],
+      "answers": ["für"],
       "explanation": {
-        "en": "**sich anmelden für** (or *zu*) + accusative.",
-        "es": "**sich anmelden für** (o *zu*) + acusativo.",
-        "it": "**sich anmelden für** (o *zu*) + accusativo.",
-        "fr": "**sich anmelden für** (ou *zu*) + accusatif.",
-        "pt": "**sich anmelden für** (ou *zu*) + acusativo."
+        "en": "**sich anmelden für** + accusative: *für **den** Sprachkurs*. With *zu* you need the dative: ***zum** Sprachkurs*.",
+        "es": "**sich anmelden für** + acusativo: *für **den** Sprachkurs*. Con *zu* hace falta dativo: ***zum** Sprachkurs*.",
+        "it": "**sich anmelden für** + accusativo: *für **den** Sprachkurs*. Con *zu* ci vuole il dativo: ***zum** Sprachkurs*.",
+        "fr": "**sich anmelden für** + accusatif : *für **den** Sprachkurs*. Avec *zu*, il faut le datif : ***zum** Sprachkurs*.",
+        "pt": "**sich anmelden für** + acusativo: *für **den** Sprachkurs*. Com *zu* é preciso o dativo: ***zum** Sprachkurs*."
       },
       "translation": {
         "en": "I still have to sign up for the language course by Friday.",
@@ -18644,7 +19067,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Heute Abend essen wir nicht zu Hause, sondern im ___. Ich habe einen Tisch reserviert.",
-      "answers": ["Restaurant"],
+      "answers": ["Restaurant", "Lokal", "Gasthaus", "Gasthof", "Wirtshaus", "Bistro", "Café", "Biergarten"],
       "explanation": {
         "en": "*einen Tisch reservieren* → **das Restaurant**.",
         "es": "*einen Tisch reservieren* → **das Restaurant**.",
@@ -18689,7 +19112,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Die Waschmaschine ist frei. Ich muss heute noch meine Wäsche ___.",
-      "answers": ["waschen"],
+      "answers": ["waschen", "machen"],
       "explanation": {
         "en": "*Wäsche waschen* = to do the laundry.",
         "es": "*Wäsche waschen* = lavar la ropa.",
@@ -18711,7 +19134,7 @@ window.EXERCISE_DB = {
       "difficulty": "hard",
       "type": "gap",
       "question": "Die Hose ist mir zu klein. Kann ich sie noch ___? (= gegen eine andere tauschen)",
-      "answers": ["umtauschen"],
+      "answers": ["umtauschen", "tauschen", "austauschen"],
       "explanation": {
         "en": "**umtauschen** = to exchange (an item in a shop).",
         "es": "**umtauschen** = cambiar (un artículo en la tienda).",
@@ -18734,7 +19157,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Abend).",
       "words": ["Ich", "gehe", "heute", "Abend", "mit", "meiner", "Freundin", "essen"],
-      "answers": ["Ich gehe heute Abend mit meiner Freundin essen.", "Heute Abend gehe ich mit meiner Freundin essen."],
+      "answers": [
+        "Ich gehe heute Abend mit meiner Freundin essen.",
+        "Heute Abend gehe ich mit meiner Freundin essen.",
+        "Ich gehe mit meiner Freundin heute Abend essen.",
+        "Mit meiner Freundin gehe ich heute Abend essen."
+      ],
       "explanation": {
         "en": "*essen gehen* = to go out to eat: *gehe … essen*.",
         "es": "*essen gehen* = salir a comer: *gehe … essen*.",
@@ -18756,7 +19184,19 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Ich bin Lehrerin und arbeite an einer ___.",
-      "answers": ["Schule"],
+      "answers": [
+        "Schule",
+        "Grundschule",
+        "Realschule",
+        "Hauptschule",
+        "Mittelschule",
+        "Gesamtschule",
+        "Berufsschule",
+        "Sprachschule",
+        "Musikschule",
+        "Privatschule",
+        "Volkshochschule"
+      ],
       "explanation": {
         "en": "*an einer Schule arbeiten* = to work at a school.",
         "es": "*an einer Schule arbeiten* = trabajar en un colegio.",
@@ -18801,7 +19241,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Von 12 bis 13 Uhr mache ich jeden Tag ___ und gehe mit Kollegen essen.",
-      "answers": ["Mittagspause", "Pause"],
+      "answers": ["Mittagspause", "Pause", "Mittag"],
       "explanation": {
         "en": "*(Mittags)pause machen* = to take a (lunch) break.",
         "es": "*(Mittags)pause machen* = hacer la pausa (del mediodía).",
@@ -18847,7 +19287,12 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Bewerbung).",
       "words": ["Ich", "habe", "mich", "um", "eine", "Stelle", "als", "Verkäuferin", "beworben"],
-      "answers": ["Ich habe mich um eine Stelle als Verkäuferin beworben."],
+      "answers": [
+        "Ich habe mich um eine Stelle als Verkäuferin beworben.",
+        "Um eine Stelle als Verkäuferin habe ich mich beworben.",
+        "Ich habe mich als Verkäuferin um eine Stelle beworben.",
+        "Als Verkäuferin habe ich mich um eine Stelle beworben."
+      ],
       "explanation": {
         "en": "*sich bewerben um* + accusative; participle **beworben**.",
         "es": "*sich bewerben um* + acusativo; participio **beworben**.",
@@ -18961,7 +19406,14 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Nachbarn).",
       "words": ["Unsere", "Nachbarn", "sind", "sehr", "freundlich", "und", "hilfsbereit"],
-      "answers": ["Unsere Nachbarn sind sehr freundlich und hilfsbereit."],
+      "answers": [
+        "Unsere Nachbarn sind sehr freundlich und hilfsbereit.",
+        "Unsere Nachbarn sind hilfsbereit und sehr freundlich.",
+        "Unsere Nachbarn sind sehr hilfsbereit und freundlich.",
+        "Unsere Nachbarn sind freundlich und sehr hilfsbereit.",
+        "Sehr freundlich und hilfsbereit sind unsere Nachbarn.",
+        "Sehr hilfsbereit und freundlich sind unsere Nachbarn."
+      ],
       "explanation": {
         "en": "*hilfsbereit* = helpful.",
         "es": "*hilfsbereit* = servicial.",
@@ -18983,7 +19435,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Ich bin total müde. Ich gehe jetzt ins ___.",
-      "answers": ["Bett"],
+      "answers": ["Bett", "Schlafzimmer"],
       "explanation": {
         "en": "*ins Bett gehen* = to go to bed.",
         "es": "*ins Bett gehen* = irse a la cama.",
@@ -19028,7 +19480,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Mein Arzt sagt, ich soll endlich mit dem Rauchen ___. (= nicht mehr machen)",
-      "answers": ["aufhören"],
+      "answers": ["aufhören", "Schluss machen"],
       "explanation": {
         "en": "*aufhören mit* = to stop / quit.",
         "es": "*aufhören mit* = dejar de.",
@@ -19074,7 +19526,11 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Apotheke).",
       "words": ["Ich", "muss", "heute", "Nachmittag", "zur", "Apotheke", "gehen"],
-      "answers": ["Ich muss heute Nachmittag zur Apotheke gehen.", "Heute Nachmittag muss ich zur Apotheke gehen."],
+      "answers": [
+        "Ich muss heute Nachmittag zur Apotheke gehen.",
+        "Heute Nachmittag muss ich zur Apotheke gehen.",
+        "Zur Apotheke muss ich heute Nachmittag gehen."
+      ],
       "explanation": {
         "en": "*zur Apotheke* (= zu der); modal + *gehen* at the end.",
         "es": "*zur Apotheke* (= zu der); modal + *gehen* al final.",
@@ -19164,7 +19620,7 @@ window.EXERCISE_DB = {
       "difficulty": "hard",
       "type": "gap",
       "question": "Am Flughafen: „Zeigen Sie mir bitte Ihr Ticket und Ihren ___.“ (= Dokument für Reisen ins Ausland)",
-      "answers": ["Reisepass", "Pass", "Ausweis"],
+      "answers": ["Reisepass", "Pass", "Ausweis", "Personalausweis"],
       "explanation": {
         "en": "**der (Reise)pass** = passport.",
         "es": "**der (Reise)pass** = pasaporte.",
@@ -19187,7 +19643,13 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Ankunft).",
       "words": ["Wir", "sind", "gestern", "Abend", "gut", "in", "Lissabon", "angekommen"],
-      "answers": ["Wir sind gestern Abend gut in Lissabon angekommen.", "Gestern Abend sind wir gut in Lissabon angekommen."],
+      "answers": [
+        "Wir sind gestern Abend gut in Lissabon angekommen.",
+        "Gestern Abend sind wir gut in Lissabon angekommen.",
+        "Wir sind gestern Abend in Lissabon gut angekommen.",
+        "Gestern Abend sind wir in Lissabon gut angekommen.",
+        "In Lissabon sind wir gestern Abend gut angekommen."
+      ],
       "explanation": {
         "en": "*ankommen* → *sein*; *angekommen* at the end.",
         "es": "*ankommen* → *sein*; *angekommen* al final.",
@@ -19209,7 +19671,7 @@ window.EXERCISE_DB = {
       "difficulty": "easy",
       "type": "gap",
       "question": "Beim Kochen höre ich immer gern ___.",
-      "answers": ["Musik", "Radio"],
+      "answers": ["Musik", "Radio", "Podcasts", "Hörbücher", "Nachrichten", "Lieder"],
       "explanation": {
         "en": "*Musik hören* = to listen to music.",
         "es": "*Musik hören* = escuchar música.",
@@ -19254,7 +19716,7 @@ window.EXERCISE_DB = {
       "difficulty": "medium",
       "type": "gap",
       "question": "Altes Papier und Zeitungen kommen bei uns in die blaue ___.",
-      "answers": ["Tonne", "Mülltonne", "Papiertonne"],
+      "answers": ["Tonne", "Mülltonne", "Papiertonne", "Altpapiertonne", "Papiermülltonne"],
       "explanation": {
         "en": "**die (Müll)tonne** = bin.",
         "es": "**die (Müll)tonne** = contenedor / cubo de basura.",
@@ -19300,7 +19762,18 @@ window.EXERCISE_DB = {
       "type": "order",
       "question": "Bilde einen Satz (Zeitung).",
       "words": ["Ich", "lese", "am", "Wochenende", "gern", "die", "Zeitung"],
-      "answers": ["Ich lese am Wochenende gern die Zeitung.", "Am Wochenende lese ich gern die Zeitung."],
+      "answers": [
+        "Ich lese am Wochenende gern die Zeitung.",
+        "Am Wochenende lese ich gern die Zeitung.",
+        "Ich lese gern am Wochenende die Zeitung.",
+        "Ich lese gern die Zeitung am Wochenende.",
+        "Ich lese die Zeitung gern am Wochenende.",
+        "Ich lese die Zeitung am Wochenende gern.",
+        "Am Wochenende lese ich die Zeitung gern.",
+        "Die Zeitung lese ich am Wochenende gern.",
+        "Die Zeitung lese ich gern am Wochenende.",
+        "Gern lese ich am Wochenende die Zeitung."
+      ],
       "explanation": {
         "en": "*gern* + verb = to like doing something.",
         "es": "*gern* + verbo = gustar hacer algo.",
@@ -25576,7 +26049,9 @@ window.EXERCISE_DB = {
             "nach drei Monaten",
             "nach 3 Monaten",
             "alle drei Monate",
-            "alle 3 Monate"
+            "alle 3 Monate",
+            "alle 3",
+            "alle drei"
           ],
           "explanation": {
             "en": "*alle drei Monate durch einen neuen ersetzen* – every three months.",
@@ -25652,11 +26127,7 @@ window.EXERCISE_DB = {
         {
           "type": "short",
           "question": "An welchem Wochentag findet der Spanischkurs statt?",
-          "answers": [
-            "Dienstag",
-            "dienstags",
-            "am Dienstag"
-          ],
+          "answers": ["Dienstag", "dienstags", "am Dienstag", "jeden Dienstag", "Dienstagabend", "am Dienstagabend"],
           "explanation": {
             "en": "*8 Abende, dienstags 18:30–20:00 Uhr.* *dienstags* = on Tuesdays.",
             "es": "*8 Abende, dienstags 18:30–20:00 Uhr.* *dienstags* = los martes.",
@@ -25689,12 +26160,7 @@ window.EXERCISE_DB = {
         {
           "type": "short",
           "question": "Wie viele Termine hat der Kochkurs? (eine Zahl)",
-          "answers": [
-            "4",
-            "vier",
-            "4 Termine",
-            "vier Termine"
-          ],
+          "answers": ["4", "vier", "4 Termine", "vier Termine", "an 4 Terminen", "an vier Terminen"],
           "explanation": {
             "en": "*Gesund kochen mit wenig Geld – 4 Termine.*",
             "es": "*Gesund kochen mit wenig Geld – 4 Termine.* Cuatro sesiones.",
@@ -25712,7 +26178,11 @@ window.EXERCISE_DB = {
             "die Arbeitssuchenden",
             "Arbeitslose",
             "Leute ohne Arbeit",
-            "Menschen ohne Arbeit"
+            "Menschen ohne Arbeit",
+            "Menschen, die Arbeit suchen",
+            "Leute, die Arbeit suchen",
+            "Personen, die Arbeit suchen",
+            "wer Arbeit sucht"
           ],
           "explanation": {
             "en": "*Für Arbeitssuchende kostenlos* – free for people looking for work.",
@@ -25733,7 +26203,9 @@ window.EXERCISE_DB = {
             "eine Yogamatte",
             "Yogamatte",
             "seine Matte",
-            "die Matte"
+            "die Matte",
+            "eine eigene Yogamatte",
+            "die eigene Matte"
           ],
           "explanation": {
             "en": "*Bitte eine eigene Matte mitbringen.*",
@@ -26571,7 +27043,12 @@ window.EXERCISE_DB = {
             "20.00",
             "20:00 Uhr",
             "20.00 Uhr",
-            "um 20 Uhr"
+            "um 20 Uhr",
+            "zwanzig Uhr",
+            "bis zwanzig Uhr",
+            "bis 20",
+            "bis 20:00 Uhr",
+            "bis 20.00 Uhr"
           ],
           "explanation": {
             "en": "*Samstag und Sonntag 8–20 Uhr* – until 8 p.m.",
@@ -26590,7 +27067,9 @@ window.EXERCISE_DB = {
             "der Komforttarif",
             "Komfort",
             "Komfort-Tarif",
-            "im Komfort-Tarif"
+            "im Komfort-Tarif",
+            "der Komfort-Tarif",
+            "im Komfort"
           ],
           "explanation": {
             "en": "*Im Komforttarif für 35 € sind zusätzlich alle Kurse und die Sauna enthalten.* The basic rate is only for the machines.",
@@ -26603,12 +27082,7 @@ window.EXERCISE_DB = {
         {
           "type": "short",
           "question": "Wie viele Monate muss man mindestens Mitglied bleiben? (eine Zahl)",
-          "answers": [
-            "6",
-            "sechs",
-            "6 Monate",
-            "sechs Monate"
-          ],
+          "answers": ["6", "sechs", "6 Monate", "sechs Monate", "mindestens 6 Monate", "mindestens sechs Monate"],
           "explanation": {
             "en": "*Die Mindestlaufzeit beträgt sechs Monate* – minimum contract term.",
             "es": "*Die Mindestlaufzeit beträgt sechs Monate*: permanencia mínima.",
@@ -26643,7 +27117,9 @@ window.EXERCISE_DB = {
             "die Anmeldegebühr",
             "Anmeldegebühr",
             "keine Anmeldegebühr",
-            "die Gebühr für die Anmeldung"
+            "die Gebühr für die Anmeldung",
+            "Gebühr für die Anmeldung",
+            "eine Anmeldegebühr"
           ],
           "explanation": {
             "en": "*Wer sich im ersten Monat anmeldet, zahlt keine Anmeldegebühr.*",
@@ -27536,7 +28012,9 @@ window.EXERCISE_DB = {
             "beim Brunnen",
             "am Brunnen auf dem Marktplatz",
             "Brunnen auf dem Marktplatz",
-            "auf dem Marktplatz am Brunnen"
+            "auf dem Marktplatz am Brunnen",
+            "auf dem Marktplatz",
+            "Marktplatz"
           ],
           "explanation": {
             "en": "*Treffpunkt am Brunnen auf dem Marktplatz* – at the fountain.",
@@ -27555,7 +28033,9 @@ window.EXERCISE_DB = {
             "Theater",
             "das Theater",
             "für das Theaterstück",
-            "für das Theater"
+            "für das Theater",
+            "das Theaterstück der Theatergruppe",
+            "für das Theaterstück der Theatergruppe"
           ],
           "explanation": {
             "en": "Everything is free *wenn nicht anders angegeben*; only the play says *Eintritt 5 €*.",
@@ -28435,7 +28915,9 @@ window.EXERCISE_DB = {
             "14 Tage",
             "vierzehn Tage",
             "für zwei Wochen",
-            "für 2 Wochen"
+            "für 2 Wochen",
+            "zwei Wochen lang",
+            "2 Wochen lang"
           ],
           "explanation": {
             "en": "*Ab Freitag besuche ich zwei Wochen lang meine Schwester.*",
@@ -28455,7 +28937,14 @@ window.EXERCISE_DB = {
             "2-mal pro Woche",
             "2 mal pro Woche",
             "zweimal wöchentlich",
-            "zweimal"
+            "zweimal",
+            "zwei Mal pro Woche",
+            "zwei Mal in der Woche",
+            "zwei Mal",
+            "2 Mal",
+            "2-mal",
+            "2x pro Woche",
+            "2 Mal in der Woche"
           ],
           "explanation": {
             "en": "*wenn du zweimal pro Woche meine Pflanzen gießen könntest.*",
@@ -28489,7 +28978,9 @@ window.EXERCISE_DB = {
             "auf den Küchentisch",
             "Küchentisch",
             "auf den Tisch in der Küche",
-            "den Küchentisch"
+            "den Küchentisch",
+            "auf den Tisch",
+            "in die Küche auf den Tisch"
           ],
           "explanation": {
             "en": "*Die Post kannst du einfach auf den Küchentisch legen.* (*legen* + accusative: *auf den*)",
@@ -28507,7 +28998,8 @@ window.EXERCISE_DB = {
             "ihre Tochter",
             "die Tochter",
             "Tochter",
-            "die Tochter von Renate"
+            "die Tochter von Renate",
+            "bei ihrer Tochter"
           ],
           "explanation": {
             "en": "*er wohnt in der Zeit bei meiner Tochter* – Renate's daughter, not Luca.",
@@ -32599,6 +33091,1331 @@ window.EXERCISE_DB = {
       "name": "Langsam gesprochene Nachrichten",
       "desc": "Daily news read slowly by DW – ideal for Hören practice.",
       "query": "DW langsam gesprochene Nachrichten"
+    }
+  ],
+  "speaking": [
+    {
+      "id": "sp-001",
+      "part": 1,
+      "topic": "studies",
+      "difficulty": "easy",
+      "title": {
+        "en": "Breakfast on the last day of class",
+        "es": "Desayuno el último día de clase",
+        "it": "Colazione l'ultimo giorno di corso",
+        "fr": "Petit-déjeuner le dernier jour de cours",
+        "pt": "Pequeno-almoço no último dia de aulas"
+      },
+      "situation": "Nächste Woche ist der letzte Tag in Ihrem Deutschkurs. Ihre Gruppe möchte an diesem Tag zusammen frühstücken. Sie und Ihre Partnerin sollen das Frühstück vorbereiten.",
+      "situationT": {
+        "en": "Next week is the last day of your German course. Your group wants to have breakfast together that day. You and your partner have to organise it.",
+        "es": "La semana que viene es el último día de tu curso de alemán. El grupo quiere desayunar junto ese día. Tu compañera y tú tenéis que prepararlo.",
+        "it": "La prossima settimana è l'ultimo giorno del tuo corso di tedesco. Il gruppo vuole fare colazione insieme. Tu e la tua compagna dovete organizzarla.",
+        "fr": "La semaine prochaine, c'est le dernier jour de ton cours d'allemand. Le groupe veut prendre le petit-déjeuner ensemble. Ta partenaire et toi devez l'organiser.",
+        "pt": "Na próxima semana é o último dia do teu curso de alemão. O grupo quer tomar o pequeno-almoço em conjunto. Tu e a tua colega têm de o preparar."
+      },
+      "points": [
+        "Wann und wo?",
+        "Was essen und trinken?",
+        "Wer bringt was mit?",
+        "Geschenk für die Lehrerin?",
+        "Aufräumen?"
+      ],
+      "starts": "partner",
+      "partner": {
+        "name": "Elif",
+        "gender": "female"
+      },
+      "turns": [
+        {
+          "text": "Hallo! Wir sollen ja das Frühstück für unseren Kurs planen. Wann wollen wir anfangen, und wo können wir das machen? Hast du eine Idee?",
+          "audioSrc": "audio/sp-001-1.mp3",
+          "model": "Hallo Elif! Ich schlage vor, dass wir um neun Uhr anfangen, weil dann alle da sind. Wir könnten in unserem Kursraum frühstücken. Da gibt es genug Tische und Stühle. Was meinst du?"
+        },
+        {
+          "text": "Ja, damit bin ich einverstanden. Dann müssen wir überlegen, was wir essen und trinken. Ich weiß, dass zwei Leute im Kurs kein Fleisch essen. Was schlägst du vor?",
+          "audioSrc": "audio/sp-001-2.mp3",
+          "model": "Gut, dass du das sagst. Wir könnten Brötchen, Käse, Marmelade und viel Obst nehmen. Dann finden alle etwas. Zum Trinken brauchen wir Kaffee, Tee und Saft. Für die Leute, die Wurst mögen, kaufen wir ein bisschen Schinken."
+        },
+        {
+          "text": "Das klingt lecker. Aber zu zweit können wir das nicht alles kaufen und tragen. Wie organisieren wir das am besten?",
+          "audioSrc": "audio/sp-001-3.mp3",
+          "model": "Da hast du recht. Wie wäre es, wenn jeder etwas mitbringt? Wir schreiben eine Liste und schicken sie heute in unsere Chatgruppe. Ich könnte die Brötchen holen, weil neben meiner Wohnung eine Bäckerei ist. Und was möchtest du übernehmen?"
+        },
+        {
+          "text": "Ich kümmere mich gern um die Getränke. Und noch etwas: Unsere Lehrerin war immer so nett. Ich finde, wir sollten ihr etwas schenken. Oder ist das zu viel Arbeit?",
+          "audioSrc": "audio/sp-001-4.mp3",
+          "model": "Nein, das finde ich eine sehr schöne Idee! Vielleicht schenken wir ihr Blumen und eine Karte, auf der alle unterschreiben. Wenn jeder zwei Euro gibt, reicht das Geld bestimmt. Könntest du die Karte kaufen?"
+        },
+        {
+          "text": "Ja, das mache ich. Dann fehlt nur noch eine Sache: Nach dem Frühstück muss der Raum wieder sauber sein. Wie machen wir das? Und kannst du am Ende noch einmal kurz sagen, was wir geplant haben?",
+          "audioSrc": "audio/sp-001-5.mp3",
+          "model": "Ich denke, wir räumen alle zusammen auf, dann geht es schnell. Also: Wir frühstücken um neun Uhr im Kursraum, jeder bringt etwas mit, ich hole Brötchen und du kümmerst dich um die Getränke und die Karte. Ist das so in Ordnung?"
+        }
+      ],
+      "closing": {
+        "text": "Super, dann haben wir alles besprochen. Ich freue mich schon! Bis morgen!",
+        "audioSrc": "audio/sp-001-end.mp3"
+      }
+    },
+    {
+      "id": "sp-002",
+      "part": 1,
+      "topic": "shopping",
+      "difficulty": "easy",
+      "title": {
+        "en": "A birthday present for a friend",
+        "es": "Un regalo de cumpleaños para una amiga",
+        "it": "Un regalo di compleanno per un'amica",
+        "fr": "Un cadeau d'anniversaire pour une amie",
+        "pt": "Um presente de aniversário para uma amiga"
+      },
+      "situation": "Ihre gemeinsame Freundin Mira wird am Samstag dreißig Jahre alt. Sie hat Sie beide zu ihrer Feier eingeladen. Sie möchten ihr zusammen etwas schenken.",
+      "situationT": {
+        "en": "Mira, a friend you both know, turns thirty on Saturday. She has invited you both to her party. You want to give her a present together.",
+        "es": "Mira, una amiga de los dos, cumple treinta años el sábado y os ha invitado a su fiesta. Queréis hacerle un regalo juntos.",
+        "it": "Mira, una vostra amica comune, compie trent'anni sabato e vi ha invitati alla sua festa. Volete farle un regalo insieme.",
+        "fr": "Mira, une amie commune, fête ses trente ans samedi et vous a invités tous les deux. Vous voulez lui offrir un cadeau ensemble.",
+        "pt": "A Mira, uma amiga em comum, faz trinta anos no sábado e convidou-vos para a festa. Querem dar-lhe um presente em conjunto."
+      },
+      "points": [
+        "Was schenken?",
+        "Wie viel Geld ausgeben?",
+        "Wo und wann einkaufen?",
+        "Karte oder kleine Überraschung?",
+        "Wie zur Feier kommen?"
+      ],
+      "starts": "partner",
+      "partner": {
+        "name": "Jakub",
+        "gender": "male"
+      },
+      "turns": [
+        {
+          "text": "Hallo! Hast du die Einladung von Mira auch bekommen? Ich habe gar keine Idee, was wir ihr schenken können. Was mag sie denn gern?",
+          "audioSrc": "audio/sp-002-1.mp3",
+          "model": "Hallo Jakub! Ja, ich habe die Einladung gestern gelesen. Mira kocht sehr gern und interessiert sich für andere Länder. Wir könnten ihr einen Kochkurs schenken, zum Beispiel für indisches Essen. Wie findest du das?"
+        },
+        {
+          "text": "Hm, das ist nicht schlecht. Aber ich muss im Moment ein bisschen sparen. Wie viel möchtest du denn höchstens ausgeben?",
+          "audioSrc": "audio/sp-002-2.mp3",
+          "model": "Das verstehe ich gut. Ich würde sagen, dass jeder höchstens fünfundzwanzig Euro bezahlt. Wenn der Kurs teurer ist, könnten wir lieber ein schönes Kochbuch und ein paar Gewürze kaufen. Wäre das für dich okay?"
+        },
+        {
+          "text": "Ja, das kann ich bezahlen. Und wann kümmern wir uns darum? Bis Samstag ist nicht mehr viel Zeit, und am Mittwoch muss ich lange arbeiten.",
+          "audioSrc": "audio/sp-002-3.mp3",
+          "model": "Dann treffen wir uns doch am Donnerstag nach der Arbeit. Um sechs Uhr vor der Buchhandlung am Marktplatz? Die Geschäfte sind bis acht Uhr offen, also haben wir genug Zeit. Passt dir das?"
+        },
+        {
+          "text": "Donnerstag passt mir gut. Vielleicht machen wir auch noch etwas Persönliches, nicht nur ein Geschenk aus dem Laden. Hast du eine Idee?",
+          "audioSrc": "audio/sp-002-4.mp3",
+          "model": "Ja, wir könnten eine Karte mit alten Fotos von uns dreien machen. Ich habe noch viele Bilder von unserem Ausflug im letzten Sommer. Ich drucke sie aus, und du schreibst einen lustigen Text. Einverstanden?"
+        },
+        {
+          "text": "Gern, schreiben kann ich gut. Jetzt noch die letzte Frage: Mira wohnt ja ziemlich weit draußen. Wie kommen wir am Samstag hin und in der Nacht wieder nach Hause?",
+          "audioSrc": "audio/sp-002-5.mp3",
+          "model": "Hin können wir mit dem Bus fahren. Aber in der Nacht fährt kein Bus mehr, deshalb sollten wir zusammen ein Taxi nehmen. Dann ist es nicht so teuer. Am besten treffen wir uns um sieben Uhr an der Haltestelle."
+        }
+      ],
+      "closing": {
+        "text": "Perfekt, so machen wir es. Mira wird sich bestimmt freuen. Bis Donnerstag!",
+        "audioSrc": "audio/sp-002-end.mp3"
+      }
+    },
+    {
+      "id": "sp-003",
+      "part": 1,
+      "topic": "free-time",
+      "difficulty": "easy",
+      "title": {
+        "en": "A bike tour at the weekend",
+        "es": "Una excursión en bici el fin de semana",
+        "it": "Un giro in bici nel fine settimana",
+        "fr": "Une sortie à vélo le week-end",
+        "pt": "Um passeio de bicicleta no fim de semana"
+      },
+      "situation": "Sie möchten am Wochenende mit einer Freundin einen Ausflug mit dem Fahrrad machen. Zwei andere Freunde möchten auch mitkommen. Planen Sie die Tour gemeinsam.",
+      "situationT": {
+        "en": "You want to go on a bike trip with a friend at the weekend. Two other friends want to come too. Plan the tour together.",
+        "es": "Quieres hacer una excursión en bici con una amiga el fin de semana. Otros dos amigos también quieren venir. Planead la ruta juntos.",
+        "it": "Vuoi fare una gita in bici con un'amica nel fine settimana. Vogliono venire anche altri due amici. Organizzate insieme il giro.",
+        "fr": "Tu veux faire une sortie à vélo avec une amie ce week-end. Deux autres amis veulent venir aussi. Organisez la sortie ensemble.",
+        "pt": "Queres fazer um passeio de bicicleta com uma amiga no fim de semana. Outros dois amigos também querem ir. Planeiem o passeio em conjunto."
+      },
+      "points": [
+        "Welcher Tag, welche Uhrzeit?",
+        "Wohin fahren?",
+        "Fahrräder für alle?",
+        "Essen und Pausen?",
+        "Was tun bei Regen?"
+      ],
+      "starts": "partner",
+      "partner": {
+        "name": "Sofia",
+        "gender": "female"
+      },
+      "turns": [
+        {
+          "text": "Hallo! Ich freue mich schon so auf unsere Radtour. Wollen wir lieber am Samstag oder am Sonntag fahren? Und wann sollen wir los?",
+          "audioSrc": "audio/sp-003-1.mp3",
+          "model": "Hallo Sofia! Ich würde lieber am Sonntag fahren, weil ich am Samstag einkaufen und putzen muss. Wir könnten um zehn Uhr starten, dann müssen wir nicht so früh aufstehen. Ist das gut für dich?"
+        },
+        {
+          "text": "Ja, das geht bei mir. Und wohin fahren wir? Ich bin leider nicht so sportlich, also bitte nicht zu weit und nicht auf einen Berg!",
+          "audioSrc": "audio/sp-003-2.mp3",
+          "model": "Keine Sorge! Wie wäre es mit dem Weg am Fluss? Der ist ganz flach, und man fährt nur ungefähr zwanzig Kilometer. Außerdem gibt es dort keine Autos. Am Ende kommt ein kleines Dorf mit einem alten Schloss."
+        },
+        {
+          "text": "Das hört sich schön an. Aber es gibt ein Problem: Tom hat kein Fahrrad, und mein Rad ist im Moment kaputt. Was machen wir da?",
+          "audioSrc": "audio/sp-003-3.mp3",
+          "model": "Das ist kein großes Problem. Mein Bruder ist am Wochenende nicht da, also kann Tom sein Fahrrad nehmen. Und du könntest am Bahnhof ein Rad leihen. Das kostet dort nicht viel. Oder sollen wir versuchen, deins zu reparieren?"
+        },
+        {
+          "text": "Danke, das ist eine gute Lösung. Und was ist mit dem Essen? Sollen wir in ein Restaurant gehen oder lieber etwas mitnehmen?",
+          "audioSrc": "audio/sp-003-4.mp3",
+          "model": "Ich finde ein Picknick schöner, denn das ist billiger und wir können Pause machen, wo wir wollen. Ich mache einen Nudelsalat, und du könntest Obst und Wasser mitbringen. Danach essen wir im Dorf noch ein Eis."
+        },
+        {
+          "text": "Lecker, da bin ich dabei! Aber was machen wir, wenn es am Sonntag regnet? Im Wetterbericht war das nicht ganz sicher.",
+          "audioSrc": "audio/sp-003-5.mp3",
+          "model": "Dann sollten wir einen zweiten Plan haben. Wenn es regnet, gehen wir zusammen ins Schwimmbad und machen die Radtour eine Woche später. Ich schreibe am Sonntag um acht Uhr allen eine Nachricht. Einverstanden?"
+        }
+      ],
+      "closing": {
+        "text": "Ja, das ist ein guter Plan. Ich sage Tom und Lea Bescheid. Bis Sonntag!",
+        "audioSrc": "audio/sp-003-end.mp3"
+      }
+    },
+    {
+      "id": "sp-004",
+      "part": 1,
+      "topic": "home",
+      "difficulty": "medium",
+      "title": {
+        "en": "Helping a friend move house",
+        "es": "Ayudar a una amiga con la mudanza",
+        "it": "Aiutare un'amica con il trasloco",
+        "fr": "Aider une amie à déménager",
+        "pt": "Ajudar uma amiga nas mudanças"
+      },
+      "situation": "Ihre Freundin Nadia zieht Ende des Monats in eine andere Wohnung. Sie hat wenig Geld und kann keine Firma bezahlen. Sie möchten ihr zusammen mit einem Freund helfen.",
+      "situationT": {
+        "en": "Your friend Nadia is moving to another flat at the end of the month. She has little money and cannot pay a company. You and a friend want to help her.",
+        "es": "Tu amiga Nadia se muda a otro piso a final de mes. Tiene poco dinero y no puede pagar una empresa. Un amigo y tú queréis ayudarla.",
+        "it": "La tua amica Nadia cambia casa a fine mese. Ha pochi soldi e non può pagare una ditta. Tu e un amico volete aiutarla.",
+        "fr": "Ton amie Nadia change d'appartement à la fin du mois. Elle a peu d'argent et ne peut pas payer une entreprise. Un ami et toi voulez l'aider.",
+        "pt": "A tua amiga Nadia muda de casa no fim do mês. Tem pouco dinheiro e não pode pagar a uma empresa. Tu e um amigo querem ajudá-la."
+      },
+      "points": [
+        "Welcher Termin?",
+        "Auto oder Transporter?",
+        "Wer kann noch helfen?",
+        "Kisten und Werkzeug?",
+        "Essen für die Helfer?"
+      ],
+      "starts": "partner",
+      "partner": {
+        "name": "David",
+        "gender": "male"
+      },
+      "turns": [
+        {
+          "text": "Du, Nadia hat mir erzählt, dass sie bald umzieht. Sie ist ziemlich nervös. Wir sollten ihr helfen, oder? An welchem Tag hättest du denn Zeit?",
+          "audioSrc": "audio/sp-004-1.mp3",
+          "model": "Ja, auf jeden Fall! Ich arbeite von Montag bis Freitag, deshalb wäre für mich der letzte Samstag im Monat am besten. Wir könnten schon um acht Uhr anfangen, damit wir am Nachmittag fertig sind. Kannst du da auch?"
+        },
+        {
+          "text": "Ja, da habe ich noch nichts vor. Aber wie bekommen wir die Möbel in die neue Wohnung? Mein Auto ist dafür viel zu klein.",
+          "audioSrc": "audio/sp-004-2.mp3",
+          "model": "Ich denke, wir sollten einen Transporter mieten. Das kostet für einen Tag ungefähr achtzig Euro. Wenn wir das Geld teilen, ist es nicht so teuer. Ich habe einen Führerschein und könnte fahren. Was hältst du davon?"
+        },
+        {
+          "text": "Gut, dass du das machen kannst. Ich habe nur ein bisschen Angst, dass wir zu wenige Leute sind. Nadia hat einen großen Schrank und eine Waschmaschine, und die Wohnung ist im dritten Stock.",
+          "audioSrc": "audio/sp-004-3.mp3",
+          "model": "Das stimmt, zu zweit schaffen wir das nicht. Ich könnte zwei Kollegen fragen, die sehr stark sind. Und vielleicht hat dein Bruder auch Zeit? Mit fünf Personen geht es viel schneller, und niemand muss so schwer tragen."
+        },
+        {
+          "text": "Okay, ich rufe meinen Bruder heute Abend an. Was müssen wir denn vorher noch besorgen? Nadia hat bestimmt noch nichts eingepackt.",
+          "audioSrc": "audio/sp-004-4.mp3",
+          "model": "Wir brauchen vor allem viele Kisten. Im Supermarkt bekommt man sie oft kostenlos, wenn man freundlich fragt. Außerdem brauchen wir Werkzeug, um den Schrank auseinanderzubauen. Hast du so etwas zu Hause? Ich helfe Nadia am Freitagabend beim Einpacken."
+        },
+        {
+          "text": "Werkzeug habe ich, das bringe ich mit. Und wenn alle so viel arbeiten, haben sie am Mittag sicher großen Hunger. Was machen wir da?",
+          "audioSrc": "audio/sp-004-5.mp3",
+          "model": "Wir könnten eine große Suppe kochen und sie in der neuen Wohnung warm machen. Oder wir bestellen einfach Pizza, das ist praktischer. Getränke kaufe ich am Freitag. Also: Samstag um acht Uhr vor Nadias Haus, ja?"
+        }
+      ],
+      "closing": {
+        "text": "Ja, genau. Dann sage ich Nadia gleich, dass sie sich keine Sorgen machen muss. Danke dir!",
+        "audioSrc": "audio/sp-004-end.mp3"
+      }
+    },
+    {
+      "id": "sp-005",
+      "part": 1,
+      "topic": "shopping",
+      "difficulty": "medium",
+      "title": {
+        "en": "A stall at the flea market",
+        "es": "Un puesto en el rastro",
+        "it": "Una bancarella al mercatino",
+        "fr": "Un stand au marché aux puces",
+        "pt": "Uma banca na feira da ladra"
+      },
+      "situation": "In Ihrem Stadtteil findet in drei Wochen ein Flohmarkt statt. Sie und Ihre Nachbarin haben viele Sachen im Keller, die Sie nicht mehr brauchen. Sie möchten zusammen einen Stand machen.",
+      "situationT": {
+        "en": "There will be a flea market in your neighbourhood in three weeks. You and your neighbour have lots of things in the cellar that you no longer need. You want to run a stall together.",
+        "es": "Dentro de tres semanas hay un rastro en tu barrio. Tu vecina y tú tenéis en el sótano muchas cosas que ya no necesitáis. Queréis poner un puesto juntos.",
+        "it": "Tra tre settimane nel tuo quartiere c'è un mercatino dell'usato. Tu e la tua vicina avete in cantina molte cose che non vi servono più. Volete fare una bancarella insieme.",
+        "fr": "Dans trois semaines, il y a un marché aux puces dans ton quartier. Ta voisine et toi avez à la cave beaucoup de choses dont vous n'avez plus besoin. Vous voulez tenir un stand ensemble.",
+        "pt": "Daqui a três semanas há uma feira da ladra no teu bairro. Tu e a tua vizinha têm na cave muitas coisas de que já não precisam. Querem montar uma banca em conjunto."
+      },
+      "points": [
+        "Was verkaufen?",
+        "Anmeldung und Platz?",
+        "Preise?",
+        "Transport und Tisch?",
+        "Was mit dem Geld machen?"
+      ],
+      "starts": "partner",
+      "partner": {
+        "name": "Carla",
+        "gender": "female"
+      },
+      "turns": [
+        {
+          "text": "Hallo! Ich habe gestern meinen Keller gesehen, da ist so viel altes Zeug! Was hast du denn alles, was wir verkaufen können?",
+          "audioSrc": "audio/sp-005-1.mp3",
+          "model": "Hallo Carla! Bei mir ist es genauso. Ich habe viele Bücher, Kinderspielzeug, eine Lampe und Winterjacken, die mir nicht mehr passen. Ich schlage vor, dass wir nur Sachen verkaufen, die noch gut funktionieren. Und du?"
+        },
+        {
+          "text": "Ich habe vor allem Geschirr und ein paar kleine Möbel. Weißt du eigentlich, ob man sich für den Markt anmelden muss? Ich habe das noch nie gemacht.",
+          "audioSrc": "audio/sp-005-2.mp3",
+          "model": "Ja, man muss sich anmelden, und ein Platz kostet fünfzehn Euro. Ich habe das auf einem Plakat gelesen. Wenn du möchtest, rufe ich morgen dort an. Am besten nehmen wir einen Platz in der Nähe vom Eingang, weil da die meisten Leute vorbeikommen."
+        },
+        {
+          "text": "Danke, das ist nett von dir. Aber bei den Preisen bin ich unsicher. Ich möchte nicht alles für einen Euro weggeben, manches war früher richtig teuer.",
+          "audioSrc": "audio/sp-005-3.mp3",
+          "model": "Das kann ich verstehen. Trotzdem glaube ich, dass die Leute auf dem Flohmarkt wenig bezahlen wollen. Wir könnten auf alles einen Preis schreiben, der ein bisschen höher ist. Dann können wir später noch billiger werden. Was meinst du?"
+        },
+        {
+          "text": "Ja, so können wir es versuchen. Und wie bringen wir alles zum Marktplatz? Wir brauchen ja auch einen Tisch und etwas gegen die Sonne oder den Regen.",
+          "audioSrc": "audio/sp-005-4.mp3",
+          "model": "Einen langen Tisch habe ich in der Garage. Vielleicht kann uns dein Mann mit dem Auto helfen? Dann müssen wir nur einmal fahren. Einen großen Sonnenschirm könnte ich von meinen Eltern leihen. Der hilft auch, wenn es ein bisschen regnet."
+        },
+        {
+          "text": "Mein Mann hilft uns sicher gern. Und jetzt das Schönste: Was machen wir mit dem Geld, das wir verdienen? Und was passiert mit den Sachen, die niemand kauft?",
+          "audioSrc": "audio/sp-005-5.mp3",
+          "model": "Ich finde, wir sollten das Geld teilen und davon zusammen schön essen gehen. Und die Sachen, die übrig bleiben, könnten wir einer Organisation schenken, die armen Familien hilft. Dann müssen wir nichts wieder in den Keller tragen."
+        }
+      ],
+      "closing": {
+        "text": "Das gefällt mir sehr. Dann räume ich am Wochenende schon einmal meinen Keller auf. Bis bald!",
+        "audioSrc": "audio/sp-005-end.mp3"
+      }
+    },
+    {
+      "id": "sp-006",
+      "part": 1,
+      "topic": "culture",
+      "difficulty": "medium",
+      "title": {
+        "en": "A day programme for guests",
+        "es": "Un programa de un día para unos invitados",
+        "it": "Un programma di un giorno per gli ospiti",
+        "fr": "Un programme d'une journée pour des invités",
+        "pt": "Um programa de um dia para convidados"
+      },
+      "situation": "Eine Gruppe von zwölf Deutschlernenden aus einem anderen Land besucht nächsten Monat Ihre Sprachschule. Sie sollen mit einem Kollegen aus Ihrem Kurs für einen Tag ein Programm in Ihrer Stadt organisieren.",
+      "situationT": {
+        "en": "A group of twelve learners of German from another country is visiting your language school next month. You and a classmate have to organise a one-day programme in your town.",
+        "es": "Un grupo de doce estudiantes de alemán de otro país visita tu escuela de idiomas el mes que viene. Un compañero de clase y tú tenéis que organizar un programa de un día en tu ciudad.",
+        "it": "Il mese prossimo un gruppo di dodici studenti di tedesco di un altro Paese visita la tua scuola di lingue. Tu e un compagno di corso dovete organizzare un programma di un giorno nella tua città.",
+        "fr": "Un groupe de douze apprenants d'allemand venant d'un autre pays visite ton école de langues le mois prochain. Un camarade et toi devez organiser une journée dans ta ville.",
+        "pt": "Um grupo de doze alunos de alemão de outro país visita a tua escola de línguas no próximo mês. Tu e um colega de curso têm de organizar um programa de um dia na tua cidade."
+      },
+      "points": [
+        "Begrüßung: wann und wo?",
+        "Was besichtigen?",
+        "Mittagessen?",
+        "Programm am Nachmittag und Abend?",
+        "Kosten?"
+      ],
+      "starts": "partner",
+      "partner": {
+        "name": "Emre",
+        "gender": "male"
+      },
+      "turns": [
+        {
+          "text": "Also, zwölf Gäste für einen ganzen Tag, das ist eine schöne Aufgabe! Wie sollen wir am Morgen beginnen? Sie kommen ungefähr um neun Uhr am Bahnhof an.",
+          "audioSrc": "audio/sp-006-1.mp3",
+          "model": "Ich würde vorschlagen, dass wir sie direkt am Bahnhof abholen, damit sie den Weg nicht suchen müssen. Danach gehen wir zusammen in die Schule und trinken einen Kaffee. So können sich alle ein bisschen kennenlernen. Bist du einverstanden?"
+        },
+        {
+          "text": "Ja, das ist ein freundlicher Anfang. Und was zeigen wir ihnen von unserer Stadt? Ich fürchte, dass viele junge Leute Museen langweilig finden.",
+          "audioSrc": "audio/sp-006-2.mp3",
+          "model": "Vielleicht hast du recht. Dann machen wir lieber einen Spaziergang durch die Altstadt mit einem kleinen Spiel. In Gruppen müssen sie Fragen beantworten und Fotos machen. Das macht mehr Spaß als ein Museum, und sie lernen trotzdem etwas über die Stadt."
+        },
+        {
+          "text": "Diese Idee finde ich wirklich gut. Nach dem Vormittag haben alle Hunger. Wo können wir mit so vielen Personen essen? Es soll ja auch nicht zu teuer sein.",
+          "audioSrc": "audio/sp-006-3.mp3",
+          "model": "Wir könnten in der Kantine der Schule essen, dort kostet ein Menü nur sechs Euro. Allerdings ist das nicht so typisch. Alternativ gibt es auf dem Markt viele kleine Stände, wo jeder etwas anderes probieren kann. Das würde ich besser finden."
+        },
+        {
+          "text": "Einverstanden. Am Nachmittag sind dann vielleicht einige schon müde. Was könnten wir da machen, und gibt es am Abend auch noch etwas?",
+          "audioSrc": "audio/sp-006-4.mp3",
+          "model": "Am Nachmittag könnten wir in den Park gehen und dort Musik hören oder Ball spielen. Wer müde ist, kann sich einfach ausruhen. Und am Abend kochen wir zusammen in der Schule, weil man beim Kochen viel miteinander spricht. Wie findest du das?"
+        },
+        {
+          "text": "Das klingt nach einem tollen Tag. Unsere Schule gibt uns aber nur hundertfünfzig Euro. Reicht das? Und wer kümmert sich um was?",
+          "audioSrc": "audio/sp-006-5.mp3",
+          "model": "Ich glaube schon, denn der Spaziergang und der Park kosten nichts. Das Geld brauchen wir nur für den Kaffee und für das Abendessen. Ich schreibe die Fragen für das Spiel, und du könntest die Küche reservieren und einkaufen. Ist das okay?"
+        }
+      ],
+      "closing": {
+        "text": "Ja, das übernehme ich gern. Dann stellen wir unseren Plan morgen im Kurs vor. Gute Arbeit!",
+        "audioSrc": "audio/sp-006-end.mp3"
+      }
+    },
+    {
+      "id": "sp-007",
+      "part": 1,
+      "topic": "studies",
+      "difficulty": "hard",
+      "title": {
+        "en": "A study group for the exam (you start)",
+        "es": "Un grupo de estudio para el examen (empiezas tú)",
+        "it": "Un gruppo di studio per l'esame (inizi tu)",
+        "fr": "Un groupe de révision pour l'examen (tu commences)",
+        "pt": "Um grupo de estudo para o exame (começas tu)"
+      },
+      "situation": "In sechs Wochen machen Sie und einige andere aus Ihrem Kurs die Deutschprüfung. Sie möchten eine Lerngruppe gründen. Besprechen Sie mit Ihrer Partnerin, wie das am besten funktioniert. Sie beginnen das Gespräch.",
+      "situationT": {
+        "en": "In six weeks you and some others from your course are taking the German exam. You want to start a study group. Discuss with your partner how it could work best. You start the conversation.",
+        "es": "Dentro de seis semanas, tú y otros compañeros del curso hacéis el examen de alemán. Quieres crear un grupo de estudio. Habla con tu compañera sobre cómo organizarlo mejor. Empiezas tú la conversación.",
+        "it": "Tra sei settimane tu e alcuni altri del corso farete l'esame di tedesco. Vuoi creare un gruppo di studio. Discuti con la tua compagna su come organizzarlo al meglio. Inizi tu la conversazione.",
+        "fr": "Dans six semaines, toi et quelques autres du cours passez l'examen d'allemand. Tu veux créer un groupe de révision. Discute avec ta partenaire de la meilleure façon de l'organiser. C'est toi qui commences.",
+        "pt": "Daqui a seis semanas, tu e alguns colegas do curso fazem o exame de alemão. Queres criar um grupo de estudo. Discute com a tua colega a melhor forma de o organizar. És tu que começas a conversa."
+      },
+      "points": [
+        "Wie viele Personen?",
+        "Wie oft und wann?",
+        "Wo treffen?",
+        "Was üben und wie?",
+        "Regeln für die Gruppe?"
+      ],
+      "starts": "you",
+      "partner": {
+        "name": "Hanna",
+        "gender": "female"
+      },
+      "turns": [
+        {
+          "model": "Hallo Hanna! Du machst doch auch in sechs Wochen die Prüfung, oder? Ich habe gedacht, dass wir eine Lerngruppe gründen könnten. Zusammen lernt man leichter als allein. Hättest du Lust? Und wie viele Leute sollten wir sein?"
+        },
+        {
+          "text": "Ja, da mache ich gern mit! Allein bin ich oft faul. Ich finde aber, die Gruppe darf nicht zu groß sein, sonst spricht jeder nur ganz wenig. Und wie oft sollen wir uns treffen?",
+          "audioSrc": "audio/sp-007-2.mp3",
+          "model": "Da stimme ich dir zu, vier Personen sind genug. Ich würde vorschlagen, dass wir uns zweimal pro Woche treffen, zum Beispiel dienstags und donnerstags nach dem Kurs. Eineinhalb Stunden reichen, weil man danach nicht mehr konzentriert ist."
+        },
+        {
+          "text": "Zweimal ist für mich ziemlich viel, denn ich arbeite abends in einem Café. Könnten wir vielleicht einen anderen Weg finden? Und an welchem Ort könnten wir in Ruhe sprechen?",
+          "audioSrc": "audio/sp-007-3.mp3",
+          "model": "Ach so, das wusste ich nicht. Dann treffen wir uns einmal pro Woche richtig und einmal online, wenn du frei hast. In der Bibliothek darf man leider nicht laut sprechen. Aber vielleicht können wir nach dem Unterricht im Kursraum bleiben. Ich frage unseren Lehrer."
+        },
+        {
+          "text": "Danke, so kann ich das schaffen. Was üben wir denn genau? Ich habe die größten Probleme beim Sprechen, aber die anderen möchten vielleicht lieber Grammatik machen.",
+          "audioSrc": "audio/sp-007-4.mp3",
+          "model": "Ich finde, dass wir in der Gruppe vor allem sprechen sollten, denn Grammatik kann man auch allein zu Hause lernen. Jede Woche könnten zwei von uns ein Thema präsentieren, und die anderen stellen Fragen. Außerdem könnten wir unsere Texte gegenseitig korrigieren."
+        },
+        {
+          "text": "Das wäre für mich eine große Hilfe. Letztes Jahr war ich schon einmal in einer Lerngruppe, aber nach zwei Wochen ist niemand mehr gekommen. Wie können wir das verhindern?",
+          "audioSrc": "audio/sp-007-5.mp3",
+          "model": "Das ist ein wichtiger Punkt. Wir sollten ein paar Regeln haben: Wer nicht kommen kann, sagt vorher Bescheid, und wir sprechen nur Deutsch. Nach jedem Treffen machen wir gleich den Plan für das nächste Mal. Und nach der Prüfung feiern wir zusammen!"
+        }
+      ],
+      "closing": {
+        "text": "Das motiviert mich! Ich frage noch zwei Leute aus dem Kurs, und dann fangen wir nächste Woche an.",
+        "audioSrc": "audio/sp-007-end.mp3"
+      }
+    },
+    {
+      "id": "sp-008",
+      "part": 1,
+      "topic": "sport",
+      "difficulty": "hard",
+      "title": {
+        "en": "A charity run for an animal shelter (you start)",
+        "es": "Una carrera solidaria para una protectora (empiezas tú)",
+        "it": "Una corsa di beneficenza per un rifugio (inizi tu)",
+        "fr": "Une course solidaire pour un refuge (tu commences)",
+        "pt": "Uma corrida solidária para um abrigo de animais (começas tu)"
+      },
+      "situation": "Das Tierheim in Ihrer Stadt braucht Geld für ein neues Dach. Sie und ein Freund möchten einen Lauf organisieren: Für jede Runde, die jemand läuft, bekommt das Tierheim eine Spende. Planen Sie die Veranstaltung. Sie beginnen das Gespräch.",
+      "situationT": {
+        "en": "The animal shelter in your town needs money for a new roof. You and a friend want to organise a run: for every lap somebody runs, the shelter gets a donation. Plan the event. You start the conversation.",
+        "es": "La protectora de animales de tu ciudad necesita dinero para un tejado nuevo. Un amigo y tú queréis organizar una carrera: por cada vuelta que alguien corra, la protectora recibe un donativo. Planead el evento. Empiezas tú la conversación.",
+        "it": "Il rifugio per animali della tua città ha bisogno di soldi per un tetto nuovo. Tu e un amico volete organizzare una corsa: per ogni giro corso, il rifugio riceve una donazione. Pianificate l'evento. Inizi tu la conversazione.",
+        "fr": "Le refuge pour animaux de ta ville a besoin d'argent pour un nouveau toit. Un ami et toi voulez organiser une course : pour chaque tour couru, le refuge reçoit un don. Préparez l'événement. C'est toi qui commences.",
+        "pt": "O abrigo de animais da tua cidade precisa de dinheiro para um telhado novo. Tu e um amigo querem organizar uma corrida: por cada volta que alguém corre, o abrigo recebe um donativo. Planeiem o evento. És tu que começas a conversa."
+      },
+      "points": [
+        "Wann und wo?",
+        "Wer bezahlt die Spenden?",
+        "Wie Werbung machen?",
+        "Helfer und Sicherheit?",
+        "Programm neben dem Lauf?"
+      ],
+      "starts": "you",
+      "partner": {
+        "name": "Lukas",
+        "gender": "male"
+      },
+      "turns": [
+        {
+          "model": "Hallo Lukas! Hast du gehört, dass das Tierheim ein neues Dach braucht? Ich würde gern einen Lauf organisieren, um Geld zu sammeln. Wir könnten ihn im Mai im Stadtpark machen, weil es dann warm, aber noch nicht zu heiß ist. Was hältst du davon?"
+        },
+        {
+          "text": "Das finde ich klasse, bei so etwas helfe ich gern! Für den Park brauchen wir allerdings eine Erlaubnis von der Stadt. Und eine Sache verstehe ich noch nicht: Von wem kommt eigentlich das Geld?",
+          "audioSrc": "audio/sp-008-2.mp3",
+          "model": "Um die Erlaubnis kümmere ich mich, ich schreibe eine E-Mail an die Stadt. Mit dem Geld funktioniert es so: Jeder Läufer sucht jemanden, der pro Runde einen Euro bezahlt, zum Beispiel die Großeltern. Außerdem könnten wir Geschäfte in der Stadt fragen."
+        },
+        {
+          "text": "Ach so, jetzt ist es mir klar. Aber das klappt nur, wenn viele Leute mitmachen. Wie erfahren die Menschen von unserem Lauf? Zeitungen lesen ja nicht mehr alle.",
+          "audioSrc": "audio/sp-008-3.mp3",
+          "model": "Wir sollten verschiedene Wege benutzen. Für junge Leute machen wir kurze Videos mit den Tieren im Internet. Für die Älteren hängen wir Plakate beim Tierarzt und im Supermarkt auf. Und vielleicht machen auch die Schulen mit, wenn wir die Direktoren fragen."
+        },
+        {
+          "text": "Mit den Tieren bekommen wir bestimmt viel Aufmerksamkeit! Ich mache mir nur Sorgen um die Sicherheit. Was ist, wenn sich jemand verletzt oder wenn es sehr heiß wird?",
+          "audioSrc": "audio/sp-008-4.mp3",
+          "model": "Du hast recht, das dürfen wir nicht vergessen. Wir brauchen auf jeden Fall jemanden, der Erste Hilfe kann. Meine Schwester ist Krankenschwester, ich kann sie fragen. Außerdem stellen wir an der Strecke einen Tisch mit Wasser auf. Dafür suchen wir ungefähr zehn Helfer."
+        },
+        {
+          "text": "Das beruhigt mich. Vielleicht kommen aber auch Leute, die gar nicht laufen wollen oder können. Sollen wir für die auch etwas anbieten?",
+          "audioSrc": "audio/sp-008-5.mp3",
+          "model": "Unbedingt! Wir könnten Kaffee und selbst gebackenen Kuchen verkaufen, dann kommt noch mehr Geld zusammen. Für die Kinder gibt es Spiele, und das Tierheim kann an einem Stand seine Arbeit zeigen. Wollen wir uns am Montag mit der Chefin vom Tierheim treffen?"
+        }
+      ],
+      "closing": {
+        "text": "Ja, am Montag habe ich Zeit. Das wird eine richtig gute Sache. Ich mache schon einmal eine Liste!",
+        "audioSrc": "audio/sp-008-end.mp3"
+      }
+    },
+    {
+      "id": "sp-101",
+      "part": 2,
+      "topic": "home",
+      "difficulty": "easy",
+      "partner": {
+        "name": "Marta",
+        "gender": "female"
+      },
+      "themes": [
+        {
+          "key": "a",
+          "title": "Selbst kochen oder Essen bestellen?",
+          "titleT": {
+            "en": "Cook yourself or order food?",
+            "es": "¿Cocinar o pedir comida a domicilio?",
+            "it": "Cucinare o ordinare a domicilio?",
+            "fr": "Cuisiner ou se faire livrer ?",
+            "pt": "Cozinhar ou encomendar comida?"
+          },
+          "ideas": [
+            "Wie oft kochen Sie? Was kochen Sie gern? Wann haben Sie zuletzt etwas bestellt?",
+            "Wer kocht in Ihrem Heimatland? Bestellen die Leute dort oft Essen?",
+            "Vorteile und Nachteile: Zeit, Geld, Gesundheit, Müll. Was finden Sie besser?"
+          ],
+          "model": [
+            "Guten Tag! Das Thema meiner Präsentation heißt „Selbst kochen oder Essen bestellen?“. Zuerst erzähle ich von meinen Erfahrungen, dann spreche ich über mein Heimatland. Danach nenne ich Vorteile und Nachteile, und am Ende sage ich meine Meinung.",
+            "Ich koche fast jeden Tag, meistens etwas Einfaches wie Nudeln oder Gemüsesuppe. Nur am Freitagabend, wenn ich müde von der Arbeit komme, bestelle ich manchmal eine Pizza. Letzte Woche musste ich aber über eine Stunde warten, und dann war das Essen kalt.",
+            "In meinem Heimatland Spanien ist das gemeinsame Essen sehr wichtig. Meine Großmutter kocht zum Beispiel jeden Sonntag für die ganze Familie. In den großen Städten sieht man aber immer mehr Fahrer, die Essen nach Hause bringen, weil viele junge Leute lange arbeiten.",
+            "Ein Vorteil vom Bestellen ist, dass man Zeit spart und nicht spülen muss. Ein Nachteil ist, dass es teuer ist und viel Müll macht. Wenn man selbst kocht, weiß man genau, was im Essen ist. Deshalb finde ich Kochen besser, obwohl es länger dauert.",
+            "Zum Schluss möchte ich sagen: Ab und zu bestellen ist in Ordnung, aber jeder sollte ein paar einfache Gerichte kochen können. Das war meine Präsentation. Vielen Dank, dass Sie mir zugehört haben. Haben Sie Fragen?"
+          ],
+          "questions": [
+            {
+              "from": "partner",
+              "text": "Danke, deine Präsentation hat mir gut gefallen. Mich würde interessieren: Was kann man kochen, wenn man nur zwanzig Minuten Zeit hat?",
+              "audioSrc": "audio/sp-101-a1.mp3",
+              "model": "Danke für die Frage. Ich mache dann oft ein Omelett mit Tomaten und Käse und dazu einen Salat. Das geht sehr schnell, und man braucht nur wenige Zutaten."
+            },
+            {
+              "from": "examiner",
+              "text": "Vielen Dank. Ich habe auch eine Frage: Sollten Kinder in der Schule kochen lernen? Was denken Sie?",
+              "audioSrc": "audio/sp-101-a2.mp3",
+              "model": "Ja, das finde ich sehr sinnvoll. Viele Eltern haben wenig Zeit, deshalb lernen die Kinder es zu Hause nicht. In der Schule könnten sie erfahren, was gesund ist, und gleichzeitig macht es ihnen Spaß."
+            }
+          ]
+        },
+        {
+          "key": "b",
+          "title": "Sport im Verein oder allein?",
+          "titleT": {
+            "en": "Sport in a club or on your own?",
+            "es": "¿Deporte en un club o por tu cuenta?",
+            "it": "Sport in un'associazione o da soli?",
+            "fr": "Faire du sport en club ou seul ?",
+            "pt": "Desporto num clube ou sozinho?"
+          },
+          "ideas": [
+            "Welchen Sport machen Sie? Allein oder mit anderen?",
+            "Gibt es in Ihrem Heimatland viele Vereine? Wo machen die Leute Sport?",
+            "Vorteile und Nachteile: Kosten, feste Zeiten, Motivation, Freunde. Was passt besser zu Ihnen?"
+          ],
+          "model": [
+            "Hallo zusammen! Ich möchte heute über das Thema „Sport im Verein oder allein?“ sprechen. Meine Präsentation hat vier Teile: meine Erfahrung, die Situation in meinem Heimatland, die Vor- und Nachteile und zum Schluss meine Meinung.",
+            "Als Kind habe ich sechs Jahre lang in einem Verein Handball gespielt. Wir hatten zweimal in der Woche Training und am Wochenende ein Spiel. Heute laufe ich lieber allein im Park, weil ich jeden Tag zu einer anderen Zeit mit der Arbeit fertig bin.",
+            "In meinem Heimatland Italien spielen viele Kinder im Verein Fußball. Erwachsene gehen dagegen oft in ein Fitnessstudio oder fahren am Sonntag mit Freunden Rad. In kleinen Orten gibt es manchmal nur einen einzigen Verein, und dort kennt jeder jeden.",
+            "Für den Verein spricht, dass man neue Leute kennenlernt und einen Trainer hat, der hilft. Außerdem hat man mehr Motivation. Dagegen spricht, dass die Zeiten fest sind und man einen Beitrag bezahlen muss. Ich persönlich finde beides gut, aber für Kinder ist der Verein besser, weil sie dort lernen, im Team zu spielen.",
+            "Ich komme jetzt zum Ende. Meiner Meinung nach ist es nicht so wichtig, wo man Sport macht. Wichtig ist, dass man sich regelmäßig bewegt. Ich danke Ihnen fürs Zuhören und beantworte gern Ihre Fragen."
+          ],
+          "questions": [
+            {
+              "from": "partner",
+              "text": "Ich fand besonders interessant, was du über deine Kindheit erzählt hast. Warum hast du mit dem Sport im Verein aufgehört?",
+              "audioSrc": "audio/sp-101-b1.mp3",
+              "model": "Das hatte zwei Gründe. Ich bin wegen meiner Ausbildung in eine andere Stadt gezogen, und dort hatte ich abends keine Zeit mehr. Manchmal fehlt mir die Mannschaft, deshalb denke ich darüber nach, wieder anzufangen."
+            },
+            {
+              "from": "examiner",
+              "text": "Danke schön. Von mir auch eine Frage: Viele Menschen wollen Sport machen, tun es aber nicht. Welchen Tipp würden Sie ihnen geben?",
+              "audioSrc": "audio/sp-101-b2.mp3",
+              "model": "Ich würde ihnen raten, klein anzufangen, zum Beispiel mit zwanzig Minuten Spazierengehen am Tag. Außerdem hilft es, wenn man sich mit einer Freundin verabredet. Dann sagt man nicht so leicht ab."
+            }
+          ]
+        }
+      ],
+      "talk": {
+        "title": "Ist das Frühstück die wichtigste Mahlzeit?",
+        "titleT": {
+          "en": "Is breakfast the most important meal?",
+          "es": "¿Es el desayuno la comida más importante?",
+          "it": "La colazione è il pasto più importante?",
+          "fr": "Le petit-déjeuner est-il le repas le plus important ?",
+          "pt": "O pequeno-almoço é a refeição mais importante?"
+        },
+        "text": "Hallo! Ich spreche heute über das Frühstück. Ich selbst frühstücke immer, denn ohne Kaffee und Brot kann ich mich nicht konzentrieren. Mein Bruder isst dagegen vor zwölf Uhr gar nichts, und er fühlt sich gut dabei. In Polen, wo ich herkomme, ist das Frühstück oft warm. Viele Familien essen am Wochenende zum Beispiel Eier mit Wurst. Ein Vorteil ist, dass man am Vormittag mehr Kraft hat. Ein Nachteil ist, dass man früher aufstehen muss. Ich finde, dass vor allem Kinder morgens etwas essen sollten. Erwachsene können selbst entscheiden, was gut für sie ist. Vielen Dank fürs Zuhören!",
+        "audioSrc": "audio/sp-101-talk.mp3",
+        "feedback": "Vielen Dank für deine Präsentation, Marta. Sie hat mir gut gefallen, weil du viele Beispiele aus deiner Familie genannt hast. Für mich war neu, dass man in Polen am Wochenende oft warm frühstückt.",
+        "question": "Ich habe noch eine Frage: Was isst du morgens, wenn du es sehr eilig hast?"
+      }
+    },
+    {
+      "id": "sp-102",
+      "part": 2,
+      "topic": "family",
+      "difficulty": "easy",
+      "partner": {
+        "name": "Pavel",
+        "gender": "male"
+      },
+      "themes": [
+        {
+          "key": "a",
+          "title": "Taschengeld für Kinder?",
+          "titleT": {
+            "en": "Pocket money for children?",
+            "es": "¿Paga semanal para los niños?",
+            "it": "La paghetta ai bambini?",
+            "fr": "De l'argent de poche pour les enfants ?",
+            "pt": "Mesada para as crianças?"
+          },
+          "ideas": [
+            "Haben Sie als Kind Taschengeld bekommen? Wofür haben Sie es ausgegeben?",
+            "Ist Taschengeld in Ihrem Heimatland normal? Ab welchem Alter?",
+            "Vorteile und Nachteile: sparen lernen, Streit, Vergleich mit Freunden. Was denken Sie?"
+          ],
+          "model": [
+            "Guten Tag! In meiner Präsentation geht es um die Frage, ob Kinder Taschengeld bekommen sollten. Ich beginne mit meiner eigenen Geschichte. Danach berichte ich über mein Heimatland, und dann spreche ich über Vorteile, Nachteile und meine Meinung.",
+            "Ich habe mit acht Jahren zum ersten Mal Taschengeld bekommen, zwei Euro pro Woche. Am Anfang habe ich alles sofort für Süßigkeiten ausgegeben. Später wollte ich unbedingt einen Fußball haben, und deshalb habe ich drei Monate lang gespart. Darauf war ich sehr stolz.",
+            "In meinem Heimatland Portugal geben nicht alle Eltern ihren Kindern regelmäßig Geld. Viele Kinder fragen einfach, wenn sie etwas brauchen. Oft bekommen sie aber etwas von den Großeltern, zum Beispiel zum Geburtstag oder an Weihnachten.",
+            "Ein großer Vorteil ist, dass Kinder lernen, mit Geld umzugehen. Außerdem können sie selbst etwas entscheiden. Auf der anderen Seite gibt es manchmal Streit, wenn die Freunde mehr bekommen. Ich bin trotzdem für Taschengeld, aber die Summe sollte klein sein und zum Alter passen.",
+            "Zusammenfassend kann man sagen, dass Taschengeld eine gute Übung für das Leben ist. Damit bin ich am Ende meiner Präsentation. Danke für Ihre Aufmerksamkeit! Möchten Sie etwas fragen?"
+          ],
+          "questions": [
+            {
+              "from": "partner",
+              "text": "Danke, das mit dem Fußball war eine schöne Geschichte. Sollten Kinder zu Hause helfen, um Taschengeld zu bekommen? Was meinst du?",
+              "audioSrc": "audio/sp-102-a1.mp3",
+              "model": "Das ist eine gute Frage. Ich finde, dass Kinder im Haushalt helfen sollten, weil sie zur Familie gehören, nicht wegen des Geldes. Aber für besondere Arbeiten, zum Beispiel Auto waschen, können sie etwas extra bekommen."
+            },
+            {
+              "from": "examiner",
+              "text": "Vielen Dank für Ihre Präsentation. Was sollten Eltern machen, wenn das Kind sein Geld immer schon am ersten Tag ausgibt?",
+              "audioSrc": "audio/sp-102-a2.mp3",
+              "model": "Dann sollten sie ruhig bleiben und nicht sofort neues Geld geben. Das Kind muss bis zur nächsten Woche warten, und so lernt es etwas. Die Eltern könnten auch zusammen mit dem Kind einen kleinen Plan machen."
+            }
+          ]
+        },
+        {
+          "key": "b",
+          "title": "Schuluniformen: ja oder nein?",
+          "titleT": {
+            "en": "School uniforms: yes or no?",
+            "es": "Uniformes escolares: ¿sí o no?",
+            "it": "Divise scolastiche: sì o no?",
+            "fr": "Uniformes scolaires : oui ou non ?",
+            "pt": "Uniformes escolares: sim ou não?"
+          },
+          "ideas": [
+            "Mussten Sie in der Schule eine Uniform tragen? Wie war das?",
+            "Wie ist es in den Schulen in Ihrem Heimatland?",
+            "Vorteile und Nachteile: Kosten, Gemeinschaft, eigener Stil, Druck durch Marken. Ihre Meinung?"
+          ],
+          "model": [
+            "Liebe Zuhörerinnen und Zuhörer, mein Thema heute ist die Schuluniform. Soll es sie geben oder nicht? Ich erzähle Ihnen zuerst, wie es bei mir war. Dann beschreibe ich die Situation in meinem Heimatland und nenne Argumente dafür und dagegen.",
+            "Ich war auf einer Schule, in der wir eine Uniform tragen mussten: eine graue Hose und einen blauen Pullover. Morgens war das praktisch, weil ich nie überlegen musste, was ich anziehe. Aber im Sommer war die Kleidung viel zu warm, und das hat mich gestört.",
+            "In meinem Heimatland Spanien tragen vor allem Schüler an privaten Schulen eine Uniform. An den meisten öffentlichen Schulen darf man anziehen, was man will. Meine Cousine zum Beispiel geht jeden Tag in Jeans zur Schule.",
+            "Für Uniformen spricht, dass alle gleich aussehen und niemand teure Marken braucht. Ein Problem ist aber, dass Jugendliche ihren eigenen Stil nicht zeigen können. Außerdem wachsen Kinder schnell, und die Eltern müssen oft neue Sachen kaufen. Ich finde einen Schulpullover für alle am besten, zu dem man eigene Hosen trägt.",
+            "Ich hoffe, dass ich Ihnen einen guten Überblick geben konnte. Eine perfekte Lösung gibt es nicht, aber man sollte auch die Schüler nach ihrer Meinung fragen. Herzlichen Dank fürs Zuhören!"
+          ],
+          "questions": [
+            {
+              "from": "partner",
+              "text": "Deine Idee mit dem Pullover finde ich interessant. Wer soll denn entscheiden, wie die Kleidung aussieht?",
+              "audioSrc": "audio/sp-102-b1.mp3",
+              "model": "Ich denke, die Schüler sollten mitentscheiden, weil sie die Kleidung jeden Tag tragen müssen. Man könnte zum Beispiel drei Modelle zeigen, und dann stimmen alle ab. So sind mehr Leute zufrieden."
+            },
+            {
+              "from": "examiner",
+              "text": "Danke. Ich möchte Sie noch etwas fragen: Gibt es auch Berufe, in denen Sie eine Uniform wichtig finden?",
+              "audioSrc": "audio/sp-102-b2.mp3",
+              "model": "Ja, bei der Polizei oder im Krankenhaus ist sie wichtig, denn man muss sofort erkennen, wer helfen kann. In einem Büro finde ich das dagegen nicht nötig. Dort reicht es, wenn die Kleidung sauber und ordentlich ist."
+            }
+          ]
+        }
+      ],
+      "talk": {
+        "title": "Mit Geschwistern aufwachsen oder als Einzelkind?",
+        "titleT": {
+          "en": "Growing up with siblings or as an only child?",
+          "es": "¿Crecer con hermanos o ser hijo único?",
+          "it": "Crescere con fratelli o da figlio unico?",
+          "fr": "Grandir avec des frères et sœurs ou enfant unique ?",
+          "pt": "Crescer com irmãos ou ser filho único?"
+        },
+        "text": "Guten Tag! Mein Thema ist: Mit Geschwistern aufwachsen oder als Einzelkind? Ich habe zwei ältere Schwestern. Als Kinder haben wir uns oft gestritten, vor allem um das Badezimmer. Heute sind sie meine besten Freundinnen, und wir telefonieren fast jeden Tag. In Tschechien haben die meisten Familien zwei Kinder, aber es gibt auch viele Einzelkinder. Ein Vorteil von Geschwistern ist, dass man nie allein ist und teilen lernt. Ein Nachteil ist, dass die Eltern weniger Zeit für jedes Kind haben. Ich glaube, dass auch Einzelkinder glücklich sind, wenn sie viele Freunde haben. Danke für eure Aufmerksamkeit!",
+        "audioSrc": "audio/sp-102-talk.mp3",
+        "feedback": "Danke, Pavel, das war eine sehr persönliche Präsentation. Ich konnte dir gut folgen, weil du langsam und klar gesprochen hast. Die Geschichte mit dem Badezimmer fand ich lustig, denn bei uns zu Hause war es genauso.",
+        "question": "Ich möchte dich gern noch etwas fragen: Seit wann verstehst du dich so gut mit deinen Schwestern?"
+      }
+    },
+    {
+      "id": "sp-103",
+      "part": 2,
+      "topic": "shopping",
+      "difficulty": "medium",
+      "partner": {
+        "name": "Ines",
+        "gender": "female"
+      },
+      "themes": [
+        {
+          "key": "a",
+          "title": "Nur noch mit Karte bezahlen?",
+          "titleT": {
+            "en": "Paying by card only?",
+            "es": "¿Pagar solo con tarjeta?",
+            "it": "Pagare solo con la carta?",
+            "fr": "Payer uniquement par carte ?",
+            "pt": "Pagar só com cartão?"
+          },
+          "ideas": [
+            "Wie bezahlen Sie normalerweise? Hatten Sie schon einmal ein Problem damit?",
+            "Bezahlen die Menschen in Ihrem Heimatland lieber bar oder mit Karte?",
+            "Vorteile und Nachteile: schnell, sicher, Kontrolle, ältere Menschen, Technik. Was ist Ihre Meinung?"
+          ],
+          "model": [
+            "Guten Tag! Ich habe das Thema „Nur noch mit Karte bezahlen?“ gewählt, weil es uns alle betrifft. Zuerst spreche ich über meine Erfahrungen, dann über die Situation in meinem Heimatland. Anschließend nenne ich Vor- und Nachteile und erkläre meine Meinung.",
+            "Ich bezahle fast alles mit der Karte oder mit dem Handy. Einmal hatte ich aber Pech: Ich war in einem kleinen Café, das nur Bargeld genommen hat, und ich hatte keinen Cent dabei. Zum Glück hat eine Freundin für mich bezahlt. Seitdem habe ich immer zwanzig Euro in der Tasche.",
+            "In meinem Heimatland Spanien kann man fast überall mit Karte bezahlen, sogar in kleinen Bäckereien. Ältere Leute wie mein Großvater holen aber lieber einmal im Monat Geld von der Bank. In den Dörfern ist Bargeld noch sehr wichtig.",
+            "Mit der Karte geht es schnell, und man muss nicht viel Geld mitnehmen. Das ist sicherer. Andererseits gibt man leichter zu viel aus, weil man das Geld nicht sieht. Und was macht man, wenn die Technik nicht funktioniert? Ich bin deshalb der Meinung, dass man die Wahl haben sollte.",
+            "Mein Fazit ist also: Karten sind praktisch, aber Bargeld darf nicht verschwinden. Ich bedanke mich für Ihre Aufmerksamkeit und freue mich auf Ihre Fragen."
+          ],
+          "questions": [
+            {
+              "from": "partner",
+              "text": "Vielen Dank, das Beispiel mit dem Café war gut. Wie passt du auf, dass du mit der Karte nicht zu viel Geld ausgibst?",
+              "audioSrc": "audio/sp-103-a1.mp3",
+              "model": "Ich schaue jeden Sonntag auf meinem Handy nach, was ich in der Woche gekauft habe. Außerdem habe ich ein festes Limit für Kleidung und Restaurants. Wenn das Geld weg ist, muss ich bis zum nächsten Monat warten."
+            },
+            {
+              "from": "examiner",
+              "text": "Danke. Eine Frage noch von mir: Ab welchem Alter sollten Jugendliche eine eigene Karte haben?",
+              "audioSrc": "audio/sp-103-a2.mp3",
+              "model": "Ich denke, ab vierzehn Jahren ist es in Ordnung, wenn die Eltern sehen können, was passiert. Es sollte aber eine Karte sein, mit der man keine Schulden machen kann. So lernen Jugendliche langsam, verantwortlich zu sein."
+            }
+          ]
+        },
+        {
+          "key": "b",
+          "title": "Gebrauchte Sachen kaufen?",
+          "titleT": {
+            "en": "Buying second-hand things?",
+            "es": "¿Comprar cosas de segunda mano?",
+            "it": "Comprare cose usate?",
+            "fr": "Acheter des objets d'occasion ?",
+            "pt": "Comprar coisas em segunda mão?"
+          },
+          "ideas": [
+            "Haben Sie schon einmal etwas Gebrauchtes gekauft oder verkauft?",
+            "Wo kauft man in Ihrem Heimatland gebrauchte Sachen? Ist das beliebt?",
+            "Vorteile und Nachteile: Preis, Umwelt, Garantie, Hygiene. Was kaufen Sie lieber neu?"
+          ],
+          "model": [
+            "Hallo und herzlich willkommen! Heute möchte ich Ihnen etwas über gebrauchte Sachen erzählen. Lohnt es sich, sie zu kaufen? Ich spreche über meine Erfahrung, über mein Heimatland, über gute und schlechte Seiten und schließlich über meine Meinung.",
+            "Als ich in meine erste eigene Wohnung gezogen bin, hatte ich wenig Geld. Deshalb habe ich fast alle Möbel gebraucht gekauft. Mein Schreibtisch hat nur dreißig Euro gekostet und ist heute noch wie neu. Mit einem alten Handy hatte ich weniger Glück, denn es war nach zwei Wochen kaputt.",
+            "In meinem Heimatland Frankreich gibt es viele Flohmärkte, besonders im Frühling. Junge Leute benutzen lieber Apps, um Kleidung zu verkaufen. Früher haben sich manche Menschen dafür geschämt, aber heute ist es richtig modern.",
+            "Der wichtigste Vorteil ist der Preis. Außerdem ist es gut für die Umwelt, weil man weniger wegwirft. Ein Nachteil ist, dass man oft keine Garantie hat. Schuhe oder ein Bett würde ich zum Beispiel nie gebraucht kaufen. Bücher, Möbel und Fahrräder dagegen immer.",
+            "Zum Schluss möchte ich Ihnen einen Rat geben: Schauen Sie zuerst nach gebrauchten Sachen, bevor Sie etwas Neues kaufen. Das war's von mir. Vielen Dank fürs Zuhören!"
+          ],
+          "questions": [
+            {
+              "from": "partner",
+              "text": "Danke für die interessante Präsentation! Worauf sollte man achten, wenn man im Internet etwas Gebrauchtes kauft?",
+              "audioSrc": "audio/sp-103-b1.mp3",
+              "model": "Man sollte die Bilder genau ansehen und den Verkäufer viele Fragen stellen. Ich hole die Sachen am liebsten selbst ab, dann kann ich sie vorher testen. Und ich bezahle nie, bevor ich etwas gesehen habe."
+            },
+            {
+              "from": "examiner",
+              "text": "Von mir auch vielen Dank. Kann man Ihrer Meinung nach gebrauchte Sachen auch verschenken?",
+              "audioSrc": "audio/sp-103-b2.mp3",
+              "model": "Ja, warum nicht? Ein altes Buch oder eine schöne Vase kann ein tolles Geschenk sein, wenn es zu der Person passt. Ich würde aber ehrlich sagen, dass es nicht neu ist. Bei meinen Freunden ist das kein Problem."
+            }
+          ]
+        }
+      ],
+      "talk": {
+        "title": "Auf dem Wochenmarkt oder im Supermarkt einkaufen?",
+        "titleT": {
+          "en": "Shopping at the weekly market or the supermarket?",
+          "es": "¿Comprar en el mercado semanal o en el supermercado?",
+          "it": "Fare la spesa al mercato o al supermercato?",
+          "fr": "Faire ses courses au marché ou au supermarché ?",
+          "pt": "Fazer compras no mercado semanal ou no supermercado?"
+        },
+        "text": "Hallo zusammen! Ich möchte über den Wochenmarkt sprechen. Jeden Samstag gehe ich mit meiner Tasche auf den Markt und kaufe Gemüse, Käse und Blumen. Die Verkäufer kennen mich schon und geben mir manchmal einen Apfel zum Probieren. In Portugal hat fast jede Stadt eine Markthalle, aber viele junge Leute kaufen nur noch im Supermarkt ein. Auf dem Markt ist alles frisch, und man unterstützt die Bauern aus der Region. Leider ist es oft teurer, und bei Regen macht es keinen Spaß. Trotzdem finde ich den Markt schöner, weil man dort mit Menschen spricht. Danke fürs Zuhören! Habt ihr Fragen?",
+        "audioSrc": "audio/sp-103-talk.mp3",
+        "feedback": "Liebe Ines, deine Präsentation war sehr lebendig, vielen Dank! Besonders gut fand ich, dass du auch die Nachteile genannt hast. In meinem Heimatland ist es ähnlich: Ältere Leute gehen auf den Markt, die jüngeren in den Supermarkt.",
+        "question": "Mich würde noch interessieren, was du auf keinen Fall auf dem Markt kaufst. Kannst du ein Beispiel nennen?"
+      }
+    },
+    {
+      "id": "sp-104",
+      "part": 2,
+      "topic": "travel",
+      "difficulty": "medium",
+      "partner": {
+        "name": "Jonas",
+        "gender": "male"
+      },
+      "themes": [
+        {
+          "key": "a",
+          "title": "Urlaub im eigenen Land oder im Ausland?",
+          "titleT": {
+            "en": "Holidays in your own country or abroad?",
+            "es": "¿Vacaciones en tu país o en el extranjero?",
+            "it": "Vacanze nel proprio Paese o all'estero?",
+            "fr": "Vacances dans son pays ou à l'étranger ?",
+            "pt": "Férias no próprio país ou no estrangeiro?"
+          },
+          "ideas": [
+            "Wo haben Sie Ihren letzten Urlaub verbracht? Wie war es?",
+            "Wohin fahren die Menschen in Ihrem Heimatland am liebsten?",
+            "Vorteile und Nachteile: Reisezeit, Kosten, Sprache, neue Kultur, Umwelt. Was gefällt Ihnen besser?"
+          ],
+          "model": [
+            "Guten Tag, meine Damen und Herren! Mein Thema lautet „Urlaub im eigenen Land oder im Ausland?“. Ich berichte zuerst von meinem letzten Urlaub. Danach geht es um mein Heimatland, und dann vergleiche ich die beiden Möglichkeiten.",
+            "Im letzten Sommer wollte ich eigentlich nach Griechenland fliegen, aber der Flug war mir zu teuer. Deshalb bin ich mit dem Zug in den Norden von Spanien gefahren. Ich war überrascht, wie grün es dort ist! Ich bin jeden Tag gewandert und habe sehr gut gegessen.",
+            "Die meisten Spanier bleiben im Sommer im eigenen Land und fahren ans Meer, oft in das Dorf der Großeltern. Junge Leute reisen dagegen gern ins Ausland, zum Beispiel nach Italien, weil sie billige Flüge finden.",
+            "Wenn man im eigenen Land bleibt, ist die Reise kürzer und man versteht die Sprache. Außerdem ist es oft besser für die Umwelt. Im Ausland kann man dafür eine andere Kultur kennenlernen und eine Sprache üben. Ich würde am liebsten abwechseln: ein Jahr hier, ein Jahr dort.",
+            "Damit komme ich zum Schluss. Schöne Orte gibt es überall, manchmal sogar direkt vor der eigenen Tür. Ich danke Ihnen für Ihr Interesse. Wenn Sie Fragen haben, beantworte ich sie gern."
+          ],
+          "questions": [
+            {
+              "from": "partner",
+              "text": "Deine Reise in den Norden klingt toll. Was würdest du mir empfehlen, wenn ich nur drei Tage Zeit habe?",
+              "audioSrc": "audio/sp-104-a1.mp3",
+              "model": "Dann würde ich nur eine Stadt besuchen und nicht so viel fahren. San Sebastián ist zum Beispiel sehr schön, weil es dort einen Strand und eine Altstadt gibt. Und du musst unbedingt die kleinen Gerichte in den Bars probieren!"
+            },
+            {
+              "from": "examiner",
+              "text": "Vielen Dank. Glauben Sie, dass die Menschen in Zukunft weniger fliegen werden?",
+              "audioSrc": "audio/sp-104-a2.mp3",
+              "model": "Ich hoffe es, aber ich bin nicht sicher. Solange Flüge billiger sind als Züge, wird sich wenig ändern. Wenn es mehr gute Nachtzüge gäbe, würden sicher viele Leute mit der Bahn fahren."
+            }
+          ]
+        },
+        {
+          "key": "b",
+          "title": "Allein reisen oder mit anderen?",
+          "titleT": {
+            "en": "Travelling alone or with others?",
+            "es": "¿Viajar solo o acompañado?",
+            "it": "Viaggiare da soli o in compagnia?",
+            "fr": "Voyager seul ou accompagné ?",
+            "pt": "Viajar sozinho ou acompanhado?"
+          },
+          "ideas": [
+            "Sind Sie schon einmal allein gereist? Mit wem reisen Sie normalerweise?",
+            "Reisen die Leute in Ihrem Heimatland eher mit der Familie, mit Freunden oder allein?",
+            "Vorteile und Nachteile: Freiheit, Sicherheit, Kosten, Streit, neue Kontakte. Was empfehlen Sie?"
+          ],
+          "model": [
+            "Liebe Kolleginnen und Kollegen, ich präsentiere heute das Thema „Allein reisen oder mit anderen?“. Zu Beginn erzähle ich von einer besonderen Reise. Anschließend spreche ich über mein Heimatland und über die Vor- und Nachteile. Zum Schluss hören Sie meine Meinung.",
+            "Vor zwei Jahren bin ich zum ersten Mal allein verreist, eine Woche nach Wien. Am ersten Abend habe ich mich ein bisschen einsam gefühlt. Aber dann habe ich in der Jugendherberge nette Leute aus Kanada kennengelernt, und wir haben zusammen die Stadt besichtigt.",
+            "In meinem Heimatland Mexiko reisen die meisten Menschen mit der Familie, manchmal mit drei Generationen in einem Auto. Wenn jemand allein fährt, fragen viele: „Hast du keine Freunde?“ Bei jungen Leuten ändert sich das aber langsam.",
+            "Wer allein reist, ist frei und kann jeden Tag machen, was er will. Man lernt auch leichter neue Leute kennen. Nachteile sind, dass ein Einzelzimmer teuer ist und dass niemand hilft, wenn man krank wird. Mit Freunden ist es lustiger, aber man streitet sich vielleicht über das Programm. Für Städte finde ich allein gut, für den Strand lieber mit Freunden.",
+            "Ich fasse zusammen: Jeder sollte es wenigstens einmal probieren, denn man wird dadurch selbstständiger. Das war alles von meiner Seite. Vielen Dank für Ihre Aufmerksamkeit!"
+          ],
+          "questions": [
+            {
+              "from": "partner",
+              "text": "Ich finde dich mutig, ich bin noch nie allein gereist. Hattest du manchmal Angst?",
+              "audioSrc": "audio/sp-104-b1.mp3",
+              "model": "Ein bisschen, vor allem am Abend. Deshalb war ich nie sehr spät allein unterwegs, und ich habe meiner Mutter jeden Tag eine Nachricht geschrieben. Nach zwei Tagen habe ich mich dann ganz sicher gefühlt."
+            },
+            {
+              "from": "examiner",
+              "text": "Danke für Ihre Präsentation. Was sollte man unbedingt vorbereiten, bevor man allein verreist?",
+              "audioSrc": "audio/sp-104-b2.mp3",
+              "model": "Man sollte die ersten Nächte im Hotel reservieren und wichtige Papiere kopieren. Außerdem finde ich es gut, ein paar Sätze in der Sprache zu lernen. Und jemand zu Hause sollte wissen, wo man ist."
+            }
+          ]
+        }
+      ],
+      "talk": {
+        "title": "Urlaub auf dem Campingplatz",
+        "titleT": {
+          "en": "Holidays on a campsite",
+          "es": "Vacaciones en un camping",
+          "it": "Vacanze in campeggio",
+          "fr": "Vacances au camping",
+          "pt": "Férias num parque de campismo"
+        },
+        "text": "Guten Tag! In meiner Präsentation geht es um Camping. Mit meinen Eltern war ich jeden Sommer mit dem Zelt an einem See. Einmal hat es in der Nacht so stark geregnet, dass wir im Auto schlafen mussten. Das vergesse ich nie! In Österreich gibt es viele schöne Campingplätze in den Bergen, und auch ältere Paare mit Wohnmobil lieben sie. Camping ist billig, man ist den ganzen Tag draußen und findet schnell Kontakt. Allerdings ist es manchmal laut, und die Duschen sind nicht immer sauber. Mir gefällt es trotzdem besser als ein Hotel, weil ich mich freier fühle. Vielen Dank für eure Aufmerksamkeit!",
+        "audioSrc": "audio/sp-104-talk.mp3",
+        "feedback": "Vielen Dank, Jonas. Deine Präsentation war gut aufgebaut, und die Geschichte mit dem Regen hat mir besonders gefallen. Ich wusste nicht, dass auch so viele ältere Leute in Österreich Camping machen.",
+        "question": "Meine Frage ist: Was muss man unbedingt mitnehmen, wenn man zum ersten Mal zeltet?"
+      }
+    },
+    {
+      "id": "sp-105",
+      "part": 2,
+      "topic": "technology",
+      "difficulty": "hard",
+      "partner": {
+        "name": "Leyla",
+        "gender": "female"
+      },
+      "themes": [
+        {
+          "key": "a",
+          "title": "Soziale Medien: Wie viel ist zu viel?",
+          "titleT": {
+            "en": "Social media: how much is too much?",
+            "es": "Redes sociales: ¿cuánto es demasiado?",
+            "it": "Social media: quanto è troppo?",
+            "fr": "Réseaux sociaux : à partir de quand est-ce trop ?",
+            "pt": "Redes sociais: quanto é demasiado?"
+          },
+          "ideas": [
+            "Welche sozialen Medien benutzen Sie? Wie viel Zeit verbringen Sie damit?",
+            "Wie wichtig sind soziale Medien in Ihrem Heimatland? Wer benutzt sie wofür?",
+            "Vorteile und Nachteile: Kontakt, Informationen, Zeit, falsche Nachrichten, Schlaf. Welche Regeln finden Sie gut?"
+          ],
+          "model": [
+            "Guten Tag! Ich möchte heute mit Ihnen über soziale Medien nachdenken. Die Frage ist: Wie viel ist zu viel? Zuerst berichte ich von einem kleinen Experiment, das ich gemacht habe. Danach spreche ich über mein Heimatland und über positive und negative Seiten.",
+            "Mein Handy hat mir gezeigt, dass ich jeden Tag fast drei Stunden in sozialen Medien war. Ich war schockiert! Deshalb habe ich eine Woche lang alle Apps gelöscht. Die ersten zwei Tage waren schwierig, aber danach habe ich besser geschlafen und sogar ein ganzes Buch gelesen.",
+            "In meinem Heimatland Brasilien laufen sehr viele Dinge über soziale Medien. Man schreibt dort nicht nur mit Freunden, sondern vereinbart auch Termine beim Friseur oder bestellt Essen. Sogar meine Großmutter schickt jeden Morgen Bilder mit Blumen an die ganze Familie.",
+            "Positiv ist, dass man mit Menschen in Kontakt bleibt, die weit weg wohnen. Außerdem bekommt man schnell Informationen. Negativ finde ich, dass viele Nachrichten nicht stimmen und dass man sich ständig mit anderen vergleicht. Ich bin nicht gegen soziale Medien, aber man braucht klare Regeln. Bei mir bleibt das Handy zum Beispiel nachts in der Küche.",
+            "Ich komme zum Schluss: Nicht die Apps sind das Problem, sondern wie wir sie benutzen. Vielleicht probieren Sie auch einmal eine Woche ohne aus? Vielen Dank fürs Zuhören. Ich bin gespannt auf Ihre Fragen."
+          ],
+          "questions": [
+            {
+              "from": "partner",
+              "text": "Dein Experiment hat mich beeindruckt. Was war für dich in dieser Woche am schwierigsten?",
+              "audioSrc": "audio/sp-105-a1.mp3",
+              "model": "Am schwierigsten war das Warten, zum Beispiel an der Bushaltestelle. Normalerweise hole ich dann sofort das Handy aus der Tasche. In dieser Woche habe ich einfach die Leute beobachtet, und das war eigentlich ganz schön."
+            },
+            {
+              "from": "examiner",
+              "text": "Vielen Dank. Sollte es Ihrer Meinung nach ein Mindestalter für soziale Medien geben?",
+              "audioSrc": "audio/sp-105-a2.mp3",
+              "model": "Ja, ich bin dafür. Kinder unter vierzehn Jahren können oft nicht erkennen, was echt ist und was nicht. Ein Verbot allein reicht aber nicht. Eltern und Schule sollten mit den Kindern darüber sprechen, welche Gefahren es gibt."
+            }
+          ]
+        },
+        {
+          "key": "b",
+          "title": "Bücher aus Papier oder digital lesen?",
+          "titleT": {
+            "en": "Reading books on paper or on a screen?",
+            "es": "¿Leer libros en papel o en digital?",
+            "it": "Leggere libri di carta o digitali?",
+            "fr": "Lire des livres papier ou numériques ?",
+            "pt": "Ler livros em papel ou em formato digital?"
+          },
+          "ideas": [
+            "Was und wie lesen Sie? Erinnern Sie sich an ein besonderes Buch?",
+            "Lesen die Menschen in Ihrem Heimatland viel? Gibt es viele Buchhandlungen und Bibliotheken?",
+            "Vorteile und Nachteile: Gewicht, Preis, Gefühl, Augen, Verschenken. Was wird in Zukunft passieren?"
+          ],
+          "model": [
+            "Sehr geehrte Damen und Herren, ich spreche heute über eine Frage, die mich als Leser schon lange beschäftigt: Papier oder digital? Nach meinen eigenen Erfahrungen stelle ich die Situation in meinem Heimatland vor. Dann vergleiche ich beide Möglichkeiten und sage, was ich besser finde.",
+            "Früher habe ich nur Bücher aus Papier gelesen. Als ich aber für vier Monate ins Ausland gegangen bin, war mein Koffer viel zu schwer. Deshalb habe ich mir ein Lesegerät gekauft. Seitdem lese ich unterwegs digital und zu Hause auf Papier.",
+            "In meinem Heimatland Argentinien liebt man Bücher. In der Hauptstadt gibt es sogar eine berühmte Buchhandlung in einem alten Theater. Neue Bücher sind allerdings ziemlich teuer, und darum lesen viele Studenten ihre Texte am Computer.",
+            "Digitale Bücher sind leicht, meistens billiger, und man kann die Schrift größer machen. Das ist für ältere Menschen praktisch. Andererseits kann man sie nicht verleihen oder verschenken, und irgendwann ist der Akku leer. Beim Lernen kann ich mich mit Papier besser konzentrieren, weil ich Notizen auf die Seiten schreibe.",
+            "Zusammenfassend würde ich sagen, dass man sich nicht entscheiden muss: Beides hat seinen Platz. Hauptsache, die Menschen lesen! Damit beende ich meine Präsentation und danke Ihnen herzlich für Ihre Aufmerksamkeit."
+          ],
+          "questions": [
+            {
+              "from": "partner",
+              "text": "Danke, ich lese auch sehr gern. Welches Buch hat dir in letzter Zeit besonders gut gefallen, und warum?",
+              "audioSrc": "audio/sp-105-b1.mp3",
+              "model": "Ich habe vor Kurzem einen Krimi gelesen, der in Hamburg spielt. Die Sprache war einfach, deshalb konnte ich fast alles verstehen. Außerdem war es so spannend, dass ich bis zwei Uhr nachts gelesen habe."
+            },
+            {
+              "from": "examiner",
+              "text": "Vielen Dank für Ihren Vortrag. Braucht man in Zukunft noch Bibliotheken, wenn alles digital wird?",
+              "audioSrc": "audio/sp-105-b2.mp3",
+              "model": "Unbedingt! In einer Bibliothek kann man in Ruhe lernen, Leute treffen und Hilfe bekommen. Nicht jeder hat zu Hause einen eigenen Schreibtisch. Und Bibliotheken können ja auch digitale Bücher verleihen."
+            }
+          ]
+        }
+      ],
+      "talk": {
+        "title": "Musik hören beim Lernen?",
+        "titleT": {
+          "en": "Listening to music while studying?",
+          "es": "¿Escuchar música al estudiar?",
+          "it": "Ascoltare musica mentre si studia?",
+          "fr": "Écouter de la musique en étudiant ?",
+          "pt": "Ouvir música enquanto se estuda?"
+        },
+        "text": "Hallo! Ich spreche darüber, ob man beim Lernen Musik hören sollte. In der Schule habe ich immer mit Musik gelernt, am liebsten mit lauten Liedern. Meine Noten waren aber nicht besonders gut. An der Universität habe ich dann etwas Neues probiert: ruhige Musik ohne Text. Damit kann ich mich viel besser konzentrieren. In der Türkei lernen viele Studenten zusammen im Café, wo es natürlich nie ganz still ist. Musik macht gute Laune, und man hört die Nachbarn nicht. Aber wenn man Vokabeln lernt, stört der Text. Meine Meinung ist deshalb: Es kommt darauf an, was man lernt. Danke fürs Zuhören!",
+        "audioSrc": "audio/sp-105-talk.mp3",
+        "feedback": "Vielen Dank, Leyla, das war ein sehr interessantes Thema für uns alle! Mir hat gefallen, dass du verschiedene Situationen verglichen hast. Ich habe es selbst nie ohne Text probiert, aber jetzt möchte ich das einmal testen.",
+        "question": "Kannst du mir vielleicht sagen, welche Musik du zum Lernen empfiehlst?"
+      }
+    },
+    {
+      "id": "sp-106",
+      "part": 2,
+      "topic": "neighbours",
+      "difficulty": "hard",
+      "partner": {
+        "name": "Tomasz",
+        "gender": "male"
+      },
+      "themes": [
+        {
+          "key": "a",
+          "title": "Leben in der Stadt oder auf dem Land?",
+          "titleT": {
+            "en": "Living in the city or in the country?",
+            "es": "¿Vivir en la ciudad o en el campo?",
+            "it": "Vivere in città o in campagna?",
+            "fr": "Vivre en ville ou à la campagne ?",
+            "pt": "Viver na cidade ou no campo?"
+          },
+          "ideas": [
+            "Wo wohnen Sie jetzt? Haben Sie schon einmal woanders gelebt?",
+            "Ziehen die Menschen in Ihrem Heimatland eher in die Städte oder aufs Land? Warum?",
+            "Vorteile und Nachteile: Miete, Arbeit, Verkehr, Ruhe, Ärzte, Kultur. Wo möchten Sie später leben?"
+          ],
+          "model": [
+            "Guten Tag und willkommen zu meiner Präsentation! Viele Menschen fragen sich irgendwann, ob sie lieber in der Stadt oder auf dem Land leben möchten. Ich gehe auf vier Punkte ein: meine Erfahrung, mein Heimatland, Argumente für beide Seiten und meine persönliche Meinung.",
+            "Ich bin in einem Dorf mit nur achthundert Einwohnern groß geworden. Als Kind war das herrlich, weil wir den ganzen Tag draußen spielen konnten. Mit sechzehn fand ich es aber langweilig, denn der letzte Bus fuhr schon um sieben Uhr. Nach der Schule bin ich deshalb nach Valencia gezogen.",
+            "In Spanien verlassen seit vielen Jahren vor allem junge Leute die Dörfer, weil sie dort keine Arbeit finden. In manchen Orten leben nur noch ein paar ältere Menschen, und die Schule ist geschlossen. Seit man öfter zu Hause arbeiten kann, kommen aber einige Familien wieder zurück.",
+            "In der Stadt hat man mehr Arbeitsplätze, Ärzte und Kultur. Dafür sind die Mieten hoch, und es ist laut. Auf dem Land ist die Luft besser und man kennt seine Nachbarn, aber ohne Auto geht fast nichts. Im Moment gefällt mir die Stadt besser. Wenn ich später Kinder habe, würde ich gern in einen kleinen Ort in der Nähe einer Stadt ziehen.",
+            "Zum Schluss kann ich sagen: Es hängt davon ab, wie alt man ist und was man gerade braucht. Ich danke Ihnen, dass Sie mir so aufmerksam zugehört haben, und beantworte jetzt gern Ihre Fragen."
+          ],
+          "questions": [
+            {
+              "from": "partner",
+              "text": "Danke, das war sehr spannend. Was vermisst du am meisten, wenn du an dein Dorf denkst?",
+              "audioSrc": "audio/sp-106-a1.mp3",
+              "model": "Am meisten fehlt mir die Ruhe am Abend. Man hört dort nur die Tiere und sieht viele Sterne. Außerdem hat man sich gegenseitig geholfen. In meinem Haus in der Stadt kenne ich leider nur zwei Nachbarn."
+            },
+            {
+              "from": "examiner",
+              "text": "Ich habe noch eine Frage an Sie: Was könnte man tun, damit mehr junge Leute auf dem Land bleiben?",
+              "audioSrc": "audio/sp-106-a2.mp3",
+              "model": "Ich denke, man braucht zuerst gutes Internet und bessere Busverbindungen. Dann könnten mehr Leute von zu Hause arbeiten. Auch günstige Wohnungen für junge Familien wären wichtig. Und man müsste die Schulen offen halten."
+            }
+          ]
+        },
+        {
+          "key": "b",
+          "title": "Eine Fremdsprache schon im Kindergarten?",
+          "titleT": {
+            "en": "A foreign language as early as kindergarten?",
+            "es": "¿Un idioma extranjero ya en la guardería?",
+            "it": "Una lingua straniera già all'asilo?",
+            "fr": "Une langue étrangère dès la maternelle ?",
+            "pt": "Uma língua estrangeira já no jardim de infância?"
+          },
+          "ideas": [
+            "Wann und wie haben Sie Ihre erste Fremdsprache gelernt?",
+            "Ab welchem Alter lernen Kinder in Ihrem Heimatland eine Fremdsprache?",
+            "Vorteile und Nachteile: Aussprache, Spaß, Stress, Kosten, Muttersprache. Was würden Sie für Ihre Kinder wünschen?"
+          ],
+          "model": [
+            "Liebe Zuhörer, das Thema meiner Präsentation ist: „Eine Fremdsprache schon im Kindergarten?“ Ich beschreibe kurz, wie ich selbst Sprachen gelernt habe, und danach, wie es in meinem Heimatland ist. Dann diskutiere ich, was dafür und was dagegen spricht.",
+            "Ich habe erst mit zehn Jahren angefangen, Englisch zu lernen. Wir mussten viele Vokabeln aufschreiben, aber gesprochen haben wir kaum. Mein kleiner Neffe geht dagegen in einen Kindergarten, in dem eine Erzieherin nur Englisch spricht. Er ist vier und singt schon englische Lieder.",
+            "In meinem Heimatland Spanien beginnen viele Kinder sehr früh mit Englisch, oft schon mit drei Jahren. Es gibt außerdem Regionen, in denen man zwei Sprachen spricht, zum Beispiel Valencianisch und Spanisch. Für diese Kinder ist es ganz normal, zwischen zwei Sprachen zu wechseln.",
+            "Dafür spricht, dass kleine Kinder ohne Angst sprechen und die Aussprache leichter lernen. Dagegen sagen manche Eltern, dass die Kinder zuerst ihre Muttersprache gut können sollten. Außerdem kosten solche Kindergärten oft mehr. Ich bin dafür, solange es ein Spiel bleibt und kein Unterricht mit Tests ist.",
+            "Damit bin ich am Ende. Je früher Kinder Kontakt mit einer anderen Sprache haben, desto offener werden sie für andere Menschen, davon bin ich überzeugt. Vielen Dank für Ihre Aufmerksamkeit!"
+          ],
+          "questions": [
+            {
+              "from": "partner",
+              "text": "Dein Beispiel mit dem Neffen fand ich toll. Glaubst du, dass Erwachsene eine Sprache genauso gut lernen können wie Kinder?",
+              "audioSrc": "audio/sp-106-b1.mp3",
+              "model": "Ja, aber anders. Erwachsene verstehen Regeln schneller und wissen, warum sie lernen. Dafür haben sie mehr Angst vor Fehlern und oft weniger Zeit. Wenn man jeden Tag ein bisschen übt, kann man es in jedem Alter schaffen."
+            },
+            {
+              "from": "examiner",
+              "text": "Danke schön. Welche Sprache sollten Kinder Ihrer Meinung nach zuerst lernen: Englisch oder die Sprache eines Nachbarlandes?",
+              "audioSrc": "audio/sp-106-b2.mp3",
+              "model": "Das ist schwer zu sagen. Englisch braucht man später fast überall. Trotzdem fände ich die Sprache des Nachbarlandes schöner, wenn man nahe an der Grenze wohnt. Dann können die Kinder sie am Wochenende gleich benutzen."
+            }
+          ]
+        }
+      ],
+      "talk": {
+        "title": "Gemeinsam gärtnern in der Stadt",
+        "titleT": {
+          "en": "Community gardening in the city",
+          "es": "Huertos compartidos en la ciudad",
+          "it": "Orti condivisi in città",
+          "fr": "Jardiner ensemble en ville",
+          "pt": "Hortas comunitárias na cidade"
+        },
+        "text": "Guten Tag! Mein Thema sind Gärten, die viele Menschen in der Stadt gemeinsam nutzen. Seit einem Jahr habe ich mit acht Nachbarn ein Stück Land hinter unserem Haus. Früher standen dort nur kaputte Fahrräder, heute wachsen da Tomaten, Kräuter und Blumen. In Polen haben solche Gärten am Rand der Städte eine lange Tradition, und viele Familien verbringen dort den ganzen Sommer. Das Schöne ist, dass man frisches Gemüse hat und die Nachbarn kennenlernt. Schwierig wird es, wenn nicht alle gleich viel arbeiten. Bei uns gab es deswegen schon Streit. Jetzt haben wir einen Plan, und es klappt besser. Ich finde, jede Stadt sollte dafür Platz schaffen. Herzlichen Dank!",
+        "audioSrc": "audio/sp-106-talk.mp3",
+        "feedback": "Tomasz, vielen Dank für deine Präsentation. Ich finde es toll, dass ihr aus einem hässlichen Platz einen Garten gemacht habt. Gut war auch, dass du offen über den Streit gesprochen hast. So etwas würde ich mir in meiner Straße auch wünschen.",
+        "question": "Mich interessiert noch: Wie sieht euer Plan genau aus, und was passiert, wenn jemand seine Arbeit nicht macht?"
+      }
+    }
+  ],
+  "speakingPhrases": [
+    {
+      "id": "suggest",
+      "part": 1,
+      "label": {
+        "en": "Suggest something",
+        "es": "Proponer algo",
+        "it": "Fare una proposta",
+        "fr": "Proposer quelque chose",
+        "pt": "Propor algo"
+      },
+      "phrases": [
+        "Ich schlage vor, dass wir …",
+        "Wie wäre es, wenn wir …?",
+        "Wir könnten zum Beispiel …",
+        "Was hältst du davon, wenn …?"
+      ]
+    },
+    {
+      "id": "agree",
+      "part": 1,
+      "label": {
+        "en": "Agree",
+        "es": "Estar de acuerdo",
+        "it": "Essere d'accordo",
+        "fr": "Être d'accord",
+        "pt": "Concordar"
+      },
+      "phrases": [
+        "Das ist eine gute Idee.",
+        "Damit bin ich einverstanden.",
+        "Ja, das passt mir gut.",
+        "So machen wir es."
+      ]
+    },
+    {
+      "id": "disagree",
+      "part": 1,
+      "label": {
+        "en": "Disagree politely and offer an alternative",
+        "es": "Discrepar con educación y dar una alternativa",
+        "it": "Dissentire con gentilezza e proporre un'alternativa",
+        "fr": "Exprimer un désaccord poliment et proposer autre chose",
+        "pt": "Discordar com educação e dar uma alternativa"
+      },
+      "phrases": [
+        "Das finde ich nicht so gut, weil …",
+        "Ich verstehe dich, aber …",
+        "Können wir nicht lieber …?",
+        "Ich hätte einen anderen Vorschlag: …"
+      ]
+    },
+    {
+      "id": "ask",
+      "part": 1,
+      "label": {
+        "en": "Ask your partner",
+        "es": "Preguntar a tu compañero",
+        "it": "Chiedere al compagno",
+        "fr": "Interroger ton partenaire",
+        "pt": "Perguntar ao parceiro"
+      },
+      "phrases": [
+        "Was meinst du?",
+        "Hast du an dem Tag Zeit?",
+        "Könntest du dich um … kümmern?",
+        "Wer von uns soll …?"
+      ]
+    },
+    {
+      "id": "close",
+      "part": 1,
+      "label": {
+        "en": "Sum up the plan",
+        "es": "Resumir el plan",
+        "it": "Riassumere il piano",
+        "fr": "Résumer le plan",
+        "pt": "Resumir o plano"
+      },
+      "phrases": [
+        "Also, wir treffen uns am … um …",
+        "Dann ist alles klar: Ich …, und du …",
+        "Haben wir etwas vergessen?"
+      ]
+    },
+    {
+      "id": "intro",
+      "part": 2,
+      "label": {
+        "en": "Slide 1: introduction",
+        "es": "Diapositiva 1: introducción",
+        "it": "Diapositiva 1: introduzione",
+        "fr": "Diapositive 1 : introduction",
+        "pt": "Diapositivo 1: introdução"
+      },
+      "phrases": [
+        "Das Thema meiner Präsentation heißt …",
+        "Zuerst spreche ich über …, danach über …",
+        "Am Ende sage ich Ihnen meine Meinung."
+      ]
+    },
+    {
+      "id": "experience",
+      "part": 2,
+      "label": {
+        "en": "Slide 2: your experience",
+        "es": "Diapositiva 2: tu experiencia",
+        "it": "Diapositiva 2: la tua esperienza",
+        "fr": "Diapositive 2 : ton expérience",
+        "pt": "Diapositivo 2: a tua experiência"
+      },
+      "phrases": [
+        "Ich persönlich habe erlebt, dass …",
+        "Als ich … Jahre alt war, …",
+        "Vor Kurzem habe ich …"
+      ]
+    },
+    {
+      "id": "country",
+      "part": 2,
+      "label": {
+        "en": "Slide 3: your country",
+        "es": "Diapositiva 3: tu país",
+        "it": "Diapositiva 3: il tuo Paese",
+        "fr": "Diapositive 3 : ton pays",
+        "pt": "Diapositivo 3: o teu país"
+      },
+      "phrases": [
+        "In meinem Heimatland ist es üblich, dass …",
+        "Bei uns gibt es viele …",
+        "Im Vergleich zu Deutschland …"
+      ]
+    },
+    {
+      "id": "procon",
+      "part": 2,
+      "label": {
+        "en": "Slide 4: pros, cons, opinion",
+        "es": "Diapositiva 4: ventajas, desventajas, opinión",
+        "it": "Diapositiva 4: pro, contro, opinione",
+        "fr": "Diapositive 4 : pour, contre, avis",
+        "pt": "Diapositivo 4: vantagens, desvantagens, opinião"
+      },
+      "phrases": [
+        "Ein großer Vorteil ist, dass …",
+        "Auf der anderen Seite …",
+        "Ich bin der Meinung, dass …, weil …"
+      ]
+    },
+    {
+      "id": "end",
+      "part": 2,
+      "label": {
+        "en": "Slide 5: conclusion",
+        "es": "Diapositiva 5: conclusión",
+        "it": "Diapositiva 5: conclusione",
+        "fr": "Diapositive 5 : conclusion",
+        "pt": "Diapositivo 5: conclusão"
+      },
+      "phrases": [
+        "Zusammenfassend kann man sagen, dass …",
+        "Damit bin ich am Ende meiner Präsentation.",
+        "Vielen Dank fürs Zuhören. Haben Sie Fragen?"
+      ]
+    },
+    {
+      "id": "answer",
+      "part": 3,
+      "label": {
+        "en": "Answer a question",
+        "es": "Responder a una pregunta",
+        "it": "Rispondere a una domanda",
+        "fr": "Répondre à une question",
+        "pt": "Responder a uma pergunta"
+      },
+      "phrases": [
+        "Danke für die Frage.",
+        "Darüber habe ich noch nie nachgedacht, aber …",
+        "Entschuldigung, könnten Sie die Frage bitte wiederholen?",
+        "Ich denke, das hängt davon ab, ob …"
+      ]
+    },
+    {
+      "id": "feedback",
+      "part": 3,
+      "label": {
+        "en": "Give feedback",
+        "es": "Dar tu opinión sobre la presentación",
+        "it": "Dare un feedback",
+        "fr": "Donner un retour",
+        "pt": "Dar feedback"
+      },
+      "phrases": [
+        "Deine Präsentation hat mir gut gefallen, weil …",
+        "Für mich war neu, dass …",
+        "Besonders interessant fand ich …"
+      ]
+    },
+    {
+      "id": "question",
+      "part": 3,
+      "label": {
+        "en": "Ask a question",
+        "es": "Hacer una pregunta",
+        "it": "Fare una domanda",
+        "fr": "Poser une question",
+        "pt": "Fazer uma pergunta"
+      },
+      "phrases": [
+        "Ich möchte dich gern noch etwas fragen: …",
+        "Mich würde interessieren, ob …",
+        "Kannst du mir noch mehr über … erzählen?"
+      ]
     }
   ]
 };

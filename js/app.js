@@ -15,7 +15,7 @@ const LANGS = [
 const I18N = {
   en: {
     "nav.grammar": "Grammar & Vocabulary", "nav.listening": "Listening", "nav.writing": "Writing", "nav.resources": "Resources & Videos", "nav.progress": "Progress", "nav.settings": "Settings",
-    "top.overall": "Overall", "top.overallTip": "Overall progress: grammar and declension exercises currently correct + listening and reading tasks completed + writing tasks within the word range", "menu.open": "Open menu",
+    "top.overall": "Overall", "top.overallTip": "Overall progress: grammar and declension exercises currently correct + listening and reading tasks completed + writing tasks within the word range + speaking tasks practised", "menu.open": "Open menu",
     "diff.easy": "easy", "diff.medium": "medium", "diff.hard": "hard", "diff.all": "All levels",
     "type.gap": "Fill in the gap", "type.decl": "Declension", "type.mc": "Multiple choice", "type.order": "Word order",
     "instr.gap": "Type the missing word(s). Press Enter to check.",
@@ -73,9 +73,9 @@ const I18N = {
     "s.intro": "Language, appearance and your saved data.", "s.lang": "Language of the interface and explanations",
     "s.langNote": "Exercises, audio and model texts always stay in German. Explanations appear in your language when the database has a translation; otherwise they are shown in English.",
     "s.theme": "Appearance", "s.light": "Light", "s.dark": "Dark", "s.system": "System",
-    "s.data": "Your data", "s.dataNote": "Progress is saved automatically in this browser. Export a backup regularly: it contains grammar and declension stats, listening and reading scores, writing drafts and checklist ticks.",
+    "s.data": "Your data", "s.dataNote": "Progress is saved automatically in this browser. Export a backup regularly: it contains grammar and declension stats, listening and reading scores, writing drafts, speaking notes, mock exam results and checklist ticks. Voice recordings are not included.",
     "s.export": "⤓ Export progress (JSON)", "s.import": "⤒ Import progress (JSON)", "s.resetG": "Reset grammar stats only", "s.resetAll": "↺ Reset all statistics",
-    "s.db": "Database: {g} grammar items · {d} declensions · {l} listening · {rd} reading · {w} writing · {r} resource topics.", "s.langSaved": "Language saved.",
+    "s.db": "Database: {g} grammar items · {d} declensions · {l} listening · {rd} reading · {w} writing · {sp} speaking · mock exams: {m} · {r} resource topics.", "s.langSaved": "Language saved.",
     "s.legal": "Legal & Privacy", "s.privacyShort": "No account, no tracking, no analytics, no ads. Your progress is saved only on this device; nobody else can see it.", "s.lp.privacy": "Privacy Policy", "s.lp.terms": "Terms of Use", "s.lp.imprint": "Legal Notice", "s.lp.notices": "Trademarks & content", "s.lp.licenses": "Third-party licences", "s.lp.langNote": "The legal documents are available in English and Spanish.", "s.legalText": "Independent study tool. It is not affiliated with, sponsored or endorsed by the Goethe-Institut, telc, ÖSD, the Escuelas Oficiales de Idiomas (EOI) or any of the YouTube channels linked. Exam and channel names are used only to describe the exam format and public YouTube searches. No official logos, exam papers or videos are used or copied: all exercises, dialogues and model texts were written for this app, and the listening audio uses synthetic voices. Using the app does not guarantee passing any exam.",
     "app.dataMissing": "The exercises could not be loaded. Keep the data/ folder (data/exercises.js) next to this HTML file and reload the page.",
     "topic.subordinate-clauses": "Grammar: Subordinate clauses & connectors", "topic.adjective-endings": "Grammar: Adjective endings & articles", "topic.prepositions-cases": "Grammar: Prepositions & cases",
@@ -173,7 +173,7 @@ const I18N = {
     "s.resetD": "Reset declension stats only",
     "d.confirmResetD": "Reset declension statistics only?",
     "d.resetDDone": "Declension statistics reset.",
-    "d.exported": "Progress exported.", "d.confirmReset": "Reset ALL statistics, listening and reading scores and writing drafts? This cannot be undone (export first if unsure).",
+    "d.exported": "Progress exported.", "d.confirmReset": "Reset ALL statistics, listening and reading scores, writing drafts, speaking notes, mock exams and voice recordings? This cannot be undone (export first if unsure).",
     "d.resetDone": "All statistics reset.", "d.confirmResetG": "Reset grammar statistics only?", "d.resetGDone": "Grammar statistics reset.",
     "d.tooLarge": "The file is too large (max. 2 MB).", "d.badFile": "This file does not look like a German B1 Trainer export.", "d.confirmImport": "Replace your current progress with the imported file?",
     "d.imported": "Progress imported.", "d.importFailed": "Import failed: {e}", "d.readFail": "Could not read the file.",
@@ -181,7 +181,7 @@ const I18N = {
   },
   es: {
     "nav.grammar": "Gramática y vocabulario", "nav.listening": "Comprensión auditiva", "nav.writing": "Expresión escrita", "nav.resources": "Recursos y vídeos", "nav.progress": "Progreso", "nav.settings": "Ajustes",
-    "top.overall": "Total", "top.overallTip": "Progreso total: ejercicios de gramática y declinaciones correctos + audios y lecturas completados + redacciones dentro del rango de palabras", "menu.open": "Abrir menú",
+    "top.overall": "Total", "top.overallTip": "Progreso total: ejercicios de gramática y declinaciones correctos + audios y lecturas completados + redacciones dentro del rango de palabras + tareas orales practicadas", "menu.open": "Abrir menú",
     "diff.easy": "fácil", "diff.medium": "medio", "diff.hard": "difícil", "diff.all": "Todos los niveles",
     "type.gap": "Rellenar el hueco", "type.decl": "Declinación", "type.mc": "Opción múltiple", "type.order": "Orden de palabras",
     "instr.gap": "Escribe la(s) palabra(s) que faltan. Pulsa Enter para comprobar.",
@@ -239,9 +239,9 @@ const I18N = {
     "s.intro": "Idioma, apariencia y tus datos guardados.", "s.lang": "Idioma de la interfaz y de las explicaciones",
     "s.langNote": "Los ejercicios, los audios y los textos modelo siempre están en alemán. Las explicaciones aparecen en tu idioma cuando la base de datos tiene traducción; si no, se muestran en inglés.",
     "s.theme": "Apariencia", "s.light": "Claro", "s.dark": "Oscuro", "s.system": "Sistema",
-    "s.data": "Tus datos", "s.dataNote": "El progreso se guarda automáticamente en este navegador. Exporta una copia de seguridad con regularidad: incluye estadísticas de gramática y declinaciones, puntuaciones de audios y lecturas, borradores y marcas de las listas.",
+    "s.data": "Tus datos", "s.dataNote": "El progreso se guarda automáticamente en este navegador. Exporta una copia de seguridad con regularidad: incluye estadísticas de gramática y declinaciones, puntuaciones de audios y lecturas, borradores, notas de expresión oral, resultados de simulacros y marcas de las listas. Las grabaciones de voz no se incluyen.",
     "s.export": "⤓ Exportar progreso (JSON)", "s.import": "⤒ Importar progreso (JSON)", "s.resetG": "Reiniciar solo gramática", "s.resetAll": "↺ Reiniciar todas las estadísticas",
-    "s.db": "Base de datos: {g} ejercicios de gramática · {d} de declinaciones · {l} audios · {rd} lecturas · {w} redacciones · {r} temas de recursos.", "s.langSaved": "Idioma guardado.",
+    "s.db": "Base de datos: {g} ejercicios de gramática · {d} de declinaciones · {l} audios · {rd} lecturas · {w} redacciones · {sp} orales · simulacros: {m} · {r} temas de recursos.", "s.langSaved": "Idioma guardado.",
     "s.legal": "Legal y privacidad", "s.privacyShort": "Sin cuenta, sin seguimiento, sin analítica, sin anuncios. Tu progreso se guarda solo en este dispositivo; nadie más puede verlo.", "s.lp.privacy": "Política de Privacidad", "s.lp.terms": "Términos de Uso", "s.lp.imprint": "Aviso legal", "s.lp.notices": "Marcas y contenido", "s.lp.licenses": "Licencias de terceros", "s.lp.langNote": "Los documentos legales están disponibles en inglés y en español.", "s.legalText": "Herramienta de estudio independiente. No está afiliada, patrocinada ni avalada por el Goethe-Institut, telc, ÖSD, las Escuelas Oficiales de Idiomas (EOI) ni ninguno de los canales de YouTube enlazados. Los nombres de exámenes y canales solo se usan para describir el formato del examen y búsquedas públicas de YouTube. No se usan ni se copian logotipos oficiales, exámenes ni vídeos: todos los ejercicios, diálogos y textos modelo se han escrito para esta app, y los audios usan voces sintéticas. Usar la app no garantiza aprobar ningún examen.",
     "app.dataMissing": "No se han podido cargar los ejercicios. Deja la carpeta data/ (data/exercises.js) junto a este archivo HTML y recarga la página.",
     "topic.subordinate-clauses": "Gramática: Oraciones subordinadas y conectores", "topic.adjective-endings": "Gramática: Terminaciones de adjetivos y artículos", "topic.prepositions-cases": "Gramática: Preposiciones y casos",
@@ -339,7 +339,7 @@ const I18N = {
     "s.resetD": "Reiniciar solo declinaciones",
     "d.confirmResetD": "¿Reiniciar solo las estadísticas de declinaciones?",
     "d.resetDDone": "Estadísticas de declinaciones reiniciadas.",
-    "d.exported": "Progreso exportado.", "d.confirmReset": "¿Reiniciar TODAS las estadísticas, puntuaciones y borradores? No se puede deshacer (exporta antes si tienes dudas).",
+    "d.exported": "Progreso exportado.", "d.confirmReset": "¿Reiniciar TODAS las estadísticas, puntuaciones, borradores, simulacros y grabaciones de voz? No se puede deshacer (exporta antes si tienes dudas).",
     "d.resetDone": "Estadísticas reiniciadas.", "d.confirmResetG": "¿Reiniciar solo las estadísticas de gramática?", "d.resetGDone": "Estadísticas de gramática reiniciadas.",
     "d.tooLarge": "El archivo es demasiado grande (máx. 2 MB).", "d.badFile": "Este archivo no parece una exportación de German B1 Trainer.", "d.confirmImport": "¿Sustituir tu progreso actual por el archivo importado?",
     "d.imported": "Progreso importado.", "d.importFailed": "Error al importar: {e}", "d.readFail": "No se pudo leer el archivo.",
@@ -347,7 +347,7 @@ const I18N = {
   },
   it: {
     "nav.grammar": "Grammatica e lessico", "nav.listening": "Ascolto", "nav.writing": "Scrittura", "nav.resources": "Risorse e video", "nav.progress": "Progressi", "nav.settings": "Impostazioni",
-    "top.overall": "Totale", "top.overallTip": "Progresso totale: esercizi di grammatica e declinazioni corretti + ascolti e letture completati + testi nel numero di parole richiesto", "menu.open": "Apri menu",
+    "top.overall": "Totale", "top.overallTip": "Progresso totale: esercizi di grammatica e declinazioni corretti + ascolti e letture completati + testi nel numero di parole richiesto + compiti orali fatti", "menu.open": "Apri menu",
     "diff.easy": "facile", "diff.medium": "medio", "diff.hard": "difficile", "diff.all": "Tutti i livelli",
     "type.gap": "Completa lo spazio", "type.decl": "Declinazione", "type.mc": "Scelta multipla", "type.order": "Ordine delle parole",
     "instr.gap": "Scrivi la/e parola/e mancante/i. Premi Invio per controllare.",
@@ -405,9 +405,9 @@ const I18N = {
     "s.intro": "Lingua, aspetto e dati salvati.", "s.lang": "Lingua dell'interfaccia e delle spiegazioni",
     "s.langNote": "Esercizi, audio e testi modello restano sempre in tedesco. Le spiegazioni compaiono nella tua lingua se il database ha una traduzione; altrimenti in inglese.",
     "s.theme": "Aspetto", "s.light": "Chiaro", "s.dark": "Scuro", "s.system": "Sistema",
-    "s.data": "I tuoi dati", "s.dataNote": "I progressi vengono salvati automaticamente in questo browser. Esporta regolarmente un backup: contiene statistiche di grammatica e declinazioni, punteggi di ascolto e lettura, bozze e spunte delle checklist.",
+    "s.data": "I tuoi dati", "s.dataNote": "I progressi vengono salvati automaticamente in questo browser. Esporta regolarmente un backup: contiene statistiche di grammatica e declinazioni, punteggi di ascolto e lettura, bozze, appunti per l'orale, risultati delle simulazioni e spunte delle checklist. Le registrazioni vocali non sono incluse.",
     "s.export": "⤓ Esporta progressi (JSON)", "s.import": "⤒ Importa progressi (JSON)", "s.resetG": "Azzera solo la grammatica", "s.resetAll": "↺ Azzera tutte le statistiche",
-    "s.db": "Database: {g} esercizi di grammatica · {d} di declinazione · {l} ascolti · {rd} letture · {w} compiti di scrittura · {r} risorse.", "s.langSaved": "Lingua salvata.",
+    "s.db": "Database: {g} esercizi di grammatica · {d} di declinazione · {l} ascolti · {rd} letture · {w} compiti di scrittura · {sp} orali · simulazioni: {m} · {r} risorse.", "s.langSaved": "Lingua salvata.",
     "s.legal": "Note legali e privacy", "s.privacyShort": "Nessun account, nessun tracciamento, nessuna analisi, nessuna pubblicità. I tuoi progressi sono salvati solo su questo dispositivo; nessun altro può vederli.", "s.lp.privacy": "Informativa sulla privacy", "s.lp.terms": "Condizioni d'uso", "s.lp.imprint": "Note legali", "s.lp.notices": "Marchi e contenuti", "s.lp.licenses": "Licenze di terze parti", "s.lp.langNote": "I documenti legali sono disponibili in inglese e in spagnolo.", "s.legalText": "Strumento di studio indipendente. Non è affiliato, sponsorizzato né approvato dal Goethe-Institut, da telc, dall'ÖSD, dalle Escuelas Oficiales de Idiomas (EOI) né da alcuno dei canali YouTube collegati. I nomi degli esami e dei canali servono solo a descrivere il formato dell'esame e ricerche pubbliche su YouTube. Non vengono usati né copiati loghi ufficiali, prove d'esame o video: tutti gli esercizi, i dialoghi e i testi modello sono stati scritti per questa app e gli audio usano voci sintetiche. Usare l'app non garantisce il superamento di alcun esame.",
     "app.dataMissing": "Impossibile caricare gli esercizi. Tieni la cartella data/ (data/exercises.js) accanto a questo file HTML e ricarica la pagina.",
     "topic.subordinate-clauses": "Grammatica: Frasi secondarie e connettivi", "topic.adjective-endings": "Grammatica: Desinenze degli aggettivi e articoli", "topic.prepositions-cases": "Grammatica: Preposizioni e casi",
@@ -505,7 +505,7 @@ const I18N = {
     "s.resetD": "Azzera solo le declinazioni",
     "d.confirmResetD": "Azzerare solo le statistiche delle declinazioni?",
     "d.resetDDone": "Statistiche delle declinazioni azzerate.",
-    "d.exported": "Progressi esportati.", "d.confirmReset": "Azzerare TUTTE le statistiche, i punteggi e le bozze? Non si può annullare (esporta prima se hai dubbi).",
+    "d.exported": "Progressi esportati.", "d.confirmReset": "Azzerare TUTTE le statistiche, i punteggi, le bozze, le simulazioni e le registrazioni vocali? Non si può annullare (esporta prima se hai dubbi).",
     "d.resetDone": "Statistiche azzerate.", "d.confirmResetG": "Azzerare solo le statistiche di grammatica?", "d.resetGDone": "Statistiche di grammatica azzerate.",
     "d.tooLarge": "Il file è troppo grande (max. 2 MB).", "d.badFile": "Questo file non sembra un'esportazione di German B1 Trainer.", "d.confirmImport": "Sostituire i progressi attuali con il file importato?",
     "d.imported": "Progressi importati.", "d.importFailed": "Importazione non riuscita: {e}", "d.readFail": "Impossibile leggere il file.",
@@ -513,7 +513,7 @@ const I18N = {
   },
   fr: {
     "nav.grammar": "Grammaire et vocabulaire", "nav.listening": "Compréhension orale", "nav.writing": "Expression écrite", "nav.resources": "Ressources et vidéos", "nav.progress": "Progrès", "nav.settings": "Paramètres",
-    "top.overall": "Total", "top.overallTip": "Progrès total : exercices de grammaire et de déclinaison réussis + écoutes et lectures terminées + rédactions dans la bonne longueur", "menu.open": "Ouvrir le menu",
+    "top.overall": "Total", "top.overallTip": "Progrès total : exercices de grammaire et de déclinaison réussis + écoutes et lectures terminées + rédactions dans la bonne longueur + tâches orales pratiquées", "menu.open": "Ouvrir le menu",
     "diff.easy": "facile", "diff.medium": "moyen", "diff.hard": "difficile", "diff.all": "Tous les niveaux",
     "type.gap": "Texte à trous", "type.decl": "Déclinaison", "type.mc": "Choix multiple", "type.order": "Ordre des mots",
     "instr.gap": "Écris le ou les mots manquants. Appuie sur Entrée pour vérifier.",
@@ -571,9 +571,9 @@ const I18N = {
     "s.intro": "Langue, apparence et données enregistrées.", "s.lang": "Langue de l'interface et des explications",
     "s.langNote": "Les exercices, les audios et les textes modèles restent toujours en allemand. Les explications s'affichent dans ta langue quand la base de données contient une traduction ; sinon en anglais.",
     "s.theme": "Apparence", "s.light": "Clair", "s.dark": "Sombre", "s.system": "Système",
-    "s.data": "Tes données", "s.dataNote": "Les progrès sont enregistrés automatiquement dans ce navigateur. Exporte régulièrement une sauvegarde : elle contient les statistiques de grammaire et de déclinaisons, les scores d'écoute et de lecture, les brouillons et les cases cochées.",
+    "s.data": "Tes données", "s.dataNote": "Les progrès sont enregistrés automatiquement dans ce navigateur. Exporte régulièrement une sauvegarde : elle contient les statistiques de grammaire et de déclinaisons, les scores d'écoute et de lecture, les brouillons, les notes pour l'oral, les résultats des examens blancs et les cases cochées. Les enregistrements vocaux ne sont pas inclus.",
     "s.export": "⤓ Exporter les progrès (JSON)", "s.import": "⤒ Importer les progrès (JSON)", "s.resetG": "Réinitialiser seulement la grammaire", "s.resetAll": "↺ Réinitialiser toutes les statistiques",
-    "s.db": "Base de données : {g} exercices de grammaire · {d} de déclinaison · {l} écoutes · {rd} lectures · {w} rédactions · {r} fiches de ressources.", "s.langSaved": "Langue enregistrée.",
+    "s.db": "Base de données : {g} exercices de grammaire · {d} de déclinaison · {l} écoutes · {rd} lectures · {w} rédactions · {sp} oraux · examens blancs : {m} · {r} fiches de ressources.", "s.langSaved": "Langue enregistrée.",
     "s.legal": "Mentions légales et confidentialité", "s.privacyShort": "Pas de compte, pas de suivi, pas de statistiques, pas de publicité. Ta progression est enregistrée uniquement sur cet appareil ; personne d'autre ne peut la voir.", "s.lp.privacy": "Politique de confidentialité", "s.lp.terms": "Conditions d'utilisation", "s.lp.imprint": "Mentions légales", "s.lp.notices": "Marques et contenu", "s.lp.licenses": "Licences tierces", "s.lp.langNote": "Les documents juridiques sont disponibles en anglais et en espagnol.", "s.legalText": "Outil d'étude indépendant. Il n'est ni affilié au Goethe-Institut, à telc, à l'ÖSD, aux Escuelas Oficiales de Idiomas (EOI) ou aux chaînes YouTube liées, ni parrainé ou approuvé par eux. Les noms des examens et des chaînes servent uniquement à décrire le format de l'examen et des recherches publiques sur YouTube. Aucun logo officiel, sujet d'examen ou vidéo n'est utilisé ni copié : tous les exercices, dialogues et textes modèles ont été écrits pour cette application, et les audios utilisent des voix de synthèse. Utiliser l'application ne garantit la réussite d'aucun examen.",
     "app.dataMissing": "Impossible de charger les exercices. Garde le dossier data/ (data/exercises.js) à côté de ce fichier HTML et recharge la page.",
     "topic.subordinate-clauses": "Grammaire : Subordonnées et connecteurs", "topic.adjective-endings": "Grammaire : Terminaisons des adjectifs et articles", "topic.prepositions-cases": "Grammaire : Prépositions et cas",
@@ -671,7 +671,7 @@ const I18N = {
     "s.resetD": "Réinitialiser seulement les déclinaisons",
     "d.confirmResetD": "Réinitialiser seulement les statistiques de déclinaisons ?",
     "d.resetDDone": "Statistiques de déclinaisons réinitialisées.",
-    "d.exported": "Progrès exportés.", "d.confirmReset": "Réinitialiser TOUTES les statistiques, scores et brouillons ? C'est irréversible (exporte d'abord en cas de doute).",
+    "d.exported": "Progrès exportés.", "d.confirmReset": "Réinitialiser TOUTES les statistiques, scores, brouillons, examens blancs et enregistrements vocaux ? C'est irréversible (exporte d'abord en cas de doute).",
     "d.resetDone": "Statistiques réinitialisées.", "d.confirmResetG": "Réinitialiser seulement les statistiques de grammaire ?", "d.resetGDone": "Statistiques de grammaire réinitialisées.",
     "d.tooLarge": "Le fichier est trop volumineux (max. 2 Mo).", "d.badFile": "Ce fichier ne ressemble pas à une exportation de German B1 Trainer.", "d.confirmImport": "Remplacer tes progrès actuels par le fichier importé ?",
     "d.imported": "Progrès importés.", "d.importFailed": "Échec de l'import : {e}", "d.readFail": "Impossible de lire le fichier.",
@@ -679,7 +679,7 @@ const I18N = {
   },
   pt: {
     "nav.grammar": "Gramática e vocabulário", "nav.listening": "Compreensão auditiva", "nav.writing": "Produção escrita", "nav.resources": "Recursos e vídeos", "nav.progress": "Progresso", "nav.settings": "Definições",
-    "top.overall": "Total", "top.overallTip": "Progresso total: exercícios de gramática e declinações certos + áudios e leituras concluídos + textos dentro do número de palavras", "menu.open": "Abrir menu",
+    "top.overall": "Total", "top.overallTip": "Progresso total: exercícios de gramática e declinações certos + áudios e leituras concluídos + textos dentro do número de palavras + tarefas orais praticadas", "menu.open": "Abrir menu",
     "diff.easy": "fácil", "diff.medium": "médio", "diff.hard": "difícil", "diff.all": "Todos os níveis",
     "type.gap": "Preencher a lacuna", "type.decl": "Declinação", "type.mc": "Escolha múltipla", "type.order": "Ordem das palavras",
     "instr.gap": "Escreve a(s) palavra(s) em falta. Carrega em Enter para verificar.",
@@ -737,9 +737,9 @@ const I18N = {
     "s.intro": "Idioma, aparência e os teus dados guardados.", "s.lang": "Idioma da interface e das explicações",
     "s.langNote": "Os exercícios, os áudios e os textos modelo ficam sempre em alemão. As explicações aparecem no teu idioma quando a base de dados tem tradução; caso contrário, em inglês.",
     "s.theme": "Aparência", "s.light": "Claro", "s.dark": "Escuro", "s.system": "Sistema",
-    "s.data": "Os teus dados", "s.dataNote": "O progresso é guardado automaticamente neste navegador. Exporta uma cópia de segurança com regularidade: inclui estatísticas de gramática e declinações, pontuações dos áudios e das leituras, rascunhos e marcas das listas.",
+    "s.data": "Os teus dados", "s.dataNote": "O progresso é guardado automaticamente neste navegador. Exporta uma cópia de segurança com regularidade: inclui estatísticas de gramática e declinações, pontuações dos áudios e das leituras, rascunhos, notas para a oral, resultados das simulações e marcas das listas. As gravações de voz não estão incluídas.",
     "s.export": "⤓ Exportar progresso (JSON)", "s.import": "⤒ Importar progresso (JSON)", "s.resetG": "Repor só a gramática", "s.resetAll": "↺ Repor todas as estatísticas",
-    "s.db": "Base de dados: {g} exercícios de gramática · {d} de declinações · {l} áudios · {rd} leituras · {w} tarefas de escrita · {r} temas de recursos.", "s.langSaved": "Idioma guardado.",
+    "s.db": "Base de dados: {g} exercícios de gramática · {d} de declinações · {l} áudios · {rd} leituras · {w} tarefas de escrita · {sp} orais · simulações: {m} · {r} temas de recursos.", "s.langSaved": "Idioma guardado.",
     "s.legal": "Informação legal e privacidade", "s.privacyShort": "Sem conta, sem rastreio, sem estatísticas, sem anúncios. O teu progresso é guardado apenas neste dispositivo; mais ninguém o pode ver.", "s.lp.privacy": "Política de Privacidade", "s.lp.terms": "Termos de Utilização", "s.lp.imprint": "Aviso legal", "s.lp.notices": "Marcas e conteúdo", "s.lp.licenses": "Licenças de terceiros", "s.lp.langNote": "Os documentos legais estão disponíveis em inglês e em espanhol.", "s.legalText": "Ferramenta de estudo independente. Não está afiliada, patrocinada nem apoiada pelo Goethe-Institut, pela telc, pelo ÖSD, pelas Escuelas Oficiales de Idiomas (EOI) nem por nenhum dos canais de YouTube indicados. Os nomes dos exames e dos canais são usados apenas para descrever o formato do exame e pesquisas públicas no YouTube. Não são usados nem copiados logótipos oficiais, provas de exame ou vídeos: todos os exercícios, diálogos e textos-modelo foram escritos para esta app, e os áudios usam vozes sintéticas. Usar a app não garante a aprovação em nenhum exame.",
     "app.dataMissing": "Não foi possível carregar os exercícios. Mantém a pasta data/ (data/exercises.js) junto deste ficheiro HTML e recarrega a página.",
     "topic.subordinate-clauses": "Gramática: Orações subordinadas e conectores", "topic.adjective-endings": "Gramática: Terminações dos adjetivos e artigos", "topic.prepositions-cases": "Gramática: Preposições e casos",
@@ -837,13 +837,15 @@ const I18N = {
     "s.resetD": "Repor só as declinações",
     "d.confirmResetD": "Repor só as estatísticas de declinações?",
     "d.resetDDone": "Estatísticas de declinações repostas.",
-    "d.exported": "Progresso exportado.", "d.confirmReset": "Repor TODAS as estatísticas, pontuações e rascunhos? Não é possível desfazer (exporta primeiro se tiveres dúvidas).",
+    "d.exported": "Progresso exportado.", "d.confirmReset": "Repor TODAS as estatísticas, pontuações, rascunhos, simulações e gravações de voz? Não é possível desfazer (exporta primeiro se tiveres dúvidas).",
     "d.resetDone": "Estatísticas repostas.", "d.confirmResetG": "Repor só as estatísticas de gramática?", "d.resetGDone": "Estatísticas de gramática repostas.",
     "d.tooLarge": "O ficheiro é demasiado grande (máx. 2 MB).", "d.badFile": "Este ficheiro não parece uma exportação do German B1 Trainer.", "d.confirmImport": "Substituir o teu progresso atual pelo ficheiro importado?",
     "d.imported": "Progresso importado.", "d.importFailed": "Falha na importação: {e}", "d.readFail": "Não foi possível ler o ficheiro.",
     "d.storageWarn": "Aviso: não foi possível guardar o progresso (localStorage indisponível)."
   }
 };
+/* Texts of the Speaking and Mock exams tabs live next to their code (js/speaking.js and js/mock.js, loaded first) */
+Object.keys(I18N).forEach(l => Object.assign(I18N[l], SPEAKING_I18N[l], MOCK_I18N[l]));
 const UI_LANG_KEY = "germanB1Trainer.uiLang";   // own key: the progress data keeps its structure
 let LANG = (function () {
   try { const v = localStorage.getItem(UI_LANG_KEY); if (I18N[v]) return v; } catch (e) { /* ignore */ }
@@ -945,9 +947,9 @@ function compareText(input, answers) {
 }
 
 /* ---------- State & persistence (structure unchanged since v1) ---------- */
-const TABS = ["grammar", "declensions", "listening", "reading", "writing", "resources", "progress", "settings"];
+const TABS = ["grammar", "declensions", "listening", "reading", "writing", "speaking", "mock", "resources", "progress", "settings"];
 function defaultState() {
-  return { version: 1, theme: null, lastTab: "grammar", grammar: {}, declensions: {}, listening: {}, reading: {}, writing: {} };
+  return { version: 1, theme: null, lastTab: "grammar", grammar: {}, declensions: {}, listening: {}, reading: {}, writing: {}, speaking: {}, mocks: { run: null, history: [] }, resume: {} };
 }
 /* ---------- Progress schema (SECURITY) ----------
    Everything read from localStorage or from an imported file goes through
@@ -995,6 +997,22 @@ function cleanWriting(r) {
   const t0 = ts(r.ts); if (t0) o.ts = t0;
   return o;
 }
+/* Where each tab was left: { grammar: { id, done, topic, difficulty, status, seed }, declensions: { …, case }, listening: { id }, … } */
+const RESUME_TABS = ["grammar", "declensions", "listening", "reading", "writing", "speaking"];
+function cleanResume(src) {
+  const out = {};
+  if (!isObj(src)) return out;
+  RESUME_TABS.forEach(tab => {
+    const r = src[tab];
+    if (!isObj(r) || !safeKey(r.id)) return;
+    const o = { id: r.id };
+    if (r.done === true) o.done = true;
+    ["topic", "case", "difficulty", "status"].forEach(k => { if (typeof r[k] === "string" && r[k].length <= 80) o[k] = r[k]; });
+    if (int(r.seed, 2147483647)) o.seed = int(r.seed, 2147483647);
+    out[tab] = o;
+  });
+  return out;
+}
 function sanitizeState(p) {
   const s = defaultState();
   if (!isObj(p)) return s;
@@ -1005,6 +1023,9 @@ function sanitizeState(p) {
   s.listening = cleanMap(p.listening, cleanListening);
   s.reading = cleanMap(p.reading, cleanListening);   // same record shape as listening
   s.writing = cleanMap(p.writing, cleanWriting);
+  s.speaking = cleanMap(p.speaking, cleanSpeaking);
+  s.mocks = cleanMocks(p.mocks);
+  s.resume = cleanResume(p.resume);
   return s;
 }
 /* JSON.parse reviver: drops dangerous keys at every depth */
@@ -1044,6 +1065,8 @@ const DB = {
   listening: byDifficulty(arr(SRC.listening)),
   reading: byDifficulty(arr(SRC.reading)),
   writing: byDifficulty(arr(SRC.writing)),
+  speaking: byDifficulty(arr(SRC.speaking).filter(speakingItemOk)),
+  speakingPhrases: arr(SRC.speakingPhrases),
   resources: arr(SRC.resources),
   channels: arr(SRC.channels)
 };
@@ -1101,7 +1124,7 @@ function declensionBlanks(ex) { return arr(ex.table && ex.table.rows).flatMap(r 
     return true;
   });
   // ids must also be unique inside declensions, listening, reading, writing and resources (progress is stored by id)
-  ["declensions", "listening", "reading", "writing", "resources"].forEach(key => {
+  ["declensions", "listening", "reading", "writing", "speaking", "resources"].forEach(key => {
     const ids = new Set();
     DB[key] = DB[key].filter((item, i) => {
       if (!item || !item.id || ids.has(item.id)) { console.warn("EXERCISE_DB." + key + "[" + i + "] skipped: missing or duplicate id", item); return false; }
@@ -1109,6 +1132,56 @@ function declensionBlanks(ex) { return arr(ex.table && ex.table.rows).flatMap(r 
     });
   });
 })();
+
+/* ---------- Continue where you left off (Grammar and Declensions) ----------
+   m is the module object (G or DC). The open card and its filters are saved in
+   state.resume, so the next visit opens there instead of at exercise 1.
+   Shuffled sets are ordered by a hash of seed + id: the same seed gives the same
+   order again, also when the status filter has removed some exercises. */
+function seededOrder(list, seed) {
+  const key = id => { let h = seed >>> 0; for (const c of id) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0; h ^= h >>> 15; return Math.imul(h, 2246822519) >>> 0; };
+  return list.map(e => [key(e.id), e]).sort((a, b) => a[0] - b[0]).map(p => p[1]);
+}
+const newSeed = () => 1 + Math.floor(Math.random() * 2147483646);
+/* Position in the queue of exercise "id", or of the next one after it if it is done or no longer in the queue; -1 = unknown id.
+   "all" is the set in the same order, before the status filter. */
+function findPos(all, queue, id, done) {
+  const i = all.indexOf(id), inQueue = new Set(queue);
+  if (i < 0) return -1;
+  for (let k = done ? i + 1 : i; k < all.length; k++) if (inQueue.has(all[k])) return queue.indexOf(all[k]);
+  return queue.indexOf(id);
+}
+function saveResume(tab, m) {
+  if (!m.cs) return;
+  state.resume[tab] = Object.assign({ id: m.cs.id }, m.cs.checked ? { done: true } : {}, m.filters, m.shuffled ? { seed: m.seed } : {});
+}
+/* Saved place of a tab. Progress from before this feature has none: continue after the last exercise answered. */
+function savedPlace(tab, index) {
+  const r = state.resume[tab];
+  if (r && index[r.id]) return r;
+  let last = null;
+  Object.keys(state[tab]).forEach(id => { const x = state[tab][id]; if (index[id] && x.ts && (!last || x.ts > last.ts)) last = { id: id, ts: x.ts }; });
+  return last ? { id: last.id, done: true } : null;
+}
+/* Fills m.queue from the exercises that match (all = without the status filter) and picks the card to open.
+   place: { id, done } to look for; "first" = start of the set; nothing = stay on the open exercise. */
+function fillQueue(m, list, statusOf, place) {
+  if (m.shuffled) list = seededOrder(list, m.seed);
+  const all = list.map(e => e.id), st = m.filters.status;
+  m.queue = st === "all" ? all : all.filter(id => statusOf(id) === st);
+  if (!place && st === "all" && m.cs) place = { id: m.cs.id, done: m.cs.checked };
+  let pos = place && place !== "first" ? findPos(all, m.queue, place.id, place.done) : -1;
+  if (pos < 0 && place !== "first" && !m.shuffled) pos = m.queue.findIndex(id => statusOf(id) === "new");
+  m.pos = Math.max(pos, 0);
+}
+/* Restores filters and order of the saved place; an unknown value (for example a renamed topic) becomes "all". */
+function restoreFilters(m, place, allowed) {
+  Object.keys(m.filters).forEach(k => { m.filters[k] = allowed[k].indexOf(place[k]) >= 0 ? place[k] : "all"; });
+  m.shuffled = !!place.seed; m.seed = place.seed || 0;
+}
+/* Last opened item of Listening / Reading / Writing, if it still exists */
+function resumeId(tab) { const r = state.resume[tab]; return r && DB[tab].some(x => x.id === r.id) ? r.id : null; }
+const STATUSES = ["new", "missed", "correct"];
 const byId = {};
 DB.grammar.forEach(ex => { byId[ex.id] = ex; });
 const dcById = {};
@@ -1137,11 +1210,11 @@ function writingInRange(task) {
   return wc >= task.wordRange[0] && wc <= task.wordRange[1];
 }
 function updateGlobalProgress() {
-  const total = DB.grammar.length + DB.declensions.length + DB.listening.length + DB.reading.length + DB.writing.length;
+  const total = DB.grammar.length + DB.declensions.length + DB.listening.length + DB.reading.length + DB.writing.length + DB.speaking.length;
   const done = grammarCount("correct") + declensionCount("correct") +
     DB.listening.filter(l => state.listening[l.id] && state.listening[l.id].completed).length +
     DB.reading.filter(r => state.reading[r.id] && state.reading[r.id].completed).length +
-    DB.writing.filter(writingInRange).length;
+    DB.writing.filter(writingInRange).length + DB.speaking.filter(speakingCompleted).length;
   const pct = total ? Math.round(done / total * 100) : 0;
   $("#globalBar").style.width = pct + "%";
   $("#globalPct").textContent = pct + "% (" + done + "/" + total + ")";
@@ -1192,16 +1265,22 @@ document.addEventListener("click", e => {
    ===================================================================== */
 const tabRendered = {};
 let currentTab = null;
+const TOUCH = window.matchMedia("(pointer: coarse)");
+let openingTab = false;   // true while showTab() renders: on touch screens that must not open the keyboard
 function showTab(tab) {
   if (TABS.indexOf(tab) < 0) tab = "grammar";
   if (tab !== "listening") stopListeningAudio();
+  if (tab !== "speaking" && !(tab === "mock" && currentTab === "mock")) stopSpeaking();   // microphone off
   currentTab = tab;
   $$(".tab").forEach(s => s.classList.add("hidden"));
   $("#tab-" + tab).classList.remove("hidden");
   $$(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   $("#pageTitle").textContent = t("nav." + tab);
+  openingTab = true;
+  document.body.classList.toggle("mk-tab", tab === "mock");
   if (tab === "progress" || tab === "settings") RENDERERS[tab]();      // always fresh
   else if (!tabRendered[tab]) { RENDERERS[tab](); tabRendered[tab] = true; }
+  openingTab = false;
   state.lastTab = tab; saveState();
   window.scrollTo(0, 0);
 }
@@ -1215,7 +1294,7 @@ function invalidateTabs() { Object.keys(tabRendered).forEach(k => { tabRendered[
 const ALL_FILTERS = () => ({ topic: "all", difficulty: "all", status: "all" });
 const G = {
   filters: ALL_FILTERS(),
-  shuffled: false, queue: [], pos: 0,
+  shuffled: false, seed: 0, queue: [], pos: 0,
   session: { answered: 0, correct: 0 },
   cs: null   // current card state
 };
@@ -1257,10 +1336,10 @@ function renderGrammar() {
   $("#gDiff").addEventListener("change", e => { G.filters.difficulty = e.target.value; buildQueue(); });
   $("#gStatus").addEventListener("change", e => { G.filters.status = e.target.value; buildQueue(); });
   $("#gRetry").addEventListener("click", () => {
-    G.filters.status = "missed"; syncFilterSelects(); buildQueue(); setFilterPanel(false);
+    G.filters.status = "missed"; syncFilterSelects(); buildQueue("first"); setFilterPanel(false);
     toast(G.queue.length ? t("g.retrying", { n: G.queue.length }) : t("g.noMissedToast"));
   });
-  $("#gShuffle").addEventListener("click", () => { G.shuffled = true; buildQueue(); setFilterPanel(false); toast(t("g.shuffledToast")); });
+  $("#gShuffle").addEventListener("click", () => { G.shuffled = true; G.seed = newSeed(); buildQueue("first"); setFilterPanel(false); toast(t("g.shuffledToast")); });
   $("#gOrig").addEventListener("click", () => { G.shuffled = false; buildQueue(); setFilterPanel(false); });
   $("#gFilterBtn").addEventListener("click", () => setFilterPanel($("#gFilterPanel").classList.contains("hidden")));
   $("#gActive").addEventListener("click", e => {
@@ -1273,7 +1352,14 @@ function renderGrammar() {
     G.pos = Number(d.dataset.i); loadCard();
   });
   if (G.queue.length) { updateFilterSummary(); loadCard(); }   // re-render (e.g. new language): keep the current set
-  else buildQueue();
+  else resumeGrammar();
+}
+/* First time the tab is opened: same filters and exercise as last time. */
+function resumeGrammar() {
+  const place = savedPlace("grammar", byId);
+  if (place) restoreFilters(G, place, { topic: grammarTopics, difficulty: DIFFICULTIES, status: STATUSES });
+  syncFilterSelects(); buildQueue(place);
+  if (place && !G.queue.length) { G.filters.status = "all"; syncFilterSelects(); buildQueue(place); }   // e.g. no missed exercises left
 }
 function setFilterPanel(open) {
   const p = $("#gFilterPanel"), b = $("#gFilterBtn"); if (!p || !b) return;
@@ -1290,8 +1376,9 @@ function clearGrammarFilters() {
 }
 /* Open the Grammar tab with the given filters (used by Resources and Progress). */
 function practiceGrammar(filters) {
+  showTab("grammar");   // first: opening the tab restores the saved filters
   G.filters = Object.assign(ALL_FILTERS(), filters); G.shuffled = false;
-  showTab("grammar"); syncFilterSelects(); buildQueue();
+  syncFilterSelects(); buildQueue();
 }
 function updateFilterSummary() {
   const box = $("#gActive"), cnt = $("#gFilterCount"); if (!box || !cnt) return;
@@ -1315,15 +1402,12 @@ document.addEventListener("click", e => {
   setFilterPanel(false);
 });
 
-function buildQueue() {
+function buildQueue(place) {
   const f = G.filters;
-  let list = DB.grammar.filter(ex =>
+  const list = DB.grammar.filter(ex =>
     (f.topic === "all" || (ex.topic || "Other") === f.topic) &&
-    (f.difficulty === "all" || ex.difficulty === f.difficulty) &&
-    (f.status === "all" || grammarStatus(ex.id) === f.status));
-  if (G.shuffled) list = shuffleArr(list);
-  G.queue = list.map(e => e.id);
-  G.pos = 0;
+    (f.difficulty === "all" || ex.difficulty === f.difficulty));
+  fillQueue(G, list, grammarStatus, place);
   updateFilterSummary();
   loadCard();
 }
@@ -1339,6 +1423,7 @@ function loadCard() {
     for (let k = 0; k < 5 && ex.words.length > 2 && joined(order) === ex.words.join(" "); k++) order = shuffleArr(order);
     G.cs.pool = order;
   }
+  saveResume("grammar", G); saveState();
   renderCard();
   renderDots();
   renderGrammarCounts();
@@ -1401,7 +1486,7 @@ function renderCard() {
   $("#gPrev").addEventListener("click", () => { if (G.pos > 0) { G.pos--; loadCard(); } });
   $("#gNext").addEventListener("click", gotoNext);
   const chk = $("#gCheck"); if (chk) chk.addEventListener("click", checkCurrent);
-  if (ex.type === "gap" || ex.type === "decl") { const inp = $("#gInput"); inp.focus(); lastTextField = inp; }
+  if (ex.type === "gap" || ex.type === "decl") { const inp = $("#gInput"); lastTextField = inp; if (!openingTab || !TOUCH.matches) inp.focus({ preventScroll: openingTab }); }
   if (ex.type === "mc") $("#gMc").addEventListener("click", e => { const b = e.target.closest(".mc-opt"); if (b) checkMC(Number(b.dataset.oi)); });
   if (ex.type === "order") {
     renderOrder();
@@ -1515,6 +1600,7 @@ function recordGrammar(id, ok) {
   r.last = ok; r.ts = Date.now();
   state.grammar[id] = r;
   G.session.answered++; if (ok) G.session.correct++;
+  saveResume("grammar", G);
   saveState();
   renderDots(); renderGrammarCounts();
 }
@@ -1523,6 +1609,14 @@ function recordGrammar(id, ok) {
 function translationHTML(ex) {
   if (!ex.translation) return "";
   return '<p class="fb-translation"><strong>' + esc(t("g.translation")) + '</strong> <span lang="' + esc(locLang(ex.translation)) + '">' + esc(loc(ex.translation)) + '</span></p>';
+}
+
+/* Other accepted answers (at most 3), so nobody thinks that only one is right. "shown" = the answers already on screen. */
+function otherAnswersHTML(ex, shown) {
+  if (!Array.isArray(ex.answers)) return "";
+  const key = s => stripPunct(s).toLowerCase(), seen = shown.map(key);
+  const more = ex.answers.filter(a => seen.indexOf(key(a)) < 0).slice(0, 3);
+  return more.length ? '<span class="muted small">(' + esc(t("g.alsoPossible")) + ' <span lang="de">' + more.map(esc).join(" / ") + '</span>)</span>' : "";
 }
 
 function showGrammarFeedback(ex, ok, note, userAnswer, built) {
@@ -1537,9 +1631,10 @@ function showGrammarFeedback(ex, ok, note, userAnswer, built) {
     html += '<p>' + esc(t("g.withPunct")) + ' <strong lang="de">' + esc(match) + '</strong></p>';
     if (match.indexOf(",") >= 0) html += '<p class="small muted">' + esc(t("g.punctNote")) + '</p>';
   }
+  if (ok && ex.type !== "order") html += otherAnswersHTML(ex, [built || ""]).replace(/^(.+)$/, "<p>$1</p>");
   if (!ok) {
     html += '<p>' + esc(t("g.correctAnswer")) + ' <strong lang="de">' + esc(correctText) + '</strong>' +
-      (ex.type === "order" && ex.answers.length > 1 ? ' <span class="muted small">(' + esc(t("g.alsoPossible")) + ' <span lang="de">' + ex.answers.slice(1).map(esc).join(" / ") + '</span>)</span>' : '') + '</p>';
+      ' ' + otherAnswersHTML(ex, [correctText]) + '</p>';
     if (userAnswer) html += '<p class="small">' + esc(t("g.yourAnswer")) + ' <span lang="de">' + esc(userAnswer) + '</span></p>';
     if (ex.type === "order" && ex.answers.some(a => a.indexOf(",") >= 0)) html += '<p class="small muted">' + esc(t("g.punctNote")) + '</p>';
   }
@@ -1613,7 +1708,7 @@ document.addEventListener("keydown", e => {
 const DC_FILTERS = () => ({ topic: "all", case: "all", difficulty: "all", status: "all" });
 const DC = {
   filters: DC_FILTERS(),
-  shuffled: false, queue: [], pos: 0,
+  shuffled: false, seed: 0, queue: [], pos: 0,
   session: { answered: 0, correct: 0 },
   cs: null   // current card state
 };
@@ -1679,10 +1774,10 @@ function renderDeclensions() {
   syncDeclSelects();
   Object.keys(DC_SELECTS).forEach(k => $(DC_SELECTS[k]).addEventListener("change", e => { DC.filters[k] = e.target.value; buildDeclQueue(); }));
   $("#dcRetry").addEventListener("click", () => {
-    DC.filters.status = "missed"; syncDeclSelects(); buildDeclQueue(true); setDeclFilterPanel(false);
+    DC.filters.status = "missed"; syncDeclSelects(); buildDeclQueue(true, "first"); setDeclFilterPanel(false);
     toast(DC.queue.length ? t("g.retrying", { n: DC.queue.length }) : t("g.noMissedToast"));
   });
-  $("#dcShuffle").addEventListener("click", () => { DC.shuffled = true; buildDeclQueue(true); setDeclFilterPanel(false); toast(t("g.shuffledToast")); });
+  $("#dcShuffle").addEventListener("click", () => { DC.shuffled = true; DC.seed = newSeed(); buildDeclQueue(true, "first"); setDeclFilterPanel(false); toast(t("g.shuffledToast")); });
   $("#dcOrig").addEventListener("click", () => { DC.shuffled = false; buildDeclQueue(true); setDeclFilterPanel(false); });
   $("#dcFilterBtn").addEventListener("click", () => setDeclFilterPanel($("#dcFilterPanel").classList.contains("hidden")));
   $("#dcActive").addEventListener("click", e => {
@@ -1695,7 +1790,13 @@ function renderDeclensions() {
     DC.pos = Number(d.dataset.i); loadDeclCard(true);
   });
   if (DC.queue.length) { updateDeclSummary(); loadDeclCard(); }   // re-render (e.g. new language): keep the current set
-  else buildDeclQueue();
+  else resumeDeclensions();
+}
+function resumeDeclensions() {
+  const place = savedPlace("declensions", dcById);
+  if (place) restoreFilters(DC, place, { topic: declensionTopics, case: CASES, difficulty: DIFFICULTIES, status: STATUSES });
+  syncDeclSelects(); buildDeclQueue(false, place);
+  if (place && !DC.queue.length) { DC.filters.status = "all"; syncDeclSelects(); buildDeclQueue(false, place); }
 }
 function setDeclFilterPanel(open) {
   const p = $("#dcFilterPanel"), b = $("#dcFilterBtn"); if (!p || !b) return;
@@ -1711,8 +1812,9 @@ function clearDeclFilters() {
 }
 /* Open the Declensions tab with the given filters (used by Progress). */
 function practiceDeclensions(filters) {
+  showTab("declensions");   // first: opening the tab restores the saved filters
   DC.filters = Object.assign(DC_FILTERS(), filters); DC.shuffled = false;
-  showTab("declensions"); syncDeclSelects(); buildDeclQueue(true);
+  syncDeclSelects(); buildDeclQueue(true);
 }
 function updateDeclSummary() {
   const f = DC.filters, chips = [];
@@ -1736,16 +1838,13 @@ document.addEventListener("click", e => {
 });
 
 /* focus: true only after the user moved to another exercise, so opening the tab never scrolls or opens the phone keyboard */
-function buildDeclQueue(focus) {
+function buildDeclQueue(focus, place) {
   const f = DC.filters;
-  let list = DB.declensions.filter(ex =>
+  const list = DB.declensions.filter(ex =>
     (f.topic === "all" || (ex.topic || "Other") === f.topic) &&
     (f.case === "all" || declensionCases(ex).indexOf(f.case) >= 0) &&
-    (f.difficulty === "all" || ex.difficulty === f.difficulty) &&
-    (f.status === "all" || declensionStatus(ex.id) === f.status));
-  if (DC.shuffled) list = shuffleArr(list);
-  DC.queue = list.map(e => e.id);
-  DC.pos = 0;
+    (f.difficulty === "all" || ex.difficulty === f.difficulty));
+  fillQueue(DC, list, declensionStatus, place);
   updateDeclSummary();
   loadDeclCard(focus);
 }
@@ -1753,6 +1852,7 @@ function loadDeclCard(focus) {
   const ex = dcById[DC.queue[DC.pos]];
   DC.cs = ex ? { id: ex.id, checked: false, mcOrder: null } : null;
   if (ex && ex.type === "mc") DC.cs.mcOrder = shuffleArr(ex.options.map((_, i) => i));
+  saveResume("declensions", DC); saveState();
   renderDeclCard(focus);
   renderDeclDots();
   renderDeclCounts();
@@ -1842,6 +1942,7 @@ function recordDecl(id, ok) {
   r.last = ok; r.ts = Date.now();
   state.declensions[id] = r;
   DC.session.answered++; if (ok) DC.session.correct++;
+  saveResume("declensions", DC);
   saveState();
   renderDeclDots(); renderDeclCounts();
 }
@@ -1849,7 +1950,8 @@ function showDeclFeedback(ex, ok, o) {
   let html = '<div class="feedback ' + (ok ? (o.note ? "info" : "ok") : "bad") + '"><div class="fb-title">' + esc(ok ? t("g.correct") : t("g.notQuite")) + '</div>';
   if (o.note) html += '<p>' + esc(o.note) + '</p>';
   if (o.cells) html += '<p>' + esc(o.cells) + '</p>';
-  if (!ok && o.right) html += '<p>' + esc(t("g.correctAnswer")) + ' <strong lang="de">' + esc(o.right) + '</strong></p>' +
+  if (ok) html += otherAnswersHTML(ex, [o.user || ""]).replace(/^(.+)$/, "<p>$1</p>");
+  if (!ok && o.right) html += '<p>' + esc(t("g.correctAnswer")) + ' <strong lang="de">' + esc(o.right) + '</strong> ' + otherAnswersHTML(ex, [o.right]) + '</p>' +
     '<p class="small">' + esc(t("g.yourAnswer")) + ' <span lang="de">' + esc(o.user) + '</span></p>';
   html += translationHTML(ex) + '<div><strong>' + esc(t("g.why")) + '</strong> ' + fmt(ex.explanation) + '</div></div>';
   $("#dcFeedback").innerHTML = html;
@@ -1967,7 +2069,7 @@ function renderListening() {
     '<div class="section-head"><h2>' + esc(t("nav.listening")) + '</h2><p class="muted">' + esc(t("l.intro")) + '</p></div>' +
     '<div class="two-col"><div class="item-list" id="lList"></div><div id="lMain"></div></div>';
   renderListeningList();
-  openListening(L.currentId || (DB.listening[0] && DB.listening[0].id));
+  openListening(L.currentId || resumeId("listening") || (DB.listening[0] && DB.listening[0].id));
 }
 
 function renderListeningList() {
@@ -2006,6 +2108,7 @@ function openListening(id) {
   if (!item) { $("#lMain").innerHTML = '<div class="card">' + esc(t("l.none")) + '</div>'; return; }
   stopListeningAudio();
   L.currentId = id; L.answers = {}; L.checked = false; L.showTranscript = false; L.mode = "loading";
+  state.resume.listening = { id: id }; saveState();
   $$("#lList .item-btn").forEach(b => b.classList.toggle("active", b.dataset.id === id));
   const rec = state.listening[id];
   $("#lMain").innerHTML =
@@ -2169,7 +2272,7 @@ function renderReading() {
     '<div class="section-head"><h2>' + esc(t("nav.reading")) + '</h2><p class="muted">' + esc(t("rd.intro")) + '</p></div>' +
     '<div class="two-col"><div class="item-list" id="rdList"></div><div id="rdMain"></div></div>';
   renderReadingList();
-  openReading(RD.currentId || (DB.reading[0] && DB.reading[0].id));
+  openReading(RD.currentId || resumeId("reading") || (DB.reading[0] && DB.reading[0].id));
 }
 
 function renderReadingList() {
@@ -2187,6 +2290,7 @@ function openReading(id) {
   const item = DB.reading.find(r => r.id === id);
   if (!item) { $("#rdMain").innerHTML = '<div class="card">' + esc(t("rd.none")) + '</div>'; return; }
   RD.currentId = id; RD.answers = {}; RD.checked = false;
+  state.resume.reading = { id: id }; saveState();
   $$("#rdList .item-btn").forEach(b => b.classList.toggle("active", b.dataset.id === id));
   const rec = state.reading[id];
   const isAds = item.texts.length > 1 && item.texts.every(tx => tx.label);
@@ -2297,7 +2401,7 @@ function renderWriting() {
   $("#tab-writing").innerHTML =
     '<div class="section-head"><h2>' + esc(t("nav.writing")) + '</h2><p class="muted">' + esc(t("w.intro")) + '</p></div>' +
     '<div class="task-tabs" id="wTabs"></div><div id="wMain"></div>';
-  openWriting(W.currentId || (DB.writing[0] && DB.writing[0].id));
+  openWriting(W.currentId || resumeId("writing") || (DB.writing[0] && DB.writing[0].id));
 }
 function renderWritingTabs() {
   $("#wTabs").innerHTML = DB.writing.map(task => {
@@ -2314,6 +2418,7 @@ function openWriting(id) {
   const task = DB.writing.find(x => x.id === id);
   if (!task) { $("#wMain").innerHTML = '<div class="card">' + esc(t("w.none")) + '</div>'; return; }
   W.currentId = id;
+  state.resume.writing = { id: id }; saveState();
   renderWritingTabs();
   const rec = state.writing[id] || { text: "", checks: {} };
   const tr = task.situationEn;   // short translation of the task: string (English) or { en, es, … }
@@ -2561,6 +2666,7 @@ function renderProgress() {
       statCard(t("p.lDone"), lDone.length + ' / ' + DB.listening.length, t("p.avgBest", { v: lDone.length ? lAvg + "%" : "–" })) +
       statCard(t("p.rDone"), rDone.length + ' / ' + DB.reading.length, t("p.avgBest", { v: rDone.length ? rAvg + "%" : "–" })) +
       statCard(t("p.wDone"), wDone + ' / ' + DB.writing.length, t("p.drafts")) +
+      statCard(t("p.spDone"), DB.speaking.filter(speakingCompleted).length + ' / ' + DB.speaking.length, t("p.spSub")) +
     '</div>' +
     '<div class="card"><h3>' + esc(t("p.byTopic")) + '</h3>' + table(["th.topic", "th.items", "th.correct", "th.missed", "th.accuracy", "th.mastery"], topicRows) +
       (gMissed ? '<div class="ex-actions"><button type="button" class="btn primary" id="pRetry">' + esc(t("p.retry", { n: gMissed })) + '</button></div>' : '') + '</div>' +
@@ -2571,8 +2677,12 @@ function renderProgress() {
     '<div class="card"><h3>' + esc(t("nav.reading")) + '</h3>' + table(["th.title", "th.attempts", "th.best", "th.last"],
       DB.reading.map(r => { const x = state.reading[r.id]; return '<tr><td>' + esc(loc(r.title)) + '</td><td>' + num(x ? x.attempts : 0) + '</td><td>' + (x ? num(x.best) + "/" + num(r.questions.length) : "–") + '</td><td>' + (x && x.last !== undefined ? num(x.last) + "/" + num(r.questions.length) : "–") + '</td></tr>'; }).join("")) + '</div>' +
     '<div class="card"><h3>' + esc(t("nav.writing")) + '</h3>' + table(["th.task", "th.words", "th.target", "th.status"],
-      DB.writing.map(w => { const r = state.writing[w.id]; const wc = r && r.text ? countWords(r.text) : 0; return '<tr><td>' + esc(loc(w.title)) + '</td><td>' + num(wc) + '</td><td>' + num(w.wordRange[0]) + '–' + num(w.wordRange[1]) + '</td><td>' + (writingInRange(w) ? '<span class="ok-text">' + esc(t("w.inRange")) + '</span>' : esc(wc ? t("p.draft") : t("p.notStarted"))) + '</td></tr>'; }).join("")) + '</div>';
+      DB.writing.map(w => { const r = state.writing[w.id]; const wc = r && r.text ? countWords(r.text) : 0; return '<tr><td>' + esc(loc(w.title)) + '</td><td>' + num(wc) + '</td><td>' + num(w.wordRange[0]) + '–' + num(w.wordRange[1]) + '</td><td>' + (writingInRange(w) ? '<span class="ok-text">' + esc(t("w.inRange")) + '</span>' : esc(wc ? t("p.draft") : t("p.notStarted"))) + '</td></tr>'; }).join("")) + '</div>' +
+    '<div class="card"><h3>' + esc(t("nav.speaking")) + '</h3>' + table(["th.task", "th.attempts", "th.checks", "th.status"],
+      DB.speaking.map(x => { const r = state.speaking[x.id]; const n = r ? Object.keys(r.checks).length : 0; const max = x.part === 1 ? SP_CHECKS[1] : SP_CHECKS[2] + SP_CHECKS[3]; return '<tr><td>' + esc(speakingTitle(x)) + '</td><td>' + num(r ? r.attempts : 0) + '</td><td>' + (n ? num(n) + "/" + num(max) : "–") + '</td><td>' + (speakingCompleted(x) ? '<span class="ok-text">' + esc(t("sp.done")) + ' ✓</span>' : esc(r && r.attempts ? t("p.draft") : t("p.notStarted"))) + '</td></tr>'; }).join("")) + '</div>' +
+    mockProgressHTML();
   applyBars($("#tab-progress"));
+  mockWireProgress($("#tab-progress"));
   const pr = $("#pRetry");
   if (pr) pr.addEventListener("click", () => practiceGrammar({ status: "missed" }));
   const prd = $("#pRetryD");
@@ -2597,8 +2707,9 @@ function renderSettings() {
       '<button type="button" class="btn" data-action="import">' + esc(t("s.import")) + '</button>' +
       '<button type="button" class="btn danger" data-action="reset-grammar">' + esc(t("s.resetG")) + '</button>' +
       '<button type="button" class="btn danger" data-action="reset-declensions">' + esc(t("s.resetD")) + '</button>' +
+      '<button type="button" class="btn danger" data-action="delete-recordings">' + esc(t("sp.deleteAll")) + '</button>' +
       '<button type="button" class="btn danger" data-action="reset">' + esc(t("s.resetAll")) + '</button>' +
-    '</div><p class="small muted db-line">' + esc(t("s.db", { g: DB.grammar.length, d: DB.declensions.length, l: DB.listening.length, rd: DB.reading.length, w: DB.writing.length, r: DB.resources.length })) + '</p></div>' +
+    '</div><p class="small muted db-line">' + esc(t("s.db", { g: DB.grammar.length, d: DB.declensions.length, l: DB.listening.length, rd: DB.reading.length, w: DB.writing.length, sp: DB.speaking.length, m: mockList().length, r: DB.resources.length })) + '</p></div>' +
     renderLegalCard();
   $("#sLang").addEventListener("change", e => setLanguage(e.target.value));
   $$("[data-theme-choice]").forEach(b => b.addEventListener("click", () => {
@@ -2635,8 +2746,10 @@ function setLanguage(code) {
 /* ---------- Export / import / reset (buttons with data-action) ---------- */
 function afterDataChange() {
   invalidateTabs();
-  G.session = { answered: 0, correct: 0 }; G.queue = [];
-  DC.session = { answered: 0, correct: 0 }; DC.queue = [];
+  G.session = { answered: 0, correct: 0 }; G.queue = []; G.cs = null; G.filters = ALL_FILTERS(); G.shuffled = false;
+  DC.session = { answered: 0, correct: 0 }; DC.queue = []; DC.cs = null; DC.filters = DC_FILTERS(); DC.shuffled = false;
+  L.currentId = RD.currentId = W.currentId = SP.currentId = null;
+  mockAfterDataChange();
   showTab("settings");
 }
 document.addEventListener("click", e => {
@@ -2655,13 +2768,18 @@ document.addEventListener("click", e => {
   } else if (act === "reset") {
     if (!confirm(t("d.confirmReset"))) return;
     const theme = state.theme; state = defaultState(); state.theme = theme;
+    deleteAllRecordings().catch(() => {});
     saveState(); afterDataChange(); toast(t("d.resetDone"));
+  } else if (act === "delete-recordings") {
+    if (!confirm(t("sp.confirmDelAll"))) return;
+    deleteAllRecordings().then(() => { tabRendered.speaking = tabRendered.mock = false; MK.takes = null; if (currentTab === "speaking") renderSpeaking(); toast(t("sp.deleted")); })
+      .catch(() => toast(t("d.storageWarn")));
   } else if (act === "reset-grammar") {
     if (!confirm(t("d.confirmResetG"))) return;
-    state.grammar = {}; saveState(); afterDataChange(); toast(t("d.resetGDone"));
+    state.grammar = {}; delete state.resume.grammar; saveState(); afterDataChange(); toast(t("d.resetGDone"));
   } else if (act === "reset-declensions") {
     if (!confirm(t("d.confirmResetD"))) return;
-    state.declensions = {}; saveState(); afterDataChange(); toast(t("d.resetDDone"));
+    state.declensions = {}; delete state.resume.declensions; saveState(); afterDataChange(); toast(t("d.resetDDone"));
   }
 });
 $("#importFile").addEventListener("change", e => {
@@ -2674,9 +2792,10 @@ $("#importFile").addEventListener("change", e => {
     try {
       const parsed = safeJSONParse(String(reader.result));
       const incoming = isObj(parsed) && isObj(parsed.state) ? parsed.state : parsed;
-      if (!isObj(incoming) || !(isObj(incoming.grammar) || isObj(incoming.declensions) || isObj(incoming.listening) || isObj(incoming.reading) || isObj(incoming.writing))) throw new Error(t("d.badFile"));
+      if (!isObj(incoming) || !(isObj(incoming.grammar) || isObj(incoming.declensions) || isObj(incoming.listening) || isObj(incoming.reading) || isObj(incoming.writing) || isObj(incoming.speaking) || isObj(incoming.mocks))) throw new Error(t("d.badFile"));
       const clean = sanitizeState(incoming);
       if (!confirm(t("d.confirmImport"))) return;
+      clean.mocks.run = null;   // an exam in progress belongs to the device where it was started
       state = clean; saveState(); applyTheme(); afterDataChange(); toast(t("d.imported"));
     } catch (err) { alert(t("d.importFailed", { e: err instanceof SyntaxError ? t("d.badFile") : String(err.message).slice(0, 200) })); }
   };
@@ -2775,9 +2894,10 @@ if (mobileNavQuery.addEventListener) mobileNavQuery.addEventListener("change", o
 /* =====================================================================
    INIT
    ===================================================================== */
-const RENDERERS = { grammar: renderGrammar, declensions: renderDeclensions, listening: renderListening, reading: renderReading, writing: renderWriting, resources: renderResources, progress: renderProgress, settings: renderSettings };
+const RENDERERS = { grammar: renderGrammar, declensions: renderDeclensions, listening: renderListening, reading: renderReading, writing: renderWriting, speaking: renderSpeaking, mock: renderMock, resources: renderResources, progress: renderProgress, settings: renderSettings };
 applyTheme();
 applyStaticI18n();
+mockBoot();   // exam in progress: clock on, or submitted if its time ran out
 showTab(state.lastTab);
 if (!SOURCE_DB) {
   const warn = document.createElement("div");
