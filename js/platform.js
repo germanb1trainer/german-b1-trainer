@@ -85,6 +85,7 @@
   if (PLATFORM === "web") {
     const secure = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
     if ("serviceWorker" in navigator && secure) {
+      const hadWorker = !!navigator.serviceWorker.controller;
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("service-worker.js").then(reg => {
           const offer = worker => { if (worker && navigator.serviceWorker.controller) showUpdateBar(worker); };
@@ -100,7 +101,9 @@
           document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
         }).catch(err => console.warn("[platform] service worker not registered", err));
 
-        let reloading = false;
+        // First visit: the worker takes over a page that already has the newest files, so there is nothing to
+        // reload (a reload would cut off a recording or an exam). Reload only when a new version replaces an old one.
+        let reloading = !hadWorker;
         navigator.serviceWorker.addEventListener("controllerchange", () => { if (!reloading) { reloading = true; location.reload(); } });
       });
     }

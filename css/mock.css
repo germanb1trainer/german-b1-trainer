@@ -20,8 +20,10 @@
 .mk-badge { display: inline-block; font-size: .78rem; font-weight: 600; padding: 1px 8px; border-radius: 4px; white-space: nowrap; }
 .mk-badge.ok { background: var(--ok-soft); color: var(--ok); }
 .mk-badge.bad { background: var(--bad-soft); color: var(--bad); }
-.mk-rules summary, .mk-trans summary, .mk-review summary { cursor: pointer; }
-.mk-rules summary h3 { display: inline; }
+.mk-exam > summary, .mk-rules summary, .mk-trans summary, .mk-review summary { cursor: pointer; }
+.mk-exam > summary h3, .mk-rules summary h3 { display: inline; }
+.mk-exam > summary .small { margin-left: 8px; }
+.mk-exam[open] > summary { margin-bottom: 14px; }
 .mk-rules ul, .mk-expect { padding-left: 20px; margin: 12px 0; max-width: 70ch; }
 .mk-rules li, .mk-expect li { margin-bottom: 6px; }
 .mk-hist td:last-child { text-align: right; padding-right: 0; }

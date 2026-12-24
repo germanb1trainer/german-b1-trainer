@@ -36,6 +36,7 @@ const MOCK_I18N = (function () {
     "mk.d.sprechen": ["15 min to prepare, then about 10 min of speaking with recording", "15 min de preparación y unos 10 min hablando, con grabación", "15 min di preparazione, poi circa 10 min di orale con registrazione", "15 min de préparation, puis environ 10 min d'oral avec enregistrement", "15 min de preparação e cerca de 10 min a falar, com gravação"],
     "mk.min": ["{n} min", "{n} min", "{n} min", "{n} min", "{n} min"],
     "mk.approx": ["about {n} min", "unos {n} min", "circa {n} min", "environ {n} min", "cerca de {n} min"],
+    "mk.doneOf": ["{n} of 4 modules done", "{n} de 4 módulos hechos", "{n} moduli su 4 fatti", "{n} modules sur 4 faits", "{n} de 4 módulos feitos"],
     "mk.notDone": ["Not done yet", "Sin hacer", "Non ancora fatto", "Pas encore fait", "Por fazer"],
     "mk.last": ["Last result: {p}/100", "Último resultado: {p}/100", "Ultimo risultato: {p}/100", "Dernier résultat : {p}/100", "Último resultado: {p}/100"],
     "mk.lastOpen": ["Done, not scored yet", "Hecho, sin puntuar", "Fatto, senza punteggio", "Fait, pas encore noté", "Feito, por pontuar"],
@@ -319,6 +320,7 @@ const MK = {
   view: { name: "home" },     // home | intro { mock, module | full } | result { ts } | full { ts }
   tick: null, warned: 0, breakOver: false,
   avail: {},                  // exam id → true / false (Hören files exist)
+  open: {},                   // exam id → true / false (opened or closed by hand on the start page)
   clips: null,                // { mock, list: [{ src, url, dur }], state: "loading" | "ready" | "failed", done, promise }
   audio: null, hold: null,    // hold = { kind: "paused" | "resume", offset } while the audio waits for a tap
   steps: null, saveTimer: null, busy: false, note: ""
@@ -651,12 +653,19 @@ function mkWireGo(el) { $$("[data-mk-go]", el).forEach(b => b.addEventListener("
 const mkModTime = mod => t(mod === "hoeren" || mod === "sprechen" ? "mk.approx" : "mk.min", { n: MK_MINUTES[mod] });
 
 /* ---------- start page ---------- */
+const mkDoneCount = m => MK_MODULES.filter(mod => state.mocks.history.some(e => e.mock === m.id && e.module === mod)).length;
+/* One exam is open at the start: the one of the last attempt if it isn't finished, otherwise the first unfinished one */
+function mkOpenExam() {
+  const todo = mockList().filter(m => mkDoneCount(m) < MK_MODULES.length), last = state.mocks.history.filter(e => mockById(e.mock)).pop();
+  return ((last && todo.find(m => m.id === last.mock)) || todo[0] || mockList()[0]).id;
+}
 function mkRenderHome(el) {
-  const hist = state.mocks.history;
+  const hist = state.mocks.history, openId = mkOpenExam();
   el.innerHTML = mkHead(esc(t("nav.mock")), esc(t("mk.intro"))) +
     mockList().map(m => {
-      const mins = mkFullQueue(m).reduce((a, x) => a + MK_MINUTES[x], 0);
-      return '<div class="card mk-exam" data-mock="' + esc(m.id) + '"><h3>' + esc(loc(m.title)) + '</h3><div class="mk-mods">' + MK_MODULES.map(mod => {
+      const mins = mkFullQueue(m).reduce((a, x) => a + MK_MINUTES[x], 0), done = mkDoneCount(m);
+      return '<details class="card mk-exam" data-mock="' + esc(m.id) + '"' + ((MK.open[m.id] === undefined ? m.id === openId : MK.open[m.id]) ? " open" : "") + '>' +
+        '<summary><h3>' + esc(loc(m.title)) + '</h3> <span class="small muted">' + esc(done ? t("mk.doneOf", { n: done }) : t("mk.notDone")) + '</span></summary><div class="mk-mods">' + MK_MODULES.map(mod => {
         const last = hist.filter(e => e.mock === m.id && e.module === mod).pop(), p = last ? mockPoints(last) : null;
         const pending = mod === "hoeren" && MK.avail[m.id] === false, wait = mod === "hoeren" && MK.avail[m.id] === undefined;
         return '<div class="mk-mod"><div><strong lang="de">' + MK_NAME[mod] + '</strong> <span class="small muted">' + esc(mkModTime(mod)) + '</span><div class="small muted">' + esc(t("mk.d." + mod)) + '</div>' +
@@ -665,10 +674,11 @@ function mkRenderHome(el) {
           '<button type="button" class="btn" data-start="' + mod + '"' + (pending || wait ? " disabled" : "") + ' aria-label="' + esc(t("mk.startM", { m: MK_NAME[mod] })) + '">' + esc(pending ? t("mk.audioPending") : t("mk.start")) + '</button></div>';
       }).join("") + '</div>' +
       '<div class="mk-fullrow"><div><strong>' + esc(t("mk.full")) + '</strong><div class="small muted">' + esc(t("mk.fullNote", { t: mkHours(mins) })) + (MK.avail[m.id] === false ? ' ' + esc(t("mk.fullNoAudio")) : '') + '</div></div>' +
-      '<button type="button" class="btn primary" data-start="full"' + (MK.avail[m.id] === undefined ? " disabled" : "") + '>' + esc(t("mk.startFull")) + '</button></div></div>';
+      '<button type="button" class="btn primary" data-start="full"' + (MK.avail[m.id] === undefined ? " disabled" : "") + '>' + esc(t("mk.startFull")) + '</button></div></details>';
     }).join("") +
     '<details class="card mk-rules"><summary><h3>' + esc(t("mk.rules")) + '</h3></summary><ul>' + [1, 2, 3, 4, 5].map(i => '<li>' + esc(t("mk.r" + i)) + '</li>').join("") + '</ul><p class="small muted">' + esc(t("mk.own")) + '</p></details>' +
     '<div class="card"><h3>' + esc(t("mk.hist")) + '</h3>' + mkHistoryTable() + '</div>';
+  $$(".mk-exam > summary", el).forEach(x => x.addEventListener("click", () => { const d = x.parentNode; MK.open[d.dataset.mock] = !d.open; }));
   $$(".mk-exam", el).forEach(card => $$("[data-start]", card).forEach(b => b.addEventListener("click", () => {
     const m = mockById(card.dataset.mock);
     mkGo(b.dataset.start === "full" ? { name: "intro", mock: m.id, module: mkFullQueue(m)[0], full: true } : { name: "intro", mock: m.id, module: b.dataset.start });
